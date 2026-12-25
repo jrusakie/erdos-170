@@ -1,5 +1,7 @@
 # Erdős #170 · The restricted sparse-ruler constant
 
+**Juan Rusakiewicz Serna** · *Independent Researcher, Spain* · [ORCID 0009-0005-3830-8689](https://orcid.org/0009-0005-3830-8689)
+
 [![Short170 verification](https://github.com/jrusakie/erdos-170/actions/workflows/verify.yml/badge.svg?branch=review-r2)](https://github.com/jrusakie/erdos-170/actions/workflows/verify.yml?query=branch%3Areview-r2)
 
 **R2 · Proposed solution for review** · [Eight-page paper](Short170/paper/direct.pdf) · [Lean theorem](Short170/Short170.lean#L65) · [Reproduce](Short170/README.md) · [Español](Short170/GUIA.md)
