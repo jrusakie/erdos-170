@@ -1,0 +1,55 @@
+\sectionstart{A short, separate certificate for the squared cost}\label{witness}
+For a reader checking the conflict with \cite{yl}, the following integer test
+is sufficient. It needs neither a sharp decimal estimate of the answer nor the
+analytic lower certificate of \cite{anon}.
+
+\begin{prop}\label{small}
+For the restricted answer and the minimum $D(n)$ over finite sets of
+\emph{arbitrary integers} realizing $1,\ldots,n$,
+\[
+ \limsup_{n\to\infty}\frac{D(n)^2}{n}\le c^2
+ \le \frac{100026821798281}{40960000000000}<\frac{24421}{10000}.
+\]
+\end{prop}
+\begin{proof}
+Put $m=256$, $U=100000$, $A=16040960$ and $B=mU^2$. Appendix~\ref{data}
+specifies integers $v_0,\ldots,v_{m-1}\ge0$, extended by zero. Write $C_d=\lag_d(v)$.
+The tests give
+\begin{equation}\label{rows}
+  \sum_i v_i=23964404,\qquad A v_d+C_{d+e}\ge B
+  \quad(0\le d<m,\ e=0,1).
+\end{equation}
+For each positive integer $r$ define a vector on $mr$ sites by
+$w_i=v_{\floor{i/r}}+rA\ind_{i=0}$. Its total is $r(A+\sum_i v_i)$.
+At lag $ar+b<mr$, $0\le b<r$, the repeated cells contribute
+$(r-b)C_a+b C_{a+1}$. Indeed the first $r-b$ indices of each block stay
+in the aligned block and the remaining $b$ cross the next boundary.
+The atom contributes at least $rA v_a$, also at lag zero when additional
+terms are nonnegative. Thus every lag has weight at least $rB$. Apply
+Lemma~\ref{tile} with $k=mr-1$. Theorem~\ref{transferthm} gives
+\[
+ c\le \frac{A+\sum_i v_i}{\sqrt{mB}}+\frac{2}{\sqrt{mr}}.
+\]
+Let $r$ tend to infinity. The first term is $10001341/6400000$. Squaring
+gives the claimed rational bound. Any restricted ruler embeds in the integers,
+so $D(n)\le F(n)$ term by term. Taking upper limits finishes the proof.
+\end{proof}
+\loc{\id{Ruler170.Example.valid}, \id{Ruler170.Refinement.interpolation},
+\id{profile_bound}, \id{Erdos170.erdos170.squared_upper},
+\id{Ruler170.Unrestricted.eventual} and \id{exclusion}.}
+
+\tagline{How the comparison works.}
+In \cite[Theorem 1.3]{yl} the lower bound is for the limiting \emph{squared}
+cost of the free problem. The displayed estimate excludes even a limit equal
+to $2.4421$. It requires no equality of free and restricted optima and does
+not need existence of a free limit. Independently of any interpretation of
+the measure decomposition discussed next, the numerical conclusion cannot
+hold with these definitions. Martini's \cite{martini} gives an even lower
+upper bound on the squared cost. The small test here is designed to make the
+logical conflict easy to check.
+
+\tagline{Scope of the calculations.}
+The numerical statements about the restricted and free rulers in this section
+are checked in Lean. In particular, the program that found $v$ need not be
+trusted. We give a separate measure argument on the next page to locate
+a problem with the deduction itself.

@@ -1,0 +1,18 @@
+SYSTEM Darwin arm64 Python 3.12.16
+INPUT verified tree
+LISTINGS PASS 50 Lean files 39 lines 6475
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+DEPENDENCIES 424 local copies
+dependencies.log exit 0 seconds 3.1
+mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+plausible dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805
+LeanSearchClient 99657ad92e23804e279f77ea6dbdeebaa1317b98
+importGraph d768126816be17600904726ca7976b185786e6b9
+proofwidgets 556caed0eadb7901e068131d1be208dd907d07a2
+aesop 725ac8cd67acd70a7beaf47c3725e23484c1ef50
+Qq dea6a3361fa36d5a13f87333dc506ada582e025c
+batteries 8da40b72fece29b7d3fe3d768bac4c8910ce9bee
+Cli 91c18fa62838ad0ab7384c03c9684d99d306e1da
+IMPORTED MATHLIB MODULES 46 direct
+SETUP PASS 424

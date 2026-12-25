@@ -1,0 +1,55 @@
+\sectionstart{The residual measure on the circle}\label{circle}
+Here is a test of the implication from (4.3) to (4.4) on p.~1243 of \cite{yl}.
+The proof on this page is an argument about measures, separate from the
+formal contradiction in Proposition~\ref{small}. It uses the same vector.
+Let $a=A/(mU)=3133/5000$, $M=10001341/6400000$, $z=\sqrt{M^2-2}$.
+On $[0,1]$ put a mass $a$ at zero and density $v_i/U$ on cell $i$ of width
+$1/m$. Denote this measure by $\lambda$. Its mass is $M$. Its autocorrelation
+has one atom of mass $a^2$ at zero. At lag $(d+u)/m$, $0<u<1$, its density is
+\[
+ \frac{A v_d+(1-u)C_d+u C_{d+1}}B .
+\]
+This follows by the overlap computation of Lemma~\ref{tile}, with the
+atom--density cross term included. Thus \eqref{rows} makes the residual
+$\lambda*\rev\lambda-\len|_{[-1,1]}$ positive.
+
+Push forward by $x\mapsto e^{i\theta x}$, where $\theta\in(\pi,3\pi/2)$
+minimizes $\sin t/t$. Use a bar for reflection on the circle with identity
+$1$. Let $\Lambda$ denote the image of $\lambda$, $\nu$ the image of the
+uniform probability on $[-1,1]$ and $\sigma$ the image of the residual.
+Then $\sigma=a^2\delta_1+\rho$, with $\rho$ absolutely continuous of mass
+$z^2-a^2$. Set $\mu=\Lambda/M$, $\zeta=\sigma/z^2$, $\beta=z/M$. This gives
+\[
+  \mu*\bar\mu=(1-\beta^2)\nu+\beta^2\zeta .
+\]
+With $\alpha=z^2-0.0077$, the constants satisfy both (4.1) and (4.2).
+The interval and Fourier checks are detailed in Appendix~\ref{data}.
+
+Let $E=\{e^{it}:0<|t|<\theta/m\}$. Since $v_0=0$ and
+$\theta+\theta/m<2\pi$, we have $\Lambda(E)=0$. But the first cell and its
+reflection give
+\[
+  \sigma(E)\ge (C_0+C_1-2B)/(mB)
+   =1318868348559/655360000000000 > (41/1000)^2 .
+\]
+A decomposition as in (4.4) with a positive autocorrelation root would give
+a positive measure $\kappa\le\Lambda$ of mass $z$ with
+$\kappa*\bar\kappa=\sigma$. Its only possible atom is at $1$ and has mass
+$a$, since the atom of its autocorrelation there has mass $a^2$. The
+cross terms with this atom vanish on $E$. So $\sigma(E)\le(z-a)^2$,
+impossible since $a<z<0.665$. Rotation of the input only translates the
+putative submeasure and leaves the contradiction unchanged.
+
+\tagline{If the square root is taken coefficientwise.}
+Even allowing the principal Fourier root to be signed does not fix this step.
+Since $\|\rho\|=z^2-a^2<a^2$, the convolution binomial series
+$a\sum_{j\ge0}\binom{1/2}{j}(\rho/a^2)^{*j}$ converges in total variation
+with zeroth power $\delta_1$. Its Fourier coefficients are the positive
+square roots, by symmetry and the strict norm inequality. Uniqueness follows
+from density of trigonometric polynomials. Write it as $a\delta_1+\tau$.
+The remainder is symmetric and absolutely continuous, with
+$\|\tau\|\le a-\sqrt{2a^2-z^2}<0.041$ by summing absolute coefficients.
+Domination by a rotated input forces its atom to be at $1$, so $\tau$
+is nonpositive on $E$. Squaring by convolution yields
+$\sigma(E)\le\|\tau\|^2$, again impossible. This tests the stated
+measure inference. It makes no claim that the input is a limit of minimizers.

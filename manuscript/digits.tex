@@ -1,0 +1,114 @@
+\section{Computing the constant without a ruler oracle}\label{digits}
+For $t\ge2$ let $m,k,\comp_t$ be as on the first page. Set $K=t^4$ and
+\[
+  B_t=\max_{a\in\comp_t}\ \min_{0\le d\le k}\lag_d(a),\qquad
+  Z_t=\frac{mB_t}{K^2}=\frac{B_t}{t^5}.
+\]
+This grid is from \cite[\S6.2]{anon}. It consists of weak compositions, with
+unbounded multiplicity as $t$ grows. Tracking $d=0$ and stopping short of the
+last cell both matter. The flat composition $a_i=t$ shows $B_t>0$.
+
+\begin{lem}[Two finite estimates]\label{est}
+For every $t\ge2$,
+\begin{equation}\label{bests}
+ \frac{1-1/t}{\sqrt{(1+1/t)Z_t}}
+ \ \le c\le\ \frac{1}{\sqrt{Z_t}}+2\sqrt{\frac{2t-1}{t^3}} .
+\end{equation}
+\end{lem}
+\begin{proof}
+For the upper bound use a maximizing composition. By the tiling lemma below,
+its mass after scaling and filling the two end bands is at most
+$K/\sqrt{mB_t}+2\sqrt{1-k/m}$. Apply Theorem~\ref{transferthm}.
+
+For the other direction start with any feasible mass $M$. Use the windows of
+Lemma~\ref{windows} with step parameter $s=m-t$ and width $t$. There are $m$
+weights $w_i\ge0$, of sum at most $tM$, with
+$\lag_d(w)\ge t(t-1)/s$ through $d=s-t+1=k$. For
+$y=(K-m)/(tM)$ take $a_i=\ceil{yw_i}$. This costs at most $K$ in total.
+Put any leftover in one coordinate. Every lag sum only increases under this
+rounding, including diagonal terms. Consequently
+\[
+   Z_t M^2\ \ge\ \frac{m M^2}{K^2}y^2\frac{t(t-1)}{m-t}
+         =\frac{(1-1/t)^2}{1+1/t}.
+\]
+Infimizing over $M$ proves the claim without choosing a minimizer.
+\end{proof}
+\loc{\id{SparseRulers.IntegerSeries.coefficient_bounds} and
+\id{Ruler170.count_eq}. The latter identifies the two enumerations of compositions.}
+
+\tagline{Removing both extrema.}
+For integers $x,T\ge0$, $I_T(x)$ is the indicator of $x\le T$. For fixed $r\ge1$
+the inner bracket of \eqref{tally} equals one precisely when some lag of $a$
+satisfies $r^2\lag_d(a)\le t^7$. Taking the product over $a$ means
+$r^2 B_t\le t^7$. These $r$ form an initial segment, so
+\begin{equation}\label{cut}
+ H(t)=\min\left(3t,\floor{\sqrt{\floor{t^7/B_t}}}\right)
+     =\min\left(3t,\floor{t/\sqrt{Z_t}}\right).
+\end{equation}
+Both \eqref{tally} and the integer version of \eqref{cut} give terminating
+algorithms. For instance, split off $a_0=0,\ldots,K$ recursively, subtracting the chosen
+part from the sum and decreasing the number of coordinates by one. There are
+$\binom{K+m-1}{m-1}$ vectors, and at most $m(k+1)$ products per vector for
+the scan of lags. The size already at $t=48$ explains why none of our checks
+evaluate that scan.
+
+\tagline{Rounding without a carry ambiguity.}
+Put $x=t/\sqrt{Z_t}$. For $t\ge2$ we have
+$(1-1/t)/\sqrt{1+1/t}\ge1-2/t$ and
+$2\sqrt{(2t-1)/t^3}\le3/t$. Since $0\le H(t)\le\min(x,3t)$,
+\[
+   tc\ge (1-2/t)H(t)\ge H(t)-6 .
+\]
+When clipping is active, $tc\le 3t=H(t)$. Otherwise $tc\le x+3<H(t)+4$.
+Set $t=48\cdot 2^n$. Since $48u_n\le H(t)+24$ and $H(t)\le48u_n+23$,
+\begin{equation}\label{rounded}
+  H(t)-6\le tc\le H(t)+4,\qquad
+  \abs{u_n-2^nc}\le\frac{30}{48}=\frac58 .
+\end{equation}
+It follows that $|\delta_n|\le 15/8<2$. Integrality gives the three possible
+digits, hence absolute convergence. The identity
+$\delta_n/2^{n+1}=u_{n+1}/2^{n+1}-u_n/2^n$ telescopes, giving the limit $c$
+and the error \eqref{err} once $u_0=2$ is proved.
+\loc{\id{Ruler170.Arithmetic.tally_eq}, \id{Ruler170.cut_bounds}, \id{rounded},
+\id{digit_range}, \id{partial_sum}, \id{absolute}, \id{tail} and
+\id{Erdos170.erdos170.effective}.}
+
+\subsection{The initial digit and the normalization}
+We include the short normalization argument to show how to read the series.
+For $x\ne0$, one ordered pair and its reverse for each positive distance give
+the first inequality in
+\[
+ 2\sum_{d=1}^N(1-\cos(dx/N))
+ \le F(N)^2-\abs{\sum_{a\in A} e^{ixa/N}}^2\le F(N)^2 ,
+\]
+where $A$ minimizes the number of marks. Indeed, the middle expression is
+the sum of this nonnegative weight over all ordered pairs. Put $h=x/(2N)$.
+Multiplying $\sum_{d=1}^N\cos(2dh)$ by $2\sin h$ telescopes to
+$\sin(x+h)-\sin h$. Thus the cosine average tends to $\sin x/x$ since
+$2N\sin h=x\,\sinc h\to x$. This proves Leech's bound \cite{leech}
+\begin{equation}\label{leech}
+   2(1-\sin x/x)\le c^2\qquad (x\ne0).
+\end{equation}
+At $x=9/2$, $\sin(9/2)<-0.9756$, hence $c>39/25$. To see this with rational
+margins, use $\cos(3/16)\le 0.98249$ from the Taylor bound through degree
+four. Three doublings give upper bounds $0.93058$, $0.73197$, $0.0725$
+at $3/8,3/4,3/2$, respectively. Positivity on this range, the Pythagorean
+identity and the triple-angle formula give
+$\sin(3/2)\ge0.9973$ and the asserted strict inequality.
+
+The ruler $\{0,1,4,6\}$ and Lemma~\ref{tile} give $c\le 6/\sqrt7<7/3$.
+For $t=48$ the last term in \eqref{bests} is at most $0.06$.
+Consequently $48/\sqrt{Z_{48}}>72$, while $H(48)\le48c+6<120$.
+It follows that $u_0=2$. This completes the proof of \eqref{ans}--\eqref{err},
+subject only to the transfer and grid results used above.
+
+\tagline{A check on two more digits.}
+Using the separate witness in Section~\ref{witness} one gets
+$39/25<c\le10001341/6400000$. Putting these endpoints into \eqref{rounded}
+forces $u_1=3$ and $u_2=6$. Thus $\delta_0=-1$ and $\delta_1=0$.
+This also explains why ordinary unsigned binary digits must not be read off
+from the truncations. The same witness and the supremum of \eqref{leech}
+give the two bounds in the third declaration of \cite{fc}, whose upper endpoint is
+$\sqrt 3$.
+\loc{\id{Ruler170.Leech.cost}, \id{Ruler170.Beginning.initial},
+\id{Ruler170.Beginning.prefix_values}, \id{Erdos170.erdos170.existing_bounds}.}

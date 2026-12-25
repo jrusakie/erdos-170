@@ -1,0 +1,36 @@
+\sectionstart{Sources and priority notes}
+\begin{thebibliography}{99}\raggedright
+\bibitem{anon} Anonymous. \emph{A transfer theorem and an effective series for the
+restricted sparse-ruler constant}. \href{https://erdosproblemaday.com/submission/v2dery}{Erd\H os Problem a Day, v2dery}, 27 November 2026.
+See especially Theorem 1.1, Sections 3--6 and 7.5, and the complete printed
+listings, pp.~27--164. AIRR record \id{ARR-2026-3Y19VD63TP8SHBP5}, v1,
+3 December 2026. The companion package includes the unmodified December
+manuscript under its CC0-1.0 designation. The two PDFs have distinct file hashes.
+\bibitem{fc} Google DeepMind. \href{https://github.com/google-deepmind/formal-conjectures/blob/5f2098d5aa4410777edbbc2d49b5b8671eec7835/FormalConjectures/ErdosProblems/170.lean}{Formal Conjectures, Erd\H os Problems, 170.lean}.
+Revision \id{5f2098d5aa4410777edbbc2d49b5b8671eec7835}. See also T. F. Bloom,
+\href{https://www.erdosproblems.com/170}{Erd\H os Problem 170}.
+\bibitem{eg} P. Erd\H os and I. S. G\'al.
+\href{https://users.renyi.hu/~p_erdos/1948-09.pdf}{On the representation of $1,2,\ldots,N$ by differences}.
+Proc. Koninkl. Nederl. Akad. Wetensch. \textbf{51} (1948), 1155--1158.
+\bibitem{leech} J. Leech.
+\href{https://doi.org/10.1112/jlms/s1-31.2.160}{On the representation of
+$1,2,\ldots,n$ by differences}. J. London Math. Soc. \textbf{31} (1956), 160--169.
+\bibitem{yl} Yang and Liao.
+\href{https://doi.org/10.1360/SSM-2020-0323}{The lower bound for difference bases}.
+Sci. Sin. Math. \textbf{52} (2022), in Chinese.
+See Theorem 1.3, equations (3.8) and (4.1)--(4.5), especially p.~1243.
+\bibitem{martini} N. F. Martini. \href{https://erdosproblemaday.com/submission/9yx3u8}{Submission 9yx3u8},
+20 December 2026. See the
+\href{https://github.com/rolottr/erdos-170-sparse-rulers/tree/46529002aa9eb167ed71b7ffe0e2e73f70f68da8}{pinned Lean code},
+particularly \id{Packed.lean} and \id{CertVerify.lean}, and the earlier
+\href{https://github.com/lluiseriksson/erdos-170-autocorrelation}{autocorrelation project of L. Eriksson}.
+\bibitem{oma} jgabel27. \href{https://github.com/lefttosolve2/open-math-agents/pull/275340}{Open Math Agents, pull request 275340}.
+Concurrent work on problem 170. Cited for comparison only.
+\end{thebibliography}
+
+\tagline{Reader's checklist.}
+The proposed answer is \eqref{ans}, evaluated by \eqref{tally}--\eqref{digit}.
+The direct error is \eqref{err}. The original factorial series computes
+$1/c^2$. The numerical comparison in Proposition~\ref{small} is about $c^2$.
+Only the definition of $F$ restricts the marks to an interval in the comparison
+with $D$. None of these distinctions depends on decimal rounding.

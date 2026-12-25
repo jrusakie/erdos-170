@@ -1,0 +1,13 @@
+SYSTEM Darwin arm64 Python 3.12.16
+PIN ammkrn/nanoda_lib 7aa17cf6d5aca6a298db935f5a317076db2d1e25 TREE cf94c44954e71bc4085c49337491d23f49513b08
+PIN leanprover/lean4export 076e8e57707e813375e8f9da8bf989799ace9680 TREE 453ea26e6e04de481ae90be77bf1677e6759465c
+ADAPTED Export.lean cceed21d9bc56107d57ebaece248f0ff4d11fe344b0619d68f3acab05a4a823c
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo.log exit 0 seconds 15.8
+exporter.log exit 0 seconds 10.5
+lean4export 94c2cddf309521f292a3190f12aa5d37a335a78cba5aad1b3179d26514756829
+nanoda_bin e1060d7227e79a71f82a40eaef44c4bbdeeacd3c1a84aeb7589780cd55c240bc
+TOOLS PASS

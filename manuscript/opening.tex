@@ -1,0 +1,60 @@
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{fern}ERD\H OS PROBLEM 170\quad / \quad REVIEW EDITION R1\quad / \quad DECEMBER 2026}
+\par\vspace{7pt}
+\noindent{\fontsize{23}{26}\selectfont\bfseries\color{ink}A signed binary series for the\\restricted sparse-ruler constant\par}
+\vspace{3pt}\noindent{\small\sffamily Juan Rusakiewicz (@jrusakie)\enspace\textbullet\enspace Reconstruction with OpenAI Codex (GPT-6)}\par\smallskip
+\noindent\textit{A reconstruction of the anonymous solution v2dery, with an arithmetic formula,
+an effective threshold for all sufficiently large lengths and formal checks against Google DeepMind's question.}
+\par\medskip\noindent
+Let $F(N)$ be the least size of a set of marks in $\{0,\ldots,N\}$ realizing every distance
+from $0$ to $N$. The value of the limit is
+\begin{equation}\label{ans}
+  \boxed{\displaystyle c=\lim_{N\to\infty}\frac{F(N)}{\sqrt N}
+             =2+\sum_{j=0}^\infty \frac{\delta_j}{2^{j+1}}},\qquad
+             \delta_j\in\{-1,0,1\}.
+\end{equation}
+For $t\ge2$ an integer put $m=t^3$, $k=m-2t+1$ and
+$\comp_t=\{a\in\N^m:\sum_{i=0}^{m-1}a_i=t^4\}$, with $0\in\N$. Use the ordinary,
+nonperiodic sums
+\[
+ \lag_d(a)=\sum_{i=0}^{m-d-1}a_i a_{i+d},\qquad
+ I_T(x)=\floor{\frac{1}{1+\floor{x/(T+1)}}}.
+\]
+The following finite arithmetic expressions specify all the digits.
+\begin{align}
+ H(t)&=\sum_{r=1}^{3t}\prod_{a\in\comp_t}
+ \left[1-\prod_{d=0}^{k}\bigl(1-I_{t^7}(r^2\lag_d(a))\bigr)\right], \label{tally}\\
+ u_n&=\floor{\frac{H(48\cdot 2^n)+24}{48}},\qquad
+ \delta_n=u_{n+1}-2u_n.\label{digit}
+\end{align}
+The series converges absolutely. After $n$ signed digits its sum to that point is $u_n/2^n$, with
+\begin{equation}\label{err}
+ \abs{2+\sum_{j=0}^{n-1}\frac{\delta_j}{2^{j+1}}-c}
+ \ \le\ \frac{5}{8\cdot 2^n}<2^{-n}\qquad(n\ge0).
+\end{equation}
+Thus one finite calculation suffices for any prescribed absolute accuracy. The sums are
+enormous even for $n=0$. No ruler, unknown real number, stopping test on the limit or
+numerical certificate occurs in \eqref{tally}--\eqref{digit}.
+
+\tagline{Proof.}
+A product construction gives convergence over \emph{all} lengths. Tiling a ruler by short
+intervals shows that the infimum of feasible autocorrelation masses is at most $c$.
+Conversely a finite-field construction gives arbitrarily long rulers from each feasible
+measure, so convergence bounds $c$ by every feasible mass. An integer grid between
+these two inequalities gives the digits. The transfer, the product construction, the grid
+bounds and an earlier series for $1/c^2$ are due to the anonymous author \cite{anon}.
+The signed formula, its certified error, the threshold for $F$, and the explicit comparison
+with the official question are part of this verification.
+
+\tagline{Formal conclusion.}
+\id{Erdos170.minimum_eq} identifies the minima for every $N$.
+\id{Erdos170.erdos170} proves the official target with a specified answer.
+\id{Erdos170.erdos170.explicit} proves \eqref{ans} and \eqref{err} together.
+The original Lean 4.24 mathematics and a port to Lean 4.36 both pass local checks.
+
+\tagline{Scope.}
+A separate rational witness proves $c^2<2.4421$, also excluding this lower
+bound for free difference bases. We examine Yang and Liao's step (4.4) directly.
+Martini's reviewed submission 9yx3u8 gives a sharper numerical upper bound \cite{martini}.
+Neither that bound nor the earlier Sage enclosure enter \eqref{ans}.
+No claim of priority or external approval is made.

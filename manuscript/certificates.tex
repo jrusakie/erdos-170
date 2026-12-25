@@ -1,0 +1,50 @@
+\sectionstart{Reproducing the finite example}\label{data}
+Here is a short specification of every coordinate, using only small integer
+loops. The iteration is simply a way of specifying a vector. No convergence
+of the iteration is assumed. The last three assertions, together with
+nonnegativity, suffice for Proposition~\ref{small}. This plain Python version
+uses no packing.
+\begin{verbatim}
+m, A, B = 256, 16040960, 2560000000000
+def corr(v):
+    return [sum(x*y for x,y in zip(v,v[d:])) for d in range(m+1)]
+v = [100000]*m
+for j in range(38):
+    C = corr(v)
+    w = [max(0,(B-min(C[d],C[d+1])+A-1)//A) for d in range(m)]
+    if j == 37:
+        v = [max(x,y) for x,y in zip(v,w)]
+    else:
+        v = [(2*x+y)//3 for x,y in zip(v,w)]
+C = corr(v)
+assert len(v) == m and min(v) >= 0
+assert sum(v) == 23964404
+assert min(A*v[d]+C[d+e]-B for d in range(m) for e in (0,1)) == 1585624
+assert 10000*(A+sum(v))**2 < 24421*m*B
+\end{verbatim}
+\tagline{Packing check.}
+In Lean the lanes of $X=\sum_i v_i 2^{64i}$ are verified to be at most
+$10^6$. Multiplying by the reversed vector and discarding the low $255$
+lanes gives the $C_d$. No carry reaches a higher lane, since even
+$256^2(10^6)^2<2^{64}$. Likewise $256(10^6)^2+A10^6<2^{64}$.
+The two tests add $AX$ to the product after discarding $255$ or $256$
+lanes, respectively. Reduction modulo $2^{64}-1$ gives the sum of the
+lanes, already smaller than the modulus. The Lean file \id{Witness.lean}
+uses kernel reduction of natural numbers. The standalone script
+\id{checks/witness.py} checks the unpacked inequalities and exact agreement
+with that file.
+
+\tagline{Circle checks.}
+The first 35 entries vanish, $C_0=3225845913064$ and $C_1=3213022435495$.
+Direct rational comparisons give $0.426768<\alpha<0.434468$ and
+$0.422451<\beta<0.425506$, $a^2<z^2<0.665^2$ and
+$(a-0.041)^2<2a^2-z^2$. The same script checks the additional bounds from
+\cite[(3.7), (3.10)]{yl}. It brackets $\theta$ between $4.4934094$ and
+$4.4934095$ by the signs of $t\cos t-\sin t$, increasing on this part of
+the first negative lobe. This is the global minimum of $\sinc$ on the
+positive axis since $|\sinc t|\le1/(2\pi)$ past $2\pi$ and
+$\sinc(3\pi/2)=-2/(3\pi)$. Taylor polynomials through degree 23 have error at most
+$t^{24}/24!$. The integral of $\cos(tx)$ over $[0,1]$ is $1/2$-Lipschitz in $t$.
+These estimates give $\alpha<-2\sinc\theta<z^2$ and
+$-2\sinc\theta/z^2>0.9822$. The latter bounds the first coefficient of
+$\zeta$ from below by nonnegativity of the transformed autocorrelation.

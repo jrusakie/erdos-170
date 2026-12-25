@@ -1,0 +1,48 @@
+\sectionstart{What is being submitted for review}
+\tagline{Attribution.}
+The core transfer theorem, the all-length argument, the autocorrelation
+characterization, both finite grids and the factorial series were supplied
+by the anonymous author of \cite{anon}. Their printed Lean sources form the
+mathematical basis of this reconstruction. All 50 printed files agree across
+the November submission and the December AIRR deposit, including 39 Lean files.
+We request review of a reconstruction and an effective answer on that basis.
+We do not claim independent discovery of the transfer or priority for solving
+the question.
+
+The additional work here gives the signed integer formula with a direct error
+for $c$, a computable threshold for the original sequence, a formally checked
+minimum, and a completed version of the specified problem. It also gives
+a short rational certificate, the refinement proof and the small-arc test.
+The packing lemmas adapt Martini's code \cite{martini}. The profile approach
+has prior work by Eriksson and Martini. Martini's entry establishes a
+numerical upper bound under convergence and a result at arbitrarily large
+spans. The present value requires the two-sided estimates and all lengths.
+We also flag the separate approach in \cite{oma} for priority review.
+None of our proofs invoke that development.
+
+\tagline{What to challenge.}
+Check first the quantifier over lengths in Proposition~\ref{lift}. Then check
+the charge for a collapsed line in \eqref{charge} and the order in which the
+carry is chosen in \eqref{carry}. Finally inspect the clipping in \eqref{cut}
+and the direction of inversion in \eqref{polyerror}. These address distinct
+ways a proof of a weaker statement could be mistaken for an effective value.
+For a short entry point read the first two sections and the three inputs
+of Theorem~\ref{transferthm} before following the source map in the appendix.
+
+\tagline{Limitations.}
+The formula gives arbitrarily accurate rational approximations by a finite
+rule. It gives no practical fast algorithm or elementary closed form.
+The tight decimal enclosure in the earlier manuscript is outside the claim
+here. We do not rely on SageMath or claim to have reproduced those Sage runs.
+The diagnosis in Section~\ref{circle} is an argument on paper with rational
+checks. The theorem excluding the squared lower bound has a separate formal
+proof. A machine audit is neither a human referee report nor a verdict of
+the tracker.
+
+\tagline{AI disclosure.}
+The human submitter selected the question and prior proposal, specified the
+verification objectives and requested an adversarial reconstruction. OpenAI
+Codex (GPT-6) performed the mathematical reconstruction, formal additions,
+checks and drafting, including the preparation of this review edition.
+Lean and Nanoda checked formal artifacts. No independent human proof check is
+claimed. The AI provenance of the anonymous source is unspecified.

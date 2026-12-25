@@ -1,0 +1,10 @@
+name = "ruler170_compare"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures"
+rev = "5f2098d5aa4410777edbbc2d49b5b8671eec7835"

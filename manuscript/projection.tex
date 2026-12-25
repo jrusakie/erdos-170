@@ -1,0 +1,85 @@
+\section{One set of labels per selected site}\label{projection}
+For a finite abelian group $G$ consider a subset $S\subset[n]\times G$.
+Use differences in $\Z\times G$. Let
+\[
+  s_0=\frac{|S|}{\sqrt{n|G|}},\qquad
+  e_0=\frac{|([n]\times G)\setminus(S-S)|}{n|G|}.
+\]
+This accounting includes \emph{all} labels at height zero. Even if the zero row
+fails completely, it was charged in the missing fraction of Lemma~\ref{match}.
+
+\begin{lem}[Simultaneous projection, \cite{anon}]\label{proj}
+Given the matchings of Lemma~\ref{match}, one can take $G$ a vector space over
+$\field q$ and $S\subset B\times G$ with
+\[
+  s_0\le \frac{|B|}{\sqrt{nq}},\qquad
+  e_0\le 1-\frac{|J|}{n}+\frac{q+1}{q(q-1)}+\frac{q+1}{q^3}\le3\sigma .
+\]
+\end{lem}
+\begin{proof}
+Put $h=|J|+1$. Make a direct sum $W$ of spaces, one block for each
+$d\in J$ and two extra blocks. In the $d$-block take a plane $E_d$ together
+with private coordinates for unmatched vertices. Assign the $q+1$ matching
+edges bijectively to the $q+1$ lines of $E_d$. Each endpoint gets the line of
+its edge, each unmatched vertex its own axis. In each extra block give every
+vertex a distinct axis. For $b\in B$ take the direct sum $U_b$ of its assigned
+lines. Thus $\dim U_b=h+1$.
+
+If $(b,b')$ is an edge assigned $L$, then $U_b\cap U_{b'}=L$. Indeed a
+second common line would require a second edge on this unordered pair in
+another row. The distance $|b-b'|$ precludes it. Distinct axes and distinct
+lines in a plane meet only at zero, and intersections are blockwise.
+Consequently $\dim(U_b+U_{b'})=2h+1$.
+
+Take a uniformly random linear map $T:W\to V=\field q^{\,2h+1}$ and $G=V^*$.
+At vertex $b$ keep the subspace $\ann(TU_b)\subset G$ if $T$ is injective on
+$U_b$, and the empty set otherwise. Each kept subspace has $q^h$ elements.
+This proves the size estimate for every $T$.
+
+Call an edge regular when $T$ is injective on $U_b+U_{b'}$. On such an edge
+the two label sets have difference
+\[
+       \ann(TU_{b'})+\ann(TU_b)=\ann(TL).
+\]
+Indeed the two images meet in $TL$, and the annihilator of an intersection
+is the sum of the annihilators in finite dimension. Now fix $d\in J$ and $g\in G$.
+The linear form $gT$ restricted to $E_d$ kills a line of $E_d$, even if the
+entire plane maps into its kernel. If $g$ is missing, some irregular edge in
+that row has $g\in\ann(TL)$.
+
+For a fixed nonzero $w\in L$, $Tw$ is uniform on $V$ by extending $w$ to a
+basis. The event that the edge is irregular is a union over the
+$(q^{2h+1}-1)/(q-1)$ lines of its sum space, each killed with probability
+$q^{-(2h+1)}$. Its probability is at most $1/(q-1)$. For a realized map, the
+fraction of labels charged to this edge is at most
+\begin{equation}\label{charge}
+     q^{-1}\ind_{\{\text{irregular}\}}+\ind_{\{Tw=0\}} .
+\end{equation}
+The second term handles a collapsed line, where the annihilator is all of $G$.
+Average and sum over $q+1$ edges, then charge every row outside $J$ in full.
+Since $2h+1\ge3$ this gives the displayed bound in expectation, so some
+map attains it. The two error terms sum to at most $4/q\le\sigma$.
+\end{proof}
+\loc{\id{SparseRulers.Projection.vertex_inf}, \id{kills_edge} and
+\id{project_matchings}.}
+
+\subsection{A second count to test the dependence issue}\label{secondcount}
+One tempting but invalid shortcut is to treat singularity and annihilation
+by a fixed label as independent events. Here is a different check that
+loses a little in the intermediate bound but suffices for \eqref{margin}.
+Fix one row. The probability that $T$ fails to embed its entire plane is
+at most $(q+1)q^{-(2h+1)}$, by the union bound on its lines. On an embedded
+plane, restriction of functionals gives the uniform distribution on its
+two-dimensional dual. For each regular edge exactly $q-1$ nonzero
+restrictions have kernel its line. These classes are disjoint across edges.
+If $R_d$ counts regular edges, the covered fraction is therefore at least
+$R_d(q-1)/q^2$ on the embedding event.
+Each edge has failure probability at most $1/(q-1)$. Subtracting the worst
+possible $q+1$ edges when the plane collapses gives an expected covered
+fraction of at least
+\[
+    (1-q^{-2})\left(1-\frac1{q-1}-(q+1)q^{-(2h+1)}\right).
+\]
+The mean deficit is at most $q^{-2}+1/(q-1)+(q+1)/q^3\le4/q$ for $q\ge2$.
+This checks the required estimate even when many edge failures occur
+together. The Lean proof uses \eqref{charge}.

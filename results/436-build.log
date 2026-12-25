@@ -1,0 +1,64 @@
+SYSTEM Darwin arm64 Python 3.12.16
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+PORT MODULES 48 ACTIVE 48
+BUILT Ruler170.Algorithm 2.8 s 0 warnings
+BUILT SparseRulers.CyclicBasis 6.0 s 3 warnings
+BUILT DensePeriods 4.1 s 0 warnings
+BUILT SparseRulers.Basic 0.8 s 0 warnings
+BUILT Bridge 1.9 s 0 warnings
+BUILT Projection 2.2 s 0 warnings
+BUILT VertexSpaces 2.6 s 0 warnings
+BUILT ProjectionCount 2.0 s 6 warnings
+BUILT SparseRulers.Cylinder 2.0 s 1 warnings
+BUILT ProjectedCylinder 3.6 s 7 warnings
+BUILT SparseRulers.CarryDigits 2.8 s 4 warnings
+BUILT SparseRulers.Fold 2.5 s 0 warnings
+BUILT SparseRulers.Pencil 2.2 s 0 warnings
+BUILT SparseRulers.HyperplaneCover 2.9 s 2 warnings
+BUILT SparseRulers.FiberLift 2.0 s 0 warnings
+BUILT SparseRulers.Reduce 1.7 s 0 warnings
+BUILT SparseRulers.Repair 2.9 s 1 warnings
+BUILT FromMatchings 2.1 s 0 warnings
+BUILT MatchingSample 3.2 s 6 warnings
+BUILT MeasureGrid 2.9 s 0 warnings
+BUILT Transfer 12.4 s 1 warnings
+BUILT RulerMinimum 2.1 s 0 warnings
+BUILT AllSpans 2.8 s 0 warnings
+BUILT Histogram 2.6 s 10 warnings
+BUILT Variational 1.7 s 0 warnings
+BUILT IntegerSeries 3.1 s 1 warnings
+BUILT Ruler170.Bounds 2.1 s 0 warnings
+BUILT Ruler170.Digits 1.8 s 0 warnings
+BUILT Ruler170.Refine 1.9 s 3 warnings
+BUILT Ruler170.Packed 2.0 s 0 warnings
+BUILT Ruler170.Witness 1.6 s 0 warnings
+BUILT FormalConjectures.ErdosProblems.170 11.5 s 12 warnings
+BUILT Occupancy 1.9 s 1 warnings
+BUILT SimplexGrid 2.0 s 2 warnings
+BUILT Moments 1.5 s 0 warnings
+BUILT SimplexMoments 1.9 s 3 warnings
+BUILT FactorialCoefficient 1.9 s 4 warnings
+BUILT FactorialSeries 3.1 s 6 warnings
+BUILT OccupancyPolynomial 2.3 s 6 warnings
+BUILT PolynomialFormula 2.1 s 2 warnings
+BUILT Ruler170.Polynomial 5.5 s 0 warnings
+BUILT Ruler170.Controls 3.0 s 1 warnings
+BUILT Ruler170.Arithmetic 1.7 s 6 warnings
+BUILT Ruler170.Beginning 4.2 s 0 warnings
+BUILT Ruler170.Attainment 3.4 s 0 warnings
+BUILT Ruler170.RateSteps 5.6 s 0 warnings
+BUILT Ruler170.Rate 3.4 s 0 warnings
+BUILT Ruler170 3.5 s 0 warnings
+PORT PASS 48
+STANDARD Erdos170.erdos170
+STANDARD Erdos170.erdos170.explicit
+STANDARD Erdos170.erdos170.existing_bounds
+STANDARD Erdos170.minimum_eq
+STANDARD Ruler170.Unrestricted.exclusion
+STANDARD SparseRulers.PolynomialFormula.ruler_minimum_exact
+STANDARD Erdos170.erdos170.minimum
+STANDARD Erdos170.erdos170.modulus
+STANDARD Ruler170.Boundary.uncovered
+ASSEMBLY 436 48 modules 144 object parts
+BUILD PASS 436

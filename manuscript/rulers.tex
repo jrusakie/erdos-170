@@ -1,0 +1,70 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,linktoc=all]{hyperref}
+\definecolor{ink}{HTML}{123A50}
+\definecolor{fern}{HTML}{006957}
+\hypersetup{linkcolor=ink,urlcolor=fern,citecolor=fern,
+ pdftitle={A signed binary series for the restricted sparse-ruler constant},
+ pdfauthor={Juan Rusakiewicz, reconstruction with OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Erd\H os 170\enspace/\enspace Restricted sparse rulers}
+\fancyhead[R]{\small\sffamily\color{ink}Proof and verification}
+\fancyfoot[L]{\small\sffamily\color{ink}Review edition R1\quad\textbullet\quad December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rev}[1]{\widetilde{#1}}
+\newcommand{\lag}{\mathcal C}
+\newcommand{\comp}{\mathcal A}
+\newcommand{\len}{\mathcal L}
+\newcommand{\mass}{\mathcal M}
+\newcommand{\ann}{\operatorname{ann}}
+\newcommand{\id}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\tagline}[1]{\par\smallskip\noindent{\color{fern}\sffamily\bfseries #1}\enspace}
+\newcommand{\loc}[1]{\par\smallskip\noindent{\raggedright\small\sffamily\color{ink}Lean\enspace #1\par}}
+\newcommand{\field}[1]{\mathbb{F}_{#1}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\suppref}[1]{\textup{[}\hyperref[#1]{\textup{\ref*{#1}}}\textup{]}}
+\newcommand{\sectionstart}[1]{\clearpage\section{#1}}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .6pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+\input{opening}
+\input{model}
+\input{digits}
+\input{periods}
+\input{grid}
+\input{matching}
+\input{projection}
+\input{fold}
+\input{polynomial}
+\input{witness}
+\input{circle}
+\input{reading}
+\appendix
+\input{certificates}
+\input{checks}
+\input{sources}
+\end{document}

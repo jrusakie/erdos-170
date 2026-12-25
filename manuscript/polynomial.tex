@@ -1,0 +1,109 @@
+\section{What the printed factorial series computes}\label{factorial}
+This section checks the original terminal theorem of \cite{anon}. It supplies a
+second expression for the same value. Its grid has \emph{twice} as many sites
+as in \eqref{tally}. For $t\ge1$ put
+\[
+  m=2t^3,\quad k=m-2t+1,\quad L=(mt)^2,\quad D=2L^2 .
+\]
+In $m$ indeterminates write $Q_d=\lag_d(X)$,
+$R=(\sum_i X_i)^2-\sum_{d=0}^k Q_d$,
+$E_h(y)=\sum_{j=h}^L y^j/j!$. Set
+\begin{align}
+  P&=L!\,[z^L]\left(E_0(zR)\sum_{h=1}^{\lfloor L/(k+1)\rfloor}
+                   \prod_{d=0}^k E_h(zQ_d)\right), \label{op}\\
+  S_t&=\frac{m}{L}
+    \left(\frac{(m-1)!}{(D+m-1)!}
+           \sum_{|\beta|=D}\beta!\,[X^\beta]P^L\right)^{1/L},
+       \quad \beta!=\prod_i\beta_i! .\label{st}
+\end{align}
+All coefficient extractions are finite rational arithmetic. The last root is the
+positive real one. Here and below a lag records the specified sign of a pair.
+In particular $R$ includes the ordered pairs of the opposite sign.
+
+\begin{prop}[Anonymous Theorem 6.1 and conversion to the mark coefficient]\label{poly}
+For $t\ge2$,
+\begin{equation}\label{inv}
+  S_t-4/t\le \alpha:=1/c^2\le S_t+3/t .
+\end{equation}
+The series
+$S_1+\sum_{j\ge0}(S_{2^{j+1}}-S_{2^j})$ converges absolutely to $\alpha$.
+Its inverse square root is $c$. For $t\ge64$,
+\begin{equation}\label{polyerror}
+  \frac1{\sqrt{S_t+3/t}}\le c\le \frac1{\sqrt{S_t-4/t}},
+      \qquad \left|\frac1{\sqrt{S_t}}-c\right|\le \frac{144}{t}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Scaling \eqref{feas} shows that $\alpha$ is the greatest domination level
+of a probability on the interval. On the probability simplex let
+$M_t=m\max_p\min_{0\le d\le k} Q_d(p)$. It is positive at the uniform vector,
+and $M_t\le m/(2k)\le1$ for $t\ge2$ by summing the positive lags.
+The windows in Lemma~\ref{windows} with $s=m-t$ give
+$M_t\ge \alpha(1-1/t)/(1-t/m)\ge\alpha-1/t$.
+Tiling a maximizer by Lemma~\ref{tile} gives
+$c\le 1/\sqrt{M_t}+2\sqrt{1-k/m}$. As $1-k/m\le1/t^2$,
+\[
+  \alpha\ \ge\ M_t(1+2\sqrt{M_t}/t)^{-2}
+             \ \ge\ M_t-4/t .
+\]
+
+At a simplex point $p$ take $L$ independent ordered pairs, both letters of
+each pair drawn independently from $p$. Let $N_d$ count pairs in signed
+class $d$. Expanding \eqref{op} gives $P(p)=\E\min_{0\le d\le k}N_d$,
+since the sum over $h$ counts the positive thresholds met by all the
+tracked classes. The multinomial weights account for the $L!$ and all
+the factorials. The untracked class has no threshold. Equivalently
+$P$ is a sum over words of length $2L$ with nonnegative integer coefficients.
+It is homogeneous of degree $2L$ and positive in the interior since $L\ge k+1$.
+For any $p$, the error of the expected minimum of $N_d/L$ below the minimum
+of $Q_d(p)$ is bounded by the expected largest absolute coordinate error, at most
+\[
+   \left(\sum_{d=0}^k \E|N_d/L-Q_d(p)|^2\right)^{1/2}
+    =\left(\frac{1}{L}\sum_{d=0}^k Q_d(p)(1-Q_d(p))\right)^{1/2}
+    \le L^{-1/2}.
+\]
+Thus $V_t=\max_p(m/L)P(p)$ satisfies $V_t\le M_t\le V_t+1/t$.
+No independence among the different counts is needed.
+
+For the uniform probability on the simplex the mean of $p^\beta$ at
+$|\beta|=D$ is $(m-1)!\beta!/(D+m-1)!$ by repeated beta integration.
+Thus \eqref{st} is the $L$-th root of the mean of $((m/L)P)^L$.
+Since $(D!/\beta!)p^\beta\le1$ on the simplex, comparison term by term
+yields
+\[
+        S_t\le V_t\le\binom{D+m-1}{m-1}^{1/L}S_t .
+\]
+For $x=mt\ge32$ one has $D+m-1\le 3x^4\le 2^x$ by induction.
+The binomial coefficient is at most $2^{xm}\le(1+1/t)^L$ since
+$(1+1/t)^t\ge2$. Hence $S_t\le M_t\le S_t+2/t$.
+Combining the two estimates proves \eqref{inv}.
+The dyadic differences are absolutely summable by comparison with a
+geometric series, and telescope to the stated sum.
+
+For \eqref{polyerror} use $1\le c\le3$ to obtain $S_t\ge1/9-3/t\ge1/16$
+and $S_t-4/t\ge1/9-7/t>0$. Inverting reverses the endpoints.
+Put $y=1/\sqrt{S_t}\le4$. Then
+\[
+ |y-c|=|1/c^2-S_t|\frac{y^2 c^2}{y+c}
+       \le(4/t)yc^2\le144/t.
+\]
+Rational bisection of the positive algebraic quantities can supply any
+additional precision required.
+\end{proof}
+\loc{The polynomial and finite-word formulas agree by
+\id{SparseRulers.PolynomialFormula.coefficient_eq}. See \id{truncation},
+\id{exact_series}, \id{ruler_minimum_exact},
+\id{Erdos170.erdos170.polynomial_limit}, \id{polynomial_interval} and
+\id{polynomial_error}. In the original project the Lake target \id{ExactConstant}
+is essential. Building \id{SparseRulers} alone omits this proof.}
+
+\tagline{A small normalization check.}
+At $t=1$ the simplex has coordinates $p,1-p$. Put $a=p^2+(1-p)^2$,
+$b=p(1-p)$. With four draws the minimum count has expectation
+$1-(1-a)^4-(1-b)^4+b^4+6a^2b^2$. The first four terms are the probability
+that both classes occur, the last that each occurs twice. Integrating the fourth
+power of half this expression gives
+$S_1^4=27426452/3114293325$. This checks the sign and factorial conventions
+without evaluating any large coefficient. For the other grid, omitting lag
+zero in the small example of \id{check-integer-grid.sage} is harmless when
+$k\ge1$, since $\lag_d(a)\le\lag_0(a)$ by Cauchy--Schwarz.

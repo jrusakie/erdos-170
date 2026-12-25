@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.4",
+  "record_id": "arr:record:7e0a76d3-0f56-4662-bb15-fc9f81e9bc40",
+  "version_id": "arr:version:07b8194b-a853-44d4-aff8-1cf4042eda5a",
+  "id": "ARR-2026-3Y19VD63TP8SHBP5",
+  "version": "v1",
+  "record_type": "research_paper",
+  "title": "A transfer theorem and an effective series for the restricted sparse-ruler constant",
+  "abstract": "For the minimum number F(N) of marks in a complete restricted ruler of span N, we prove a forward transfer theorem and exact variational characterization identifying the Erdős Problem 170 constant c = lim_{N->inf} F(N)/sqrt(N) with the least mass of a nonnegative Borel measure on [0,1] whose autocorrelation dominates Lebesgue measure on [-1,1]. Finite polynomial arithmetic and factorials specify S_t yielding an absolutely convergent dyadic series for 1/c^2 with S_t - 4/t <= 1/c^2 <= S_t + 3/t for t >= 2, alongside smaller factorial moments and a rational finite-grid scan Z_t. Independent SageMath certificates establish 1.5602939647 < c < 1.5610178217, refute Yang and Liao's (2022) bound d* > 2.4421 with an explicit counterexample to their circle-decomposition step, prove every minimising measure is reflection-asymmetric, and show no rescaling of the certified piecewise-linear profile is optimal. Lean 4.24.0 checks the forward transfer, the all-span limit, both coefficient extractions, and both truncation constants; Appendices B-D embed the complete verification code.",
+  "authors": [
+    {
+      "name": "Anonymous"
+    }
+  ],
+  "date": "2026-12-03",
+  "status": "working_paper",
+  "publication_mode": "anonymous",
+  "originality_review": {
+    "policy": "AIRR-ORIGINALITY-1.0",
+    "manuscript_sha256": "82b71d59880a073cdcd89f4086c5a52d6ae80025770662c35b768d9497ea9731",
+    "checked_at": "2026-12-03T20:17:38Z",
+    "outcome": "no_unresolved_concerns_in_checked_sources",
+    "limitations": "Checked against 617 AIRR public texts (max lexical overlap 0.12% with the author's own cited CC0-1.0 predecessor ARR-2026-0M01J8552W9GAR5R; 0.03% bibliographic overlap with ARR-2026-2HF5FA61MH8CQVM7), 0 private duplicates, full PDF metadata and embedded typesetting.tar privacy inspection, and cited public sources (arXiv:2610.18888, Erdős Problems #170, Formal Conjectures). Not an exhaustive check of all external literature."
+  },
+  "licenses": {
+    "manuscript": "CC0-1.0",
+    "metadata": "CC0-1.0",
+    "code": [],
+    "data": []
+  },
+  "source_of_truth": "paper.pdf",
+  "keywords": [
+    "Erdos Problem 170",
+    "restricted sparse rulers",
+    "difference bases",
+    "autocorrelation",
+    "forward transfer theorem",
+    "effective series",
+    "Lean 4"
+  ],
+  "subjects": [
+    "Mathematics",
+    "Combinatorics",
+    "Number theory"
+  ],
+  "relations": [
+    {
+      "type": "extends",
+      "target": "ARR-2026-0M01J8552W9GAR5R"
+    }
+  ],
+  "deposit": {
+    "depositor_name": "Anonymous",
+    "relationship": "author",
+    "deposit_authorized": true,
+    "third_party_material_disclosed": true,
+    "terms_version": "ARR-DEPOSIT-2.2"
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "manifest": "MANIFEST.sha256",
+    "canonical_sha256": "82b71d59880a073cdcd89f4086c5a52d6ae80025770662c35b768d9497ea9731",
+    "canonical_bytes": 1091644
+  },
+  "ai_assistance": {
+    "used": null,
+    "statement": "The depositor did not provide an AI-assistance disclosure in the intake form. The status is unknown; no claim of non-use is made.",
+    "systems": []
+  },
+  "screening": {
+    "protocol": "ARR-INTAKE-ASSESS-1.1",
+    "status": "not_assessed",
+    "critical_objections_unresolved": 0,
+    "human_signoff": false,
+    "evaluators": []
+  },
+  "verification": {
+    "protocol": "ARR-VERIFY-1.0",
+    "bibliography": "pass",
+    "source_integrity": "pass",
+    "reproducibility": "partial",
+    "lean4": "not_assessed"
+  },
+  "editorial": {
+    "decision": "working_deposit",
+    "signed_by": "Lluis Eriksson",
+    "conflicts": [],
+    "statement": "The anonymous depositor authorized worldwide public release of this exact unmodified PDF under CC0-1.0 (AIRR-SEND-1.1) in private AIRR case SUB-0D47742799B35FC6 on 2026-12-03. Originality and anonymity checks cleared (AIRR-ORIGINALITY-1.0). Both independent cross-provider blind frontier-model referees (Anthropic/claude-opus-5.5: 6.60/10, 7 stars, minor_revision, 0 material objections; Google/gemini-4-neon: 6.45/10, 6 stars, minor_revision, 0 material objections) verified the core proofs with zero unresolved material objections, recommending minor presentation revisions (tempering the Abstract wording of the telescoping series as 'the answer', adding an explicit integer quantifier on q in Lemma 2.2, and replacing non-archival references [16]-[17] with archival citations such as ARR-2026-0M01J8552W9GAR5R) before accepted-collection admission."
+  }
+}

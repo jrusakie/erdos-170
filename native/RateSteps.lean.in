@@ -1,0 +1,85 @@
+module
+
+public import FormalConjectures.ErdosProblems.«170»
+import all DensePeriods
+import all AllSpans
+
+/-!
+# Retaining the length thresholds in the anonymous all-spans proof
+
+The two marked proof tails are taken from v2dery, DensePeriods.lean and
+AllSpans.lean, with the input witnesses now explicit. The decidable
+rational block predicate, the search and the universal thresholds are new.
+-/
+@[expose] public section
+open Finset Filter
+open scoped Topology
+
+namespace Ruler170.Rate
+open SparseRulers
+
+def Mesh (R : Type) [Field R] [LE R] (K j : ℕ) : Prop :=
+  (1+1/(j:R))^8 ≤ 2 ∧
+  (1+1/(j:R))^16 ≤ (1+1/(K:R))*(1-(1/(j:R))^8) ∧
+  16*(16+(1/(j:R))^2)*(1/(j:R))^2 ≤ (1/(K:R))/(1+1/(K:R))
+
+def Block (K j : ℕ) : Prop :=
+  2 ≤ j ∧ Mesh ℚ K j ∧
+  ∃ p ∈ range ((j+1)^8), ∃ q ∈ range ((j+1)^8),
+    p.Prime ∧ q.Prime ∧ j^8 ≤ p ∧ p+j^6 ≤ q
+
+instance (K j : ℕ) : Decidable (Block K j) := by
+  unfold Block Mesh
+  infer_instance
+
+theorem cast_mesh (K j : ℕ) : Mesh ℚ K j ↔ Mesh ℝ K j := by
+  unfold Mesh
+  simp only [← Rat.cast_le (K := ℝ)]
+  push_cast
+  rfl
+
+def bound (j : ℕ) : ℕ := (2*(j^8+2))^2*((j+1)^16)^(16*j^2)
+
+end Ruler170.Rate
+
+namespace SparseRulers.CyclicBasis
+open Ruler170.Rate
+
+theorem good_block (K : ℕ) (hK : 0 < K) : ∃ j, Block K j := by
+  obtain ⟨L,hL⟩ := eventually_atTop.mp (scales (show 0 < 1/(K:ℝ) by positivity))
+  obtain ⟨j,hj,p,q,hp,hq,hlo,hgap,hhi⟩ := separated_primes (max L 2)
+  have hj₂ : 2 ≤ j := (le_max_right ..).trans hj
+  refine ⟨j,hj₂,(cast_mesh K j).mpr (hL j ((le_max_left ..).trans hj)),p,?_,q,
+    mem_range.mpr hhi,hp,hq,hlo,hgap⟩
+  exact mem_range.mpr (by omega)
+
+theorem periods_from_block {K j : ℕ} (hK : 0 < K) (hj : Block K j)
+    (X : ℕ) (hX : Ruler170.Rate.bound j ≤ X) :
+    ∃ b : ℕ, 0 < b ∧ b ≤ X ∧ (X:ℝ) ≤ (1+1/(K:ℝ))*b ∧
+      ∃ S : CyclicBasis b, (S.points.card:ℝ) ≤ (1+1/(K:ℝ))*Real.sqrt b := by
+  let ε := 1/(K:ℝ)
+  have hε : 0 < ε := by dsimp [ε]; positivity
+  obtain ⟨hj₂,hs,p,hpR,q,hqR,hp,hq,hlo,hgap⟩ := hj
+  have hhi := mem_range.mp hqR
+  obtain ⟨hup,hmesh,hsmall⟩ := (cast_mesh K j).mp hs
+  -- INSERT DENSE TAIL
+
+end SparseRulers.CyclicBasis
+
+namespace SparseRulers.Reference
+open Ruler170.Rate
+
+theorem product_from_block {s j : ℕ} (hs : 0 < s) (A : Finset ℕ) (hA : IsRuler s A)
+    (hj : Block (A.card+s+1) j) (N : ℕ)
+    (hN : max ((s+1)*Ruler170.Rate.bound j) ((s+1)^2) ≤ N) :
+    (F N : ℝ) / Real.sqrt N ≤ (A.card+7) / Real.sqrt s := by
+  let L := Ruler170.Rate.bound j
+  let η : ℝ := 1 / ((A.card:ℝ)+s+1)
+  have hL (X : ℕ) (hX : L ≤ X) :
+      ∃ b : ℕ, 0 < b ∧ b ≤ X ∧ (X:ℝ) ≤ (1+η)*b ∧
+        ∃ S : CyclicBasis b, (S.points.card:ℝ) ≤ (1+η)*Real.sqrt b := by
+    simpa only [η,Nat.cast_add,Nat.cast_one] using
+      CyclicBasis.periods_from_block (by omega) hj X hX
+  -- INSERT ALL-SPANS TAIL
+
+end SparseRulers.Reference

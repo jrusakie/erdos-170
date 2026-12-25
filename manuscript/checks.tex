@@ -1,0 +1,54 @@
+\sectionstart{Verification map and scope of trust}
+The companion package contains the pinned source inputs, exact pins,
+source generator, independent test scripts and concise run logs. The
+instructions in \id{README.md} rebuild into empty output directories.
+The original reference is a test fixture. It is never imported as a proof.
+
+\medskip
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Clean local run & Lean 4.24.0 & Lean 4.36.0\\
+\midrule
+Project modules &55&48\\
+Named audit roots &143&171\\
+Local logical declarations &1,398&1,242\\
+Transitive declarations checked &50,826&57,285\\
+Independent checker & passed & passed\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\tagline{Which theorem to inspect.}
+The direct answer is \id{Erdos170.erdos170.explicit} in
+\id{Ruler170/Beginning.lean}. Its four conjuncts are the limit, digit
+bounds, absolute summability and remainder. In the native build the
+generated \id{FormalConjectures/ErdosProblems/170.lean} supplies the
+answer, proves \id{Erdos170.erdos170} and proves the existing bounds.
+The original category metadata alone is not evidence for the answer.
+\id{Ruler170/Arithmetic.lean} implements the finite formula.
+The modules \id{Attainment} and \id{Rate} are specific to 4.36.
+The original \id{PolynomialFormula} is included in both builds.
+
+\tagline{Bridging the two versions.}
+The 4.24 edition reproduces the definitions and question with an explicit
+answer slot. The 4.36 edition ports the relevant dependency chain and
+fills the original holes. As a separate experiment the comparison imports
+the untouched upstream file and checks eight definitional equalities,
+including the type after abstraction of its actual answer constant. A test
+retaining that constant exposes the expected external placeholder. Four
+changed statements fail, altering the ambient interval, the last distance,
+the square of the answer and the quantifier over lengths.
+
+\tagline{Rechecking.}
+The audit traverses types, values and inductive dependencies, regenerates
+declarations in an empty Lean kernel environment at trust level zero and
+checks the inventory. Only \id{propext}, \id{Classical.choice} and
+\id{Quot.sound} occur as postulates. Negative controls include absent roots,
+an inserted postulate, truncated logs and rejected mutations of type and
+proof. Nanoda checks an export of the same inventory, including a positive
+control and two altered prefixes that it must reject. The checker has a
+separate implementation. Its evidence is about the exported terms and
+depends on faithful export. The Lean replay checks the original terms.
+The counts include foundations and library dependencies. They do not measure
+the number of new mathematical results.

@@ -1,0 +1,55 @@
+SYSTEM Darwin arm64 Python 3.12.16
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+ASSEMBLY 424 55 modules 55 object parts
+BEGIN missing
+END missing exit 1 seconds 11.5 ['uncaught exception: missing declaration Erdos170.erdos170.intentionallyMissing']
+BEGIN taint
+END taint exit 1 seconds 2.9 ['uncaught exception: disallowed postulate Audit170.untrusted']
+BEGIN replay
+END replay exit 0 seconds 68.4 ['AUDIT PASS 143 1398 50826']
+LOG rejected empty
+LOG rejected exit
+LOG rejected missing
+LOG rejected spurious
+LOG rejected postulate
+GRAPH 50826 1780984 LOCAL 1398 ROOTS 143
+KINDS {'ctor': 969, 'def': 9675, 'ind': 875, 'opaque': 38, 'postulate': 3, 'quot': 4, 'rec': 877, 'thm': 38385}
+CLOSURE Ruler170.numerator 4095 LOCAL 9 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.erdos170.answer 9086 LOCAL 14 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Ruler170.Arithmetic.delta 3815 LOCAL 11 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.erdos170.explicit 45613 LOCAL 511 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE SparseRulers.PolynomialFormula.coefficient 17208 LOCAL 16 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.erdos170 45439 LOCAL 454 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.erdos170.polynomial_limit 47370 LOCAL 581 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Ruler170.Unrestricted.exclusion 45596 LOCAL 581 AXIOMS Classical.choice,Quot.sound,propext
+SELECTED 47813
+SHA256 nodes.tsv 6b7d2304d593de77ac09a38659ae4d32d7923171d0f98c42aa0eac51e1f941c1
+SHA256 edges.tsv 9f4b98dc10e351fd2672d7cd4d9e2ef5310dc658f2d7b00cc23ee4ea95d01006
+SHA256 local.txt 59d2b4f30b2f0ee8218d06f0f34cbea46edb02f9dfc3dd28d377b854711a547a
+SHA256 axioms.tsv ba2e843957dfb595bc868d812eb4ebbcb723779e2f189203b583e4854842e624
+SHA256 roots-axioms.tsv 01e7fc1b9de5d0ed269dc2be9c2762d9c6ab904c4bc8ff8943f4ca1a5dae1265
+SHA256 selected.txt e2d7f76d272cdfca11116c096b4ec738cea30cf33e14eeedc8ad8761ed291fdd
+GRAPH PASS
+EXPORT INPUTS 1398 TOOL 94c2cddf309521f292a3190f12aa5d37a335a78cba5aad1b3179d26514756829
+EXPORTED 15.6 s 360134223 bytes
+NANODA e1060d7227e79a71f82a40eaef44c4bbdeeacd3c1a84aeb7589780cd55c240bc
+CONTROL Ruler170.Example.packedRight wrongtype type 9073 to 2261 False
+CONTROL Ruler170.Example.packedRight wrongproof value 9085 to 5769 True.intro
+NDJSON b9b9d9d86cfe9e5f9000b0d3b4dcd02105ed0e5a4466bb4e02dbe2d46ebf53c4 DECLARATIONS 50826 EXPRS 6353591
+IDENTICAL inventories 50826 143 roots
+START positive 394
+positive exit 0 0.3 s Checked 394 declarations with no errors
+START wrongtype 394
+wrongtype exit 101 0.0 s thread 'thread_0' (26808127) panicked at src/tc.rs:1006:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+START wrongproof 394
+wrongproof exit 101 0.0 s thread 'thread_0' (26808132) panicked at src/tc.rs:1006:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+START main 50826
+main exit 0 24.2 s Checked 50826 declarations with no errors
+NANODA PASS 50826 143
+AUDIT DRIVER PASS
+CHECK PASS 424 Nanoda

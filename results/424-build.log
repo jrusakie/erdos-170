@@ -1,0 +1,60 @@
+SYSTEM Darwin arm64 Python 3.12.16
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+BEGIN SparseRulers.Basic
+00-SparseRulers.Basic.log exit 0 seconds 6.3
+BEGIN Bridge
+01-Bridge.log exit 0 seconds 9.0
+BEGIN SparseRulers.Fold
+02-SparseRulers.Fold.log exit 0 seconds 11.0
+BEGIN SparseRulers.Reduce
+03-SparseRulers.Reduce.log exit 0 seconds 13.4
+BEGIN ProjectedCylinder
+04-ProjectedCylinder.log exit 0 seconds 18.0
+BEGIN FromMatchings
+05-FromMatchings.log exit 0 seconds 8.0
+BEGIN MeasureGrid
+06-MeasureGrid.log exit 0 seconds 3.6
+BEGIN MatchingSample
+07-MatchingSample.log exit 0 seconds 5.0
+BEGIN Transfer
+08-Transfer.log exit 0 seconds 20.5
+BEGIN DensePeriods
+09-DensePeriods.log exit 0 seconds 6.9
+BEGIN Variational
+10-Variational.log exit 0 seconds 14.9
+BEGIN SimplexMoments
+11-SimplexMoments.log exit 0 seconds 8.1
+BEGIN FactorialSeries
+12-FactorialSeries.log exit 0 seconds 19.6
+BEGIN PolynomialFormula
+13-PolynomialFormula.log exit 0 seconds 10.2
+BEGIN SparseRulers
+14-SparseRulers.log exit 0 seconds 19.8
+BEGIN ExactConstant
+15-ExactConstant.log exit 0 seconds 1.4
+BEGIN Ruler170.Algorithm
+16-Ruler170.Algorithm.log exit 0 seconds 1.8
+BEGIN Ruler170.Answer
+17-Ruler170.Answer.log exit 0 seconds 15.6
+BEGIN Ruler170.Witness
+18-Ruler170.Witness.log exit 0 seconds 5.0
+BEGIN Ruler170.Comparison
+19-Ruler170.Comparison.log exit 0 seconds 8.6
+BEGIN Ruler170.Leech
+20-Ruler170.Leech.log exit 0 seconds 4.1
+BEGIN Ruler170.Arithmetic
+21-Ruler170.Arithmetic.log exit 0 seconds 3.2
+BEGIN Ruler170.Beginning
+22-Ruler170.Beginning.log exit 0 seconds 6.0
+BEGIN Ruler170
+23-Ruler170.log exit 0 seconds 11.7
+all.log exit 0 seconds 1.6
+STANDARD Erdos170.erdos170
+STANDARD Erdos170.erdos170.explicit
+STANDARD Erdos170.erdos170.existing_bounds
+STANDARD Erdos170.minimum_eq
+STANDARD Ruler170.Unrestricted.exclusion
+STANDARD SparseRulers.PolynomialFormula.ruler_minimum_exact
+ASSEMBLY 424 55 modules 55 object parts
+BUILD PASS 424

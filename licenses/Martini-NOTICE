@@ -1,0 +1,27 @@
+Erdős Problem #170: End-to-End Lean 4 Kernel-Verified Upper Bounds for Restricted Sparse Rulers
+Copyright 2026 Nicolas Fernando Martini
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes or restates material from google-deepmind/formal-conjectures
+(https://github.com/google-deepmind/formal-conjectures), commit
+ecc6eb8fff91580c0a16ad135adae1d1323b2c35, Copyright the Formal Conjectures authors,
+licensed under the Apache License, Version 2.0.
+
+This product includes and adapts tower and finite-transfer Lean 4 code derived from
+lluiseriksson/erdos-170-autocorrelation
+(https://github.com/lluiseriksson/erdos-170-autocorrelation), commit
+5c0be5b9419ee06ef640023ea6cc2b61d3712e3d, Copyright (c) 2026 Lluis Eriksson,
+licensed under the MIT License (see LICENSE.Eriksson).
+
+Modifications made in this repository (version 0.2.0): the Lean sources were ported to the
+Lean 4 module system (`module` headers, `public import`, `@[expose] public section`), so the
+helper declarations that were private are now public; the deprecated `if_pos`, `if_neg`,
+`dif_pos` and `dif_neg` were replaced by `ite_eq_left`, `ite_eq_right`, `dite_eq_left` and
+`dite_eq_right`; the deprecated import `Mathlib.Data.Real.Basic` was replaced by
+`Mathlib.Basic.Real.Basic`; and the two backing theorems were renamed `Packed.numerical_thm`
+and `Ruler.improved_thm`, with `Solution.lean` declaring the public `Packed.numerical` and
+`Ruler.improved`. The Erdos170 definitions of `AutocorrRulers/Definitions.lean` are preserved
+verbatim, and `Challenge.lean` repeats them word for word. In version 0.2.1 the kernel-computed
+splits of the spline witness (`Packed.ok`, `Packed.rev`, `Packed.pairOK`, `A0`–`A3`) use shifts
+instead of division by a large power of the packing base, with lemmas identifying the two forms.

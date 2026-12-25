@@ -1,0 +1,108 @@
+\section{Removing every cyclic coordinate and filling the gaps}\label{fold}
+A group difference represented by its residue need not be the same ordinary
+integer difference. Worse, choosing a coarse row to compensate for a carry
+can change the carry in that very row. We isolate the device that removes
+this apparent circularity.
+
+\begin{lem}[Synchronized carries]\label{sync}
+Given $\eta>0$ one may take arbitrarily large $v$ and $P\subset[v]$ of
+size at most $(1+\eta)\sqrt v$ with the following property. For each
+$r\in[v]$ and $a\in\{0,1\}$ there is $c'\in\{0,1\}$ with
+\begin{equation}\label{carry}
+           r+a-vc'\in P-P\quad\text{in }\Z .
+\end{equation}
+Except for at most $\eta v$ values of $r$, the same $c'$ works for both $a$.
+\end{lem}
+\begin{proof}
+Begin with an arbitrarily large order $b=p(p-1)\ge8$ and its cyclic basis.
+Write $l=\lfloor b/4\rfloor$. For $r<l$ choose a starting digit for a
+cyclic difference $r$ and one for $r+1$. Of the three shifts $0,l,2l$ of
+any one start, at most one lands in the final $l$ positions modulo $b$, by
+the circular gaps. Some shift therefore avoids these positions for both
+starts. Both differences are ordinary with output bit zero. Averaging over
+the three shifts gives a single translate that works for at least
+$l/3\ge b/24$ values. For all other inputs cyclic coverage gives one of
+the two output bits, including output one when $r+a=b$.
+
+Use all length-$a_0$ words of these translated digits. Process a target in
+base $b$ starting at the low end with incoming bit $a$. Choose the outgoing
+bit as a deterministic function of the digit and incoming bit, using zero
+for both inputs on the successful digits. Weighted summation of the digit
+differences telescopes to \eqref{carry} with $v=b^{a_0}$. Encountering just
+one successful digit synchronizes the remaining choices. At most
+$(23/24)^{a_0}v$ words fail to contain one. Fix $a_0\ge1$ so this fraction
+is at most $\eta$ and then enlarge $p$ so that the $a_0$-th power of the
+one-digit cost is at most $1+\eta$.
+\end{proof}
+
+\tagline{Folding one coordinate.}
+Write $G=G'\times\Z/h_0\Z$. Replace each mark $(i,g,z)$, $z\in[h_0]$,
+by all marks
+\[
+           (h_0(vi+p)+z,g)\qquad (p\in P).
+\]
+The number of sites becomes $nvh_0$, the cost at most $(1+\eta)s_0$.
+A target height is uniquely $h_0(vj+r)+b$, $j\in[n]$, $r\in[v]$, $b\in[h_0]$.
+For good $r$ choose the common output $c'$ \emph{before} requesting
+$(j+c',g,b\bmod h_0)$ from the original differences. Exclude $j=n-1$.
+If the request succeeds, its last coordinate has ordinary difference
+$b-h_0a$ for a bit $a$. With \eqref{carry} the new height difference is
+\[
+   h_0\big(v(j+c')+r+a-vc'\big)+b-h_0a=h_0(vj+r)+b.
+\]
+For each fixed good $r$ the map from $(j,g,b)$ to requests is injective.
+Hence at most an $e_0$ fraction of the new targets are lost to old
+exceptions, $\eta$ to bad residues and $1/n$ to the last row.
+Collisions among newly generated marks only reduce the size.
+
+\tagline{All coordinates.}
+Choose a basis for the finite vector group of Lemma~\ref{proj} and fold
+one cyclic coordinate at a time. For any prescribed $x>0$ the additional
+cost and the digit-error budget can both be made at most $x$ by choosing
+successive tolerances after the group is fixed. For example, at step $i$
+choose $\eta\le 2^{-i}x/(1+s_{\rm current})$, $i=1,2,\ldots$.
+Require $v\ge2$ in each fold. The row-boundary costs sum to at most
+$2/n$ independently of the dimension. The resulting scalar set of marks
+$S'\subset[L]$ therefore satisfies
+\[
+ L\ge n,\qquad s'=\frac{|S'|}{\sqrt L}\le s_0+x,\qquad
+ e'=\frac{|[L]\setminus(S'-S')|}{L}\le e_0+2/n+x .
+\]
+The estimates also hold for an empty list of coordinates.
+
+\tagline{Filling complete bands.}
+Choose a new cyclic basis $P$ of arbitrarily large period $v>L$ with
+cost at most $1+x$. In $[Lv]$ use $vS'+P$. A whole band $[dv,(d+1)v)$
+is covered if $d,d+1$ are covered in the scalar set, by the two possible
+ordinary representatives of a digit difference. Declare the last band and
+every band adjacent to an exceptional row bad. Their count $J_0$ satisfies
+$1\le J_0\le \min(L,2Le'+1)$. Put $l=\lfloor\sqrt{J_0v}\rfloor+1\le v$.
+Add the common block $[l]$. In each bad band add
+\[
+              dv+\max(0,v-1-il)\qquad (0\le i\le\lfloor v/l\rfloor).
+\]
+For $dv+r$, divide $v-1-r$ by $l$ and subtract the remainder from the
+anchor indexed by the quotient. This gives every integer in the band,
+including $Lv-1$ in the final band. No mark lies outside $[Lv]$.
+The number of additions is at most
+$l+J_0(v/l+1)\le3l$ because $J_0v<l^2$ and $J_0\le v$.
+Since $l\le2\sqrt{J_0v}$, the resulting ruler $A$ of length $N=Lv-1$ has
+\begin{align*}
+ \frac{|A|}{\sqrt{N+1}}
+  &\le (1+x)s'+6\sqrt{2e'+1/L}\\
+  &\le (1+x)(s_0+x)+6\sqrt{2e_0+5/n+2x}.
+\end{align*}
+
+By Lemmas~\ref{match} and \ref{proj}, $s_0\le M+\sigma$, $e_0\le3\sigma$,
+and $5/n\le5/q\le\sigma$. At $x=0$ the last upper bound squared is
+strictly below $M^2+\eps$ by \eqref{margin}. Choose $x>0$ preserving the
+strict margin and denote the last bound by $C$. We may take the last
+period large enough to have $N$ exceed both the requested threshold and
+$C^2/(M^2+\eps-C^2)$. Then $|A|^2\le C^2(N+1)<(M^2+\eps)N$.
+This last conversion from sites to span explains the strict margin.
+It completes the third input of Theorem~\ref{transferthm} and the proof
+of the value.
+\loc{\id{SparseRulers.CarryDigits.arbitrarily_large},
+\id{SparseRulers.Cylinder.fold}, \id{reduce_vector}, \id{repair_bound},
+\id{rulers_of_repair_margin}, \id{SparseRulers.rulers_of_matchings},
+\id{SparseRulers.feasible_to_rulers}.}
