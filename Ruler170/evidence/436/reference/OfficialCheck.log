@@ -1,0 +1,15 @@
+@[defeq] theorem UpstreamCheck.target : Rebuilt.Erdos170.Target = fun x =>
+  Filter.Tendsto (fun N => ↑(Erdos170.F N) / √↑N) Filter.atTop (nhds x) :=
+rfl
+'UpstreamCheck.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpstreamCheck.domains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpstreamCheck.trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpstreamCheck.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpstreamCheck.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpstreamCheck.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpstreamCheck.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpstreamCheck.existing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpstreamCheck.external_control' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Erdos170.erdos170.answer' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Erdos170.erdos170' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Erdos170.erdos170.existing_bounds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

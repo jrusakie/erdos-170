@@ -1,0 +1,9 @@
+first feasible proposal below threshold at update 37
+m,A,B,sum,max = 256 16040960 2560000000000 23964404 159592
+min slack = 1585624
+cost squared = 100026821798281/40960000000000 (decimal for orientation only) 2.4420610790595947
+first positive index = 35
+residual in punctured first cell 1318868348559/655360000000000
+ARC PASS residual 1318868348559/655360000000000 > 41^2 / 10^6 and TV remainder < 41/1000
+CIRCLE PASS 17791429798281/40960000000000 beta squared 18106821798281/100026821798281 first sine moment > 7/1000
+IDENTICAL Lean vector and constants

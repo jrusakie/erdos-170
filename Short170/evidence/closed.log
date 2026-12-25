@@ -1,0 +1,10 @@
+ℹ [18893/18905] Replayed Short170.DirectBound
+info: Short170/DirectBound.lean:88:0: 'Ruler170.FiniteBound.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18903/18905] Replayed Short170
+info: Short170.lean:90:0: 'Erdos170.erdos170.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Short170.lean:91:0: 'Erdos170.erdos170' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Short170.lean:92:0: 'Erdos170.erdos170.existing_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Short170.lean:93:0: 'Erdos170.erdos170.effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Short170.lean:94:0: 'Erdos170.erdos170.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Short170.lean:95:0: 'Erdos170.erdos170.rationals' depends on axioms: [propext, Classical.choice, Quot.sound]
+All targets up-to-date (18905 jobs).

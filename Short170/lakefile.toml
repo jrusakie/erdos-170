@@ -1,0 +1,16 @@
+name = "ruler170_direct"
+version = "1.0.0"
+defaultTargets = ["Short170"]
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures"
+rev = "5f2098d5aa4410777edbbc2d49b5b8671eec7835"
+
+[[lean_lib]]
+name = "AutocorrRulers"
+globs = ["AutocorrRulers.+"]
+
+[[lean_lib]]
+name = "Short170"
+leanOptions = {autoImplicit = false, relaxedAutoImplicit = false}

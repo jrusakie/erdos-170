@@ -1,31 +1,28 @@
-# Erdős #170 · A signed binary series for the restricted sparse-ruler constant
+# Erdős #170 · The restricted sparse-ruler constant
 
-**Review edition R1 · Juan Rusakiewicz (@jrusakie)**  
-[Manuscript](manuscript/rulers.pdf) · [Completed question](preview/FormalConjectures/ErdosProblems/170.lean) · [Explicit theorem](Ruler170/Beginning.lean#L128) · [Reproduction](REPRODUCE.md) · [Attribution and AI use](PROVENANCE.md)
+[![Short170 verification](https://github.com/jrusakie/erdos-170/actions/workflows/verify.yml/badge.svg?branch=review-r2)](https://github.com/jrusakie/erdos-170/actions/workflows/verify.yml?query=branch%3Areview-r2)
 
-For marks confined to the integers from 0 through N, write F(N) for the minimum number that realize every distance. The proposed value of the limit F(N)/√N is
+**R2 · Proposed solution for review** · [Eight-page paper](Short170/paper/direct.pdf) · [Lean theorem](Short170/Short170.lean#L65) · [Reproduce](Short170/README.md) · [Español](Short170/GUIA.md)
 
-$$2+\sum_{j=0}^\infty \frac{\delta_j}{2^{j+1}},\qquad \delta_j\in\{-1,0,1\}.$$
+Let $F(N)$ be the minimum number of marks in $\{0,\dots,N\}$ covering every distance from 0 to $N$. The proposed answer is
 
-[The finite rule](Ruler170/Arithmetic.lean) uses integer arithmetic on weak compositions. Page 1 gives the formula. Its error after n digits is at most 5/(8·2ⁿ). The computation is prohibitively large, even for small n. No enumeration of sparse rulers is used to specify the value.
+$$
+\lim_{N\to\infty}\frac{F(N)}{\sqrt N}=c=2+\sum_{j=0}^{\infty}\frac{\delta_j}{2^{j+1}},
+\qquad \delta_j\in\{-1,0,1\}.
+$$
 
-This is a reconstruction of [anonymous submission v2dery](https://erdosproblemaday.com/submission/v2dery) with a direct effective answer and additional formal results. Credit for the transfer, full convergence argument, grid bounds and original series belongs to the anonymous author. No claim of priority or external verdict is made.
+The [integer algorithm](Short170/Short170/Algorithm.lean) determines the first $n$ terms' partial sum with error at most $5/(8\cdot 2^n)$. It does not evaluate ruler minima. The computation is prohibitively large. The value is an effective series, with no numerical enclosure assumed.
 
-## Referee route
+## What changed since [R1](https://github.com/jrusakie/erdos-170/releases/tag/certificate-v1.0.0)
 
-1. Read pp. 1–4. Compare [the exact question](upstream/170.lean.txt) with its [completed counterpart](preview/FormalConjectures/ErdosProblems/170.lean). The latter is a viewer copy of the exact source the native generator produced. The original holes only occur in the separate upstream comparison.
-2. Check the theorem `Erdos170.erdos170.explicit` and the [exported types](results/436-types.txt). Underscores in this display omit proof bodies. The mathematical files contain the proofs. [Audit roots and axioms](results/436-roots-axioms.tsv) identify the checked declarations.
-3. For the argument over all lengths see pp. 4–6. For both directions of transfer see pp. 6–11. The projection and carry arguments deserve particular scrutiny. Pages 11–12 distinguish the earlier series for the reciprocal square from the requested value.
-4. For the conflict with Yang and Liao, read pp. 13–14 and run `python3 -B checks/direct.py`. This small integer calculation and its [Lean refinement proof](Ruler170/Refine.lean) give a separate upper bound. [The unrestricted comparison](Ruler170/Comparison.lean) needs no hypothesis about convergence for the free problem. The earlier Sage enclosure is not part of this claim.
-5. [Rebuild the proof](REPRODUCE.md). The optional extra results [attainment](native/Attainment.lean) and [a modulus for the original sequence](native/Rate.lean) are included in 4.36. The proof of the value needs neither.
+**Start with [Short170](Short170).** The new proof uses the anonymous grid from [v2dery](https://erdosproblemaday.com/submission/v2dery), a direct count of overlapping windows, strict rational profiles, and Eriksson's general transfer theorem in the version distributed by [Martini](https://erdosproblemaday.com/submission/9yx3u8). It requires neither the anonymous Lean listings nor PDF extraction. The full transfer proof is included. Section 2 establishes convergence for all lengths before the argument uses arbitrarily large spans.
 
-## Local verification record
+1. Compare the [original question](Short170/reference/170.lean.txt), [model](Short170/Short170/Model.lean) and [answer](Short170/Short170.lean#L30). The [explicit theorem](Short170/Short170.lean#L65) gives the digits, convergence and remainder.
+2. Follow [the build and audit instructions](Short170/README.md) or inspect the [Linux workflow](.github/workflows/verify.yml). It fetches pinned dependencies, uses Mathlib's public cache, builds the solution, compares the statement, replays the kernel and runs Nanoda with negative controls. Check the actual run for its result.
+3. [Ruler170](Ruler170/README.md) is a supplementary study. Its [long paper](Ruler170/manuscript/rulers.pdf) reconstructs v2dery, examines the conflicting published bound and develops alternative arguments. The [dual result](Ruler170/DUAL.md) is separate. CI verifies the stored records for this package only. The [replay instructions](Ruler170/REPRODUCE.md) describe the full local audits.
 
-| Edition | Modules | Named roots | Transitive declarations | Evidence |
-|---|---:|---:|---:|---|
-| Lean 4.24.0, original sources plus additions | 55 | 143 | 50,826 | [Build](results/424-build.log) · [Replay and Nanoda](results/424-audit.log) |
-| Lean 4.36.0, native Formal Conjectures solution | 48 | 171 | 57,285 | [Build](results/436-build.log) · [Comparison](results/436-compare.log) · [Replay and Nanoda](results/436-audit.log) |
+The two packages are preserved as assembled, including their dated, pre-publication notes and draft review text. Statements about unpublished materials in those snapshots describe the time of preparation. [R1](R1/README.md) is archived unchanged and the original tag remains available.
 
-Each edition passed a local clean build, empty-environment kernel replay and an independent checker implementation. Both runs used the same host. The only postulates found were `propext`, `Classical.choice` and `Quot.sound`. The two editions share a mathematical argument. Neither constitutes an independent human review.
+## Credit and limits
 
-[Source and distribution checksums](SHA256SUMS) · [Small certificate output](results/witness.log) · [Original question](https://www.erdosproblems.com/170)
+Juan Rusakiewicz (@jrusakie) chose the question and sources and requested adversarial checks. OpenAI Codex (GPT-6) developed the additional arguments and formalization, performed the checks and drafted the materials. See [Short170 credits](Short170/NOTICE.md), [Ruler170 provenance](Ruler170/PROVENANCE.md) and [notices](Ruler170/NOTICE.md) for prior authors, related work and licenses. No claim of priority, independent human verification or tracker acceptance is made.

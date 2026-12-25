@@ -1,0 +1,37 @@
+AlteredCheck.lean:7:0: error: Not a definitional equality: the left-hand side
+  fun N => Finset.filter (PerfectRuler N) (Finset.range (N + 2)).powerset
+is not definitionally equal to the right-hand side
+  PerfectRulersLengthN
+AlteredCheck.lean:9:32: error: Type mismatch
+  rfl
+has type
+  ?m.14 = ?m.14
+but is expected to have type
+  (fun N => Finset.filter (PerfectRuler N) (Finset.range (N + 2)).powerset) = PerfectRulersLengthN
+AlteredCheck.lean:11:0: error: Not a definitional equality: the left-hand side
+  fun N A => ∀ k ∈ Finset.range N, ∃ a₀ ∈ A, ∃ a₁ ∈ A, k = a₁ - a₀
+is not definitionally equal to the right-hand side
+  PerfectRuler
+AlteredCheck.lean:13:24: error: Type mismatch
+  rfl
+has type
+  ?m.23 = ?m.23
+but is expected to have type
+  (fun N A => ∀ k ∈ Finset.range N, ∃ a₀ ∈ A, ∃ a₁ ∈ A, k = a₁ - a₀) = PerfectRuler
+AlteredCheck.lean:15:0: error: Not a definitional equality: the left-hand side
+  fun x => Filter.Tendsto (fun N => ↑(F N) / √↑N) Filter.atTop (𝓝 (x ^ 2))
+is not definitionally equal to the right-hand side
+  Rebuilt.Erdos170.Target
+AlteredCheck.lean:17:35: error: Type mismatch
+  rfl
+has type
+  ?m.33 = ?m.33
+but is expected to have type
+  (fun x => Filter.Tendsto (fun N => ↑(F N) / √↑N) Filter.atTop (𝓝 (x ^ 2))) = Rebuilt.Erdos170.Target
+AlteredCheck.lean:23:17: error: Tactic `rfl` failed: The left-hand side
+  fun x => Filter.Tendsto (fun N => ↑(F (2 * N)) / √↑(2 * N)) Filter.atTop (𝓝 x)
+is not definitionally equal to the right-hand side
+  fun x => Filter.Tendsto (fun N => ↑(Rebuilt.Erdos170.F N) / √↑N) Filter.atTop (𝓝 x)
+
+⊢ (fun x => Filter.Tendsto (fun N => ↑(F (2 * N)) / √↑(2 * N)) Filter.atTop (𝓝 x)) = fun x =>
+    Filter.Tendsto (fun N => ↑(Rebuilt.Erdos170.F N) / √↑N) Filter.atTop (𝓝 x)

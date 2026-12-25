@@ -1,0 +1,51 @@
+{
+  "export_file_path": "main.ndjson",
+  "nat_extension": true,
+  "num_threads": 1,
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "pp_declars": [
+    "Erdos170.erdos170",
+    "Erdos170.erdos170.answer",
+    "Erdos170.erdos170.effective",
+    "Erdos170.erdos170.explicit",
+    "Erdos170.erdos170.existing_bounds",
+    "Erdos170.erdos170.rationals",
+    "Erdos170.mem_exact",
+    "Erdos170.at_zero",
+    "Short170.all_spans",
+    "Short170.convergence",
+    "Erdos170.finite_floor",
+    "Short170.above",
+    "Short170.below",
+    "Short170.offers",
+    "Short170.effective_offer",
+    "AutocorrRulers.Tower.erdos_170_autocorrelation_bound",
+    "Short170.price",
+    "Ruler170.start",
+    "Ruler170.Arithmetic.delta",
+    "Ruler170.Arithmetic.tally",
+    "Ruler170.digit",
+    "Ruler170.numerator"
+  ],
+  "pp_options": {
+    "all": false,
+    "declar_sep": "\n\n",
+    "explicit": false,
+    "indent": 2,
+    "notation": true,
+    "proofs": false,
+    "universes": false,
+    "width": 140
+  },
+  "pp_output_path": "main.pp",
+  "pp_to_stdout": false,
+  "print_success_message": true,
+  "stack_size_bytes": 536870912,
+  "string_extension": true,
+  "unpermitted_axiom_hard_error": true,
+  "use_stdin": false
+}

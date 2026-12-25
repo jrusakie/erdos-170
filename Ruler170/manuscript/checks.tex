@@ -1,0 +1,167 @@
+\section{Formal scope, audit and attribution}\label{audit}
+
+\subsection{Which theorem is checked?}
+The target, with an explicit argument for the missing answer, is
+\[
+  x\longmapsto
+  \operatorname{Tendsto}\big((N\mapsto F(N)/\sqrt N),\operatorname{atTop},
+    \mathcal N(x)\big).
+\]
+Here $N:\N$ and the division and square root are in $\R$. We give the
+closed definition \id{Erdos170.erdos170.answer} the body \id{Ruler170.value}.
+This is the infinite sum of finite integer digits as a real, with initial
+term \id{numerator 0}. The arithmetic formula on the first page is proved
+equal to it. There is no assumption identifying a placeholder with that
+real. The proof of the official target with this body is
+\id{Erdos170.erdos170}. The independent statement
+\id{Erdos170.direct_formula} mentions the signed formula directly, including
+the real in the error estimate.
+
+The 4.24 edition uses the definitions and nonemptiness proof of \cite{fc}
+under ordinary imports, without the classification attribute. We check the
+source fragment against the pinned file. We prove equality with the anonymous
+minimum even when the instances deciding the two filters differ. The 4.36
+edition uses the upstream module system and \id{FormalConjecturesUtil}.
+It inserts the answer and both missing proofs into the file with the same
+declaration names, statements and categories. The answer is marked
+noncomputable since its body is a real sum. Additional results go in
+separate declarations. All three original holes are filled.
+
+The untouched question is also compiled in a \emph{separate} directory.
+This reference check reads the type of the original theorem and abstracts
+the constant at the answer position. Eight identities by definitional
+equality compare coverage, the admissible family, the full ruler, the
+minimum, the abstracted target, the two endpoint constants and the type
+of the known-bounds theorem. Four changes are tested separately in a
+second negative file. Allowing an extra mark at $N+1$, deleting the last
+distance, replacing the value by its square, and keeping only even lengths
+each break the comparison. The reference checks deliberately detect
+\id{sorryAx} in the external stubs and a control. Neither the reference
+question nor either comparison is imported into a solution environment.
+
+\subsection{Two editions and one extension}
+
+The PDF of the November submission and the December AIRR deposit have
+different hashes. From each we obtained the same 50 printed files, including
+39 Lean files (6475 lines) and seven Sage listings. Every listing matches
+the printed checksum. We ship only the unaltered CC0 manuscript from the
+December record as input, with an extractor and a checksum list. Its
+canonical metadata agrees with the bytes. The separately linked manifest
+consulted still lists the November hash for \id{paper.pdf}.
+This discrepancy is retained in the provenance notes. We make no claim
+that the PDFs are identical or that there is a separate license for a
+detached source tree.
+
+Lean 4.24.0 retains the 50 supplied inputs and builds the library including
+the earlier refutation, the separate \id{ExactConstant} target rooted at
+\id{PolynomialFormula}, and our additions. Checking \id{SparseRulers.lean}
+alone would omit the decisive root. The port to 4.36.0 takes the required
+subset, adjusts imports and API changes, and consolidates several files in
+the completed official module. It also checks attainment and a convergence
+modulus. The extension adds 45 modules and a further three for the
+phase-independent test to that checked assembly. Its
+stronger conclusions about weak limits and the alternative proof are
+separate from the two main builds.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+ \toprule
+ Edition&Modules&Local&Roots&Closure&References\\
+ \midrule
+ 4.24&55&1\,398&143&50\,826&1\,780\,984\\
+ 4.36&48&1\,242&171&57\,285&1\,988\,531\\
+ 4.36 with profiles &96&1\,827&351&59\,036&2\,094\,811\\
+ \bottomrule
+\end{tabular}
+\end{center}
+Local counts logical declarations belonging to the specified modules.
+Roots are the individually requested declarations, including definitions.
+Closure starts from \emph{all} local logical declarations. References count
+dependency edges. The three inventories overlap and must not be added.
+
+\tagline{Replay.}
+The inventory records types and bodies including opaque proofs, group
+dependencies, inductives, constructors, recursors, projections and literal
+support. We traverse dependencies and check reverse reachability.
+The three compiler-generated \id{_unsafe_rec} implementations of
+\id{Packed.rev}, \id{Packed.ok} and \id{Packed.pairOK} are enumerated and
+excluded from the logical inventory. A path to an unsafe or partial
+dependency fails. For each declaration we compute the transitive postulates.
+Only \id{propext}, \id{Quot.sound} and \id{Classical.choice} are allowed.
+The packed checks use kernel reduction. No native evaluation oracle
+justifies a theorem.
+
+Replay starts with zero imports and trust level zero. In 4.24 a trial
+through the elaborator's environment failed on private names and a nested
+recursor. We adapted Lean's replay to submit declarations to the kernel
+directly. The quotient package is submitted once. In 4.36 the toolchain's
+kernel replay is used. Each regenerated declaration must match the input
+record, and every root must appear again. Separate processes must reject
+a missing declaration and an indirect unapproved axiom. An actual theorem
+can be reinserted under a new name. Replacing the type by falsehood or the
+proof by the proof of truth must give declaration type mismatches.
+A parser rejects an empty result, wrong status, missing theorem, unexpected
+output or unapproved postulate.
+
+\tagline{A different checker.}
+The exported inventory is compared by exact names and kinds, with the
+same postulate policy. An unmodified Rust Nanoda \cite{nanoda} checks the
+complete export. A genuine prefix ending at \id{Ruler170.Example.packedRight}
+must pass, then its type and proof are separately changed to earlier valid
+expressions of the wrong type. Both corruptions are rejected. The exporter
+for 4.24 is a pinned compatibility adaptation of \cite{export}. On 4.36
+the toolchain provides \id{leanexport}. Nanoda verifies the exported
+declarations. It does not by itself attest that the exporter preserved
+their meanings or that the formal statement matches an English question.
+This is why we also check the source, print key types, compare inventories
+and replay in Lean.
+
+\tagline{Dependency tests.}
+The definition of the real answer must use the integer program without
+reaching the original minimum, continuous optimization, or the numerical
+witness. The arithmetic digits must also avoid the scan's extrema and real
+square roots. The original proof must reach the anonymous transfer,
+all-length convergence and coefficient bounds. The second proof must reach
+weak recovery, the integer injection and the histogram construction. Its
+explicit version cannot reach the first theorem, the first answer, the
+cost-transfer theorem, the anonymous limit or the measure rounding estimate.
+The final re-identification in \id{Erdos170.alternative} uses the answer
+\emph{definition}. These tests constrain actual proof dependencies even
+when larger libraries are imported.
+
+During development a requested root was the local name of an intermediate
+fact instead of its enclosing theorem. The inventory rejected it. The
+subsequent extended export passed both checkers but its report parser
+missed a universe suffix. The parser now checks the entire ordered list of
+declaration headers, allowing the universe binder. We kept both failure
+reports locally. The package describes the definitive checks after the
+addition of Theorem~\ref{finite} and Section~\ref{phases}. Nonfatal warnings remain, notably
+deprecated names and unused simplification arguments.
+
+\subsection{Attribution and limits}
+
+The substantive transfer, the original existence argument in this version,
+variational equality, factorial and grid series, numerical certificates
+and the earlier circle objection are anonymous work \cite{anon}. Their
+earlier Lean development is essential. We found no need to change its
+mathematical proof for 4.24. The 4.36 changes are compatibility and
+integration work. We attribute the packing technique to Martini and the
+profile and tower context to Eriksson. We do not claim priority for a
+solution, a series, or the first diagnosis of the circle argument.
+
+This study adds the signed formula and direct remainder, the comparison to
+the official question, the effective threshold, a finite lower inequality,
+the weak realization in both directions, a second proof of the value, a
+shorter integer witness against the published threshold, tests of both
+factorizations and of arbitrary phases for the principal roots and the reproducibility checks. The statements of origin
+describe this reconstruction and make no worldwide novelty claim.
+
+\tagline{Disclosure.}
+The human requester selected the problem, supplied archived sources and
+specified the verification objectives. The mathematical reconstruction,
+additional proofs, Lean code, local checks and this English draft were
+prepared by OpenAI Codex (GPT-6) in a single research session. No human
+proof review is claimed. The November submission separately credits
+\id{GPT-6.2-astra}. The AIRR metadata leaves its own disclosure unknown.
+The result here is a local candidate for review. The tracker determines
+its own verdict \cite{guide}.

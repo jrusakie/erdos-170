@@ -1,0 +1,120 @@
+\section{How the comparison results fit together}\label{other}
+
+This section records the scope of the sources we used or compared. Decimal
+claims in this section are reported with their provenance. None is needed
+for Theorem~\ref{transferthm} or the digit algorithm.
+
+\subsection{The profile reduction, with the normalization made explicit}
+
+Eriksson's theorem \cite[Definition 1.1 and Theorem 1.2]{erik} concerns
+nonnegative cell \emph{masses} $b_0,\ldots,b_{m-1}$, with two more masses
+$\ell,r$ at the endpoints. Write $b_j=0$ outside the grid. For $m\ge2$ its
+test is
+\begin{equation}\label{eriktest}
+ m\left(\lag_{i+e}(b)+\ell b_i+r b_{m-1-i}\right)\ge1
+    \qquad(0\le i<m,\ e=0,1).
+\end{equation}
+The formal statement to look for in the source is
+\id{AutocorrRulers.erdos_170_autocorrelation_bound}. It asserts existence
+beyond each threshold, with arbitrarily small additive loss in squared
+cost. The file also has a specific certificate giving $16|A|^2\le39N$.
+The optimal value over continuous measures is a further argument in the
+paper. We read the source and did not compile or import that project.
+
+\begin{prop}[Comparison on paper]\label{erikprop}
+Even with $r=0$, rational data and strict tests in \eqref{eriktest}, the
+infimum of $\sum_i b_i+\ell+r$ over all such grids is $c$.
+\end{prop}
+\begin{proof}
+Place density $mb_i$ on cell $i$. For a positive displacement $(i+u)/m$,
+$0<u<1$, the continuous part of the difference measure has density the
+linear interpolation of the left sides in \eqref{eriktest}. The endpoint
+terms are constant in $u$ on that open cell. The remaining atoms are
+nonnegative and the finitely many cell boundaries have zero length.
+Thus \eqref{eriktest} implies feasibility.
+
+Conversely, take $m,k,K$ and a maximizing vector $a$ for $B_t$ in
+Section~\ref{digits}. With $b=1-k/m$, set
+\[
+ b_i=\frac{a_i}{\sqrt{mB_t}}+
+       \frac{\ind_{i\ge k}}{m\sqrt b},\qquad \ell=\sqrt b,\qquad r=0 .
+\]
+When $i<k$, both lags are covered by the first summands. When $i\ge k$,
+$m\ell b_i\ge1$. The mass is $1/\sqrt{Z_t}+2\sqrt b$, tending to $c$
+by \eqref{bests}. Dilate by $1+\eps$ and round the nonzero entries up to
+rationals with combined error at most $\eps$. All the tests now have
+strict margins, since the scores are homogeneous quadratic polynomials
+with nonnegative coefficients. Finally let $\eps$ decrease to zero.
+\end{proof}
+Thus the finite profile theorem would suffice for the upper direction with
+the all-length argument and the window estimates. The proof here goes through
+the verified projection. The single-atom test in Section~\ref{witness}
+is \eqref{eriktest} with $b_i=v_i/(mU)$ and $\ell=A/(mU)$.
+Our distinct refinement proof lets the kernel check the consequence directly.
+
+Martini \cite{martini} gives a much sharper certificate than ours. Its
+reviewed content is an arbitrarily-long construction and, given convergence,
+a bound on $c^2$ of about $2.4367766382483355$. The designation
+\textsc{verified} in that review applies to a partial result. Our proof
+of convergence discharges the mathematical limit hypothesis. We adapted
+the packed-integer checking technique and used different data. We did not
+recheck his final large certificate. The earlier parity construction of
+schulzee \cite{sch} reports $\limsup F(N)^2/N<2.648748$ and explicitly
+distinguishes its numerical checks from verification of its proof.
+
+\subsection{Other representations and bounds}
+
+An independent series appears in a concurrent Lean submission by
+\texttt{@jgabel27} \cite{board}. Here is the distinction between its
+coefficients and ours. For positive width $w$, use binary boards with $h+1$
+rows and $(h+1)^2\le w$. For each $d<h$ and each horizontal residue mod $w$,
+a pair of columns at that displacement must realize both directed vertical
+differences $d$ and $d+1$ between occupied sites. If the board has $b$ ones,
+its candidate squared price is
+\[
+       \frac{(b+4(\floor{\sqrt w}+1))^2}{(h+1)w}.
+\]
+Start at $b_0=16$ and take successive running minima over widths, with the
+empty menu at width zero. Its answer is
+$\sqrt{16-\sum_{j\ge0}(b_j-b_{j+1})}$. The simultaneous lags allow either
+carry. A ruler crossed with a cyclic basis supplies a board in the other
+direction. The file proves its limit statement through a substitution of
+the answer slot. We examined the source, without making it part of the
+present kernel check. It gives a monotone series by a different method.
+Given that identification, \eqref{err} even supplies a stopping test for
+this series. At precision $\eta>0$ choose $n$ so that
+$5/(4\cdot 2^n)<\eta/2$, and scan until $\sqrt{b_j}$ falls below
+$(u_n-5/8)/2^n+\eta$. The threshold exceeds $c$, so the scan terminates
+and the returned upper bound is within $\eta$ of $c$. One can compare
+squares for rational $\eta$. This is an observation about computability,
+with no useful speed guarantee.
+
+Chen and Gu \cite[Proposition 5.2 and Appendix A]{cg} prove the necessary
+weak-limit condition and give an upper estimate on the continuous minimum
+of squared mass. Together these inequalities do not give a discrete upper
+bound. Their independent-retention obstruction concerns a specific sampling
+scheme. The projection in Section~\ref{projection} forces simultaneous
+coverage for a whole family of displacements. The certificates of Iansen
+\cite{iansen} concern the continuous problem and use the forward transfer as
+an external input for rulers. We read the construction and the reported
+$2.436776637849819$ upper threshold in squared units, without auditing
+its extra certificate. We separately test the Chen--Gu profile in
+Appendix~\ref{cert}.
+
+For comparison, Bernshteyn and Tait \cite[Theorem 1.3]{bt} give a strict
+improvement on Leech for the free limit. Uyar \cite{uyar} reports separate
+finite lower bounds $2.43448275$ (free) and $2.43470$ (restricted) in
+squared units. The revised Theorem 1 of Castro Puertas \cite{castro} reports
+$\inf_{N\ge1} F(N)^2/N>1949/800$ and explicitly discusses the transfer
+and the disputed factorization. The earlier abstract gives $2.4361$.
+These comparisons are bibliographical. We use \eqref{leech}, with its
+own proof, and audit the earlier disk certificate separately below. We
+found no publisher correction to \cite{yl} in the records and searches
+consulted on 24--25 December 2026. A negative search cannot exclude one.
+
+\tagline{What is determined.}
+The signed digits specify a real number with an a priori precision schedule.
+We do not decide if this number is algebraic, or claim a fast algorithm,
+an elementary closed form or an exact value for the free problem. Whether
+a particular forum asks for more than an effective exact series is a
+question about its review standard.

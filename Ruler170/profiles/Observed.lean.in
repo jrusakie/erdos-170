@@ -1,0 +1,112 @@
+module
+
+public import Profiles.Selection
+public import Profiles.Transport
+public import Transfer
+import all Transfer
+
+/-!
+# Simultaneous test inequalities for complete restricted rulers
+
+The grid surplus and the numerical bounds for discarded rows come from
+the anonymous Transfer.lean. The sample cost controls all test errors.
+Together with the strengthened geometric argument this gives weak recovery.
+-/
+@[expose] public section
+open Finset MeasureTheory
+open scoped Classical
+namespace SparseRulers.Profiles
+
+private theorem scale_tests {D q : ℕ} (hD : (0:ℝ) < D) (hq : (0:ℝ) < q)
+    (f w : ℕ → ℝ) (n : ℕ) :
+    (∑ i ∈ range n, f i * (((D:ℝ)/q)*w i))/((D:ℝ)*q^2) =
+    (∑ i ∈ range n, f i * w i)/(q:ℝ)^3 := by
+  rw [sum_div,sum_div]
+  exact sum_congr rfl fun _ _ ↦ by field_simp
+
+private theorem budget {M R s S P q : ℝ} (hM : 0 ≤ M) (hq : 0 < q)
+    (hS : q ≤ S) (hs : 0 < s) (hcost : P/S ≤ M)
+    (a : ℕ) (h : (R+a*M)/s^2 ≤ q) :
+    R/q + a*(P/S^2) ≤ s^2 := by
+  have hh : P/S^2 ≤ M/q := by
+    rw [show P/S^2 = P/S/S by ring]
+    exact (div_le_div_of_nonneg_right hcost (by linarith)).trans
+      (div_le_div_of_nonneg_left hM hq hS)
+  apply (add_le_add_right (mul_le_mul_of_nonneg_left hh (Nat.cast_nonneg a)) _).trans
+  rw [←mul_div_assoc,←add_div,div_le_iff₀ hq,mul_comm (s^2)]
+  exact (div_le_iff₀ (by positivity)).mp h
+
+set_option maxHeartbeats 850000 in
+theorem finite_observation (μ : Measure ℝ) [IsFiniteMeasure μ] (hμ : Feasible μ)
+    (T : Finset Test) {ε : ℝ} (hε : 0 < ε) (L : ℕ) :
+    ∃ N > L, ∃ A : Finset ℕ, IsRuler N A ∧
+      eval N A one ≤ μ.real (Set.Icc 0 1) + ε ∧
+      ∀ f ∈ T, (∫ x, f.fn x ∂μ) - ε ≤ eval N A f := by
+  let M := μ.real (Set.Icc 0 1)
+  have hM : 0 ≤ M := measureReal_nonneg
+  let U := insert one T
+  obtain ⟨s,hs,hbudget⟩ := exists_pos_of_margin
+    (f := fun s ↦ cap M s + s*(1+M+(M+ε))) (c := M+ε)
+    (by unfold cap; fun_prop) (by simpa [cap] using hε)
+  have hcap : cap M s ≤ M+ε := by
+    linarith only [hbudget,show 0 ≤ s*(1+M+(M+ε)) by positivity]
+  have hbase : M ≤ cap M s := by
+    unfold cap
+    exact le_add_of_le_of_nonneg (by nlinarith) (by positivity)
+  have htol : s*(1+M+(M+ε)) ≤ ε := by linarith only [hbase,hbudget]
+  obtain ⟨η,hη,hstable⟩ := common U hs
+  obtain ⟨D,hdb⟩ := exists_nat_gt (max (max 2 (2/s)) (2/η))
+  have hD := (le_max_left ..).trans_lt hdb
+  have hDη := (le_max_right ..).trans_lt hdb
+  -- INSERT GRID
+  have hSq : (q:ℝ) ≤ D*q^2 := by
+    have h₁ : (q:ℝ) ≤ q^2 := by nlinarith
+    exact h₁.trans (le_mul_of_one_le_left (sq_nonneg _) (by linarith))
+  have sm : 12*(n:ℝ)*P^2/δ^2 + 2*n*P^3/δ +
+      U.card*((∑ i ∈ range n, p i)/((D:ℝ)*q^2)^2) ≤ s^2 := by
+    rw [herr]
+    exact budget hM hq0 hSq hs hcost U.card (by linarith only [hqbig,hDM,h5,hDsq])
+  obtain ⟨B,hB,J,hJ,hmiss,hobs,edges,hlen⟩ :=
+    MatchingSample.weighted_sample U (grid n) (fun f _ i _ ↦ f.bounds _)
+      hn0 good hgood (fun d hd ↦ (mem_Icc.mp hd).1)
+      (fun i _ ↦ hp i) hP (fun i _ ↦ hmax i) hδ hs hμd sm
+  have hsize : (B.card:ℝ)/((D:ℝ)*q^2) ≤ M+s := by
+    have hh := (abs_le.mp (hobs one (mem_insert_self ..))).2
+    simp only [grid,one,one_mul,sum_const,nsmul_eq_mul,mul_one] at hh
+    linarith only [hh,hcost]
+  -- INSERT FRACTION
+  have hroot : Real.sqrt ((n:ℝ)*q) = D*q^2 := by
+    apply (Real.sqrt_eq_iff_mul_self_eq_of_pos hscale).mpr
+    rw [hnR]; ring
+  have he : 1 - J.card/(n:ℝ) + (q+1)/((q:ℝ)*(q-1)) + (q+1)/(q:ℝ)^3 ≤ s^2+2*s := by
+    linarith only [hfrac,hproj,hfinal,show (4:ℝ)/q ≤ 5/q by gcongr; norm_num]
+  obtain ⟨N,hNL,A,hr,hA,hupper⟩ :=
+    marked hn0 B J hB (hJ.trans hgood) edges hlen hs
+      (M:=M) (by rwa [hroot]) he hN L
+  have hi : eval N A one ≤ M+ε := hupper.trans hcap
+  refine ⟨N,hNL,A,hA,hi,fun f hf ↦ ?_⟩
+  have hf' : f ∈ U := mem_insert_of_mem hf
+  have hband : 2*(t:ℝ)/n < η := by
+    rw [hnR,htR,div_lt_iff₀ (by positivity)]
+    have hh : 2 < (D:ℝ)*η := (div_lt_iff₀ hη).mp hDη
+    have h2 : (2:ℝ) < D^2*η := hh.trans_le
+      (mul_le_mul_of_nonneg_right (by nlinarith) hη.le)
+    linarith only [mul_lt_mul_of_pos_right h2 (by positivity : 0 < (q:ℝ)^3)]
+  have hsamp := (abs_le.mp (hobs f hf')).1
+  have htest := window_test (k:=k) ht0 μ hμ hband f (hstable f hf')
+  have heq : (∑ i ∈ range n, grid n f i*p i)/((D:ℝ)*q^2) =
+      (∑ i ∈ range n, grid n f i*μ.real (MeasureGrid.window k t i))/t := by
+    rw [htR,← scale_tests hD0 hq0]
+    simp only [p,hwdef]
+  rw [heq] at hsamp
+  have hnη : 1/(n:ℝ) < η :=
+    lt_of_le_of_lt (div_le_div_of_nonneg_right
+      (by linarith [show (1:ℝ) ≤ t by exact_mod_cast ht0]) (by positivity)) hband
+  have hmarked := retained (Nat.zero_lt_of_lt hNL) hn0 hnη hA hr f (hstable f hf')
+  rw [hroot] at hmarked
+  change (∫ x, f.fn x ∂μ) - s*M ≤ (∑ i ∈ range n, grid n f i*
+      μ.real (MeasureGrid.window k t i))/t at htest
+  linarith only [htest,hsamp,hmarked,htol,mul_le_mul_of_nonneg_left hi hs.le]
+
+end SparseRulers.Profiles
+#print axioms SparseRulers.Profiles.finite_observation

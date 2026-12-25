@@ -1,0 +1,38 @@
+module
+
+public import AllSpans
+
+/-!
+# Full-span extension retaining all copies of the original marks
+
+The two construction proofs below refine the anonymous proofs in
+AllSpans.lean. They record the period and the full set of interior digits.
+-/
+@[expose] public section
+open Finset Filter Topology
+namespace SparseRulers
+open Reference
+
+theorem CyclicBasis.lower {b : ℕ} [NeZero b] (P : CyclicBasis b) :
+    Real.sqrt b ≤ P.points.card := by
+  have one (r : ZMod b) : ∃ t : P.points × P.points, t.1.val-t.2.val = r := by
+    obtain ⟨x,hx,y,hy,he⟩ := P.covers r
+    exact ⟨(⟨x,hx⟩,⟨y,hy⟩),he⟩
+  choose f hf using one
+  have h := Fintype.card_le_of_injective f (show Function.Injective f from
+    fun i j he ↦ by rw [←hf i,←hf j,he])
+  simp only [ZMod.card,Fintype.card_prod,Fintype.card_coe] at h
+  apply Real.sqrt_le_iff.mpr
+  rw [sq]
+  exact ⟨by positivity,by exact_mod_cast h⟩
+
+namespace Profiles
+def Zoom (s N : ℕ) (A B : Finset ℕ) : Prop :=
+  IsRuler N B ∧ (B.card:ℝ) / Real.sqrt N ≤ (A.card+7) / Real.sqrt s ∧
+  ∃ (b : ℕ), 0 < b ∧ (s+1)*b ≤ N ∧ N ≤ (s+3)*b ∧
+    ∃ (P : CyclicBasis b), ∀ i ∈ A, ∀ x ∈ P.points, i*b+x.val ∈ B
+
+-- INSERT ZOOM
+end Profiles
+end SparseRulers
+#print axioms SparseRulers.Profiles.eventually_zoom

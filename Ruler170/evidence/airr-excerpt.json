@@ -1,0 +1,29 @@
+{
+  "version": "v1",
+  "title": "A transfer theorem and an effective series for the restricted sparse-ruler constant",
+  "authors": [
+    {
+      "name": "Anonymous"
+    }
+  ],
+  "date": "2026-12-03",
+  "licenses": {
+    "manuscript": "CC0-1.0",
+    "metadata": "CC0-1.0",
+    "code": [],
+    "data": []
+  },
+  "source_of_truth": "paper.pdf",
+  "integrity": {
+    "algorithm": "sha256",
+    "manifest": "MANIFEST.sha256",
+    "canonical_sha256": "82b71d59880a073cdcd89f4086c5a52d6ae80025770662c35b768d9497ea9731",
+    "canonical_bytes": 1091644
+  },
+  "source": "https://airr.science/papers/ARR-2026-3Y19VD63TP8SHBP5/",
+  "raw_metadata_sha256": "c8114a0c5d30eee96a6f74b7ea41f621921c838706493b3aa9fbce674a4aec47",
+  "manifest_entries": [
+    "4eeb3d44c7ab3d2e996b45a14c7b929d1e641ce1abdb0ce42947de707c12628d  metadata.json",
+    "0452d99444feb207c44edc2feeeb270c1fad212d8ec8cd8937f1324a73032a7d  paper.pdf"
+  ]
+}

@@ -1,0 +1,58 @@
+module
+
+public import Profiles.Tracked
+public import SparseRulers.Repair
+
+/-!
+# The scalar repair preserves the old contributions
+
+The body is an injective product. Filling the remaining distances only adds
+marks. The anonymous scalar repair proof supplies coverage and the cost.
+-/
+@[expose] public section
+namespace SparseRulers.Cylinder
+open Finset
+variable {n q v : ℕ} {B : Finset ℕ}
+
+theorem Tracked.retain {C : Cylinder (ZMod 1)} (hC : C.Tracked n q B)
+    (P : CarryDigits v) (hv : 0 < v) (A : Finset ℕ)
+    (hA : ∀ x ∈ C.marks, ∀ u ∈ P.points, x.1.toNat*v+u ∈ A) :
+    Retains (C.length*v) A n q B := by
+  obtain ⟨l,hl,he,hf⟩ := hC
+  refine ⟨l*v, by positivity, by rw [he]; ring,fun f hp ↦ ?_⟩
+  let g (z : (ℤ × ZMod 1) × ℕ) := z.1.1.toNat*v+z.2
+  have inj : Set.InjOn g ↑(C.marks ×ˢ P.points) := by
+    rintro ⟨x,u⟩ hx ⟨y,w⟩ hy h
+    obtain ⟨hx,hu⟩ := mem_product.mp hx
+    obtain ⟨hy,hw⟩ := mem_product.mp hy
+    have h1 : 0 ≤ x.1 := (C.bounds _ hx).1
+    have h2 : 0 ≤ y.1 := (C.bounds _ hy).1
+    obtain ⟨ha,hb⟩ := same_anchor (a:=x.1.toNat) (a':=y.1.toNat)
+      (P.bounded u hu) (P.bounded w hw) h
+    have hxy : x.1 = y.1 := by omega
+    exact Prod.ext (Prod.ext hxy (Subsingleton.elim _ _)) hb
+  have sub : (C.marks ×ˢ P.points).image g ⊆ A := by
+    intro z hz
+    obtain ⟨⟨x,u⟩,h,rfl⟩ := mem_image.mp hz
+    exact hA x (mem_product.mp h).1 u (mem_product.mp h).2
+  have rep : (∑ z ∈ (C.marks ×ˢ P.points).image g, f (z / (l*v))) =
+      (∑ x ∈ C.marks, f (x.1.toNat / l)) * P.points.card := by
+    rw [sum_image inj,sum_product,sum_mul]
+    refine sum_congr rfl fun x hx ↦ ?_
+    have each (u : ℕ) (hu : u ∈ P.points) :
+        f (g (x,u) / (l*v)) = f (x.1.toNat / l) := by
+      dsimp [g]
+      rw [mul_comm l v, ← Nat.div_div_eq_div_mul, recover_anchor (P.bounded u hu)]
+    rw [sum_congr rfl each, sum_const,nsmul_eq_mul,mul_comm]
+  have hw := hf f hp
+  simp only [ZMod.card,Nat.cast_one,mul_one] at hw
+  rw [Nat.cast_mul]
+  have hc := C.pos
+  refine hw.trans ((replicate P hv (sum_nonneg fun _ _ ↦ hp _) (by positivity)).trans ?_)
+  rw [←rep]
+  exact div_le_div_of_nonneg_right
+    (sum_le_sum_of_subset_of_nonneg sub fun _ _ _ ↦ hp _) (by positivity)
+
+-- INSERT REPAIR
+end SparseRulers.Cylinder
+#print axioms SparseRulers.Cylinder.repair_track

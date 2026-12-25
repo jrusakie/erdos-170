@@ -1,0 +1,66 @@
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{fern}ERD\H OS PROBLEM 170\quad / \quad LOCAL VERIFICATION STUDY\quad / \quad DECEMBER 2026}
+\par\vspace{7pt}
+\noindent{\fontsize{23}{26}\selectfont\bfseries\color{ink}A signed binary series for the\\restricted sparse-ruler constant\par}
+\vspace{3pt}
+\noindent\textit{A reconstruction of the anonymous solution v2dery, with an arithmetic formula,
+an effective threshold for every length and formal checks against Google DeepMind's question.}
+\par\medskip\noindent
+Let $F(N)$ be the least size of a set of marks in $\{0,\ldots,N\}$ realizing every distance
+from $0$ to $N$. The value of the limit is
+\begin{equation}\label{ans}
+  \boxed{\displaystyle c=\lim_{N\to\infty}\frac{F(N)}{\sqrt N}
+             =2+\sum_{j=0}^\infty \frac{\delta_j}{2^{j+1}}},\qquad
+             \delta_j\in\{-1,0,1\}.
+\end{equation}
+For $t\ge2$ an integer put $m=t^3$, $k=m-2t+1$ and
+$\comp_t=\{a\in\N^m:\sum_{i=0}^{m-1}a_i=t^4\}$, with $0\in\N$. Use the ordinary,
+nonperiodic sums
+\[
+ \lag_d(a)=\sum_{i=0}^{m-d-1}a_i a_{i+d},\qquad
+ I_T(x)=\floor{\frac{1}{1+\floor{x/(T+1)}}}.
+\]
+The following finite arithmetic expressions specify all the digits.
+\begin{align}
+ H(t)&=\sum_{r=1}^{3t}\prod_{a\in\comp_t}
+ \left[1-\prod_{d=0}^{k}\bigl(1-I_{t^7}(r^2\lag_d(a))\bigr)\right], \label{tally}\\
+ u_n&=\floor{\frac{H(48\cdot 2^n)+24}{48}},\qquad
+ \delta_n=u_{n+1}-2u_n.\label{digit}
+\end{align}
+The series converges absolutely. After $n$ signed digits its sum to that point is $u_n/2^n$, with
+\begin{equation}\label{err}
+ \abs{2+\sum_{j=0}^{n-1}\frac{\delta_j}{2^{j+1}}-c}
+ \ \le\ \frac{5}{8\cdot 2^n}<2^{-n}\qquad(n\ge0).
+\end{equation}
+One finite calculation suffices for any prescribed absolute accuracy. Even
+$n=0$ is enormous. Equations~\eqref{tally}--\eqref{digit} involve only
+integers, with no ruler enumeration, unknown real or numerical certificate.
+
+\tagline{Proof.}
+A product construction gives convergence over \emph{all} lengths. Tiling a ruler by short
+intervals shows that the infimum of feasible autocorrelation masses is at most $c$.
+Conversely a finite-field construction gives arbitrarily long rulers from each feasible
+measure, so convergence bounds $c$ by every feasible mass. An integer grid between
+these two inequalities gives the digits. The transfer, the product construction, the grid
+bounds and an earlier series for $1/c^2$ are due to the anonymous author \cite{anon}.
+We add the digit rule and its error, a threshold for $F$, and a second proof using
+an integer bound for every ruler and weak recovery of every feasible measure at
+every length (Sections~\ref{shapes}--\ref{direct}). The 4.24 reconstruction
+needs no mathematical correction to v2dery. All mathematical inputs to the
+formal conclusion have proofs in Lean, including the cited bounds used there.
+
+\tagline{Formal conclusion.}
+\id{Erdos170.minimum_eq} identifies the minima for every $N$.
+\id{Erdos170.erdos170} proves the official target with a specified answer.
+\id{Erdos170.erdos170.explicit} proves \eqref{ans} and \eqref{err} together.
+Both Lean 4.24 and a port to 4.36 pass local checks. In 4.36
+\id{Erdos170.direct_formula} gives the second proof and \id{Erdos170.alternative}
+reaches the same target.
+
+\tagline{Scope.}
+A separate rational witness proves $c^2<2.4421$, also excluding this lower
+bound for free difference bases. The mixture in Yang and Liao's (4.4) fails for an actual weak limit of rulers.
+Martini's verified partial result 9yx3u8 gives a sharper numerical upper
+bound \cite{martini}.
+Neither that bound nor the optional interval calculations enter \eqref{ans}.
+No claim of priority or external approval is made.

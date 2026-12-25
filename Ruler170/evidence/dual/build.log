@@ -1,0 +1,10 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+ASSEMBLY 436 48 modules 144 object parts
+DUAL rejected IsMinimal g ∧ IsMaximal g
+DUAL rejected N < g.sum →
+DUAL rejected g.sum + 1
+DUAL rejected ¬ WichmannStatement
+DUAL REFERENCE PASS
+Capacity.log exit 0 seconds 18.1
+DUAL BUILD PASS

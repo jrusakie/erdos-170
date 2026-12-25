@@ -1,0 +1,20 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SOURCES PASS 27 modules 223 roots
+REFERENCE PASS 83ca60294fa3816776acae87b8ac55fac32a64d499747fe3e9e59519e615c011
+DEPENDENCIES PASS 11
+ASSEMBLY PASS 27 modules 81 objects
+IDENTITY UpstreamCheck.coverage rfl
+IDENTITY UpstreamCheck.domains rfl
+IDENTITY UpstreamCheck.trivial rfl
+IDENTITY UpstreamCheck.minimum rfl
+IDENTITY UpstreamCheck.target rfl
+IDENTITY UpstreamCheck.lower rfl
+IDENTITY UpstreamCheck.upper rfl
+IDENTITY UpstreamCheck.existing rfl
+IDENTITY UpstreamCheck.instantiated rfl
+BRIDGE rejected domain_mutation
+BRIDGE rejected edge_mutation
+BRIDGE rejected squared_mutation
+BRIDGE rejected subsequence_mutation
+COMPARISON PASS 9 identities 4 changes
+CHECK PASS compare

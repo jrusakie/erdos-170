@@ -1,0 +1,505 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,linktoc=all]{hyperref}
+\definecolor{ink}{HTML}{123A50}
+\definecolor{fern}{HTML}{006957}
+\hypersetup{linkcolor=ink,urlcolor=fern,citecolor=fern,
+ pdftitle={The restricted sparse-ruler constant from finite integer arrays},
+ pdfauthor={Codex, research draft for Erdos problem 170}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Erd\H os 170\enspace/\enspace Restricted sparse rulers}
+\fancyhead[R]{\small\sffamily\color{ink}Finite arrays and rational profiles}
+\fancyfoot[L]{\small\sffamily\color{ink}Short170\quad\textbullet\quad Research draft\quad\textbullet\quad December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\lag}{L}
+\newcommand{\comp}{\mathcal A}
+\newcommand{\id}[1]{{\footnotesize\texttt{\detokenize{#1}}}}
+\newcommand{\tagline}[1]{\par\medskip\noindent{\color{fern}\sffamily\bfseries #1}\enspace}
+\newcommand{\loc}[1]{\par\medskip\noindent{\small\sffamily\raggedright\color{ink}\textbf{Lean}\enspace #1\par}}
+\newcommand{\nextpage}[1]{\clearpage\section{#1}}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .6pt}
+\setlength{\emergencystretch}{1.5em}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\linespread{1.12}
+\raggedbottom
+\begin{document}
+\begingroup\normalsize
+\noindent{\fontsize{23}{26}\selectfont\bfseries\color{ink}The restricted sparse-ruler constant\\[2pt]
+from finite integer arrays\par}
+\smallskip
+\noindent{\sffamily Codex\quad$\cdot$\quad AI-generated research draft for human review\quad$\cdot$\quad 25 December 2026}
+\par\medskip
+\noindent For $N\in\N=\{0,1,\ldots\}$, let $F(N)$ be the minimum cardinality of
+$A\subseteq\{0,\ldots,N\}$ with $\{0,\ldots,N\}\subseteq A-A$. This is the
+restricted minimum in Google DeepMind's Formal Conjectures~\cite{fc}. We give
+the value of the limit in the form of a computable real.
+
+\tagline{Integer coefficients.}
+For each integer $t\ge2$ set $m=t^3$, $k=m-2t+1$ and define
+\[
+ \comp_t=\{a\in\N^m:\textstyle\sum_{j=0}^{m-1}a_j=t^4\},\quad
+ \lag_d(a)=\sum_{j=0}^{m-d-1}a_j a_{j+d},\quad
+ B_t=\max_{a\in\comp_t}\ \min_{0\le d\le k}\lag_d(a).
+\]
+There is no wrap at the ends. For $n\ge0$ put
+\[
+ q_t=\floor{\sqrt{\floor{t^7/B_t}}},\qquad H_t=\min(3t,q_t),\qquad
+ u_n=\floor{\frac{H_{48\cdot 2^n}+24}{48}},\qquad
+ \delta_n=u_{n+1}-2u_n .
+\]
+\begin{thm}\label{main}
+All $B_t$ are positive. Each $\delta_n$ belongs to $\{-1,0,1\}$. The following
+series converges absolutely and determines the requested limit.
+\begin{equation}\label{series}
+ \boxed{\displaystyle c=\lim_{N\to\infty}\frac{F(N)}{\sqrt N}
+ =2+\sum_{j=0}^{\infty}\frac{\delta_j}{2^{j+1}}.}
+\end{equation}
+For every $n\ge0$, the partial sum with $n$ terms after the initial $2$
+equals $u_n/2^n$ and
+\begin{equation}\label{error}
+ \left| c-\frac{u_n}{2^n}\right|\le \frac{5}{8\cdot 2^n}.
+\end{equation}
+\end{thm}
+\noindent Thus one finite grid suffices for any prescribed absolute precision.
+Every loop bound is known in advance. Even the maximum and minimum can
+be eliminated (Section~\ref{binary}). The cost of the enumeration is enormous.
+The modulus in \eqref{error} applies to the series.
+
+\tagline{Proof and dependencies.}
+A cyclic basis at a prime scale gives convergence over all lengths.
+Counting pairs in overlapping windows proves $H_t-6\le tc$. In the reverse
+direction an optimizing array yields a strictly feasible rational profile.
+Eriksson's autocorrelation theorem~\cite{erik}, in the Lean version distributed
+by Martini~\cite{mart}, gives $tc<H_t+23/6$. We include its full formal proof.
+We use Leech's estimate~\cite{leech} for the initial $2$ and a weak prime
+number theorem in mathlib~\cite{pnt} for the scale. The grid comes from
+the anonymous proposal v2dery~\cite{anon}. Neither the transfer in that
+proposal nor any numerical bracket or disputed lower bound is needed here.
+Section~\ref{threshold} separately tests the threshold of Yang and Liao~\cite{yl}.
+
+\loc{The main goal is \id{Erdos170.erdos170}. The full series, digit bounds,
+absolute summability and remainder appear together in
+\id{Erdos170.erdos170.explicit}. The rational infimum is
+\id{Erdos170.erdos170.rationals}. Build the library \id{Short170} in Lean 4.36.0.}
+\endgroup
+
+\nextpage{A seed ruler reaches every large length}\label{all}
+The official definition tests $k=a_1-a_0$ in $\N$ for every $0\le k\le N$.
+For $k>0$ this is equivalent to $a_0+k=a_1$. For $k=0$ it amounts to
+nonemptiness, since a diagonal pair works. Thus $F(0)=1$. At positive
+length the positive differences already force nonemptiness and the two
+endpoints. A minimizer always exists by finiteness and the full interval.
+
+\begin{lem}\label{seed}
+If $A$ is a restricted ruler of span $s\ge1$ with $a$ marks, then for every
+sufficiently large $N$ we have $F(N)/\sqrt N\le(a+5)/\sqrt s$.
+\end{lem}
+\begin{proof}
+Fix $A$. For all sufficiently large $N$ there is a prime $p$ satisfying
+\[
+ p>\max\{3,s,(8a+1)^2\},\qquad
+ \sqrt{N/(s+2)}<p\le \sqrt{N/(s+1)}.
+\]
+Indeed the ratio of these endpoints is a fixed number greater than one,
+so the prime interval theorem of~\cite{pnt} applies. Write $b=p(p-1)$.
+
+Use a difference basis $P$ of $\Z/b\Z$ of size at most
+$p+4(\floor{\sqrt p}+1)$. To recall its construction~\cite{ruz,erik},
+identify this group with $\Z/(p-1)\Z\times\mathbb F_p$ by the Chinese
+remainder theorem. Take $(i,g^i)$ for a generator $g$ of $\mathbb F_p^\times$.
+For $h\ne0$, the differences with first coordinate $h$ have second
+coordinates $g^i(g^h-1)$, running through all nonzero elements.
+Cover each axis separately. In a cyclic group of order $v$, for
+$r=\floor{\sqrt v}+1$ take $0,\ldots,r-1$ and $0,-r,\ldots,-(r-1)r$.
+Their differences cover each residue by quotient and remainder.
+
+Use representatives $0\le u<b$ and take all $xb+u$ with
+$x\in A$ and $u\in P$. These lie below $(s+1)b\le N$. Given $0\le d<sb$,
+write $d=jb+r$ with $0\le r<b$. Choose $u,v\in P$ with
+$u-v\equiv r\bmod b$. If $u-v=r$, use a pair of marks of $A$ at distance
+$j$, including a diagonal pair if $j=0$. Otherwise $u-v=r-b$ and we
+use distance $j+1\le s$. In both cases the corresponding columns give $d$.
+
+For $sb\le d\le N$, we have $0\le N-d<2p^2+sp<3p^2$. Add the marks
+$0,\ldots,p-1$ and $\max(0,N-jp)$ for $0\le j<3p$. With
+$N-d=jp+r$, $0\le r<p$, the newly available pair $r,N-jp$ realizes $d$.
+The total count is at most
+\[
+ a\big(p+4(\floor{\sqrt p}+1)\big)+4p\le(a+5)p,
+\]
+because $p>(8a+1)^2$. Divide by $\sqrt N\ge p\sqrt s$.
+\end{proof}
+
+\tagline{Existence.}
+Let $c$ be the infimum of all eventual upper bounds of $F(N)/\sqrt N$.
+This set is nonempty by Lemma~\ref{seed} and bounded below by zero.
+Every $c+\eps$ with $\eps>0$ is an eventual upper bound. Applying the lemma
+to a minimizer of each positive length $s$ gives
+$c-5/\sqrt s\le F(s)/\sqrt s$. Hence the whole sequence tends to $c$,
+and $F(N)^2/N\to c^2$. This auxiliary infimum will disappear from the value.
+\loc{\id{Erdos170.mem_exact}, \id{Short170.prime_scale}, \id{choose_column},
+\id{top_band}, \id{all_spans}, \id{seed}, \id{convergence} and \id{squared_limit}.}
+
+\nextpage{What a finite profile can prove}\label{transfer}
+
+A profile has $v\ge2$ nonnegative \emph{cell masses}
+$\beta_0,\ldots,\beta_{v-1}$, and nonnegative endpoint masses $\ell,r$.
+Put $\beta_j=0$ outside the index interval and write
+\[
+ M=\ell+r+\sum_{j=0}^{v-1}\beta_j,\qquad
+ S_{i,e}=v\left(\sum_{j=0}^{v-1}\beta_j\beta_{j+i+e}
+        +\ell\beta_i+r\beta_{v-1-i}\right).
+\]
+Here $0\le i<v$ and $e\in\{0,1\}$. Only the cell--cell term changes
+with $e$. In particular the last test $S_{v-1,1}$ has no cell--cell term.
+
+\begin{thm}[Eriksson's reduction, \cite{erik,mart}]\label{tower}
+If $S_{i,e}\ge1$ throughout, then for every $\eps>0$ and every integer
+$D\ge0$ some $N>D$ admits a restricted ruler $A$ with $|A|^2/N\le M^2+\eps$.
+\end{thm}
+\noindent This is the one substantial combinatorial result we invoke from
+the previous work. Its proof is part of the build. We specify the theorem
+in full so its normalization and quantifiers can be checked directly.
+
+\tagline{Guide to the cited proof.}
+Work initially with marks in $\{0,\ldots,n-1\}\times G$ for a finite
+abelian group $G$. Account for the cost in units of $\sqrt{n|G|}$ and
+for the missed differences as a fraction of $n|G|$. A first construction
+and a split into two parts of a Ruzsa set give fibres dominating the
+desired profile. Subsequent splits pair these fibres with a slightly
+inflated copy of the profile. The two tests at each cell enter the
+lower estimates on the available pairs for regular differences in
+both orientations. A simultaneous hyperplane covering argument turns
+many available pairs into full coverage in extra coordinates.
+
+The iteration preserves domination. The original size contribution
+decays geometrically, and the exceptional fraction is bounded by
+$\alpha^{2j}+E/(1-\alpha^2)$ after $j$ steps with $0\le\alpha<1$.
+The construction chooses the split and auxiliary scales so both
+the size overhead and this remainder become small. One then folds
+the cyclic coordinates, accounting for carries, and adds marks
+for the remaining exceptional distances. The bound includes this
+last repair. See \id{SplitStep}, \id{TowerProof} and \id{Patching}
+for the parameter inequalities and their order.
+
+\begin{cor}\label{offer}
+Every such profile has $c\le M$.
+\end{cor}
+\begin{proof}
+If $c>M$, choose $\eps=(c^2-M^2)/2$. For all sufficiently large $N$,
+$F(N)^2/N>M^2+\eps$ by Section~\ref{all}. Apply Theorem~\ref{tower} with
+$D$ beyond that threshold. Since $F(N)\le |A|$, this is impossible.
+\end{proof}
+\tagline{A small example.}
+Take $(\beta_0,\beta_1,\beta_2,\ell,r)=(1,1,2,2,0)\sqrt3/6$.
+The two scores in each row, multiplied by four, are $(8,5)$, $(5,4)$
+and $(6,4)$. Hence $c\le\sqrt3<2$. The example is used only as a coarse
+bound, independent of any large numerical certificate.
+\loc{\id{AutocorrRulers.Tower.erdos_170_autocorrelation_bound},
+\id{Short170.upper_profile}, \id{small_test} and \id{upper}.}
+
+\nextpage{Counting windows of a finite ruler}\label{windows}
+\begin{lem}\label{finite}
+For every $t\ge2$ and every restricted ruler $A$ of length $N$,
+\begin{equation}\label{counting}
+ B_t |A|^2\ \ge\ t^5(t-1)^3\floor{\frac{N}{t^3-t}} .
+\end{equation}
+\end{lem}
+\begin{proof}
+Assume $N>0$, as the right side is zero otherwise.
+Write $s=t^3-t$, $Q=\floor{N/s}$ and $h(x)=\floor{sx/N}$. Define
+\[
+ W_i=\{x\in A:h(x)\le i<h(x)+t\},\qquad w_i=|W_i|,
+ \qquad 0\le i<m=t^3.
+\]
+Every mark lies in exactly $t$ windows, even at $x=N$, since $h(N)+t=m$.
+Thus $T=\sum_i w_i=t|A|$. For $0\le d\le k$, the lag $\lag_d(w)$ counts
+triples $(i,x,y)$ with $0\le i<m-d$, $x\in W_i$, $y\in W_{i+d}$.
+
+For each layer $u=0,\ldots,t-1$ consider the $2uQ$ signed integers $j$ with
+\[
+ \floor{dN/s}-uQ<j\le\floor{dN/s}+uQ.
+\]
+The strict cut on the left gives $j>dN/s-uQ$ and hence
+$(d-u)N\le sj\le(d+u)N$. Since $d+u\le k+t-1=s$ and $u\le s$,
+we have $-N\le j\le N$. Fix any pair $x,y\in A$ with $y-x=j$, reversing
+an ordered witness for negative $j$ and using a diagonal pair for $j=0$.
+Taking the two floors changes the difference $sj/N$ by less than one.
+The bounds $d-u$ and $d+u$ are integers, so
+\[
+ d-u\le h(y)-h(x)\le d+u.
+\]
+Set $i=\min(h(x),h(y)-d)+u$ using signed arithmetic. Both offsets
+$i-h(x)$ and $i+d-h(y)$ are nonnegative and their maximum is $u$.
+Thus $i\ge0$, $i+d<m$ and the triple is counted. Conversely these offsets
+recover $u$ and the ordered pair recovers $j$. Reusing a pair in different
+layers loses nothing. Consequently
+\[
+ \lag_d(w)\ge\sum_{u=0}^{t-1}2uQ=t(t-1)Q.
+\]
+To reach the required integer budget put $J=t^3(t-1)$ and start with
+$a_i=\floor{Jw_i/T}+1$. The sum is at most $J+m=t^4$.
+Add any deficit to $a_0$. Then $a\in\comp_t$ and $Ta_i\ge Jw_i$ for
+all $i$. The resulting inequalities for every lag give
+$T^2B_t\ge J^2t(t-1)Q$. Cancel $t^2$ to obtain \eqref{counting}.
+\end{proof}
+
+\noindent In particular $B_t>0$ by taking $N=s$. Applying \eqref{counting}
+to minimizers with $N$ tending to infinity through multiples of $s$ gives
+\begin{equation}\label{below}
+ \frac{B_t}{t^5}c^2\ge\frac{(t-1)^3}{t^3-t}
+       =\frac{(1-1/t)^2}{1+1/t}.
+\end{equation}
+\loc{\id{Ruler170.FiniteBound.band}, \id{snapped}, \id{layers},
+\id{integer_round}, \id{direct}, \id{Erdos170.finite_floor} and \id{limit_floor}.}
+
+\nextpage{From a maximizing array to a strict rational profile}\label{rational}
+
+Write $Z=B_t/t^5$. From \eqref{below}, $c\sqrt Z\ge
+(1-1/t)/\sqrt{1+1/t}\ge 1-2/t$, using $t\ge2$. The choice of $H_t$ gives
+$H_t\sqrt Z\le t$, so $(1-2/t)H_t\le tc$. Since $H_t\le3t$,
+\begin{equation}\label{low}
+ H_t-6\le tc.
+\end{equation}
+
+\begin{lem}\label{strict}
+There is a profile with $m=t^3$ cells, rational masses, $r=0$ and all
+$S_{i,e}>1$ whose total mass satisfies
+\begin{equation}\label{price}
+ tM=q_t+\frac{23}{6}-\frac{1}{6t}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Choose an array $a$ attaining $B_t$. Such a choice is possible by finite
+enumeration. Take
+\[
+ \beta_i=\frac{(q_t+1)a_i}{t^5}+\frac{2}{3t^2}\mathbf 1_{\{i\ge k\}},
+ \qquad \ell=\frac{3}{2t}+\frac{1}{2t^2},\qquad r=0 .
+\]
+When $i<k$, both lags $i+e$ are at most $k$. The first summands alone give
+\[
+ S_{i,e}\ge \frac{(q_t+1)^2}{t^7}\lag_{i+e}(a)
+           \ge\frac{(q_t+1)^2 B_t}{t^7}>1.
+\]
+The last strict inequality follows from the integer square root defining
+$q_t$. For $i\ge k$ the correlation sum may vanish. In this case
+\[
+ S_{i,e}\ge m\ell\beta_i\ge
+ t^3\left(\frac{3}{2t}+\frac{1}{2t^2}\right)\frac{2}{3t^2}
+ =1+\frac{1}{3t}.
+\]
+There are $m-k=2t-1$ extra cell contributions. Using $\sum_i a_i=t^4$,
+we find $tM=q_t+1+2(2t-1)/(3t)+3/2+1/(2t)$, as claimed.
+\end{proof}
+
+By Corollary~\ref{offer}, $tc\le tM$. When $H_t=q_t$ this gives
+$tc<H_t+23/6$. When $H_t=3t$ the same conclusion follows from $c<2$.
+Thus for all $t\ge2$ we have
+\begin{equation}\label{both}
+                 H_t-6\le tc < H_t+23/6.
+\end{equation}
+
+\begin{cor}\label{infimum}
+The infimum of $M$ over all rational profiles with at least two cells,
+$r=0$ and all tests strict is $c$. For $t\ge7$ a profile of this kind
+exists with $m=t^3$ cells and $c\le M<c+10/t$.
+\end{cor}
+\begin{proof}
+Every such mass is at least $c$. For $t\ge7$, \eqref{low} gives
+$H_t\le tc+6<3t$. Thus $q_t=H_t$, and \eqref{price} gives
+$t(M-c)<6+23/6<10$. Let $t$ grow.
+\end{proof}
+\loc{\id{Short170.below}, \id{strict}, \id{price}, \id{offer}, \id{above},
+\id{effective_offer} and \id{rational_infimum}.}
+
+\nextpage{Signed digits and an arithmetic formula}\label{binary}
+
+\tagline{Initial term.}
+We record the short argument for the lower bound of Leech~\cite{leech}.
+For every $\theta\ne0$, choose distinct ordered pairs of a minimizing
+ruler at signed distances $\pm1,\ldots,\pm N$. Since $1-\cos x\ge0$,
+\[
+ 2\sum_{d=1}^N(1-\cos(\theta d/N))\le
+ \sum_{x,y\in A}(1-\cos(\theta(y-x)/N))=
+ F(N)^2-\left|\sum_{x\in A} e^{\,\mathrm i\theta x/N}\right|^2.
+\]
+Divide by $N$ and pass to the limit to get
+$c^2\ge 2(1-\sin\theta/\theta)$. The cosine mean tends to
+$\sin\theta/\theta$ by integration or by telescoping the sine differences
+at $(d\pm1/2)\theta/N$. This gives the full lower bound in~\cite{fc}.
+
+For $\theta=9/2$ we have $\sin\theta<-9756/10000$. Here are rational
+checks. For $x=3/16$, the alternating series gives $\cos x\le1-x^2/2+x^4/24<98249/100000$.
+Successive doubling gives upper bounds $93058/100000$, $73197/100000$
+and $725/10000$ at $3/8,3/4,3/2$. The inputs are positive by
+$\cos y\ge1-y^2/2$, and the same bound at $3/4$ followed by doubling
+gives $\cos(3/2)\ge0$. Thus $z=\sin(3/2)\ge9973/10000$ by positivity
+and $z^2=1-\cos^2(3/2)$. Use $z(3-4z^2)=\sin(9/2)$.
+This proves $39/25<c$. Together with $c<2$ and \eqref{both} it gives
+$71<H_{48}\le102$, so $u_0=2$.
+
+\tagline{Proof of Theorem~\ref{main}.}
+Set $t=48\cdot2^n$. Integer rounding gives $48u_n-24\le H_t\le48u_n+23$.
+Combining with \eqref{both} yields
+\[
+ |u_n-2^n c|\le 30/48=5/8,\qquad
+ |u_{n+1}-2u_n|\le 15/8<2.
+\]
+The differences are integers. The series is absolutely convergent by
+comparison with a geometric series. The identity
+$\delta_j/2^{j+1}=u_{j+1}/2^{j+1}-u_j/2^j$ gives the asserted partial
+sum and the first inequality proves \eqref{error}. This also proves
+\eqref{series}.\hfill$\square$
+
+\tagline{A product formula.}
+For nonnegative integers $T,x$ put
+$D_T(x)=\floor{1/(1+\floor{x/(T+1)})}$. It is one precisely when $x\le T$.
+Then
+\begin{equation}\label{products}
+ H_t=\sum_{r=1}^{3t}\prod_{a\in\comp_t}
+ \left[1-\prod_{d=0}^{k}\big(1-D_{t^7}(r^2\lag_d(a))\big)\right].
+\end{equation}
+The bracket tests if some lag passes for this $a$. The outer product
+tests if all arrays have a passing lag, equivalently $r^2B_t\le t^7$.
+Summing gives the clipped integer root. Thus even a definition built solely
+from bounded sums, products and integer arithmetic suffices. Neither $F$
+nor any limiting quantity enters a coefficient.
+\loc{\id{Ruler170.Leech.cost}, \id{lower}, \id{Ruler170.start}, \id{rounded},
+\id{digit_range}, \id{series}, \id{Ruler170.Arithmetic.tally_eq}, \id{certified}
+and \id{Erdos170.erdos170.explicit}.}
+
+\nextpage{A separate check on the published threshold}\label{threshold}
+
+The value proof is complete. There remains a consistency question.
+Yang and Liao~\cite[Theorem 1.3]{yl} give a lower bound greater than
+$2.4421$ for the limiting \emph{squared} cost of free integer difference
+bases. Their admissible sets can include marks outside the interval.
+If $D(N)$ is the least such size, then $D(N)\le F(N)$ for every positive
+$N$. Hence a restricted upper bound below $2.4421$ for the square
+already contradicts that claim.
+
+\tagline{One rational certificate.}
+Here is a short way to check the contradiction using the same profile test
+as the proof. Set $v=256$, $U=100000$, $A=16040960$ and $B=vU^2$.
+For any vector $w$ of $v$ nonnegative integers extend by zero, put
+$C_d(w)=\sum_{j=0}^{v-1}w_j w_{j+d}$, and define
+\[
+ V_i(w)=\max\left(0,\left\lceil
+     \frac{B-\min(C_i(w),C_{i+1}(w))}{A}\right\rceil\right).
+\]
+Start with the constant vector $U$. Apply $w\gets\floor{(2w+V(w))/3}$
+coordinatewise and simultaneously 37 times. Set $w\gets\max(w,V(w))$
+once. The resulting integer checks are
+\begin{equation}\label{witness}
+ \sum_i w_i=23964404,\qquad
+ \min_{0\le i<v,\ e=0,1}\big(C_{i+e}(w)+A w_i-B\big)=1585624.
+\end{equation}
+These two equalities can be reproduced by \id{checks/witness.py} with
+ordinary integer sums. No assertion about convergence of the iteration is used.
+
+Take $\ell=A/(vU)$, $r=0$ and $\beta_i=w_i/(vU)$. Exactly
+$S_{i,e}=(C_{i+e}(w)+Aw_i)/B$. Thus \eqref{witness} and
+Corollary~\ref{offer} imply
+\[
+ \limsup_{N\to\infty}\frac{D(N)^2}{N}
+ \le c^2\le\left(\frac{10001341}{6400000}\right)^2
+ =\frac{100026821798281}{40960000000000}
+ <\frac{24421}{10000}.
+\]
+This test needs no decimals from Sage. It is separate from the Lean target
+\id{Short170}, which proves the general implication for profiles. The
+companion study \emph{A signed binary series for the restricted sparse-ruler
+constant} gives a Lean certificate for the packed integers, a separate proof
+of the free comparison and a test of the circle argument.
+
+\tagline{Scope of the diagnosis.}
+The problematic step in the indexed Chinese text is the passage from
+(4.3) to (4.4). Autocorrelation gives squared moduli of Fourier
+coefficients. Recovering a prescribed positive component of a measure
+requires more than those moduli. The companion study gives a
+counterexample even allowing phases. Some accents are unclear in the
+indexed text of the journal PDF. The numerical contradiction above
+is independent of that reading and of any choice of phase.
+\loc{For the general inequality see \id{Short170.upper_profile}. In the
+separate Ruler170 study see \id{Ruler170.Example.valid},
+\id{Erdos170.erdos170.squared_upper} and \id{Ruler170.Unrestricted.exclusion}.}
+
+\nextpage{Attribution and verification}\label{sources}
+\begingroup\small
+\tagline{Relation to other work.}
+Erd\H os and G\'al proved existence~\cite{eg}. Anonymous proposal
+v2dery~\cite{anon} supplies the integer grid, its normalization and a prior
+effective series for $1/c^2$. Its review was inconclusive. The companion study
+reconstructs that proof. The project here uses none of its Lean files.
+Eriksson's Theorem 1.2~\cite{erik} supplies the finite profile implication,
+and nine unmodified files from Martini's version~\cite{mart} give its
+formal proof. The reviewed partial result 9yx3u8 concerns an upper bound.
+Independent work on rational certificates~\cite{iansen} and an alternative
+finite-array series~\cite{board} also bears on the problem.
+
+The present work combines the single-prime construction, the finite window
+inequality, the strict rational profile with the explicit mass in
+\eqref{price} and the signed expansion with its truncation bound.
+The window and digit arguments also appear in the companion study.
+We claim no priority. A human set the research question, selected previous
+work for scrutiny and requested the verification. Codex developed the
+additional arguments, formalizations, tests and drafts. No human peer review
+or new decision by the problem site is asserted.
+
+\tagline{Scope of the checks.}
+The official definition block was compared byte for byte. The slot for the
+answer was filled and both goals proved. Nine typed identities and four
+deliberate changes test that comparison. From 27 project modules we replayed
+the closure of 1,044 logical declarations in a fresh Lean kernel environment.
+The closure and its export, checked separately by Nanoda~\cite{nan}, both
+contain 75,487 declarations. The only postulates are propositional
+extensionality, classical choice and quotient soundness. The two checkers
+consume related artifacts. The source of a question and the meaning of its
+answer still require review. See \id{README.md} for local reproduction.
+
+\begin{thebibliography}{99}
+\setlength\itemsep{1.5pt}\setlength\parskip{0pt}
+\small\raggedright
+\bibitem{fc} The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/5f2098d5aa4410777edbbc2d49b5b8671eec7835/FormalConjectures/ErdosProblems/170.lean}{\emph{Erd\H os Problem 170}}, Google DeepMind, revision \id{5f2098d}.
+See also \href{https://www.erdosproblems.com/170}{the problem statement}.
+\bibitem{eg} P.~Erd\H os and I.~S.~G\'al,
+\href{https://users.renyi.hu/~p_erdos/1948-09.pdf}{On the representation of $1,2,\ldots,N$ by differences},
+Proc. Kon. Ned. Akad. Wetensch. \textbf{51} (1948), 1155--1158.
+\bibitem{leech} J.~Leech, \href{https://doi.org/10.1112/jlms/s1-31.2.160}{On the representation of $1,2,\ldots,n$ by differences},
+J. London Math. Soc. \textbf{31} (1956), 160--169.
+\bibitem{ruz} I.~Z.~Ruzsa, \href{https://doi.org/10.4064/aa-65-3-259-282}{Solving a linear equation in a set of integers I},
+Acta Arith. \textbf{65} (1993), 259--282.
+\bibitem{pnt} The mathlib community, \href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/LSeries/WeakPNT.lean}{\id{Nat.eventually_exists_prime_mem_Ioc}},
+\id{Mathlib.NumberTheory.LSeries.WeakPNT}, revision \id{fc4f59e}.
+\bibitem{anon} Anonymous, \emph{A transfer theorem and an effective series for the restricted sparse-ruler constant},
+\href{https://erdosproblemaday.com/submission/v2dery}{v2dery}, 27 November 2026, \S6.2.
+See also \href{https://airr.science/papers/ARR-2026-3Y19VD63TP8SHBP5/}{AIRR working paper}.
+\bibitem{erik} L.~Eriksson, \href{https://airr.science/papers/ARR-2026-10K61V251K9NX9NG/versions/v1/}{Continuous autocorrelation reduction for Erd\H os Problem \#170},
+30 November 2026. \href{https://github.com/lluiseriksson/erdos-170-autocorrelation/tree/5c0be5b9419ee06ef640023ea6cc2b61d3712e3d}{Lean sources}.
+\bibitem{mart} N.~F.~Martini, \href{https://erdosproblemaday.com/submission/9yx3u8}{Erd\H os Problem a Day, 9yx3u8},
+20 December 2026. \href{https://github.com/rolottr/erdos-170-sparse-rulers/tree/46529002aa9eb167ed71b7ffe0e2e73f70f68da8}{Lean development},
+revision \id{4652900}.
+\bibitem{yl} S.~Yang and Q.~Liao, \href{https://doi.org/10.1360/SSM-2020-0323}{The lower bound for difference bases}
+(in Chinese), Sci. Sin. Math. \textbf{52} (2022), 1237--1254.
+\bibitem{iansen} L.~Iansen, \href{https://doi.org/10.5281/zenodo.25358315}{Rational autocorrelation certificates for restricted sparse rulers},
+17 December 2026.
+\bibitem{board} \texttt{@jgabel27}, \href{https://github.com/lefttosolve2/open-math-agents/pull/275340}{A finite-array series for the sparse ruler constant},
+AI-assisted (Codex), Left to Solve, PR 275340, 24 December 2026.
+\bibitem{nan} \texttt{ammkrn}, \href{https://github.com/ammkrn/nanoda_lib/tree/7aa17cf6d5aca6a298db935f5a317076db2d1e25}{Nanoda},
+independent checker in Rust, revision \id{7aa17cf}.
+\end{thebibliography}
+\endgroup
+\end{document}

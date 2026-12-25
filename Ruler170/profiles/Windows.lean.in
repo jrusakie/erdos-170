@@ -1,0 +1,131 @@
+module
+
+public import MeasureGrid
+public import Mathlib.Topology.UniformSpace.HeineCantor
+import all MeasureGrid
+
+/-!
+# Approximation by the actual mass of translated windows
+
+We retain the particular witnesses in the proof of window_masses and
+control the error of any finite family of continuous tests.
+-/
+@[expose] public section
+open MeasureTheory Set Finset
+open scoped BigOperators Classical
+namespace SparseRulers
+namespace MeasureGrid
+-- INSERT WEIGHTS
+end MeasureGrid
+
+namespace Profiles
+open MeasureGrid
+structure Test where
+  fn : ℝ → ℝ
+  cont : Continuous fn
+  bounds : ∀ x, 0 ≤ fn x ∧ fn x ≤ 1
+
+def one : Test := ⟨fun _ ↦ 1,continuous_const,fun _ ↦ ⟨zero_le_one,le_rfl⟩⟩
+def Test.flip (f : Test) : Test :=
+  ⟨fun x ↦ 1-f.fn x,continuous_const.sub f.cont,fun x ↦ by
+    obtain ⟨h,h'⟩ := f.bounds x
+    constructor <;> linarith⟩
+
+theorem Test.integrable (f : Test) (μ : Measure ℝ) [IsFiniteMeasure μ] :
+    Integrable f.fn μ := by
+  refine (integrable_const (1:ℝ)).mono' f.cont.aestronglyMeasurable
+    (Filter.Eventually.of_forall fun x ↦ ?_)
+  rw [Real.norm_eq_abs,abs_of_nonneg (f.bounds x).1]
+  exact (f.bounds x).2
+
+def Stable (f : Test) (σ η : ℝ) : Prop :=
+  ∀ x ∈ Set.Icc (0:ℝ) 1, ∀ y ∈ Set.Icc (0:ℝ) 1, |x-y| < η → f.fn x ≤ f.fn y + σ
+
+theorem common (T : Finset Test) {σ : ℝ} (hσ : 0 < σ) :
+    ∃ η > 0, ∀ f ∈ T, Stable f σ η := by
+  induction T using Finset.induction_on with
+  | empty => exact ⟨1,one_pos,by simp⟩
+  | @insert f T _ ih =>
+    obtain ⟨δ,hδ,hd⟩ := ih
+    obtain ⟨r,hr,hf⟩ := Metric.uniformContinuousOn_iff.mp
+      (isCompact_Icc.uniformContinuousOn_of_continuous
+        (f.cont.continuousOn : ContinuousOn _ (Set.Icc (0:ℝ) 1))) σ hσ
+    refine ⟨min δ r,lt_min hδ hr,fun g hg x hx y hy h ↦ ?_⟩
+    rcases mem_insert.mp hg with hgf|hg
+    · subst g
+      have hh := hf x hx y hy (by rw [Real.dist_eq]; exact lt_of_lt_of_le h (min_le_right ..))
+      rw [Real.dist_eq] at hh
+      linarith [(abs_lt.mp hh).2]
+    · exact hd g hg x hx y hy (lt_of_lt_of_le h (min_le_left ..))
+
+noncomputable def grid (n : ℕ) (f : Test) (i : ℕ) : ℝ := f.fn (i/(n:ℝ))
+
+theorem window_close {k t i : ℕ} (ht : 0 < t) {x : ℝ}
+    (hx : x ∈ Set.Icc (0:ℝ) 1) (hi : x ∈ window k t i) :
+    |x - (i:ℝ)/((k+t:ℕ):ℝ)| ≤ 2*(t:ℝ)/((k+t:ℕ):ℝ) := by
+  have hn : (0:ℝ) < k+t := by positivity
+  have h1 : (bin k x:ℝ) ≤ k*x := Nat.floor_le (mul_nonneg (by positivity) hx.1)
+  have h2 : (k:ℝ)*x < bin k x+1 := Nat.lt_floor_add_one _
+  have h3 : (bin k x:ℝ) ≤ i := by exact_mod_cast hi.1
+  have h4 : (i:ℝ) < bin k x+t := by exact_mod_cast hi.2
+  have h5 : (1:ℝ) ≤ t := by exact_mod_cast ht
+  rw [Nat.cast_add,sub_div' hn.ne',abs_div,abs_of_pos hn]
+  apply div_le_div_of_nonneg_right _ hn.le
+  rw [abs_le]
+  constructor <;> linarith only [h1,h2,h3,h4,h5,
+    mul_nonneg (Nat.cast_nonneg t) hx.1,
+    mul_le_mul_of_nonneg_left hx.2 (Nat.cast_nonneg t)]
+
+theorem window_test {k t : ℕ} (ht : 0 < t) (μ : Measure ℝ) [IsFiniteMeasure μ]
+    (hμ : Feasible μ) {σ η : ℝ} (hη : 2*(t:ℝ)/((k+t:ℕ):ℝ) < η)
+    (f : Test) (hf : Stable f σ η) :
+    (∫ x, f.fn x ∂μ) - σ * μ.real (Set.Icc 0 1) ≤
+      (∑ i ∈ range (k+t), grid (k+t) f i * μ.real (window k t i))/(t:ℝ) := by
+  let g (i : ℕ) := (window k t i).indicator (fun _ ↦ grid (k+t) f i)
+  have gi (i) : Integrable (g i) μ :=
+    (integrable_const _).indicator (window_measurable ..)
+  have hmass : μ.real (Set.Icc 0 1) = μ.real Set.univ :=
+    congrArg ENNReal.toReal (measure_of_measure_compl_eq_zero hμ.1)
+  have lower : (fun x ↦ (t:ℝ)*(f.fn x-σ)) ≤ᵐ[μ]
+      fun x ↦ ∑ i ∈ range (k+t), g i x := by
+    have hs : ∀ᵐ x ∂μ, x ∈ Set.Icc (0:ℝ) 1 := ae_iff.mpr hμ.1
+    filter_upwards [hs] with x hx
+    have hb : bin k x ≤ k := Nat.floor_le_of_le
+      (by linarith only [mul_le_mul_of_nonneg_left hx.2 (Nat.cast_nonneg k)])
+    let sites := (range t).image fun r ↦ bin k x+r
+    have hc : sites.card = t :=
+      (card_image_of_injective _ (fun _ _ h ↦ Nat.add_left_cancel h)).trans (card_range _)
+    have hsub : sites ⊆ range (k+t) := by
+      intro i hi
+      obtain ⟨r,hr,rfl⟩ := mem_image.mp hi
+      exact mem_range.mpr (Nat.add_lt_add_of_le_of_lt hb (mem_range.mp hr))
+    calc
+      _ = ∑ _i ∈ sites, (f.fn x-σ) := by rw [sum_const,hc,nsmul_eq_mul]
+      _ ≤ ∑ i ∈ sites, g i x := by
+        apply sum_le_sum
+        intro i hi
+        have hbnd := mem_range.mp (hsub hi)
+        have hi' : x ∈ window k t i := by
+          obtain ⟨r,hr,rfl⟩ := mem_image.mp hi
+          exact ⟨Nat.le_add_right .., Nat.add_lt_add_left (mem_range.mp hr) _⟩
+        rw [show g i x = grid (k+t) f i from Set.indicator_of_mem hi' _]
+        have hi1 : (i:ℝ)/((k+t:ℕ):ℝ) ≤ 1 :=
+          (div_le_one (by positivity)).mpr (by exact_mod_cast hbnd.le)
+        exact sub_le_iff_le_add.mpr (hf x hx _ ⟨by positivity,hi1⟩
+          ((window_close ht hx hi').trans_lt hη))
+      _ ≤ _ := sum_le_sum_of_subset_of_nonneg hsub (fun i _ _ ↦
+        Set.indicator_nonneg (fun _ _ ↦ (f.bounds _).1) x)
+  have he := integral_mono_ae (((f.integrable μ).sub (integrable_const σ)).const_mul (t:ℝ))
+    (integrable_finsetSum _ (fun i _ ↦ gi i)) lower
+  simp only [Pi.sub_apply] at he
+  rw [integral_const_mul, integral_sub (f.integrable μ) (integrable_const σ),
+    integral_const, smul_eq_mul, integral_finsetSum _ (fun i _ ↦ gi i)] at he
+  rw [hmass,le_div_iff₀ (by positivity), mul_comm σ, mul_comm _ (t:ℝ)]
+  apply he.trans_eq
+  exact sum_congr rfl fun i _ ↦ by
+    dsimp only [g]
+    rw [integral_indicator_const _ (window_measurable ..),smul_eq_mul,mul_comm]
+
+end Profiles
+end SparseRulers
+#print axioms SparseRulers.Profiles.window_test

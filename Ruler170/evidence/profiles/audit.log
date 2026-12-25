@@ -1,0 +1,68 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+ASSEMBLY 436 48 modules 144 object parts
+PROFILE ASSEMBLY 48 modules 144 object parts
+BEGIN missing
+END missing exit 1 seconds 48.1 ['uncaught exception: missing declaration Erdos170.erdos170.intentionallyMissing']
+BEGIN taint
+END taint exit 1 seconds 54.7 ['uncaught exception: disallowed postulate Audit170.untrusted']
+BEGIN replay
+END replay exit 0 seconds 130.6 ['AUDIT PASS 351 1827 59036']
+LOG rejected empty
+LOG rejected exit
+LOG rejected missing
+LOG rejected spurious
+LOG rejected postulate
+GRAPH 59036 2094811 LOCAL 1827 ROOTS 351
+KINDS {'ctor': 1085, 'def': 11283, 'ind': 996, 'opaque': 2, 'postulate': 3, 'quot': 4, 'rec': 998, 'thm': 44665}
+CLOSURE Ruler170.numerator 5237 LOCAL 9 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.erdos170.answer 10002 LOCAL 14 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Ruler170.Arithmetic.delta 5123 LOCAL 11 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.erdos170.explicit 49921 LOCAL 516 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE SparseRulers.PolynomialFormula.coefficient 17858 LOCAL 16 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.erdos170 49680 LOCAL 459 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.erdos170.polynomial_limit 51797 LOCAL 587 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Ruler170.Unrestricted.exclusion 49831 LOCAL 589 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.erdos170.modulus 49723 LOCAL 491 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.erdos170.minimum 51398 LOCAL 456 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.profiles 50198 LOCAL 431 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.via_profiles 50868 LOCAL 491 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.optimal_shapes 51098 LOCAL 644 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Ruler170.FiniteBound.direct 7400 LOCAL 49 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.finite_floor 7832 LOCAL 75 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Ruler170.FiniteBound.tally_identity 7649 LOCAL 26 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.direct_formula 51286 LOCAL 651 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.alternative 51289 LOCAL 654 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Ruler170.Example.counterexample 51989 LOCAL 642 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Ruler170.Example.no_split 42983 LOCAL 162 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Ruler170.Example.no_principal 43044 LOCAL 182 AXIOMS Classical.choice,Quot.sound,propext
+SELECTED 55620
+SHA256 nodes.tsv 2d7fe61f46fcb1b1886e8436dcc8f0a2287f7b77cadafe1e75a9419a49d77533
+SHA256 edges.tsv 4d607d1fcb6400ce728f35cc7aea6bd7a99403907f3bfbfa83b3c4c7c606449a
+SHA256 local.txt c15af1336579b195d88ef82c96f1a18169238429cf53c31199aa6c95bab5999d
+SHA256 axioms.tsv d2cf2686ed8e0538b20a86ab43c2ec855272f4b4c00c851a58f4b5c4fc7e43d8
+SHA256 roots-axioms.tsv 4af6b07a93d1b50d90d7934e4496f5c8ea2e633db8a4f3f3b3bfb8c43559bc08
+SHA256 selected.txt f38f01dec6663a7186c3d63094703d862bfab2454709bc1f63f7eefbea01a967
+GRAPH PASS
+EXPORT INPUTS 1827 TOOL f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897
+EXPORTED 106.4 s 426684117 bytes
+NANODA e1060d7227e79a71f82a40eaef44c4bbdeeacd3c1a84aeb7589780cd55c240bc
+CONTROL Ruler170.Example.packedRight wrongtype type 11468 to 2252 False
+CONTROL Ruler170.Example.packedRight wrongproof value 11480 to 2498 True.intro
+NDJSON 2d15b65fb2dbc0b3432c6dd34173bbc289cdccea12215202b86fc0784d5b6f53 DECLARATIONS 59036 EXPRS 7538974
+IDENTICAL inventories 59036 351 roots
+START positive 518
+positive exit 0 0.0 s Checked 518 declarations with no errors
+START wrongtype 518
+wrongtype exit 101 0.0 s thread 'thread_0' (id omitted) panicked at src/tc.rs:1006:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+START wrongproof 518
+wrongproof exit 101 0.0 s thread 'thread_0' (id omitted) panicked at src/tc.rs:1006:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+START main 59036
+main exit 0 25.0 s Checked 59036 declarations with no errors
+NANODA PASS 59036 351
+AUDIT DRIVER PASS
+PROFILE CHECK PASS

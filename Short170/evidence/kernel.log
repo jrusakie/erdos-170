@@ -1,0 +1,36 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SOURCES PASS 27 modules 223 roots
+REFERENCE PASS 83ca60294fa3816776acae87b8ac55fac32a64d499747fe3e9e59519e615c011
+DEPENDENCIES PASS 11
+ASSEMBLY PASS 27 modules 81 objects
+BEGIN missing
+END missing exit 1 seconds 26.1 ['uncaught exception: missing declaration Erdos170.erdos170.intentionallyMissing']
+BEGIN taint
+END taint exit 1 seconds 18.9 ['uncaught exception: disallowed postulate Audit170.untrusted']
+BEGIN replay
+END replay exit 0 seconds 102.7 ['AUDIT PASS 223 1044 75487']
+LOG rejected empty
+LOG rejected exit
+LOG rejected missing
+LOG rejected spurious
+LOG rejected postulate
+GRAPH 75487 2903217 LOCAL 1044 ROOTS 223
+KINDS {'ctor': 1350, 'def': 13808, 'ind': 1242, 'opaque': 2, 'postulate': 3, 'quot': 4, 'rec': 1244, 'thm': 57834}
+CLOSURE Ruler170.numerator 5237 LOCAL 9 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.erdos170.answer 10002 LOCAL 14 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Ruler170.Arithmetic.delta 5123 LOCAL 11 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.finite_floor 7821 LOCAL 65 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Short170.convergence 73188 LOCAL 65 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Short170.rational_infimum 75121 LOCAL 776 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.erdos170 75151 LOCAL 797 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.erdos170.explicit 75282 LOCAL 850 AXIOMS Classical.choice,Quot.sound,propext
+SELECTED 75303
+SHA256 nodes.tsv 38c60bdeb563c2d7ffa85de3ac525dbbbb150088c3b05a1e095754585f458b4a
+SHA256 edges.tsv 1d28df422a3c62696337d5144c5dd61599fda8fdf64ee76266da6079e92d1c55
+SHA256 local.txt ee048f0db62cff16248329e6a0b74723b14d75ad4a1f5b24922cfddf20ee1208
+SHA256 axioms.tsv c2568ceee2900e03b2afe26b66c4fa11869efe5e11138bed07410cd48e9edd2b
+SHA256 roots-axioms.tsv 0ceaf57c5b255bc1b988467ebefb85bd608da27469f5241bd93b61f013464e4e
+SHA256 selected.txt 97b34b5d9a682bf4ebb50a60c9bce12b21e26669abd039438f9506d7c3ea981b
+GRAPH PASS
+KERNEL PASS
+CHECK PASS kernel

@@ -1,0 +1,35 @@
+✔ [18850/18866] Built AutocorrRulers.CarryFolding (5.5s)
+✔ [18852/18868] Built Short170.Scale (3.1s)
+✔ [18854/18868] Built AutocorrRulers.FoldingAndPatching (4.9s)
+✔ [18855/18870] Built Short170.Model (7.2s)
+✔ [18858/18870] Built AutocorrRulers.RuzsaSplit (1.6s)
+✔ [18859/18870] Built Short170.Product (1.6s)
+✔ [18862/18870] Built AutocorrRulers.Profile (2.8s)
+✔ [18863/18872] Built AutocorrRulers.Patching (4.8s)
+✔ [18865/18905] Built Short170.Minimum (10s)
+✔ [18869/18905] Built AutocorrRulers.HyperplaneCover (8.1s)
+✔ [18871/18905] Built Short170.Limit (2.6s)
+✔ [18872/18905] Built AutocorrRulers.FiniteHypergeom (2.2s)
+✔ [18875/18905] Built Short170.Algorithm (820ms)
+✔ [18877/18905] Built Short170.Leech (3.1s)
+✔ [18878/18905] Built AutocorrRulers.SplitStep (117s)
+✔ [18879/18905] Built Short170.Binning (5.0s)
+✔ [18881/18905] Built Short170.Scores (1.5s)
+✔ [18885/18905] Built AutocorrRulers.TowerProof (45s)
+✔ [18886/18905] Built Short170.LayerCount (2.5s)
+✔ [18888/18905] Built Short170.Rational (1.5s)
+✔ [18891/18905] Built Short170.Transfer (8.2s)
+ℹ [18893/18905] Built Short170.DirectBound (1.6s)
+info: Short170/DirectBound.lean:88:0: 'Ruler170.FiniteBound.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18895/18905] Built Short170.Floor (2.9s)
+✔ [18897/18905] Built Short170.Envelope (2.6s)
+✔ [18899/18905] Built Short170.Digits (2.9s)
+✔ [18901/18905] Built Short170.Arithmetic (2.7s)
+ℹ [18903/18905] Built Short170 (2.4s)
+info: Short170.lean:90:0: 'Erdos170.erdos170.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Short170.lean:91:0: 'Erdos170.erdos170' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Short170.lean:92:0: 'Erdos170.erdos170.existing_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Short170.lean:93:0: 'Erdos170.erdos170.effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Short170.lean:94:0: 'Erdos170.erdos170.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Short170.lean:95:0: 'Erdos170.erdos170.rationals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18905 jobs).

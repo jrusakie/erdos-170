@@ -1,0 +1,68 @@
+\section{Sampling disjoint witnesses from an arbitrary measure}\label{matching}
+The rest of the transfer starts with a measure satisfying \eqref{feas} and
+ends with a set of integer marks. The following parameter choices follow the
+Lean proof of \cite{anon}. Their order avoids any uniformity assumption in the
+dimension of the finite vector space used later.
+
+Fix $M$, $\eps>0$ and the requested lower threshold for the final length.
+Choose $\sigma>0$ so small that
+\begin{equation}\label{margin}
+       (M+\sigma+6\sqrt{7\sigma})^2<M^2+\eps .
+\end{equation}
+Choose an integer $D>\max(2,2/\sigma)$ and set
+\[
+ K=(M+\sigma)/\sigma,\qquad R=48D^8M^2+4D^7M^3.
+\]
+Take a prime $q>2+2D^2+DM+KR/\sigma+5/\sigma$, then set
+\[
+     t=q^3,\quad n=D^2t,\quad s=n-t,\quad
+     P=DM/q,\quad \gamma=q/(2D^2),\quad H=\{1,\ldots,s-t\}.
+\]
+Apply Lemma~\ref{windows} with these $s,t$ and $\lambda=1$.
+Independently keep site $i$ with probability $p_i=Dw_i/q\le P\le1$.
+The expected size is at most $Dq^2 M$. For $d\in H$ let $Z_d$ count pairs
+of kept sites $(i,i+d)$. Since $d>0$, the endpoints are distinct and
+\begin{equation}\label{surp}
+ m_d=\E Z_d=\sum_i p_i p_{i+d}
+ \ \ge\ \frac{D^2}{q^2}\frac{q^3(q^3-1)}{(D^2-1)q^3}
+ \ \ge\ q+\gamma ,
+\end{equation}
+where $q^3\ge 2D^2$. No independent sampling of edges is assumed.
+
+\begin{lem}[Disjoint rows]\label{match}
+There exist $B\subset[n]$ and $J\subset H$ with
+\[
+ \frac{|B|}{\sqrt{nq}}\le M+\sigma,\qquad
+ 1-\frac{|J|}{n}\le2\sigma
+\]
+such that each $d\in J$ has $q+1$ vertex-disjoint pairs in $B$ of difference $d$.
+\end{lem}
+\begin{proof}
+For fixed $d$ each pair meets at most three pairs counting itself, and disjoint
+pairs have independent indicators. Every covariance is bounded above by
+the first indicator's mean. Hence
+$\operatorname{Var} Z_d\le3m_d\le3nP^2$.
+Let $C_d$ count kept triples $(i,i+d,i+2d)$. Delete the first edge of every
+such triple. The remaining $Z_d-C_d$ edges form a matching.
+As $\E C_d\le nP^3$, Chebyshev and Markov give
+\[
+ \Pr(Z_d-C_d\le q)
+ \ \le\ \Pr(|Z_d-m_d|\ge\gamma/2)+\Pr(C_d\ge\gamma/2)
+ \ \le\ 12nP^2/\gamma^2+2nP^3/\gamma=R/q.
+\]
+For a realization let $B$ be the kept sites and $J$ the successful rows.
+The mean of
+\[
+       |B|/(Dq^2)+K(|H|-|J|)/n
+\]
+is at most $M+KR/q\le M+\sigma$. Choose a realization at or below this
+mean. Since $Dq^2=\sqrt{nq}$, its first summand gives the size bound.
+The missing fraction inside $H$ relative to $n$ is at most $\sigma$.
+Outside $H$ it is $2/D^2\le\sigma$, including row zero. Truncate each
+successful matching to $q+1$ edges.
+\end{proof}
+The same site may belong to many different rows. Paying separately for it in
+each row would destroy the estimate. The next step uses one set of labels per
+site, simultaneously for all rows.
+\loc{\id{SparseRulers.MatchingSample.select_rows} and
+\id{SparseRulers.feasible_to_rulers}.}

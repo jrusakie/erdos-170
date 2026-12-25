@@ -1,0 +1,108 @@
+{
+  "MeasureGrid": [
+    [
+      "def lagBand",
+      "noncomputable def lagBand"
+    ],
+    [
+      "  convert h using 1\n  ring\n\nprivate theorem rectangle_count",
+      "  convert h using 1\n  · ring\n  · rfl\n\nprivate theorem rectangle_count"
+    ]
+  ],
+  "DensePeriods": [
+    [
+      "private theorem eighth_block",
+      "theorem eighth_block"
+    ]
+  ],
+  "MatchingSample": [
+    [
+      "simpa [hit] using mean_hit (p := p) (n := n) ∅ (empty_subset _)",
+      "have h : hit ∅ = fun _ ↦ 1 := by funext A; simp [hit]\n  simpa only [h, prod_empty] using mean_hit (p := p) (n := n) ∅ (empty_subset _)"
+    ],
+    [
+      "filter_card_add_filter_neg_card_eq_card",
+      "card_filter_add_card_filter_not"
+    ]
+  ],
+  "Histogram": [
+    [
+      "Measure.map_dirac measurable_neg",
+      "Measure.map_dirac' measurable_neg"
+    ],
+    [
+      "dsimp [u]; rw [← mul_inv",
+      "rw [show (u:ℝ) = (Real.sqrt ((q:ℝ)*h))⁻¹ from rfl, ← mul_inv"
+    ],
+    [
+      "dsimp [u,h]",
+      "rw [show (u:ℝ) = (Real.sqrt ((q:ℝ)*h))⁻¹ from rfl]\n      dsimp [h]"
+    ],
+    [
+      "dsimp [a,t,h]",
+      "rw [show (a:ℝ) = Real.sqrt (1-t) from rfl]\n    dsimp [t,h]"
+    ],
+    [
+      "hscale, one_smul, neg_mul, t] using hle",
+      "hscale, one_smul, neg_mul, t] using! hle"
+    ],
+    [
+      "↦ zero_le _)",
+      "↦ bot_le)"
+    ],
+    [
+      "Measure.map_smul, Measure.map_smul, reflected",
+      "Measure.map_smul _ measurable_neg.aemeasurable,\n    Measure.map_smul _ measurable_neg.aemeasurable, reflected"
+    ],
+    [
+      "Measure.map_smul, scale_pair]",
+      "Measure.map_smul _ measurable_neg.aemeasurable, scale_pair]"
+    ]
+  ],
+  "AllSpans": [
+    [
+      "def seedCosts",
+      "noncomputable def seedCosts"
+    ]
+  ],
+  "FormalConjectures.ErdosProblems.170": [
+    [
+      "simp only [PerfectRulersLengthN, Reference.rulers, Finset.mem_filter, coverage_eq]",
+      "classical\n  unfold PerfectRulersLengthN Reference.rulers\n  rw [Finset.mem_filter, Finset.mem_filter]\n  rfl"
+    ],
+    [
+      "namespace Ruler170.Example",
+      "open Filter Finset\n\nnamespace Ruler170.Example"
+    ]
+  ],
+  "FactorialSeries": [
+    [
+      "class_mass,mass,average]",
+      "class_mass,mass,Occupancy.average]"
+    ]
+  ],
+  "PolynomialFormula": [
+    [
+      "Polynomial.coeff_monomial,sum_ite_eq'",
+      "Polynomial.coeff_monomial,Finsupp.single_apply,sum_ite_eq'"
+    ]
+  ],
+  "Ruler170.Controls": [
+    [
+      "(fun n => by dsimp; omega)",
+      "(fun n => by omega)"
+    ]
+  ],
+  "Ruler170.Arithmetic": [
+    [
+      "_root_.not_imp.mp",
+      "Classical.not_imp.mp"
+    ]
+  ],
+  "Ruler170.Beginning": [
+    [
+      "Real.sin_gt_sub_cube (x := 3/4) (by norm_num) (by norm_num)",
+      "Real.sin_gt_sub_cube (x := 3/4) (by norm_num)"
+    ]
+  ]
+}

@@ -1,0 +1,63 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+ASSEMBLY 436 48 modules 144 object parts
+DUAL rejected IsMinimal g ∧ IsMaximal g
+DUAL rejected N < g.sum →
+DUAL rejected g.sum + 1
+DUAL rejected ¬ WichmannStatement
+DUAL REFERENCE PASS
+BEGIN missing
+END missing exit 1 seconds 45.2 ['uncaught exception: missing declaration Erdos170.erdos170.intentionallyMissing']
+BEGIN taint
+END taint exit 1 seconds 27.0 ['uncaught exception: disallowed postulate Audit170.untrusted']
+BEGIN replay
+END replay exit 0 seconds 73.9 ['AUDIT PASS 203 1287 57367']
+LOG rejected empty
+LOG rejected exit
+LOG rejected missing
+LOG rejected spurious
+LOG rejected postulate
+GRAPH 57367 1992595 LOCAL 1287 ROOTS 203
+KINDS {'ctor': 1073, 'def': 11092, 'ind': 984, 'opaque': 2, 'postulate': 3, 'quot': 4, 'rec': 986, 'thm': 43223}
+CLOSURE Ruler170.numerator 5237 LOCAL 9 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.erdos170.answer 10002 LOCAL 14 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Ruler170.Arithmetic.delta 5123 LOCAL 11 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.erdos170.explicit 49921 LOCAL 516 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE SparseRulers.PolynomialFormula.coefficient 17858 LOCAL 16 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.erdos170 49680 LOCAL 459 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.erdos170.polynomial_limit 51797 LOCAL 587 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Ruler170.Unrestricted.exclusion 49831 LOCAL 589 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.erdos170.modulus 49723 LOCAL 491 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE Erdos170.erdos170.minimum 51398 LOCAL 456 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE SparseRuler.dual_limit 49719 LOCAL 491 AXIOMS Classical.choice,Quot.sound,propext
+CLOSURE SparseRuler.not_wichmann_conjecture 49926 LOCAL 634 AXIOMS Classical.choice,Quot.sound,propext
+SELECTED 54051
+SHA256 nodes.tsv bf24f8e4c2e4dde9096c44c5855df633b83110ab5077cdc64e3c3c36176a6c35
+SHA256 edges.tsv 8f5706a6fe85039f0052537207b0f83a6cd06e05b696fcc6ab2212696be23395
+SHA256 local.txt 73e3bdd1a29a074f0143e73074ba15e52a71b045bb10674af3b5694cf49822a5
+SHA256 axioms.tsv 2bfc9e3f6513178dbbcfd80523f4424dfff0c94516c18d457d9d61bce2ce9eb6
+SHA256 roots-axioms.tsv 8b9c807b9a2ba65da0399c666403b60094599cbcc32c3df93f48008dd75167b2
+SHA256 selected.txt 4c1de7c451c69e357e98b3a19d765e39ea64205c2abb999b9c92b512992b6ea5
+GRAPH PASS
+EXPORT INPUTS 1287 TOOL f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897
+EXPORTED 55.5 s 402070757 bytes
+NANODA e1060d7227e79a71f82a40eaef44c4bbdeeacd3c1a84aeb7589780cd55c240bc
+CONTROL Ruler170.Example.packedRight wrongtype type 11468 to 2252 False
+CONTROL Ruler170.Example.packedRight wrongproof value 11480 to 2498 True.intro
+NDJSON 800a4b0d37f5e53c96ffa83257d96ba99066ada579ca536e0d1cd83b8ecdffdb DECLARATIONS 57367 EXPRS 7074634
+IDENTICAL inventories 57367 203 roots
+START positive 518
+positive exit 0 0.0 s Checked 518 declarations with no errors
+START wrongtype 518
+wrongtype exit 101 0.0 s thread 'thread_0' (id omitted) panicked at src/tc.rs:1006:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+START wrongproof 518
+wrongproof exit 101 0.0 s thread 'thread_0' (id omitted) panicked at src/tc.rs:1006:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+START main 57367
+main exit 0 20.8 s Checked 57367 declarations with no errors
+NANODA PASS 57367 203
+AUDIT DRIVER PASS
+DUAL CHECK PASS

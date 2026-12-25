@@ -1,0 +1,27 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SOURCES PASS 27 modules 223 roots
+REFERENCE PASS 83ca60294fa3816776acae87b8ac55fac32a64d499747fe3e9e59519e615c011
+DEPENDENCIES PASS 11
+ASSEMBLY PASS 27 modules 81 objects
+EXPORT INPUTS 1044 TOOL f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897
+EXPORTED 58.2 s 614233602 bytes
+NANODA e1060d7227e79a71f82a40eaef44c4bbdeeacd3c1a84aeb7589780cd55c240bc
+CONTROL Erdos170.trivial_ruler_is_perfect wrongtype type 279281 to 68764 Ruler170.Arithmetic.bit_eq
+CONTROL Erdos170.trivial_ruler_is_perfect wrongproof value 279583 to 68930 Ruler170.Arithmetic.bit_eq
+NDJSON f9c77eedc39be1148555b6df6874da67a7deb34112ba2dad1f224cf456377c42 DECLARATIONS 75487 EXPRS 10882615
+IDENTICAL inventories 75487 223 roots
+START positive 4307
+positive exit 0 0.3 s Checked 4307 declarations with no errors
+START wrongtype 4307
+wrongtype exit 101 0.3 s thread 'thread_0' (PID) panicked at src/tc.rs:1006:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+START wrongproof 4307
+wrongproof exit 101 0.3 s thread 'thread_0' (PID) panicked at src/tc.rs:1006:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+START main 75487
+main exit 0 35.5 s Checked 75487 declarations with no errors
+NANODA PASS 75487 223
+AUDIT DRIVER PASS
+CHECK PASS external

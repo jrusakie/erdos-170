@@ -1,0 +1,140 @@
+\section{A bound at every large integer length}\label{periods}
+We give the elementary version in the anonymous Lean files
+\id{DensePeriods} and \id{AllSpans}. The manuscript of \cite[\S5]{anon}
+uses a prime near a specified real number. Here Bertrand's postulate and
+divergence of the sum of prime reciprocals suffice. We retain all thresholds.
+
+Write $[b]=\{0,\ldots,b-1\}$. A cyclic basis of order $b$ is a subset of $[b]$
+whose differences cover $\Z/b\Z$. Its cost is its size divided by $\sqrt b$.
+We use the following cyclic basis construction \cite{ruz} and its product rule.
+\begin{enumerate}
+\item For prime $p$, the order $p(p-1)$ admits a cyclic basis of size at most
+$p-1+4(\lfloor\sqrt p\rfloor+2)$. In the Chinese remainder coordinates
+$\Z/(p-1)\Z\times\field p$, use $(i,g^i)$ with $g$ primitive. For difference
+$(h,y)$ with $h\ne0$, $y\ne0$, solve $g^i(g^h-1)=y$. Cover each axis by the
+short grid of small integers and multiples of $l=\lfloor\sqrt p\rfloor+1$ through
+$l^2$. Every representative below $l^2$ is a multiple of $l$ minus a remainder
+in $[l]$. The two axes cost at most $4(l+1)$. This is the cyclic construction of
+Ruzsa used in \cite[Lemma 4.1]{anon}.
+\item Costs multiply as upper bounds for product orders, without coprimality.
+Use $P+bQ$ for bases of orders $b,d$. Express the target modulo $b$, subtract
+the chosen ordinary difference, then divide by $b$ and solve modulo $d$.
+\end{enumerate}
+
+\begin{lem}[Dense usable periods]\label{periodlemma}
+For $K\ge1$ put $\eta=1/K$. Find $j\ge2$ and primes $p,q$ with
+$j^8\le p\le q-j^6$ and $q<(j+1)^8$, subject to
+\begin{align}
+ (1+j^{-1})^8&\le2,\qquad
+ (1+j^{-1})^{16}\le(1+\eta)(1-j^{-8}),\label{mesh}\\
+ 16(16+j^{-2})j^{-2}&\le\eta/(1+\eta).\notag
+\end{align}
+Such a $j$ exists. For every integer
+$X\ge L(j)=[2(j^8+2)]^2\,[(j+1)^{16}]^{16j^2}$ there is an order $b$
+with $b\le X\le(1+\eta)b$ admitting a cyclic basis of cost at most $1+\eta$.
+\end{lem}
+\begin{proof}
+The inequalities hold for all sufficiently large $j$. If the separation of primes
+failed in every large block, the primes there would fit in fewer than $j^6+1$
+consecutive positions. Their reciprocal sum in the block would be at most
+$j^6/j^8$. Summing contradicts the divergence of $\sum_p1/p$.
+
+Write $b_0=p(p-1)$, $b_1=q(q-1)$, $l=16j^2$. The upper mesh condition and
+$p\le 2j^8$ imply
+\[
+  1+1/(2j^2)\le q/p\le b_1/b_0\le
+   (1+j^{-1})^{16}/(1-j^{-8})\le1+\eta .
+\]
+Thus $b_1^l/b_0^l\ge1+l/(2j^2)\ge8$.
+To set the scale let $w=\lfloor X/b_0^l\rfloor$ and
+$a=\lfloor\lfloor\sqrt w\rfloor/2\rfloor\ge j^8+2$. Choose a prime
+$a<r\le 2a$ by Bertrand. Then $v=r(r-1)\le w<8v$ since
+$w<(2a+2)^2\le 8a(a+1)$. Therefore $v b_0^l\le X\le v b_1^l$.
+Take the largest $i\le l$ with $b=v b_0^{l-i} b_1^i\le X$.
+The ratio bound yields $X\le(1+\eta)b$, including equality at the last term.
+
+For each of our $l+1$ factors, the underlying prime $P$ is at least $j^8$.
+The first cyclic bound gives cost at most $1+u$, $u=16/j^4$, by
+$4(\lfloor\sqrt P\rfloor+2)j^4\le16(P-1)$. Now
+$(l+1)u\le \eta/(1+\eta)$ and
+$(1+u)^{l+1}(1-(l+1)u)\le1$ by induction. Multiplication proves the cost claim.
+\end{proof}
+\loc{\id{SparseRulers.CyclicBasis.ruzsa}, \id{separated_primes}, \id{dense_periods}.
+The explicit predicates \id{Ruler170.Rate.Mesh}, \id{Block} and \id{bound} and
+theorems \id{good_block} and \id{periods_from_block} are available in 4.36.}
+
+\begin{prop}[Extending a fixed ruler]\label{lift}
+Let $s\ge1$ and let $A$ be a ruler with $a$ marks on $\{0,\ldots,s\}$.
+Choose $j$ as in Lemma~\ref{periodlemma} with $K=a+s+1$. Then
+\begin{equation}\label{threshold}
+ N\ge\max\{(s+1)L(j),(s+1)^2\}
+ \quad\Longrightarrow\quad
+ \frac{F(N)}{\sqrt N}\le\frac{a+7}{\sqrt s}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Use $X=\lfloor N/(s+1)\rfloor$ and let $P\subset[b]$ be the resulting basis.
+The marks $bA+P$ lie between $0$ and $(s+1)b-1\le N$. For $d=ib+r\le sb$
+with $0\le r<b$, a digit difference for $r$ is either $r$ or $r-b$.
+In the first case request difference $i$ from $A$, using a repeated mark if
+$i=0$. In the second request $i+1$. When $r=0$ the digit difference can
+be chosen zero, so the latter case never requests $s+1$.
+
+The full tail has $T=N-sb$ distances. Put $l=\lfloor\sqrt T\rfloor+1$.
+Add $[l]$ and $N-ul$ for $0\le u\le\lfloor T/l\rfloor$. For a tail distance
+$d$, divide $N-d$ by $l$ and subtract the remainder from the corresponding
+anchor. This takes at most $2l$ marks. Since $(s+1)\eta\le1$,
+\[
+ T<(s+1)((1+\eta)b+1)-sb\le 2b+s+1,\qquad sT\le4N.
+\]
+Using $a\eta\le1$ and $sb\le N$ gives
+$F(N)\sqrt s\le(a+1)\sqrt N+4\sqrt N+2\sqrt s\le(a+7)\sqrt N$.
+\end{proof}
+Thus the thresholds may depend on the fixed seed. No uniformity over
+growing seed size was used. In fact Lemma~\ref{tile} and the now established
+limit also yield the sharper identity from \cite[(5.1)]{anon},
+\[
+ c=\inf_{s\ge1}\frac{F(s)+2}{\sqrt{s+1}}.
+\]
+Each entry is at least $c$ by \eqref{feas} and the mass bound, and the entries
+tend to $c$.
+
+\subsection{An effective threshold for the sequence itself}
+The following consequence goes beyond an effective error for the series.
+For $n\in\N$, write $U=(u_{n+2}+1)/2^{n+2}$. By \eqref{err},
+$c<U<c+2^{-n}$. Take the least $s\ge1$ passing the integer test
+\[
+             ((F(s)+7)2^{n+2})^2 < s(u_{n+2}+1)^2 .
+\]
+This test terminates for each $s$ by enumeration of subsets, and a passing $s$
+exists by Theorem~\ref{transferthm}. With $K=F(s)+s+1$ find the least $j$
+in Lemma~\ref{periodlemma}. The three comparisons in \eqref{mesh} are rational
+and the prime tests for each $j$ are bounded. Set
+\[
+ \mathcal N(n)=\max\{(s+1)L(j),(s+1)^2,(8\cdot2^n)^2\}.
+\]
+For \emph{every} $N\ge\mathcal N(n)$, \eqref{threshold} gives
+$F(N)/\sqrt N<U$ and $c-F(N)/\sqrt N\le7/\sqrt N<2^{-n}$.
+Hence $\abs{F(N)/\sqrt N-c}<2^{-n}$. This second algorithm uses $F$ to
+locate an eventual threshold. Equations \eqref{tally}--\eqref{digit} for the
+value use neither this algorithm nor $F$.
+\loc{\id{SparseRulers.Reference.product_from_block} and
+\id{Erdos170.erdos170.modulus} in 4.36. The proof retains the two product
+estimates from \cite{anon} after their existential choices.}
+
+\subsection{A boundary test on the 1948 argument}
+In \cite[pp.~1156--1157]{eg} equation (2) sets $M=N-(s+1)b$, using our
+letters. The display after (5) treats $N-M+1$ as $sb+1$. But the digit
+product guarantees coverage through $sb$, leaving $M+b$ distances. The
+discrepancy was pointed out in \cite[p.~7]{anon}. It can affect the actual
+union of marks, even with cross differences. At $s=1$, $N=27$, $p=3$,
+$b=p^2+p+1=13$, $M=1$, take the cyclic difference set
+$P=\{0,1,3,9\}$. The displayed pattern
+\[
+  (13\{0,1\}+P)\ \cup\ \{0,1,25,26,27\}
+\]
+misses distance $20$. This diagnoses the unaccounted band. It does not settle
+any sharper proposed infimum identity. Proposition~\ref{lift} repairs the
+entire tail and is independent of the historical proof.
+\loc{\id{Ruler170.Boundary.uncovered} in 4.36 checks the parameters, the
+cyclic basis and the missing distance.}

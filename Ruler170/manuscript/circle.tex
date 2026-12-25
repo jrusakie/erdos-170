@@ -1,0 +1,238 @@
+\section{Testing the circle factorization of Yang and Liao}\label{circle}
+
+Yang and Liao \cite[Theorem~1.3, pp.~1237--1239]{yl} state $d^*>2.4421$ for
+\emph{free} difference bases. Their (5.2) applies a comparison to the
+restricted setting. Theorem~\ref{witnessbound} contradicts the former directly,
+so the convention for the endpoints of the latter is immaterial.
+This conclusion is independent of the following diagnosis of the proof.
+
+We read the indexed text of the original Chinese article, in particular
+(3.2)--(3.11) and (4.1)--(4.6). Some formulas in the text layer lose
+accents or hats. Our test uses the most favorable reading of (4.3) and of
+the role of the square root in (4.4)--(4.5). The anonymous discussion
+\cite[\S7.5]{anon}, which credits a follow-up review, tests the positive
+factor using the Chen--Gu profile and a first moment. We use \eqref{ourlaw}
+instead and test both positive and real Fourier interpretations. We also
+supply the discrete weak limits.
+
+\subsection{The assumptions up to the factorization}
+
+Let $\theta$ minimize $\sinc x=\sin(x)/x$ with its continuous value at zero,
+choosing $\pi\le\theta\le3\pi/2$. Such a choice exists by evenness,
+nonnegativity on $[0,\pi]$ and the bound $\sinc x\ge-1/x$ to the right of
+$3\pi/2$. We use the angular circle via the quotient
+$\pi_p(x)=x\bmod p$ for $p=2\pi/\theta$, corresponding to $e^{i\theta x}$.
+Write $P_p=(\pi_p)_*P$ and $H=(\pi_p)_*(\len|_{[-1,1]})$.
+Dominating length commutes with this pushforward, so
+\begin{equation}\label{sig}
+ \sigma=P_p*\widetilde{P_p}-H\ge0,\quad
+ z=\sqrt{M^2-2},\quad
+ \mu=P_p/M,\quad \nu=H/2,\quad \zeta=\sigma/z^2,\quad \beta=z/M.
+\end{equation}
+All three normalized measures are probabilities. The identity (4.3) is
+\begin{equation}\label{decomp}
+              \mu*\rev\mu=(1-\beta^2)\nu+\beta^2\zeta .
+\end{equation}
+For $\alpha=M^2-2-0.0077$, direct squaring and rational arithmetic give
+\[
+  0.426768<\alpha<0.434468,\qquad 0.422451<\beta<0.425506.
+\]
+Also $-2\sinc\theta\ge -2\sinc(9/2)>0.4344$ by
+$\cos y\ge1-y^2/2$ at $y=3\pi/2-9/2$ and $3.14<\pi<3.1416$.
+Hence $M^2<2-2\sinc\theta+0.0077$.
+
+By Theorem~\ref{profile} choose actual restricted rulers $A_n$ with
+$E_n(A_n)\Rightarrow P$. In particular $|A_n|^2/n\to M^2$, so (3.2)
+holds eventually, even with no $o(1)$ slack. The hypothesis on $A_n$
+requires difference bases of low cost, without requiring exact minimizers.
+After normalization and projection, the uniform laws of these bases converge
+to $\mu$. If the angles in the finite maps vary with $n$ and tend to $\theta$,
+the same conclusion follows from uniform convergence on $[0,1]$. The
+normalized laws of the nonzero integer lags $\pm1,\ldots,\pm n$ converge
+to $\nu$ by Riemann summation. The positive residuals in (3.4), obtained by
+subtracting one pair for each required lag, therefore converge to $\zeta$
+by (3.8) and $z>0$. This also explains why the chosen measures genuinely
+fit the discrete origin of the argument.
+\loc{\id{best_exists}, \id{angle_margin}, \id{parameter_ranges} and
+\id{counterexample} in \id{Ruler170.Example}. The Lean theorem uses
+the fixed angle. The varying-angle observation and convergence of the
+lag laws are elementary arguments on paper.}
+
+\subsection{No positive subordinate factor}
+
+At (4.4) on p.~1243 the article passes from \eqref{decomp} to a mixture
+$\mu=(1-\beta)\eta+\beta\zeta^{1/2}$ with $\eta$ a probability.
+The first issue we need is whether this passage is justified. Even allowing
+an arbitrary positive probability $\kappa$ with $\kappa*\rev\kappa=\zeta$,
+the mixture would force a positive $\rho=z\kappa$ satisfying
+\[
+                 \rho\le P_p,\qquad \rho*\rev\rho=\sigma .
+\]
+We prove this impossible. The argument is invariant under translation of
+$P_p$ and simultaneous translation of the alleged factor.
+
+Since $p\ge4/3>1+h$, $H$ has no atom at zero and the only atom of $P_p$ is
+$a\delta_0$. For any finite positive measure $\xi$ on the circle, Fubini gives
+$(\xi*\rev\xi)(\{0\})=\int \xi(\{x\})\,d\xi(x)$. Domination and the equation
+at zero force $\rho(\{0\})=a$. Its total mass is $z<665/1000$ by
+\eqref{sig}. Consider the symmetric punctured arc
+$E=\pi_p([-h,h])\setminus\{0\}$. Within $[-1,1]$ its preimage is exactly
+$[-h,h]\setminus\{0\}$, since two potential representatives differ by
+at most $1+h<p$. Thus $H(E)=2h$, and \eqref{integers} gives $P_p(E)=0$.
+In particular $\rho(E)=0$. A pair with either member at zero contributes
+nothing to this arc, up to null sets. Therefore
+\[
+ (\rho*\rev\rho)(E)\le(z-a)^2<(0.665-0.6266)^2<1/512.
+\]
+On the other hand \eqref{excess} implies
+$\sigma(E)\ge(5/4-1)\,2h=1/512$. This is a contradiction.
+\loc{\id{Ruler170.Pairs.diagonal}, \id{in_gap},
+\id{Ruler170.Example.no_subordinate}, \id{obstruction}.
+This argument in Lean works for every period $p>1+1/256$.}
+
+\subsection{No choice of real Fourier signs}
+
+There is another plausible interpretation of $\zeta^{1/2}$ in view of
+(4.5)--(4.6) and the use of Fourier coefficients in Section~4.2 of
+\cite{yl}. Even if the root is allowed to be signed, and only three
+of its frequencies have to be chosen, the real-part equations fail.
+
+Let $p_k+i q_k=\int e^{ik\theta x}\,dP(x)$ and use the cosine convention
+for real parts. The Fourier transform of $\zeta$ at $k$ is
+$(p_k^2+q_k^2-2\sinc(k\theta))/z^2$. The following comparisons are proved
+below for the very measure in \eqref{ourlaw}.
+\begin{equation}\label{table}
+\begin{array}{c@{\quad}r@{}c@{}l@{\qquad}c}
+ \toprule
+ k&\multicolumn{3}{c}{p_k}&p_k^2-2\sinc(k\theta)\\
+ \midrule
+ 1&.013<&p_1&<.023&>.659^2\\
+ 2&.706<&p_2&<.724&>.630^2\\
+ 3&.713<&p_3&<.745&>.590^2\\
+ \bottomrule
+\end{array}
+\end{equation}
+In particular all three Fourier coefficients of $\zeta$ are positive.
+Let $\xi=(M-z)\eta$ have mass $w=M-z<.9$ and write $u_k$ for its cosine
+moments. For any choice of real roots the alleged mixture implies
+\[
+       (p_k-u_k)^2=p_k^2+q_k^2-2\sinc(k\theta)
+                    \ \ge\ p_k^2-2\sinc(k\theta).
+\]
+Since $u_k\le w$, the last two rows force $u_2<.094$ and $u_3<.155$.
+At the first row either $u_1>.672$ or $u_1<-.636$. For $x=\cos t$ integrate
+the two nonnegative polynomials
+\begin{align*}
+ 2(x-3/4)^2 &= 17/8-3\cos t+\cos(2t),\\
+ 2(x+1)(2x+1)^2 &= 10+16\cos t+8\cos(2t)+2\cos(3t).
+\end{align*}
+In the first case the first integral against $\xi$ is less than
+$(17/8)\cdot .9-3\cdot .672+.094<0$.
+In the second case the second integral is less than
+$9-16\cdot .636+8\cdot .094+2\cdot .155<0$. Both are impossible.
+This proof only uses positivity of $\eta$. It includes the principal
+square root and all real choices of sign on the three modes.
+\loc{\id{Ruler170.Example.no_three_modes} proves the inequalities cannot
+hold for any bounded cosine variable. \id{Split} and \id{no_split} give
+the explicit probability normalization and the three real equations.}
+
+\tagline{Rotating the original measure.}
+For a genuine signed convolution square root even allowing an arbitrary
+rotation before the mixture cannot help. This additional reduction is on
+paper. Write $P'$ for the rotation and $\lambda=P'-\xi$ for the proposed
+signed factor, with $\lambda*\lambda=\sigma$. Its atomic part $\lambda_d$
+satisfies $\lambda_d*\lambda_d=a^2\delta_0$, since convolution with an atomless
+finite measure has no atoms. Its mass is $\pm a$. The mass of the atomic part
+of $\xi$ is at most $w<.9<2a$, so the negative sign is impossible. Therefore
+$\xi$ has no atoms and $\lambda_d=a\delta_y$ at the rotated atom of $P'$.
+It follows that $2y=0$. Undo this translation of both factors. Their
+convolution square is unchanged and the preceding three-mode contradiction
+applies. This argument concerns ordinary convolution squares. The positive
+case above already allows arbitrary phases in an \emph{autocorrelation}
+factor. We make no inference about arbitrary signed autocorrelation factors.
+
+\subsection{Allowing a different law with the same autocorrelation}\label{phases}
+
+Could the phrase “without loss of generality” in (4.4) allow a change
+of the original measure? We can rule this out for the principal roots
+used in the Fourier estimates. In fact we only preserve the first three
+magnitudes. The three phases may even be specified independently.
+
+Write $R_k=p_k^2+q_k^2$ and $s_k=\sqrt{R_k-2\sinc(k\theta)}$.
+These $s_k$ are the nonnegative square roots on the scale of $P$.
+Any replacement with the same autocorrelation has the same $R_k$.
+The real part of its $k$-th coefficient would have to be $u_k+s_k$.
+In particular
+\begin{equation}\label{possible}
+                 (u_k+s_k)^2\le R_k\qquad (k=1,2,3).
+\end{equation}
+The estimate below gives $|q_1|<.018$, hence $R_1<.023^2+.018^2<.030^2$.
+Since $s_1>.659$, \eqref{possible} implies $u_1<-.629$.
+At the other frequencies we obtain
+\[
+  u_2^2+2s_2u_2\le2\sinc(2\theta)<.1,\qquad
+  u_3^2+2s_3u_3\le2\sinc(3\theta)<.15 .
+\]
+Using $s_2>.630$ and $s_3>.590$ gives $u_2<.080$, $u_3<.128$. Now
+\[
+    10w+16u_1+8u_2+2u_3
+       <9-16\cdot.629+8\cdot.080+2\cdot.128=-.168 ,
+\]
+again contradicting positivity. This test needs neither a common phase
+convention for the new law nor any information at higher frequencies.
+\loc{\id{Ruler170.Example.possible}, \id{necessary_phases}, \id{no_phases}
+and \id{no_principal}. These prove the impossibility of \eqref{possible}
+for the moments of a positive remainder. The identification of squared
+magnitudes from autocorrelation is the elementary Fourier identity.}
+
+\subsection{Checking the three modes without transcendental oracles}\label{quad}
+
+At a minimizing $\theta>0$ the derivative gives
+$g(\theta)=0$ for $g(x)=x\cos x-\sin x$. On $[\pi,3\pi/2]$ the derivative
+$-x\sin x$ is nonnegative. At $x=4.492$ and $4.496$ put $d=3\pi/2-x$.
+Then $g(x)=\cos d-x\sin d$. With $3.141592<\pi<3.141593$, at the first
+point $\sin d\ge d-d^3/6>.218$ and $\cos d<.977$ by the Pythagorean
+identity, so $g(x)<0$. At the second point $0<d<.2164$ and
+$1-d^2/2-xd>0$, so $g(x)>0$. Thus $4.492<\theta<4.496$.
+
+For $k=1,2,3$ set $L=256000$, $R=2247k$, $D=L^2+R^2$, $C=L^2-R^2$,
+$S=2LR$, $\tau=2\arctan(R/L)$ and $t_k=256\tau$. Since
+$u(1-u^2/2)\le u/\sqrt{1+u^2}=\sin(\arctan u)\le\arctan u\le u$
+for $0\le u\le1$, we have $4.492 k\le t_k\le4.494 k$.
+Starting from $(a_0,b_0,W_0)=(1,0,0)$ compute
+\begin{align*}
+ a_{i+1}&=Ca_i-Sb_i,& b_{i+1}&=Sa_i+Cb_i,\\
+ W_{i+1}&=DW_i+v_i(b_{i+1}-Db_i).
+\end{align*}
+Then $a_j+\mathrm i b_j=D^j e^{\mathrm i j\tau}$. Hence $W_{256}/D^{256}$ is exactly
+$\sum_i v_i(\sin((i+1)\tau)-\sin(i\tau))$. The integer checks are
+\[
+ h_k k D^{256}\le10W_{256}<(h_k+1)kD^{256},\qquad
+ (h_1,h_2,h_3)=(-2735141,395321,457307).
+\]
+Writing $p(t)=\int\cos(tx)\,dP(x)$, integration on the 256 cells gives
+\[
+   (p(t_k)-a)t_k=\frac{W_{256}}{10^5D^{256}}.
+\]
+It follows that $p(t_1)\in(.017,.019)$, $p(t_2)\in(.714,.716)$ and
+$p(t_3)\in(.725,.733)$. The atom is fixed and the rest of the law has
+mass $M-a<1$ on $[0,1]$, so $p$ is 1-Lipschitz. Moving to $k\theta$
+costs at most $.004k$. This proves the middle column of \eqref{table}.
+For the last column use $-2\sinc\theta>.4344$ as above,
+$2\sinc(2\theta)=2\cos^2\theta=2/(1+\theta^2)<.1$ by stationarity,
+and $2\sinc(3\theta)\le2/(3\theta)<.15$.
+For $q_1$ use $k=1$ in the same integer recurrence, now starting at
+$(0,-1,0)$. Thus $b_j/D^j=-\cos(j\tau)$, and
+\[
+  31265 D^{256}\le10W_{256}<31266D^{256},\qquad
+  t_1\int\sin(t_1x)\,dP(x)=\frac{W_{256}}{10^5D^{256}}.
+\]
+At $t_1$ the sine integral is between $0$ and $.010$. The support and
+$M<2$ give a Lipschitz constant of $2$. Moving to $\theta$ costs at
+most $.008$, proving the estimate used in Section~\ref{phases}.
+\loc{\id{Rotation.rowSin}, \id{rotS_id}, \id{sine_at}, \id{sine_lip},
+\id{sine_small}, \id{first_small}, \id{Rotation.row1}, \id{row2}, \id{row3}, \id{rot_id}, \id{certified},
+\id{exact_at}, \id{mode_lip}, \id{moments} and \id{barriers}.
+An independent rational Taylor calculation in \id{checks/three_modes.py}
+uses degree 63 with remainder at most $|x|^{64}/64!$. It gives stricter
+upper bounds $-81/2000$ and $-239/500$ on the two impossible integrals.}

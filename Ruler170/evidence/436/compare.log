@@ -1,0 +1,24 @@
+SYSTEM Darwin arm64 Python 3.12.16
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+bridge.log exit 0 seconds 0.0
+170.log exit 0 seconds 16.9
+OfficialCheck.log exit 0 seconds 51.4
+BRIDGE UpstreamCheck.coverage rfl
+BRIDGE UpstreamCheck.domains rfl
+BRIDGE UpstreamCheck.trivial rfl
+BRIDGE UpstreamCheck.minimum rfl
+BRIDGE UpstreamCheck.target rfl
+BRIDGE UpstreamCheck.lower rfl
+BRIDGE UpstreamCheck.upper rfl
+BRIDGE UpstreamCheck.existing rfl
+EXTERNAL expected sorryAx UpstreamCheck.external_control
+EXTERNAL expected sorryAx Erdos170.erdos170.answer
+EXTERNAL expected sorryAx Erdos170.erdos170
+EXTERNAL expected sorryAx Erdos170.erdos170.existing_bounds
+AlteredCheck.log exit 1 seconds 19.7
+BRIDGE rejected domain_mutation
+BRIDGE rejected edge_mutation
+BRIDGE rejected squared_mutation
+BRIDGE rejected subsequence_mutation
+COMPARISON PASS 8 identities 4 external controls 4 changes

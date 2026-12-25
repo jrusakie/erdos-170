@@ -1,0 +1,47 @@
+module
+
+public import Profiles.Tracked
+public import ProjectedCylinder
+import all ProjectedCylinder
+
+/-!
+# Projection with equal fibre size
+
+The anonymous argument can afford q^h labels at every sampled site, even when
+the map is singular there. The added dummy labels do not cost extra in the
+bound and allow an exact weighted sum identity.
+-/
+@[expose] public section
+namespace SparseRulers.Projection
+open Finset Module
+open scoped BigOperators Classical
+
+private theorem start_tracking {n q h : ℕ} (hq : 0 < (q:ℝ)) {G : Type}
+    [AddCommGroup G] [Fintype G] {B : Finset ℕ}
+    (C : Cylinder G) (hL : C.length = n)
+    (labels : B → Finset G) (hlabels : ∀ b : B, (labels b).card = q^h)
+    (hmarks : C.marks = univ.biUnion fun b : B ↦ ({((b.val : ℕ) : ℤ)} ×ˢ labels b))
+    (hv : (n : ℝ)*Fintype.card G = ((n : ℝ)*q) * ((q : ℝ)^h)^2) :
+    C.Tracked n q B := by
+  refine ⟨1,by decide,by simpa using hL,fun f _ ↦ ?_⟩
+  have hd : (↑(univ : Finset B) : Set B).PairwiseDisjoint
+      (fun b : B ↦ ({((b.val : ℕ) : ℤ)} ×ˢ labels b)) := by
+    intro b _ c _ hbc
+    apply Finset.disjoint_left.mpr
+    intro p hp hp'
+    have h₁ := mem_singleton.mp (mem_product.mp hp).1
+    have h₂ := mem_singleton.mp (mem_product.mp hp').1
+    exact hbc (Subtype.ext (by exact_mod_cast h₁.symm.trans h₂))
+  have hs : (∑ x ∈ C.marks, f (x.1.toNat/1)) = (∑ i ∈ B, f i)*(q:ℝ)^h := by
+    rw [hmarks,sum_biUnion hd,← sum_attach B f,sum_mul]
+    change (∑ b : B, ∑ x ∈ ({(b.val:ℤ)} ×ˢ labels b), f (x.1.toNat/1)) =
+      ∑ b : B, f b.val * (q:ℝ)^h
+    apply sum_congr rfl
+    intro b _
+    simp [sum_product,hlabels,mul_comm]
+  rw [hs,hL,hv,Real.sqrt_mul (show (0:ℝ) ≤ n*q by positivity),Real.sqrt_sq (by positivity)]
+  exact le_of_eq (mul_div_mul_right _ _ (pow_pos hq h).ne').symm
+
+-- INSERT PROJECT
+end SparseRulers.Projection
+#print axioms SparseRulers.Projection.tracked_matchings

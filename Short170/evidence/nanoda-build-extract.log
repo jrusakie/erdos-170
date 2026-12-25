@@ -1,0 +1,6 @@
+SYSTEM Darwin arm64 Python 3.12.16
+PIN ammkrn/nanoda_lib 7aa17cf6d5aca6a298db935f5a317076db2d1e25 TREE cf94c44954e71bc4085c49337491d23f49513b08
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo.log exit 0 seconds 15.8
+nanoda_bin e1060d7227e79a71f82a40eaef44c4bbdeeacd3c1a84aeb7589780cd55c240bc

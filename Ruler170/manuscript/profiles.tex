@@ -1,0 +1,181 @@
+\section{Which measures are limits of marks?}\label{shapes}
+
+There is a stronger form of the transfer. The distinction is explicit on
+page 2 of \cite{anon}, which transfers the cost and asks for additional
+control of the locations. We supply that control here. For $n>0$ set
+\[
+  E_n(A)=\frac{1}{\sqrt n}\sum_{a\in A}\delta_{a/n}.
+\]
+Weak convergence below uses all bounded continuous real functions, including
+the constant one. In particular mass converges.
+
+\begin{thm}[Recovery at every length]\label{profile}
+For a finite positive Borel measure $\mu$ on $\R$ the following are equivalent.
+\begin{enumerate}
+\item $\mu$ satisfies \eqref{feas}.
+\item For every $n\ge1$ one can choose a complete restricted ruler $A_n$ of
+span $n$ so that $E_n(A_n)\Rightarrow\mu$.
+\item There are spans $n_i\to\infty$ and complete restricted rulers $B_i$ of
+those spans with $E_{n_i}(B_i)\Rightarrow\mu$.
+\end{enumerate}
+Consequently the minimizers of \eqref{feas} in mass are exactly the weak
+limits in (2) with $|A_n|-F(n)=o(\sqrt n)$.
+\end{thm}
+
+\subsection{Necessity}
+
+Clearly (2) implies (3). Suppose (3) holds. The limit is supported on $[0,1]$
+by Portmanteau and convergence of masses. Counting pairs gives mass at least
+one, so normalizing to probabilities shows the difference measures converge
+as in Theorem~\ref{transferthm}. Here is a direct check at compact sets, with
+no regularity hypothesis on the limit beyond finiteness.
+
+Let $K$ be compact and $K_\delta$ its closed $\delta$-neighborhood. For
+$n=n_i$, $A=B_i$ and $1/n\le\delta$, each $x\in K\cap[-1,1]$ is in
+$[d/n,d/n+1/n]$ with $d=\floor{nx}$. There is an ordered pair in $A^2$ of
+difference $d$, also for $d=0$ and $d=\pm n$. Its normalized difference is
+in $K_\delta$. Take the union of such intervals over \emph{all} ordered
+pairs with normalized difference in $K_\delta$. Its length is at most
+$1/n$ times the number of these pairs. Thus
+\[
+       \len(K\cap[-1,1])\le
+       (E_n(A)*\widetilde{E_n(A)})(K_\delta).
+\]
+Portmanteau gives the upper limit on the right at most
+$(\mu*\rev\mu)(K_\delta)$. Let $\delta$ decrease to zero and apply inner
+regularity. This proves (1). Compare the necessary condition in
+\cite[Prop.~5.2]{cg} and \cite[p.~7]{anon}.
+\loc{\id{SparseRulers.Profiles.empirical_pairs}, \id{covered_set},
+\id{necessary} and \id{Ruler170.Compactness.tendsto_corr}.}
+
+\subsection{Preserving tests during transfer}
+
+Fix a feasible $\mu$ of mass $M$, $\eps>0$, a finite set of continuous tests
+$0\le f\le1$ and a lower bound for the desired span. Include $1$ in the set
+$U$ of tests and close it under $f\mapsto1-f$. Choose $\sigma>0$ so small that
+\[
+ C_\sigma+\sigma(1+2M+\eps)<M+\eps,\qquad
+ C_\sigma=(1+\sigma)(M+2\sigma)+6\sqrt{2(\sigma^2+2\sigma)+7\sigma}.
+\]
+In particular $C_\sigma\ge M$. Take $\eta>0$ such that a displacement $<\eta$
+in $[0,1]$ changes every test by at most $\sigma$. In the notation of
+Section~\ref{matching}, take
+\[
+ D>\max(2,2/\sigma,2/\eta),\qquad
+ q>2+2D^2+DM+(R+|U|M)/\sigma^2+5/\sigma
+\]
+with $D$ integral and $q$ prime. Let $I_i$ be the indicator of sampling
+site $i$ and $S=Dq^2=\sqrt{nq}$. Use the same edges and delete overlapping
+edges within each row as before. This time consider
+\[
+       \frac{|H|-|J|}{n}+
+       \sum_{f\in U}\left(\frac1S\sum_{i\in[n]}f(i/n)(I_i-p_i)\right)^2 .
+\]
+Each square has expectation at most $\sum p_i/S^2\le M/S$ since cross terms
+vanish. The total expectation is at most $R/q+|U|M/S\le\sigma^2$. Choose an
+outcome at or below it. The constant test bounds $|B|/S$ by $M+\sigma$.
+The failed fraction within $H$ relative to $n$ is at most $\sigma^2$.
+The other rows cost $2/D^2$, and the projection error is at most $4/q$.
+Together they give $e_0\le\sigma^2+2\sigma$.
+
+A point $x\in[0,1]$ occurs in exactly $t$ windows, each with
+$|i/n-x|\le2t/n<\eta$. As $p_i/S=w_i/t$, the expectation for each test is
+within $\sigma M$ of $\int f\,d\mu$. The sample differs from that expectation
+by at most $\sigma$. In particular
+\begin{equation}\label{testlower}
+ \frac1S\sum_{i\in B} f(i/n)\ \ge\ \int f\,d\mu-\sigma(M+1).
+\end{equation}
+
+\tagline{Following retained marks.}
+Modify the construction of Lemma~\ref{proj} at every vertex where the
+projection lost rank. Give such a vertex any $q^h$ distinct labels in $G$
+in place of its empty set. All regular edges still work. Now every vertex of
+$B$ has normalized mass exactly $q^h/\sqrt{nq^{2h+1}}=1/S$.
+During a fold the new integer coordinate $h_0(vi+p)+z$ recovers $z$ by
+reduction modulo $h_0$, and then $p$ and $i$ by division with remainder by
+$v$. Thus the map on old marks and digits is injective. Every digit set used
+in a fold has at least $\sqrt v$ points, since its ordered pairs surject onto
+$v$ residues. The normalization denominator increases by $\sqrt v$.
+The same reasoning applies to the final multiplication by a cyclic basis.
+Relabeling a group preserves positions, and adding marks during repairs
+cannot decrease a nonnegative test.
+
+It follows inductively that $N+1=nl$ for some integer $l\ge1$ and that
+for every $g\ge0$ on $[n]$ the final set $A$ satisfies
+\[
+ \frac1{\sqrt{N+1}}\sum_{a\in A}g(\floor{a/l})
+ \ \ge\ \frac1S\sum_{i\in B}g(i).
+\]
+In Section~\ref{fold} take $x=\sigma$ for the cost budgets and use $5/n\le
+\sigma$. The final span can exceed any fixed lower bound. Write
+$Q(f)=\sum_{a\in A}f(a/N)/\sqrt{N+1}$. Then $Q(1)\le C_\sigma$.
+For $il\le a\le(i+1)l-1$ one has $i/n\le a/N\le(i+1)/n$, even at $a=N$.
+With $g(i)=f(i/n)$, \eqref{testlower} gives
+\[
+      Q(f)\ \ge\ \int f\,d\mu-\sigma(M+1)-\sigma Q(1)
+      \ \ge\ \int f\,d\mu-\eps .
+\]
+Testing $1-f$ gives
+$Q(f)-\int f\,d\mu\le C_\sigma-M+\sigma(M+1+C_\sigma)<\eps$
+by our choice of $\sigma$.
+
+Direct these choices by inclusion of finite test sets and increasing $j$,
+taking $\eps=1/(j+1)$ and $N>j$. Rescale $Q$ by $\sqrt{1+1/N}$ and use affine
+rescaling of arbitrary bounded continuous functions. The resulting net
+converges weakly to $\mu$. It has a sequence with both required convergences.
+Indeed the product of the span, normalized probability and mass has a
+countable neighborhood base at the desired limit (use the tail filter for
+the span and the L\'evy--Prokhorov metric for probabilities on $\R$).
+Since $M>0$, these convergences give (3). This selection does not require
+a countable cofinal family of finite test sets.
+\loc{\id{weighted_sample}, \id{tracked_matchings}, \id{Tracked.spread},
+\id{repair_track}, \id{finite_observation}, \id{weak_net} and \id{realize}
+in the \id{Profiles} extension.}
+
+\subsection{Every length, with the same limiting shape}
+
+Use a seed $A$ of length $s$ and the construction of
+Proposition~\ref{lift}. Increase its threshold to include $N\ge2(s+1)^2$.
+Then $X\ge2(s+1)$, so $b\ge s+1$ and the bound on $T$ gives
+\[
+       (s+1)b\le N\le (s+3)b.
+\]
+The new ruler $B$ contains all distinct $ib+u$ with $i\in A$, $u\in P$,
+and its own size, before minimizing, satisfies
+$|B|/\sqrt N\le(|A|+7)/\sqrt s$. Moreover
+\[
+   \left|\frac{i}{s}-\frac{ib+u}{N}\right|\le \frac3s .
+\]
+Indeed $i(N-sb)\le3ib\le3N$ and $su<N$.
+For any continuous $f$ taking values in $[0,1]$, let $\omega_f$ be a
+modulus of continuity on $[0,1]$. Since $|P|\ge\sqrt b$,
+\begin{equation}\label{zoom}
+ \sqrt{\frac{s}{s+3}}\int f\,dE_s(A)
+ \ \le\ \int f\,dE_N(B)+\omega_f(3/s)\frac{|B|}{\sqrt N}.
+\end{equation}
+
+Take the sequence of seeds just constructed. For $N$ use the largest
+index $i\le N$ whose extension threshold has been met. Use the full
+interval if there is none. For each fixed $i$, eventually that index
+is available, so the chosen indices go to infinity. The mass upper
+bound tends to $M$. Equation~\eqref{zoom} gives the required lower bound
+in the limit for each $f$, and using $1-f$ gives the upper bound.
+This proves (2). The claim about asymptotic minimization follows by
+testing $1$ and subtracting the limit of $F(n)/\sqrt n$.
+The theorem gives no guarantee that a prescribed extremal shape can
+be approached by \emph{exact} finite minimizers.
+\loc{\id{eventually_zoom}, \id{moved}, \id{zoom_converges}, \id{all_spans},
+\id{Erdos170.profiles} and \id{Erdos170.optimal_shapes}.}
+
+\begin{cor}[A second proof of convergence]\label{alternate}
+The sequence $F(N)/\sqrt N$ converges to $\inf\mass$.
+\end{cor}
+\begin{proof}
+Every term for $N>0$ is at least $\inf\mass-2/\sqrt N$ by
+Lemma~\ref{tile}. Given any $b>\inf\mass$, recover a measure of mass $<b$
+at all lengths by Theorem~\ref{profile}. The resulting normalized counts
+are eventually below $b$, and the minimum can only be smaller.
+\end{proof}
+\loc{\id{Erdos170.via_profiles}. The equivalence (1)--(3) and this corollary
+do not call \id{feasible_to_rulers}, \id{tendsto_ruler_minimum} or the
+answer of Section~\ref{digits}. The combinatorial constructions are shared.}

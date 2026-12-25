@@ -1,0 +1,67 @@
+module
+
+public import Profiles.GridMass
+import all Ruler170.Bounds
+import all Ruler170.Beginning
+
+/-!
+# Certifying the same rounding procedure through the finite inequality
+
+The two inputs to the rounding calculation now come from opposite proofs.
+The grid estimate on any given ruler is an injection of finite sets.
+The upper estimate uses a histogram on the maximizing integer vector.
+-/
+@[expose] public section
+open Finset MeasureTheory Filter SparseRulers
+open scoped Topology
+open Erdos170
+namespace Ruler170.FiniteBound
+
+theorem positive_coefficient {t : ℕ} (ht : 2 ≤ t) : 0 < IntegerSeries.coefficient t := by
+  rw [count_eq (by omega : 0 < t)]
+  have := positive ht
+  positivity
+
+theorem coarse_bound : C ≤ 3 := simple.trans (by norm_num)
+
+-- INSERT NUMERATORS
+
+theorem large : 39/25 < C := by
+  have htend := (tendsto_const_nhds (x := (2:ℝ)) (f := atTop)).mul
+    ((tendsto_const_nhds (x := (1:ℝ))).sub (Leech.average_limit (by norm_num : (9:ℝ)/2 ≠ 0)))
+  have h : 2*(1-Real.sin (9/2)/(9/2)) ≤ C^2 := by
+    apply le_of_tendsto_of_tendsto htend (via_profiles.pow 2)
+    filter_upwards [eventually_gt_atTop 0] with n hn
+    have hn' : 0 < (n:ℝ) := by exact_mod_cast hn
+    have h := Leech.weighted n ((9/2)/n)
+    simp only [sum_sub_distrib,sum_const,card_range,nsmul_eq_mul,mul_one] at h
+    dsimp only [Leech.avg]
+    rw [div_pow, Real.sq_sqrt hn'.le]
+    nth_rw 1 [← div_self hn'.ne']
+    rw [← sub_div, ← mul_div_assoc]
+    exact div_le_div_of_nonneg_right h hn'.le
+  have hc : 0 ≤ C := ge_of_tendsto via_profiles (Eventually.of_forall fun _ ↦ by positivity)
+  nlinarith only [Beginning.sine,h,hc]
+
+theorem start : Arithmetic.u 0 = 2 := by
+  have ht : 2 ≤ 48 := by decide
+  have ge : 72 ≤ cut 48 := by
+    apply le_min (by decide)
+    apply (threshold (by decide) (positive ht)).mpr
+    have hu := mul_le_mul_of_nonneg_left (grid_upper ht) (Nat.cast_nonneg (α:=ℝ) 48)
+    rw [mul_add,mul_one_div] at hu
+    have h : Real.sqrt ((2*(48:ℝ)-1)/48^3) ≤ 3/100 :=
+      Real.sqrt_le_iff.mpr ⟨by norm_num,by norm_num⟩
+    push_cast at hu ⊢
+    linarith only [hu,h,large]
+  have lt : cut 48 < 120 := by
+    have h := (cut_bounds ht).1
+    push_cast at h
+    have h' : (cut 48:ℝ) < 120 := by linarith only [h,simple]
+    exact_mod_cast h'
+  rw [same_u,numerator,show scale 0=48 from rfl]
+  omega
+
+end Ruler170.FiniteBound
+#print axioms Ruler170.FiniteBound.start
+#print axioms Ruler170.FiniteBound.error

@@ -1,0 +1,82 @@
+name: Verify Erdős 170
+on:
+  push:
+    branches: [review-r2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Short170 on Linux and both package inventories
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: Short170
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      LEAN_ABORT_ON_PANIC: "1"
+      LEAN_NUM_THREADS: "2"
+      GIT_TERMINAL_PROMPT: "0"
+    steps:
+      - name: Fetch the exact revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check both inventories, prior records and the 512 profile tests
+        run: |
+          echo "Commit $GITHUB_SHA"
+          df -h .
+          python3 -B checks/records.py
+          (cd ../Ruler170 && python3 -B verify_receipts.py)
+      - name: Install Lean 4.36.0 from its verified release archive
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Fetch all 11 pinned dependencies and the public Mathlib cache
+        run: |
+          lean --version
+          lake --version
+          python3 -B checks/fetch.py .
+          lake exe cache get Mathlib
+          df -h .
+      - name: Build the Google utilities and all 27 Short170 modules
+        run: |
+          lake build +FormalConjecturesUtil
+          lake build Short170
+          lake --no-build build Short170
+          python3 -B -u checks/verify.py "$RUNNER_TEMP/run" --phase seal
+      - name: Check nine identities and reject four altered statements
+        run: python3 -B -u checks/verify.py "$RUNNER_TEMP/run" --phase compare
+      - name: Replay the proof at trust level zero and check the axioms
+        run: python3 -B -u checks/verify.py "$RUNNER_TEMP/run" --phase kernel
+      - name: Build Nanoda from the pinned source with its locked dependencies
+        run: |
+          W="$RUNNER_TEMP/nanoda"
+          rev=7aa17cf6d5aca6a298db935f5a317076db2d1e25
+          git init -q "$W"
+          git -C "$W" fetch --no-tags --depth=1 https://github.com/ammkrn/nanoda_lib.git "$rev"
+          git -C "$W" checkout -q --detach "$rev"
+          test "$(git -C "$W" rev-parse HEAD)" = "$rev"
+          echo "b5e760944612c80f23247460dbbdfc76974274644e15aed2689652877f4ee8f2  $W/Cargo.lock" | sha256sum -c -
+          rustc --version
+          cargo --version
+          cargo build --manifest-path "$W/Cargo.toml" --locked --release --jobs 2
+      - name: Export, reject corrupted type and proof, check full export with Nanoda
+        run: |
+          python3 -B -u checks/verify.py "$RUNNER_TEMP/run" --phase external --nanoda "$RUNNER_TEMP/nanoda/target/release/nanoda_bin"
+          git diff --exit-code HEAD -- .
+          echo "Short170 verification passed on $GITHUB_SHA. The Ruler170 check covers stored evidence only." >> "$GITHUB_STEP_SUMMARY"
+      - name: Locate a failure
+        if: failure()
+        run: |
+          df -h .
+          if test -d "$RUNNER_TEMP/run"; then
+            find "$RUNNER_TEMP/run" -type f \( -name '*.log' -o -name '*.err' \) -print -exec tail -n 10 {} \;
+          fi

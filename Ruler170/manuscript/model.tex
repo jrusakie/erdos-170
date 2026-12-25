@@ -1,0 +1,79 @@
+\sectionstart{The question and the two directions of transfer}\label{model}
+\tagline{The finite minimum.}
+The reference in \cite{fc} takes the powerset of $\{0,\ldots,N\}$, filters by
+\[
+  \forall d\in\{0,\ldots,N\}\quad
+  \exists x,y\in A\quad d=y\mathbin{\dot-}x,
+  \qquad y\mathbin{\dot-}x=\max\{y-x,0\},
+\]
+and takes the minimum of the image under cardinality. The full interval belongs to
+the filter. Positive $d$ force $y=x+d$. Distance zero is equivalent to nonemptiness,
+since one may take $x=y$. In particular $F(0)=1$. For $N>0$, distance $N$ forces
+both endpoints. The predicate \id{SparseRulers.IsRuler} includes the ambient
+interval and the positive distances. The filtered set used in
+\id{SparseRulers.Reference.F} also requires nonemptiness, including at zero.
+Extensional equality of the two filters gives equality of the two cardinality
+images. Proof irrelevance identifies the witnesses for their minimum. In particular
+the extra restriction to nonempty sets cannot be dropped at zero. Division in the
+target is real division, with value zero at denominator zero in Lean.
+\loc{\id{Erdos170.coverage_eq}, \id{domain_eq}, \id{membership}, \id{minimum_eq},
+\id{at_zero}, \id{endpoints} and \id{target_eq} in namespace \id{Erdos170}.}
+
+\tagline{What has to be proved.}
+For a finite positive Borel measure $\mu$ on $\R$ let $\rev\mu$ denote reflection
+and write $M=\mu(\R)$. Convolution $\mu*\rev\mu$ is the image of
+$\mu\otimes\mu$ under $(x,y)\mapsto x-y$. Call $\mu$ feasible when
+\begin{equation}\label{feas}
+  \mu(\R\setminus[0,1])=0,\qquad
+  \len|_{[-1,1]}\le\mu*\rev\mu ,
+\end{equation}
+where $\len$ denotes Lebesgue measure. The inequality is on all Borel sets.
+Atoms, including endpoint atoms, are allowed. A statement about finitely many
+lags of a density would need an interpolation argument.
+
+\begin{thm}[Anonymous transfer and characterization, reconstructed]\label{transferthm}
+Set $c_*=\inf_{s\ge1}(F(s)+7)/\sqrt{s}$, and write $\mass$ for the set of feasible
+masses. Then
+\[
+ \lim_{N\to\infty} F(N)/\sqrt N=c_*=\inf\mass .
+\]
+Moreover $\inf\mass$ is attained.
+\end{thm}
+\begin{proof}
+We isolate three inputs and prove them below. Their proofs do not use the asserted
+equality.
+\begin{enumerate}
+\item For every fixed ruler $A$ of length $s\ge1$ and all sufficiently large $N$,
+$F(N)/\sqrt N\le(|A|+7)/\sqrt s$ (Section~\ref{periods}). Taking a minimizer at
+$s$ and then taking the infimum gives the upper limit. For every $N\ge1$,
+$F(N)/\sqrt N\ge c_*-7/\sqrt N$ by definition. Thus the limit exists.
+Counting the ordered pairs that witness positive and negative distances gives
+$F(N)^2\ge 2N$, so $c_*\ge\sqrt 2$.
+\item A ruler of length $N\ge1$ and size $F(N)$ gives a feasible mass at most
+$(F(N)+2)/\sqrt{N+1}$ (Lemma~\ref{tile}). Hence $\mass$ is nonempty and
+$\inf\mass\le c_*$ by passing to the limit.
+\item Given a feasible measure of mass $M$, any $\eps>0$ and any threshold $L$,
+there exist $N>L$ and a ruler $A$ of span $N$ with $|A|^2\le(M^2+\eps)N$
+(Sections~\ref{matching}--\ref{fold}). If $c_*>M$, take
+$0<\eps<c_*^2-M^2$ and then $L$ so large that $F(N)/\sqrt N>\sqrt{M^2+\eps}$
+for \emph{every} $N\ge L$. This is impossible. Thus $c_*\le\inf\mass$.
+\end{enumerate}
+For attainment, take feasible masses less than $c_*+1/(j+1)$. The example
+$A=\{0,1\}$ in the second input gives $c_*\le 4/\sqrt 2<3$.
+The corresponding measures are carried by a compact interval and have mass at most
+four. By weak compactness they have a cluster point $\mu$ there, of mass $c_*>0$.
+Along a convergent subnet normalize to probabilities, take their product, map by
+subtraction and multiply by the squared mass. All four operations are continuous at
+the limit. For each compact $K$, Portmanteau gives
+$(\mu*\rev\mu)(K)\ge\limsup_j(\mu_j*\rev{\mu_j})(K)
+\ge\len(K\cap[-1,1])$ along the subnet. Inner regularity gives \eqref{feas}.
+\end{proof}
+\loc{The three inputs are \id{eventually_product}, \id{measure_of_ruler} and
+\id{SparseRulers.feasible_to_rulers}. See
+\id{SparseRulers.Reference.tendsto_ruler_minimum}, \id{rulerConstant_le_mass},
+\id{rulerConstant_eq_inf} and, for attainment, \id{Erdos170.erdos170.minimum}
+in the 4.36 build. The series uses only the infimum.}
+
+We now write $c=c_*$. The expression with $F(s)$ in Theorem~\ref{transferthm}
+is an intermediate bound for the convergence proof. The answer in \eqref{ans}
+will be deduced from a separate finite arithmetic expression.

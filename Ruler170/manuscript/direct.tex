@@ -1,0 +1,82 @@
+\section{A finite lower bound and a second proof of the value}\label{direct}
+
+Here is a way to check the more delicate direction of \eqref{bests} using
+only finite sets and integer arithmetic. It also gives information at
+lengths for which the limit theorem says nothing quantitative.
+
+\begin{thm}[A finite inequality]\label{finite}
+Let $t\ge2$ and let $A$ be any restricted ruler of span $N$. With
+$m=t^3$, $k=m-2t+1$ and $B_t$ as in Section~\ref{digits},
+\begin{equation}\label{finitebound}
+       B_t|A|^2\ \ge\ t^5(t-1)^3\floor{\frac{N}{t^3-t}} .
+\end{equation}
+\end{thm}
+\begin{proof}
+The case $N=0$ is immediate. Write $s=t^3-t$, $q=\floor{N/s}$,
+$h(x)=\floor{sx/N}$ and
+\[
+ W_i=\{x\in A:h(x)\le i<h(x)+t\},\qquad w_i=|W_i|
+ \qquad(0\le i<m).
+\]
+Since $h(x)\le s$, each mark enters $t$ windows, including $x=N$.
+Thus $\sum_i w_i=t|A|$.
+
+Fix $0\le d\le k$. The sum $\lag_d(w)$ counts triples
+$(i,x,y)$ with $0\le i<m-d$, $x\in W_i$, $y\in W_{i+d}$.
+We give an injection into these triples. For every $0\le u<t$ take all
+$2uq$ integers $j$ in
+\[
+     \floor{dN/s}-uq<j\le\floor{dN/s}+uq .
+\]
+Then $(d-u)N\le sj\le(d+u)N$. For the left inequality the strict cut
+absorbs the rounding error, and for the right use $sq\le N$.
+Since $d+u\le s$, we have $-N\le j\le N$. Take an ordered witness
+$y-x=j$ in $A$, reversing a positive witness if needed, and using a
+diagonal pair for zero. Rounding down the two coordinates separately
+gives
+\[
+        d-u\le h(y)-h(x)\le d+u.
+\]
+Indeed the error in their difference is strictly less than one, and
+the two bounds are integers. Put $i=\min(h(x),h(y)-d)+u$.
+The two offsets $i-h(x)$ and $i+d-h(y)$ are nonnegative with maximum $u$.
+This proves membership in the windows and gives $0\le i<m-d$.
+It also proves injectivity even if witnesses are reused in many layers,
+because the triple recovers $j$ and that maximum recovers $u$. Hence
+\[
+                 \lag_d(w)\ge\sum_{u=0}^{t-1}2uq=t(t-1)q .
+\]
+
+Let $H=t|A|$, $L=t^3(t-1)$. Start each entry at
+$\floor{Lw_i/H}+1$. Their sum is at most $L+m=t^4$.
+Put any leftover in entry zero. The resulting $a\in\comp_t$ has
+$Ha_i\ge Lw_i$ for every $i$, and therefore
+\[
+       H^2 B_t\ge L^2t(t-1)q .
+\]
+Cancel $t^2$ to obtain \eqref{finitebound}.
+\end{proof}
+\loc{\id{Ruler170.FiniteBound.band}, \id{snapped}, \id{layers},
+\id{integer_round}, \id{direct} and \id{Erdos170.finite_floor}.}
+
+\tagline{Closing the argument along another route.}
+Use the all-length realization in Section~\ref{shapes} with the tiling lower
+estimate to obtain convergence to $C=\inf\mass$. Fix $t$. Apply
+\eqref{finitebound} to minimizers at $N=js$ and let $j\to\infty$.
+Since $Z_t=B_t/t^5$, we get
+\[
+ Z_t C^2\ge\frac{(t-1)^3}{t^3-t}
+         =\frac{(1-1/t)^2}{1+1/t}.
+\]
+In fact this holds for any candidate limit. For the upper estimate,
+Lemma~\ref{tile} on a maximizing vector bounds $C$ directly by the
+right side of \eqref{bests}. Thus \eqref{rounded} holds with $C$ in place
+of $c$. The initial digit and telescoping proof go through as before.
+This route shares the cyclic, sampling, projection and histogram ideas
+with the first one. The lower estimate is a separate finite argument.
+No convergence theorem is used in \eqref{finitebound} itself.
+\loc{\id{Erdos170.limit_floor}, \id{Ruler170.FiniteBound.grid_lower},
+\id{grid_upper}, \id{tally_identity}, \id{start}, \id{sum_digits},
+\id{Erdos170.direct_formula} and \id{Erdos170.alternative}. The former
+terminal theorem states the explicit sum with its own error and the latter
+has the type of the original question with the answer filled in.}

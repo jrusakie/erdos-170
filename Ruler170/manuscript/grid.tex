@@ -1,0 +1,68 @@
+\section{Two grid lemmas with opposite directions}\label{grid}
+We prove the two estimates at the level of measures. In particular no pointwise
+lower bound on the density of an arbitrary input measure is presumed.
+
+\begin{lem}[Tiling and edge repair]\label{tile}
+Let $a_0,\ldots,a_{m-1}$ be nonnegative real weights with sum $K$.
+Suppose $0\le k<m$ and $\lag_d(a)\ge q>0$ for $0\le d\le k$.
+There is a feasible measure of mass
+\begin{equation}\label{tilebound}
+          \frac{K}{\sqrt{mq}}+2\sqrt{1-k/m}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Put density $\sqrt{m/q}\,a_i$ on $[i/m,(i+1)/m)$.
+At lag $(d+u)/m$ with $0\le u\le1$ and $0\le d<m$, the density of
+differences of this measure is
+\[
+  \frac{(1-u)\lag_d(a)+u\lag_{d+1}(a)}{q},
+  \qquad \lag_m(a)=0.
+\]
+Indeed, a cell meets its translate in length $(1-u)/m$ for one displacement
+and $u/m$ for the next. Reflection gives the negative lags. This proves
+domination out to $k/m$. Set $b=1-k/m>0$ and add
+\[
+          \sqrt b\,\delta_0+b^{-1/2}\len|_{[1-b,1]}.
+\]
+The cross terms of these two additions alone give density one in the two
+outer bands. The remaining contributions are positive measures. The total
+mass is \eqref{tilebound}. Choice of closed or half-open ends of density
+intervals has no effect on a measure inequality.
+\end{proof}
+For the formal application, integer weights count repeated sites. In Lean one
+places one strip per repetition and uses the signed difference multiplicities,
+together with translation and convolution monotonicity. The overlapping unit
+triangles in the proof above are an equivalent way to see the estimate.
+A ruler has $m=N+1$, $k=N$, $q=1$ and weights $0,1$. The diagonal condition
+uses nonemptiness. Its feasible mass is $(|A|+2)/\sqrt{N+1}$.
+\loc{\id{SparseRulers.Histogram.grid_measure}, \id{IntegerSeries.scan_measure},
+\id{Reference.measure_of_ruler} in namespace \id{SparseRulers}.
+The real-weight version also follows directly by the displayed overlap calculation.}
+
+\begin{lem}[Windows, including atoms]\label{windows}
+Let $\nu$ of mass $M$ be carried by $[0,1]$ with
+$\nu*\rev\nu\ge\lambda\len|_{[-1,1]}$ for $\lambda\ge0$. For positive integers
+$s,t$ there are $s+t$ weights $0\le w_i\le M$ such that
+\[
+ \sum_i w_i=tM,\qquad
+ \lag_d(w)\ge\frac{\lambda t(t-1)}s
+         \quad(0\le d,\ d+t\le s+1).
+\]
+\end{lem}
+\begin{proof}
+For $x\in[0,1]$ assign its mass to the $t$ sites beginning at
+$b_x=\lfloor sx\rfloor$. Even $x=1$ ends at site $s+t-1$. The weights are
+measures of Borel sets of points occupying each site, giving the sum and cap.
+An ordered pair $(x,y)$ contributes
+$(t-|b_y-b_x-d|)_+$ to the sum of products at lag $d$, where $z_+=\max(z,0)$.
+This counts $r\in[t]$ with $|b_y-b_x-d|\le r$.
+The flooring error in $b_y-b_x-s(y-x)$ has absolute value strictly less than
+one. Since $b_y-b_x-d$ is integral, $|s(y-x)-d|\le r$ suffices for that
+contribution. The closed lag interval $[(d-r)/s,(d+r)/s]$ lies in $[-1,1]$.
+Integrating the count against $\nu\otimes\nu$ and using its lag measure gives
+at least $\lambda\sum_{r=0}^{t-1}2r/s$, as required.
+\end{proof}
+The term $t-1$ pays for rounding before any random selection. The argument
+allows all mass to be singular before applying the domination hypothesis.
+The Lean statement uses $\lambda=1$ and the sufficient upper bound $tM$ for the sum.
+\loc{\id{SparseRulers.MeasureGrid.window_masses}.}

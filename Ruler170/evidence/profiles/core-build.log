@@ -1,0 +1,52 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+ASSEMBLY 436 48 modules 144 object parts
+BUILT Zoom 8.0 s 0 warnings
+BUILT Selection 1.9 s 0 warnings
+BUILT Tracked 1.7 s 1 warnings
+BUILT Fibres 3.0 s 5 warnings
+BUILT Folding 2.4 s 0 warnings
+BUILT Finishing 2.5 s 1 warnings
+BUILT Windows 2.1 s 0 warnings
+BUILT Transport 2.0 s 0 warnings
+BUILT Observed 21.4 s 1 warnings
+BUILT Net 4.1 s 0 warnings
+BUILT Empirical 1.8 s 0 warnings
+BUILT ZoomTests 2.0 s 0 warnings
+BUILT Stability 1.7 s 0 warnings
+BUILT Recovery 1.7 s 0 warnings
+BUILT EverySpan 1.6 s 0 warnings
+BUILT Pairs 1.1 s 0 warnings
+BUILT Covering 1.8 s 0 warnings
+BUILT Necessary 9.5 s 0 warnings
+BUILT Classification 3.0 s 0 warnings
+BUILT Alternative 3.1 s 0 warnings
+BUILT Cells 2.0 s 9 warnings
+BUILT Segments 2.1 s 2 warnings
+BUILT Specific 1.8 s 0 warnings
+BUILT Arc 1.9 s 0 warnings
+BUILT LawArc 1.8 s 0 warnings
+BUILT NoRoot 1.8 s 0 warnings
+BUILT OnRulers 2.9 s 0 warnings
+BUILT Angle 1.9 s 0 warnings
+BUILT Counterexample 3.2 s 0 warnings
+BUILT Rotation 2.1 s 0 warnings
+BUILT ScaleAngle 2.3 s 0 warnings
+BUILT RotIdentity 2.3 s 0 warnings
+BUILT Mode 2.3 s 0 warnings
+BUILT ModeBounds 2.7 s 0 warnings
+BUILT NoSigns 2.0 s 0 warnings
+BUILT Fourier 1.7 s 0 warnings
+BUILT Binning 1.7 s 0 warnings
+BUILT LayerCount 1.7 s 0 warnings
+BUILT DirectBound 1.9 s 0 warnings
+BUILT GridChoice 1.7 s 0 warnings
+BUILT DiscreteFloor 4.5 s 0 warnings
+BUILT GridMass 3.3 s 0 warnings
+BUILT IndependentDigits 3.7 s 0 warnings
+BUILT DirectFormula 3.1 s 0 warnings
+BUILT All 4.1 s 0 warnings
+PROFILE BUILD PASS 45
+PROFILE ASSEMBLY 45 modules 135 object parts
+PROFILE BUILD VERIFIED
+PROFILE ASSEMBLY 45 modules 135 object parts

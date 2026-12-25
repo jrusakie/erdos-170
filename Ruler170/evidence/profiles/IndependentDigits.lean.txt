@@ -1,0 +1,143 @@
+module
+
+public import Profiles.GridMass
+import all Ruler170.Bounds
+import all Ruler170.Beginning
+
+/-!
+# Certifying the same rounding procedure through the finite inequality
+
+The two inputs to the rounding calculation now come from opposite proofs.
+The grid estimate on any given ruler is an injection of finite sets.
+The upper estimate uses a histogram on the maximizing integer vector.
+-/
+@[expose] public section
+open Finset MeasureTheory Filter SparseRulers
+open scoped Topology
+open Erdos170
+namespace Ruler170.FiniteBound
+
+theorem positive_coefficient {t : ℕ} (ht : 2 ≤ t) : 0 < IntegerSeries.coefficient t := by
+  rw [count_eq (by omega : 0 < t)]
+  have := positive ht
+  positivity
+
+theorem coarse_bound : C ≤ 3 := simple.trans (by norm_num)
+
+theorem cut_bounds {t : ℕ} (ht : 2 ≤ t) :
+    (cut t:ℝ) - 6 ≤ (t:ℝ)*C ∧ (t:ℝ)*C ≤ cut t + 4 := by
+  have hz := positive_coefficient ht
+  have hl := grid_lower ht
+  have hu := grid_upper ht
+  have ht' : (2:ℝ) ≤ t := by exact_mod_cast ht
+  have ht0 : 0 < t := by omega
+  have hT : (0:ℝ) < t := by positivity
+  have hb : 0 < count t := by
+    by_contra! h
+    rw [count_eq ht0, Nat.eq_zero_of_le_zero h] at hz
+    simp at hz
+  have hcut : (cut t:ℝ) ≤ 3*t := by exact_mod_cast (min_le_left (3*t) (Nat.sqrt (t^7/count t)))
+  have hq := (threshold (a := cut t) ht0 hb).mp (min_le_right ..)
+  constructor
+  · rw [Real.sqrt_div (by positivity : 0 ≤ (1-1/(t:ℝ))^2 / (1+1/(t:ℝ)))] at hl
+    have hc : (1-2/(t:ℝ))*cut t ≤ (t:ℝ)*C := by
+      calc
+        _ ≤ Real.sqrt ((1-1/(t:ℝ))^2 / (1+1/(t:ℝ))) *
+            (t / Real.sqrt (IntegerSeries.coefficient t)) :=
+          mul_le_mul (factor_bound ht') hq (by positivity) (Real.sqrt_nonneg _)
+        _ = (t:ℝ)*(Real.sqrt ((1-1/(t:ℝ))^2 / (1+1/(t:ℝ))) /
+            Real.sqrt (IntegerSeries.coefficient t)) := by ring
+        _ ≤ _ := mul_le_mul_of_nonneg_left hl hT.le
+    apply le_trans _ hc
+    field_simp
+    linarith
+  · by_cases he : cut t = 3*t
+    · rw [he, Nat.cast_mul, Nat.cast_ofNat]
+      nlinarith only [mul_le_mul_of_nonneg_left coarse_bound hT.le]
+    have he' : cut t = Nat.sqrt (t^7/count t) := by
+      unfold cut at he ⊢
+      omega
+    have hn : (t:ℝ) / Real.sqrt (IntegerSeries.coefficient t) < (cut t:ℝ) + 1 := by
+      have h := (threshold (a := cut t + 1) ht0 hb).not.mp (by omega)
+      push_cast at h
+      exact lt_of_not_ge h
+    have hu' := mul_le_mul_of_nonneg_left (hu.trans (add_le_add le_rfl (band_bound ht'))) hT.le
+    apply hu'.trans
+    rw [mul_add,mul_one_div,mul_div_cancel₀ _ hT.ne']
+    linarith
+
+theorem rounded (n : ℕ) :
+    |(numerator n:ℝ) - 2^n*C| ≤ 5/8 := by
+  have ht : 2 ≤ scale n := by
+    have : 0 < (2:ℕ)^n := by positivity
+    unfold scale
+    omega
+  obtain ⟨hl,hu⟩ := cut_bounds ht
+  have hs : (scale n:ℝ) = 48*2^n := by simp [scale]
+  rw [hs] at hl hu
+  have hn : (48:ℝ)*numerator n ≤ cut (scale n) + (24:ℝ) := by
+    exact_mod_cast (show 48*numerator n ≤ cut (scale n) + 24 by unfold numerator; omega)
+  have hn' : (cut (scale n):ℝ) ≤ 48*numerator n + 23 := by
+    exact_mod_cast (show cut (scale n) ≤ 48*numerator n + 23 by unfold numerator; omega)
+  rw [abs_sub_le_iff]
+  constructor <;> linarith only [hn,hn',hl,hu]
+
+theorem digit_range (n : ℕ) : -1 ≤ digit n ∧ digit n ≤ 1 := by
+  obtain ⟨h0,h1⟩ := abs_sub_le_iff.mp (rounded n)
+  obtain ⟨h2,h3⟩ := abs_sub_le_iff.mp (rounded (n+1))
+  rw [pow_succ] at h2 h3
+  have hl : (-2:ℝ) < (digit n : ℝ) := by
+    unfold digit
+    push_cast
+    linarith only [h0,h3]
+  have hu : (digit n : ℝ) < 2 := by
+    unfold digit
+    push_cast
+    linarith only [h1,h2]
+  have : -2 < digit n ∧ digit n < 2 := by exact_mod_cast (And.intro hl hu)
+  omega
+
+theorem error (n : ℕ) : |trunc n - C| ≤ (5/8)/2^n := by
+  have hp : (0:ℝ) < 2^n := by positivity
+  rw [trunc, div_sub' hp.ne', abs_div, abs_of_pos hp]
+  exact div_le_div_of_nonneg_right (rounded n) hp.le
+
+theorem large : 39/25 < C := by
+  have htend := (tendsto_const_nhds (x := (2:ℝ)) (f := atTop)).mul
+    ((tendsto_const_nhds (x := (1:ℝ))).sub (Leech.average_limit (by norm_num : (9:ℝ)/2 ≠ 0)))
+  have h : 2*(1-Real.sin (9/2)/(9/2)) ≤ C^2 := by
+    apply le_of_tendsto_of_tendsto htend (via_profiles.pow 2)
+    filter_upwards [eventually_gt_atTop 0] with n hn
+    have hn' : 0 < (n:ℝ) := by exact_mod_cast hn
+    have h := Leech.weighted n ((9/2)/n)
+    simp only [sum_sub_distrib,sum_const,card_range,nsmul_eq_mul,mul_one] at h
+    dsimp only [Leech.avg]
+    rw [div_pow, Real.sq_sqrt hn'.le]
+    nth_rw 1 [← div_self hn'.ne']
+    rw [← sub_div, ← mul_div_assoc]
+    exact div_le_div_of_nonneg_right h hn'.le
+  have hc : 0 ≤ C := ge_of_tendsto via_profiles (Eventually.of_forall fun _ ↦ by positivity)
+  nlinarith only [Beginning.sine,h,hc]
+
+theorem start : Arithmetic.u 0 = 2 := by
+  have ht : 2 ≤ 48 := by decide
+  have ge : 72 ≤ cut 48 := by
+    apply le_min (by decide)
+    apply (threshold (by decide) (positive ht)).mpr
+    have hu := mul_le_mul_of_nonneg_left (grid_upper ht) (Nat.cast_nonneg (α:=ℝ) 48)
+    rw [mul_add,mul_one_div] at hu
+    have h : Real.sqrt ((2*(48:ℝ)-1)/48^3) ≤ 3/100 :=
+      Real.sqrt_le_iff.mpr ⟨by norm_num,by norm_num⟩
+    push_cast at hu ⊢
+    linarith only [hu,h,large]
+  have lt : cut 48 < 120 := by
+    have h := (cut_bounds ht).1
+    push_cast at h
+    have h' : (cut 48:ℝ) < 120 := by linarith only [h,simple]
+    exact_mod_cast h'
+  rw [same_u,numerator,show scale 0=48 from rfl]
+  omega
+
+end Ruler170.FiniteBound
+#print axioms Ruler170.FiniteBound.start
+#print axioms Ruler170.FiniteBound.error

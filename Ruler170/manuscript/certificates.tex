@@ -1,0 +1,220 @@
+\section{Independent arithmetic checks of the optional numerical enclosure}\label{cert}
+
+This appendix concerns Section 7 of \cite{anon}. Neither the limit proof
+nor the counterexample in Theorem~\ref{witnessbound} uses any result of this
+appendix. The numerical interval reconstructed here is
+\begin{equation}\label{optional}
+              1.5602939647<c<1.5610178217 .
+\end{equation}
+This is an analytic proof with computer-assisted inequalities, outside the
+formal theorem. We checked the data with separate Python programs using
+exact integers and rationals, and outward enclosures in Arb at 192 bits for
+the transcendental tests. The printed Sage programs were read. We did not
+execute Sage. The proof below describes which inequalities are needed, so
+the reader need not infer the argument from the programs.
+
+\subsection{The lower endpoint}
+
+Fix $\theta$ as in Section~\ref{circle} and put
+$\kappa=-\cos\theta$, $K_0=2+2\kappa$ and $\delta=1/20000$.
+The signs of $x\cos x-\sin x$ bracket $\theta$ strictly between
+$4.493409457908$ and $4.493409457910$. The established monotonicity on the
+third quadrant gives a valid enclosure. Suppose a feasible measure $\lambda$
+has mass $M$ with $M^2\le K_0+\delta$. Translate the probability
+$\lambda/M$ by $-1/2$ to obtain $\nu$, and define
+\[
+  f(z)=\int e^{izx}\,d\nu(x),\qquad
+  \rho=\lambda*\rev\lambda-\len|_{[-1,1]},\qquad
+  \Delta=M^2-K_0.
+\]
+Compact support makes $f$ entire by locally uniform convergence. The even
+measure $\rho\ge0$ has mass $2\kappa+\Delta$. Taking Fourier transforms at
+$\theta$, where $\sinc\theta=\cos\theta$, yields
+\[
+  M^2|f(\theta)|^2+\int(1-\cos(\theta t))\,d\rho(t)=\Delta .
+\]
+In particular $0\le\Delta\le\delta$ and $|f(\theta)|\le\sqrt{\delta/K_0}$.
+At complex arguments set
+\[
+ h(z)=zM^2 f(z)f(-z)/2=\sin z+\tfrac12 z\int\cos(zt)\,d\rho(t),
+ \qquad h_0(z)=\sin z+\kappa z .
+\]
+
+\tagline{Localization of zeros.}
+On the disk $|z-w|\le r$ with $w=a+ib$, $a,b>r>0$, set
+$A=a+r$, $B=b+r$, $D=\sin^2(\theta/8)$ and
+\[
+ H=\frac{\max\{(A/8)^2+\sinh^2(B/8),\,\cosh^2(B/2)\}}{D}.
+\]
+Then $|1-\cos(zt)|\le H(1-\cos(\theta t))$ on $[-1,1]$.
+Indeed $|\sin(zt/2)|^2$ is the sum of the squared real sine and squared
+hyperbolic sine at the respective real and imaginary parts of $zt/2$.
+For $|t|\le1/4$ use $|\sin u|\le|u|$ and convexity of $\sinh$ on the
+positive axis. The first numerator bound acquires a factor $(4t)^2$,
+as does the lower bound on the denominator by concavity of sine.
+For larger $|t|$ use $\sin^2(\theta/2)>D$ and the single maximum of sine
+on $(0,\pi)$. Consequently $|h-h_0|\le (|w|+r)\delta(1+H)/2$ on the disk.
+Taylor's formula along a segment bounds the quadratic remainder in $h_0$
+by $r^2\cosh(B)/2$. The strict test
+\begin{equation}\label{disk}
+ r|\cos w+\kappa|>
+ |\sin w+\kappa w|+\tfrac12 r^2\cosh B+
+       \tfrac12(|w|+r)\delta(1+H)
+\end{equation}
+therefore permits comparison with $(z-w)(\cos w+\kappa)$ on the boundary.
+By Rouch\'e's theorem $h$ has exactly one zero there in the interior, counted
+with multiplicity. In the twelve rational disks encoded in
+\id{check-zero-disks.sage}, \id{certificates/disks.py} checks \eqref{disk}.
+Since $f(-z)=\overline{f(\bar z)}$, for each disk $f$ vanishes either in
+that disk or in the conjugate disk. Reflecting $\nu$ interchanges all
+orientations. We may choose $+$ for the first disk.
+
+\tagline{A finite separation test.}
+Use the two initial test functions $\cos(\theta x),\sin(\theta x)$ with
+allowance $\sqrt{\delta/K_0}$. For a chosen center $a+ib'$ with $b'=\pm b$,
+use the real and imaginary parts of $e^{(-b'+ia)x}$ with allowance
+\[
+                   r|x|\exp(-b'x+r|x|).
+\]
+Integration in the frequency variable along a segment to the zero proves
+that for each such function $g_j$ and allowance $e_j$ one has
+$|\int g_j\,d\nu|\le\int e_j\,d\nu$. Hence it is impossible to have
+\begin{equation}\label{sep}
+         G(x)=\sum_j (u_jg_j(x)-|u_j|e_j(x))>0
+                \quad(-1/2\le x\le1/2).
+\end{equation}
+For each of 15 prefixes, the printed integer vector $u$ yields exactly that
+contradiction. The prefixes begin with $+$, have lengths at most 12 and no
+one is a prefix of another. The sum of $2^{12-|s|}$ over them is $2048$.
+Thus every orientation is covered, including the last bit.
+
+For clarity, a pair with coefficients $p,q$ at a chosen center contributes
+at most
+\[
+ (|p|+|q|)\left((a^2+b^2)e^{b/2}
+          + r e^{(b+r)/2}(b+r)(2+(b+r)/2)\right)
+\]
+to the bound on $|G''|$ on either half interval. This follows by twice
+differentiating the exponential and the allowance separately. Add
+$(|u_1|+|u_2|)\theta^2$ for the initial pair, and call the sum $C$.
+The chord error on an interval of length $l$ on one side of zero is at
+most $Cl^2/8$, by interpolation with second derivative remainder.
+The checker starts with the two halves, bisects if necessary and demands
+both endpoint lower bounds exceed this error on every final subinterval.
+There were 3204 such intervals over all prefixes. Strict separation
+contradicts positivity and unit mass of $\nu$. Attainment in
+Theorem~\ref{transferthm} now gives $c>\sqrt{K_0+\delta}$, which exceeds
+the left endpoint in \eqref{optional}. An infimum without attainment would
+only give a weak inequality at the radical, still enough for the decimal.
+
+\tagline{The larger disk.}
+As a separate check, \eqref{disk} also holds at
+$(a,b,r)=(217/20,3/2,2/5)$ with $\delta=1/100$.
+A symmetric feasible measure must be symmetric about $1/2$, since both
+endpoints are in the support by the last bands of lags. Its centered
+transform is even and every zero of $zf(z)^2$ in this disk has even
+multiplicity. Thus the optimizer, which satisfies the upper estimate below,
+cannot be symmetric. We do not need the quantitative reflection estimate
+in the anonymous paper.
+
+\subsection{The upper endpoint}
+
+For $a>0$ and $\phi\ge0$ supported on $[0,1]$, put
+$\lambda_0=a\delta_0+(\phi/a)\,dx$. Its mass and its difference density at
+positive lags are
+\begin{equation}\label{phi}
+  M_0=a+\frac1a\int\phi,\qquad
+  g(t)=\phi(t)+a^{-2}\int\phi(x)\phi(x+t)\,dx .
+\end{equation}
+There is also a nonnegative atom at zero. If $g\ge\gamma>0$ almost
+everywhere in $(0,1)$, dividing $\lambda_0$ by $\sqrt\gamma$ gives squared
+cost $M_0^2/\gamma$.
+
+Take $a=6266031/10^7$, $n=32768$, $U=10^{14}$. To reconstruct the ordinates,
+start with $v_0,\ldots,v_n=0$. In each step let $\phi$ linearly interpolate
+$v_i/U$ at $i/n$, and put $J_i=\int\phi(x)\phi(x+i/n)\,dx$. Update all
+ordinates simultaneously by
+\[
+       v_i\gets\floor{\frac{2v_i+\max(0,\floor{U(1-J_i/a^2)})}{3}} .
+\]
+Use the vector after 155 steps. No convergence property of the recurrence
+is needed. The last vector alone is the witness.
+
+For integer lag $d$, $6nU^2 J_d$ is the sum, over $0\le j<n-d$, of
+\[
+    2v_jv_{j+d}+v_jv_{j+d+1}+v_{j+1}v_{j+d}+2v_{j+1}v_{j+d+1}.
+\]
+Integrate the two basis functions on each cell to see this.
+The checker \id{certificates/linear.py} computes the sums by a single
+integer polynomial product with reversed coefficients per grid.
+More explicitly, with $T_d=\sum_{j=0}^{n-d}v_jv_{j+d}$ and $T_{n+1}=0$,
+the result for $d>0$ is
+\[
+  4T_d+T_{d-1}+T_{d+1}
+  -v_0(2v_d+v_{d-1})-v_n(2v_{n-d}+v_{n-d+1}).
+\]
+For $d=0$ it is $4T_0+2T_1-2v_0^2-2v_n^2$.
+
+Inside each lag cell the integration endpoints for each pair of pieces
+are affine functions of the lag. Integrating a polynomial of total degree
+two therefore yields a cubic at most. Take the four values of $g$ on a
+cell at local coordinates $0,1/3,2/3,1$ using a tripled grid with
+denominator $3U$. The boundary values are continuous one-sided extensions.
+The cubic Bernstein coefficients are the column of four values multiplied
+on the left by
+\[
+      \frac1{18}
+      \begin{pmatrix}18&0&0&0\\-15&54&-27&6\\6&-27&54&-15\\0&0&0&18\end{pmatrix}.
+\]
+The basis functions are nonnegative and sum to one. The least coefficient
+over all cells and the mass are respectively
+\[
+  \gamma=\frac{25731494352819163464504751928117}{25731494374906920960000000000000},
+  \qquad M_0=\frac{534194097227141601}{342208839680000000}.
+\]
+Consequently
+\[
+ c^2\le\frac{M_0^2}{\gamma}=
+ \frac{2568270001610887325336267108143588809}{1053962008691472935506114638975672320}
+ < (1.5610178217)^2 .
+\]
+This proves the upper half of \eqref{optional}.
+
+\subsection{A separate check of the Chen--Gu input}
+
+In \eqref{phi} set $a=.626600210121$, $b=.160189995012$, $d=1-b$,
+$w=d-b$. Let $\phi$ vanish below $b$, equal one from $d$ to $1$, and on
+$[b,d]$ put $s=(x-b)/w$ and
+\[
+ \phi(x)=2s-s^2+s(1-s)^2\sum_{j=0}^7 q_j T_j(2s-1),
+ \qquad T_j(\cos y)=\cos(jy).
+\]
+The row $10^{12}q_j$ from \cite{cg} and \cite[\S7.1]{anon} is
+\[
+\begin{array}{rrrr}
+ -423577846263&290387575223&11765259840&-5796017613\\
+ 203543244&666727048&240602158&112563884 .
+\end{array}
+\]
+The checker \id{certificates/enclosure.py} verifies positivity of the
+derivative in $s$ after removing $1-s$, along with the endpoint values
+zero and one. The positive lag breakpoints, including the ends, are
+$0,b,w,d,1$, precisely the distinct absolute differences of the knots.
+The total degree argument above now bounds the degree of $g$ by 21.
+Thus 22 exact evaluations at interior points suffice on each interval.
+Direct integration and interpolation give degrees $21,21,11,0$.
+Subdivision into rational subintervals and positive Bernstein coefficients
+give $g>0.9999999984699$ on the open pieces. This yields squared cost below
+$2.4367779134$. The check is separate from the cubic calculation.
+
+The weaker floor $.99999999$ gives the normalization used for the circle
+test in \cite[\S7.5]{anon}. Write $M,A$ for the resulting mass and atom,
+and $Z=\sqrt{M^2-2}$. The proof at zero in Section~\ref{circle} would
+force the whole atom into a positive subordinate factor of mass $Z$.
+Its remaining support would be in the image of $[b,1]$. The two orders of
+atom--remainder pairs alone contribute at least
+$2A(Z-A)(1-\cos(\theta b))$ to the first cosine deficit, because
+$\cos\theta<\cos(\theta b)$ and $\theta b<\pi<\theta<2\pi$. The lower
+bound is greater than $.010$ while the budget $M^2-K_0$ is below $.0024$.
+This independently reproduces that obstruction. Our own counterexample
+in Sections~\ref{witness}--\ref{circle} needs none of these numerical files.
