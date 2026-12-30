@@ -1,0 +1,91 @@
+name: Erdős 170 · verification inputs and Linux receipts
+on:
+  push:
+    branches:
+      - verification/receipt-audit-436-20261230
+
+permissions: {}
+
+env:
+  REPLAY_REV: 55f2e9881f6606117ff66ff078cc4c994879f6d9
+  BUILD_REV: cb5380f5fffb9a82ebd4c1f68c9656136ef9ea35
+  SOURCE_REV: ef882ed10e01e1e1fa563524e2cd24edc9472a4d
+  VERIFICATION_TREE: 65a6bb78a8a9184208f13edc456331487bb47161
+  STATEMENT_BLOB: d1348b90e538887f098dbbbee847c0c1b1f7b918
+
+jobs:
+  revisions:
+    name: Compare the published revisions and the formal statement
+    if: github.repository == 'jrusakie/erdos-170' && github.actor == 'jrusakie'
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - name: Verify the public Git objects without executing project code
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q
+          git remote add origin https://github.com/jrusakie/erdos-170.git
+          git fetch --no-tags --filter=blob:none --depth=4 origin "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD^)" = "$SOURCE_REV"
+          test "$(git rev-parse FETCH_HEAD^^)" = "$BUILD_REV"
+          test "$(git rev-parse FETCH_HEAD^^^)" = "$REPLAY_REV"
+          for rev in "$REPLAY_REV" "$BUILD_REV" "$SOURCE_REV" "$GITHUB_SHA"; do
+            test "$(git rev-parse "$rev:verification")" = "$VERIFICATION_TREE"
+            test "$(git rev-parse "$rev:lean/upstream/170.lean.txt")" = "$STATEMENT_BLOB"
+          done
+          git diff --exit-code "$BUILD_REV" "$GITHUB_SHA" -- rebuild
+          test "$(git diff --name-only "$SOURCE_REV" "$GITHUB_SHA")" = .github/workflows/receipt-audit-436.yml
+          {
+            echo "All four revisions have the same verification tree and formal statement."
+            echo "Verification tree: $VERIFICATION_TREE"
+            echo "Statement blob: $STATEMENT_BLOB"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  receipts:
+    name: Audit the recorded module checks and sign the audit report
+    if: github.repository == 'jrusakie/erdos-170' && github.actor == 'jrusakie'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      attestations: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            verification
+            lean/upstream
+      - name: Check the recorded inputs, compilation, ordinary replay and negative controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD:verification)" = "$VERIFICATION_TREE"
+          test "$(git rev-parse HEAD:lean/upstream/170.lean.txt)" = "$STATEMENT_BLOB"
+          mkdir audit-output
+          {
+            echo "Audit commit $GITHUB_SHA"
+            echo "Recorded inputs $REPLAY_REV"
+            echo "Verification tree $VERIFICATION_TREE"
+            echo "GitHub Actions run $GITHUB_RUN_ID, attempt $GITHUB_RUN_ATTEMPT"
+            python3 -IB verification/audit.py
+          } | tee audit-output/hosted-audit.txt
+          cp verification/digests.json audit-output/
+          ( cd audit-output && sha256sum hosted-audit.txt digests.json > SHA256SUMS )
+          cat audit-output/hosted-audit.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Attest the provenance of the receipt audit
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: audit-output/hosted-audit.txt
+          create-storage-record: false
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: receipt-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: audit-output/
+          if-no-files-found: error
+          retention-days: 90
