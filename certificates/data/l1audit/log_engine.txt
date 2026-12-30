@@ -1,0 +1,17 @@
+claim ('mu', 0.08, 0.16, -1.0) -0.08703 nodes 57
+claim ('mu', 0, 0.1, -1.0) -0.64604 nodes 77
+claim ('mu', 0, 0.06, 1.0) 0.41367 nodes 68
+claim ('mu', 0, 0.08, 1.0) 0.55622 nodes 74
+claim ('mu', 0, 0.1, 1.0) 0.58861 nodes 83
+claim ('mu', 0.1, 0.16, -1.0) -0.03739 nodes 90
+claim ('mu', 0, 0.05, 1.0) 0.27558 nodes 91
+claim ('mu', 0.06, 0.16, -1.0) -0.15076 nodes 90
+claim ('mu', 0.08, 0.16, -1.0) -0.05552 nodes 103
+claim ('mu', 0, 0.1, -1.0) -0.64455 nodes 114
+claim ('mu', 0, 0.06, 1.0) 0.49507 nodes 115
+claim ('mu', 0, 0.08, 1.0) 0.57621 nodes 118
+claim ('mu', 0, 0.1, 1.0) 0.59356 nodes 124
+claim ('mu', 0.1, 0.16, -1.0) -0.03189 nodes 128
+claim ('mu', 0, 0.05, 1.0) 0.29788 nodes 129
+claim ('mu', 0.06, 0.16, -1.0) -0.12339 nodes 125
+engine alive 125 {'inf': (1576, 'min slack 1.33e-05', 'below -1e-9: 0'), 'claim': (1586, 'min slack 8.85e-06', 'below -1e-9: 0')} time 150

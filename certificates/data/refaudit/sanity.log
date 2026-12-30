@@ -1,0 +1,12 @@
+d0=1e-06  true/certified:  |a_b-a| 0.197  |h_b-h| 0.098  |w_b-w| 0.015  Gamma 1.000 ;  convexity quotient in [2.6980,2.8302], certified c=2.2939
+d0=2e-05  true/certified:  |a_b-a| 0.191  |h_b-h| 0.095  |w_b-w| 0.014  Gamma 0.991 ;  convexity quotient in [2.7640,2.7642], certified c=2.1341
+d0=0.0001  true/certified:  |a_b-a| 0.164  |h_b-h| 0.082  |w_b-w| 0.011  Gamma 0.946 ;  convexity quotient in [2.7637,2.7644], certified c=1.1794
+branch b in [.0885,.1925]: a in [0.60609,0.66114], convexity quotient min 2.7093 max 3.3483 (certified >= 0.5454)
+   a(b) decreasing: True  min m on the grid 1.5610179064231517 >= m* 1.5610178211032992
+zeros of v^ in (0.5,3000): 152 ; max |theta(xi_k)-k pi| for k>=2: 0.0020 (proved <=.0143) ; k=1: 0.0752
+max xi^2|v^-2 m w(b) sin(b xi)/xi| on [20,3000]: 7.0813 (certified 7.09) ; min v^ = -0.025115497855 at 23.580
+sup |v| e^{lam x} on [0,60]: 1.060529 (certified 1.0607) ; min W on [b,60]: -3.7927e-06 ; max v 1.00000592 min v -1.02663048
+F on x<0: range on [-15,-b]: [0.976479,1.022880] ; (1-F)/x^2 on (-b,0): [3.81818,3.93164]
+(1-F)/x^2 on (0,b): [3.95370765,4.178745]
+sigma/(b-t) on (0,b): [1.61236887,1.91896891]
+min w/(1/a-h) on [b,1-b): 0.1014645142

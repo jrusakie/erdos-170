@@ -1,0 +1,506 @@
+@[reducible] def Erdos170.PerfectRuler : ℕ → Finset ℕ → Prop :=
+fun N A => ∀ k ∈ Finset.range (N + 1), ∃ a₀ ∈ A, ∃ a₁ ∈ A, k = a₁ - a₀
+def Erdos170.PerfectRulersLengthN : ℕ → Finset (Finset ℕ) :=
+fun N => Finset.filter (Erdos170.PerfectRuler N) (Finset.range (N + 1)).powerset
+@[reducible] def Erdos170.TrivialRuler : ℕ → Finset ℕ :=
+fun N => Finset.range (N + 1)
+def Erdos170.F : ℕ → ℕ :=
+fun N => (Finset.image Finset.card (Erdos170.PerfectRulersLengthN N)).min' ⋯
+def SparseRulers.Feasible : MeasureTheory.Measure ℝ → Prop :=
+fun μ =>
+  μ (Set.Icc 0 1)ᶜ = 0 ∧
+    MeasureTheory.MeasureSpace.volume.restrict (Set.Icc (-1) 1) ≤ μ.conv (MeasureTheory.Measure.map (fun x => -x) μ)
+def SparseRulers.Reference.feasibleMasses : Set ℝ :=
+{x | ∃ μ, MeasureTheory.IsFiniteMeasure μ ∧ SparseRulers.Feasible μ ∧ μ.real (Set.Icc 0 1) = x}
+def Erdos170.erdos170.answer : ℝ :=
+Ruler170.value
+def Ruler170.value : ℝ :=
+↑(Ruler170.numerator 0) + ∑' (n : ℕ), Ruler170.term n
+def Ruler170.term : ℕ → ℝ :=
+fun n => ↑(Ruler170.digit n) / 2 ^ (n + 1)
+def Ruler170.digit : ℕ → ℤ :=
+fun n => ↑(Ruler170.numerator (n + 1)) - 2 * ↑(Ruler170.numerator n)
+def Ruler170.numerator : ℕ → ℕ :=
+fun n => (Ruler170.cut (Ruler170.scale n) + 24) / 48
+def Ruler170.scale : ℕ → ℕ :=
+fun n => 48 * 2 ^ n
+def Ruler170.cut : ℕ → ℕ :=
+fun t => Min.min (3 * t) (t ^ 7 / Ruler170.count t).sqrt
+def Ruler170.count : ℕ → ℕ :=
+fun t => Ruler170.statistic (t ^ 3) (t ^ 3 - 2 * t + 1) (t ^ 4)
+def Ruler170.statistic : ℕ → ℕ → ℕ → ℕ :=
+fun m k K => (Finset.finAntidiagonal m K).sup fun a => (Finset.range (k + 1)).inf' ⋯ (Ruler170.lag a)
+def Ruler170.lag : {m : ℕ} → (Fin m → ℕ) → ℕ → ℕ :=
+fun {m} a d => ∑ i, a ⟨↑i, ⋯⟩ * a ⟨↑i + d, ⋯⟩
+Erdos170.erdos170 : Filter.Tendsto (fun N => ↑(Erdos170.F N) / √↑N) Filter.atTop (nhds Erdos170.erdos170.answer)
+Erdos170.erdos170.minimum : IsLeast SparseRulers.Reference.feasibleMasses Erdos170.erdos170.answer
+Erdos170.erdos170.existing_bounds :
+  ∃ x ∈ Set.Icc Erdos170.lower_bound Erdos170.upper_bound,
+    Filter.Tendsto (fun N => ↑(Erdos170.F N) / √↑N) Filter.atTop (nhds x)
+'Erdos170.erdos170' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos170.erdos170.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos170.erdos170.existing_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos170.erdos170.identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos170.erdos170.limit_of_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler170.Reduction.global_conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler170.Reduction.estimates_imply_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler170.Profile.tail_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler170.Endpoint.atom_lower_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos170.erdos170.from_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler170.Dual.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler170.Dual.kernel_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler170.Dual.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler170.Dual.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler170.Identity.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler170.Identity.Terms.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler170.Identity.Terms.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler170.Translation.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler170.Translation.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler170.Translation.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler170.Translation.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos170.erdos170.prefix : 1.56027794204 < Erdos170.erdos170.answer ∧
+  Erdos170.erdos170.answer < 1.563 ∧
+    ⌊100 * Erdos170.erdos170.answer⌋ = 156 ∧ Ruler170.numerator 0 = 2 ∧ Ruler170.digit 0 = -1 ∧ Ruler170.digit 1 = 0
+'Erdos170.erdos170.prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruler170.Stationary.number : ℝ :=
+Classical.epsilon Ruler170.Stationary.Value
+def Ruler170.Stationary.Value : ℝ → Prop :=
+fun c => ∃ a b h w, Ruler170.Stationary.Solution a b h w ∧ c = Ruler170.Stationary.mass a h
+def Ruler170.Stationary.Solution : ℝ → ℝ → (ℝ → ℝ) → (ℝ → ℝ) → Prop :=
+fun a b h w =>
+  Ruler170.Stationary.Candidate a b h ∧ Ruler170.Stationary.Adjoint a b h w ∧ Ruler170.Stationary.defect h w = 0
+structure Ruler170.Stationary.Candidate (a b : ℝ) (h : ℝ → ℝ) : Prop
+number of parameters: 3
+fields:
+  Ruler170.Stationary.Candidate.atom : |a - 0.6266| ≤ 17e-3
+  Ruler170.Stationary.Candidate.start : b ∈ Ruler170.Stationary.axis
+  Ruler170.Stationary.Candidate.close : ∀ t ∈ Set.Icc 0 1, |h t - Ruler170.Stationary.model t| ≤ 17e-3
+  Ruler170.Stationary.Candidate.off : ∀ t ∉ Set.Icc b 1, h t = 0
+  Ruler170.Stationary.Candidate.cont : ContinuousOn h (Set.Icc b 1)
+  Ruler170.Stationary.Candidate.boundary : h b = 0
+  Ruler170.Stationary.Candidate.eqn : ∀ t ∈ Set.Icc b 1, a * h t + Ruler170.phi h t = 1
+constructor:
+  Ruler170.Stationary.Candidate.mk {a b : ℝ} {h : ℝ → ℝ} (atom : |a - 0.6266| ≤ 17e-3)
+    (start : b ∈ Ruler170.Stationary.axis) (close : ∀ t ∈ Set.Icc 0 1, |h t - Ruler170.Stationary.model t| ≤ 17e-3)
+    (off : ∀ t ∉ Set.Icc b 1, h t = 0) (cont : ContinuousOn h (Set.Icc b 1)) (boundary : h b = 0)
+    (eqn : ∀ t ∈ Set.Icc b 1, a * h t + Ruler170.phi h t = 1) : Ruler170.Stationary.Candidate a b h
+structure Ruler170.Stationary.Adjoint (a b : ℝ) (h w : ℝ → ℝ) : Prop
+number of parameters: 4
+fields:
+  Ruler170.Stationary.Adjoint.bdd : ∃ K, ∀ (t : ℝ), |w t| ≤ K
+  Ruler170.Stationary.Adjoint.meas : Measurable w
+  Ruler170.Stationary.Adjoint.off : ∀ t ∉ Set.Icc b 1, w t = 0
+  Ruler170.Stationary.Adjoint.eqn : ∀ x ∈ Set.Icc b 1, a * w x + ∫ (t : ℝ), w t * (h (x - t) + h (x + t)) = 1
+constructor:
+  Ruler170.Stationary.Adjoint.mk {a b : ℝ} {h w : ℝ → ℝ} (bdd : ∃ K, ∀ (t : ℝ), |w t| ≤ K) (meas : Measurable w)
+    (off : ∀ t ∉ Set.Icc b 1, w t = 0)
+    (eqn : ∀ x ∈ Set.Icc b 1, a * w x + ∫ (t : ℝ), w t * (h (x - t) + h (x + t)) = 1) :
+    Ruler170.Stationary.Adjoint a b h w
+structure Ruler170.Stationary.Tables (h v p : ℝ → ℝ) : Prop
+number of parameters: 3
+fields:
+  Ruler170.Stationary.Tables.mesh : Ruler170.Stationary.Mesh.Tests h
+  Ruler170.Stationary.Tables.primal : Ruler170.Stationary.Piece Ruler170.Stationary.b₀ h
+  Ruler170.Stationary.Tables.dual : Ruler170.Stationary.Piece Ruler170.Stationary.b₀ v
+  Ruler170.Stationary.Tables.slope : Ruler170.Stationary.Tangent h p
+  Ruler170.Stationary.Tables.node : |h Ruler170.Stationary.b₀| ≤ 3115e-47
+  Ruler170.Stationary.Tables.near : ∀ t ∈ Set.Icc Ruler170.Stationary.b₀ 0.160297, |h t| ≤ 307e-6
+  Ruler170.Stationary.Tables.poly : ∀ t ∈ Set.Icc 0 1, |h t - Ruler170.Stationary.model t| ≤ 44e-5
+  Ruler170.Stationary.Tables.mass_test : |Ruler170.Stationary.mass Ruler170.Stationary.a₀ h -
+          Ruler170.Stationary.centre| ≤
+      2e-45
+  Ruler170.Stationary.Tables.first : ∀ t ∈ Set.Icc Ruler170.Stationary.b₀ 1,
+      |Ruler170.Stationary.a₀ * h t + Ruler170.phi h t - 1| ≤ 2225e-47
+  Ruler170.Stationary.Tables.transpose : ∀ t ∈ Set.Icc Ruler170.Stationary.b₀ 1,
+      |Ruler170.Stationary.adj Ruler170.Stationary.a₀ h v t - 1| ≤ 1e-32
+  Ruler170.Stationary.Tables.lower : ∀ t ∈ Set.Icc Ruler170.Stationary.b₀ 1, 0.16 ≤ v t
+  Ruler170.Stationary.Tables.height : ∀ (t : ℝ), |v t| ≤ 1.3
+  Ruler170.Stationary.Tables.edge : ∀ t ∈ Ruler170.Stationary.axis, Ruler170.Stationary.corr v h t ≤ 0.899
+  Ruler170.Stationary.Tables.response : ∀ (t : ℝ), |p t| ≤ 5.283
+  Ruler170.Stationary.Tables.origin : 5.2829 ≤ p Ruler170.Stationary.b₀
+  Ruler170.Stationary.Tables.direction : ∀ t ∈ Set.Icc Ruler170.Stationary.b₀ 0.160297, 5.28 ≤ p t
+  Ruler170.Stationary.Tables.left_h : ∀ t ∈ Set.Ico 0.160103 Ruler170.Stationary.b₀, |Ruler170.phi h t - 1| ≤ 181e-6
+  Ruler170.Stationary.Tables.left_v : ∀ t ∈ Set.Ico 0.160103 Ruler170.Stationary.b₀,
+      |Ruler170.Stationary.a₀ * v Ruler170.Stationary.b₀ + Ruler170.Stationary.symm v h t - 1| ≤ 12e-5
+  Ruler170.Stationary.Tables.left_p : ∀ t ∈ Set.Ico 0.160103 Ruler170.Stationary.b₀,
+      |Ruler170.Stationary.a₀ * p Ruler170.Stationary.b₀ + Ruler170.Stationary.corr h p t +
+            Ruler170.Stationary.corr p h t| ≤
+        84e-5
+  Ruler170.Stationary.Tables.weight : 2.301 ≤ -Ruler170.Stationary.form v p
+constructor:
+  Ruler170.Stationary.Tables.mk {h v p : ℝ → ℝ} (mesh : Ruler170.Stationary.Mesh.Tests h)
+    (primal : Ruler170.Stationary.Piece Ruler170.Stationary.b₀ h)
+    (dual : Ruler170.Stationary.Piece Ruler170.Stationary.b₀ v) (slope : Ruler170.Stationary.Tangent h p)
+    (node : |h Ruler170.Stationary.b₀| ≤ 3115e-47)
+    (near : ∀ t ∈ Set.Icc Ruler170.Stationary.b₀ 0.160297, |h t| ≤ 307e-6)
+    (poly : ∀ t ∈ Set.Icc 0 1, |h t - Ruler170.Stationary.model t| ≤ 44e-5)
+    (mass_test : |Ruler170.Stationary.mass Ruler170.Stationary.a₀ h - Ruler170.Stationary.centre| ≤ 2e-45)
+    (first : ∀ t ∈ Set.Icc Ruler170.Stationary.b₀ 1, |Ruler170.Stationary.a₀ * h t + Ruler170.phi h t - 1| ≤ 2225e-47)
+    (transpose :
+      ∀ t ∈ Set.Icc Ruler170.Stationary.b₀ 1, |Ruler170.Stationary.adj Ruler170.Stationary.a₀ h v t - 1| ≤ 1e-32)
+    (lower : ∀ t ∈ Set.Icc Ruler170.Stationary.b₀ 1, 0.16 ≤ v t) (height : ∀ (t : ℝ), |v t| ≤ 1.3)
+    (edge : ∀ t ∈ Ruler170.Stationary.axis, Ruler170.Stationary.corr v h t ≤ 0.899)
+    (response : ∀ (t : ℝ), |p t| ≤ 5.283) (origin : 5.2829 ≤ p Ruler170.Stationary.b₀)
+    (direction : ∀ t ∈ Set.Icc Ruler170.Stationary.b₀ 0.160297, 5.28 ≤ p t)
+    (left_h : ∀ t ∈ Set.Ico 0.160103 Ruler170.Stationary.b₀, |Ruler170.phi h t - 1| ≤ 181e-6)
+    (left_v :
+      ∀ t ∈ Set.Ico 0.160103 Ruler170.Stationary.b₀,
+        |Ruler170.Stationary.a₀ * v Ruler170.Stationary.b₀ + Ruler170.Stationary.symm v h t - 1| ≤ 12e-5)
+    (left_p :
+      ∀ t ∈ Set.Ico 0.160103 Ruler170.Stationary.b₀,
+        |Ruler170.Stationary.a₀ * p Ruler170.Stationary.b₀ + Ruler170.Stationary.corr h p t +
+              Ruler170.Stationary.corr p h t| ≤
+          84e-5)
+    (weight : 2.301 ≤ -Ruler170.Stationary.form v p) : Ruler170.Stationary.Tables h v p
+structure Ruler170.Stationary.Series.Narrow (h v p : ℝ → ℝ) : Prop
+number of parameters: 3
+parents:
+  Ruler170.Stationary.Series.Narrow.toTables : Ruler170.Stationary.Tables h v p
+fields:
+  Ruler170.Stationary.Tables.mesh : Ruler170.Stationary.Mesh.Tests h
+  Ruler170.Stationary.Tables.primal : Ruler170.Stationary.Piece Ruler170.Stationary.b₀ h
+  Ruler170.Stationary.Tables.dual : Ruler170.Stationary.Piece Ruler170.Stationary.b₀ v
+  Ruler170.Stationary.Tables.slope : Ruler170.Stationary.Tangent h p
+  Ruler170.Stationary.Tables.node : |h Ruler170.Stationary.b₀| ≤ 3115e-47
+  Ruler170.Stationary.Tables.near : ∀ t ∈ Set.Icc Ruler170.Stationary.b₀ 0.160297, |h t| ≤ 307e-6
+  Ruler170.Stationary.Tables.poly : ∀ t ∈ Set.Icc 0 1, |h t - Ruler170.Stationary.model t| ≤ 44e-5
+  Ruler170.Stationary.Tables.mass_test : |Ruler170.Stationary.mass Ruler170.Stationary.a₀ h -
+          Ruler170.Stationary.centre| ≤
+      2e-45
+  Ruler170.Stationary.Tables.first : ∀ t ∈ Set.Icc Ruler170.Stationary.b₀ 1,
+      |Ruler170.Stationary.a₀ * h t + Ruler170.phi h t - 1| ≤ 2225e-47
+  Ruler170.Stationary.Tables.transpose : ∀ t ∈ Set.Icc Ruler170.Stationary.b₀ 1,
+      |Ruler170.Stationary.adj Ruler170.Stationary.a₀ h v t - 1| ≤ 1e-32
+  Ruler170.Stationary.Tables.lower : ∀ t ∈ Set.Icc Ruler170.Stationary.b₀ 1, 0.16 ≤ v t
+  Ruler170.Stationary.Tables.height : ∀ (t : ℝ), |v t| ≤ 1.3
+  Ruler170.Stationary.Tables.edge : ∀ t ∈ Ruler170.Stationary.axis, Ruler170.Stationary.corr v h t ≤ 0.899
+  Ruler170.Stationary.Tables.response : ∀ (t : ℝ), |p t| ≤ 5.283
+  Ruler170.Stationary.Tables.origin : 5.2829 ≤ p Ruler170.Stationary.b₀
+  Ruler170.Stationary.Tables.direction : ∀ t ∈ Set.Icc Ruler170.Stationary.b₀ 0.160297, 5.28 ≤ p t
+  Ruler170.Stationary.Tables.left_h : ∀ t ∈ Set.Ico 0.160103 Ruler170.Stationary.b₀, |Ruler170.phi h t - 1| ≤ 181e-6
+  Ruler170.Stationary.Tables.left_v : ∀ t ∈ Set.Ico 0.160103 Ruler170.Stationary.b₀,
+      |Ruler170.Stationary.a₀ * v Ruler170.Stationary.b₀ + Ruler170.Stationary.symm v h t - 1| ≤ 12e-5
+  Ruler170.Stationary.Tables.left_p : ∀ t ∈ Set.Ico 0.160103 Ruler170.Stationary.b₀,
+      |Ruler170.Stationary.a₀ * p Ruler170.Stationary.b₀ + Ruler170.Stationary.corr h p t +
+            Ruler170.Stationary.corr p h t| ≤
+        84e-5
+  Ruler170.Stationary.Tables.weight : 2.301 ≤ -Ruler170.Stationary.form v p
+  Ruler170.Stationary.Series.Narrow.tip : ∀ t ∈ Set.Icc Ruler170.Stationary.b₀ (Ruler170.Stationary.b₀ + 1e-6),
+      |h t| ≤ 4e-6
+  Ruler170.Stationary.Series.Narrow.before : ∀ t ∈ Set.Ico (Ruler170.Stationary.b₀ - 1e-6) Ruler170.Stationary.b₀,
+      |Ruler170.phi h t - 1| ≤ 2e-6
+constructor:
+  Ruler170.Stationary.Series.Narrow.mk {h v p : ℝ → ℝ} (toTables : Ruler170.Stationary.Tables h v p)
+    (tip : ∀ t ∈ Set.Icc Ruler170.Stationary.b₀ (Ruler170.Stationary.b₀ + 1e-6), |h t| ≤ 4e-6)
+    (before : ∀ t ∈ Set.Ico (Ruler170.Stationary.b₀ - 1e-6) Ruler170.Stationary.b₀, |Ruler170.phi h t - 1| ≤ 2e-6) :
+    Ruler170.Stationary.Series.Narrow h v p
+field notation resolution order:
+  Ruler170.Stationary.Series.Narrow, Ruler170.Stationary.Tables
+structure Ruler170.Stationary.Hundred (u s : ℝ) (g q : ℝ → ℝ) : Prop
+number of parameters: 4
+fields:
+  Ruler170.Stationary.Hundred.point : Ruler170.Stationary.DualPoint u s g q 1e-57
+  Ruler170.Stationary.Hundred.atom : Ruler170.Stationary.atom50 + 1e-52 < u ∧
+      u < Ruler170.Stationary.atom50 + 1e-50 - 1e-52
+  Ruler170.Stationary.Hundred.boundary : Ruler170.Stationary.boundary50 + 1e-52 < s ∧
+      s < Ruler170.Stationary.boundary50 + 1e-50 - 1e-52
+  Ruler170.Stationary.Hundred.test : |Ruler170.Stationary.corrected u g q - Ruler170.Stationary.mid103| ≤ 1e-104
+constructor:
+  Ruler170.Stationary.Hundred.mk {u s : ℝ} {g q : ℝ → ℝ} (point : Ruler170.Stationary.DualPoint u s g q 1e-57)
+    (atom : Ruler170.Stationary.atom50 + 1e-52 < u ∧ u < Ruler170.Stationary.atom50 + 1e-50 - 1e-52)
+    (boundary : Ruler170.Stationary.boundary50 + 1e-52 < s ∧ s < Ruler170.Stationary.boundary50 + 1e-50 - 1e-52)
+    (test : |Ruler170.Stationary.corrected u g q - Ruler170.Stationary.mid103| ≤ 1e-104) :
+    Ruler170.Stationary.Hundred u s g q
+def Ruler170.Stationary.Places : ℝ → Prop :=
+fun z =>
+  Ruler170.Stationary.mass100 < z ∧
+    z < Ruler170.Stationary.mass100 + 1e-100 ∧
+      Ruler170.Stationary.square100 < z ^ 2 ∧ z ^ 2 < Ruler170.Stationary.square100 + 1e-100
+def Ruler170.Branches.Certificate : Prop :=
+∃ p, p.tests.card ≤ 1061 ∧ Ruler170.Branches.Checks p
+def Ruler170.Branches.Checks : Ruler170.Branches.Schedule → Prop :=
+fun p =>
+  ∀ (μ ν : MeasureTheory.Measure ℝ),
+    MeasureTheory.IsFiniteMeasure μ →
+      MeasureTheory.IsFiniteMeasure ν →
+        Ruler170.Quadrature.Small 1062 μ →
+          Ruler170.Quadrature.Small 1062 ν → Ruler170.Branches.Frame p μ ν → Ruler170.Branches.Outputs μ ν
+def Ruler170.Borel.BlockTests : Prop :=
+∃ P W Y,
+  P.Valid ∧
+    ∀ v ∈ Set.Icc 0 163e-7,
+      ∃ k M,
+        Ruler170.Borel.KernelTests k M v ∧
+          ∀ (s : Ruler170.Borel.Setting),
+            s.V = v →
+              0.62660077360 ≤ s.a →
+                s.a ≤ 0.62660077362 →
+                  0.16 ≤ s.b →
+                    s.b ≤ 0.1601971606 →
+                      ∀ (d : Ruler170.Localization.Data s.a s.b s.μ),
+                        ∃ w x y, w.W = W ∧ w.Y = Y ∧ s.Charges P d w k M x y
+def Ruler170.Borel.Setting.Charges : (s : Ruler170.Borel.Setting) →
+  Ruler170.Spectral.Grid →
+    Ruler170.Localization.Data s.a s.b s.μ →
+      Ruler170.Borel.Corners s → Ruler170.Borel.Tilt → Ruler170.Spectral.Factors → ℝ → ℝ → Prop :=
+fun s P d w k M x y =>
+  have u := s.tests d k w;
+  have q := s.energy k;
+  0 ≤ x ∧
+    0 ≤ y ∧
+      s.Estimates d w k M P x y ∧
+        u.GapTest q s.fee (10e-3 * q + 0.5 * x + 0.20 * y) ∧ u.ExcessTest q (894e-5 * q + 0.3 * x + 5e-2 * y)
+def Ruler170.Borel.Setting.Estimates : (s : Ruler170.Borel.Setting) →
+  Ruler170.Localization.Data s.a s.b s.μ →
+    Ruler170.Borel.Corners s →
+      Ruler170.Borel.Tilt → Ruler170.Spectral.Factors → Ruler170.Spectral.Grid → ℝ → ℝ → Prop :=
+fun s d w k M P x y =>
+  have u := s.tests d k w;
+  have F := s.components M;
+  Ruler170.Borel.ResidualTests s.b s.h s.p ∧
+    u.Direct (s.energy k) ∧
+      (∀ (i : Fin 2), ∫ (z : ℝ), Ruler170.Spectral.tested (F i) z ∂Ruler170.Split.base s.b ≤ P.upper fun x => |F i x|) ∧
+        ∀ a ∈ {0.6219, 0.6303},
+          ∀ r ∈ {-48e-4, 71e-4},
+            ∑ i, P.lower a r (F i) ≤ u.trialForm (Ruler170.Spectral.distribution F) a r - u.needed x y
+def Ruler170.Stationary.Series.algorithm : (ℝ → ℝ) → ℕ → ℝ :=
+fun h n => Ruler170.Stationary.output (Ruler170.Stationary.Series.massAt h) n
+def Ruler170.Stationary.Series.code : (ℝ → ℝ) → ℕ → ℤ :=
+fun h n => ⌊2 ^ n * Ruler170.Stationary.Series.algorithm h (n + 32) + 1 / 2⌋
+def Ruler170.Stationary.Series.bit : (ℝ → ℝ) → ℕ → ℤ :=
+fun h n => Ruler170.Stationary.Series.code h (n + 1) - 2 * Ruler170.Stationary.Series.code h n
+def Ruler170.Stationary.Series.summand : (ℝ → ℝ) → ℕ → ℝ :=
+fun h n => ↑(Ruler170.Stationary.Series.bit h n) / 2 ^ (n + 1)
+def Ruler170.Stationary.Series.expansion : (ℝ → ℝ) → ℝ :=
+fun h => 2 + ∑' (n : ℕ), Ruler170.Stationary.Series.summand h n
+Erdos170.erdos170.equation_upper {h v p : ℝ → ℝ} (tables : Ruler170.Stationary.Tables h v p) :
+  Erdos170.erdos170.answer ≤ Ruler170.Stationary.number
+Erdos170.erdos170.hundred_upper {h v p : ℝ → ℝ} (tables : Ruler170.Stationary.Tables h v p) {u s : ℝ} {g q : ℝ → ℝ}
+  (fine : Ruler170.Stationary.Hundred u s g q) :
+  Erdos170.erdos170.answer < Ruler170.Stationary.mass100 + 1e-100 ∧
+    Erdos170.erdos170.answer ^ 2 < Ruler170.Stationary.square100 + 1e-100
+Erdos170.erdos170.by_equations {h v p : ℝ → ℝ} (tables : Ruler170.Stationary.Tables h v p)
+  (loc : Ruler170.Branches.Certificate) (blocks : Ruler170.Borel.BlockTests) :
+  Erdos170.erdos170.answer = Ruler170.Stationary.number ∧
+    Filter.Tendsto (fun N => ↑(Erdos170.F N) / √↑N) Filter.atTop (𝓝 Ruler170.Stationary.number) ∧
+      ∃! c, Ruler170.Stationary.Value c
+Erdos170.erdos170.algorithm (loc : Ruler170.Branches.Certificate) (blocks : Ruler170.Borel.BlockTests) {H V P : ℝ → ℝ}
+  (trial : Ruler170.Stationary.Series.Narrow H V P) (n : ℕ) :
+  |Ruler170.Stationary.Series.algorithm H n - Erdos170.erdos170.answer| < (1 / 2) ^ n
+Erdos170.erdos170.analytic_value (loc : Ruler170.Branches.Certificate) (blocks : Ruler170.Borel.BlockTests)
+  {H V P : ℝ → ℝ} (trial : Ruler170.Stationary.Series.Narrow H V P) {u s : ℝ} {g q : ℝ → ℝ}
+  (fine : Ruler170.Stationary.Hundred u s g q) :
+  Erdos170.erdos170.answer = Ruler170.Stationary.number ∧
+    Filter.Tendsto (fun N => ↑(Erdos170.F N) / √↑N) Filter.atTop (𝓝 Ruler170.Stationary.number) ∧
+      (∃! c, Ruler170.Stationary.Value c) ∧
+        Ruler170.Stationary.Places Ruler170.Stationary.number ∧
+          (∀ (n : ℕ), |Ruler170.Stationary.Series.algorithm H n - Ruler170.Stationary.number| < (1 / 2) ^ n) ∧
+            ∃ a b h w,
+              Ruler170.Stationary.Solution a b h w ∧
+                Ruler170.Stationary.number = Ruler170.Stationary.mass a h ∧
+                  ∀ (μ : MeasureTheory.Measure ℝ),
+                    MeasureTheory.IsFiniteMeasure μ →
+                      SparseRulers.Feasible μ →
+                        Ruler170.Stationary.number ≤ μ.real (Set.Icc 0 1) ∧
+                          (μ.real (Set.Icc 0 1) = Ruler170.Stationary.number ↔
+                            μ = Ruler170.Profile.measure a h ∨
+                              μ = Ruler170.Reduction.reflect (Ruler170.Profile.measure a h))
+Erdos170.erdos170.series_by_equations (loc : Ruler170.Branches.Certificate) (blocks : Ruler170.Borel.BlockTests)
+  {H V P : ℝ → ℝ} (trial : Ruler170.Stationary.Series.Narrow H V P) :
+  Erdos170.erdos170.answer = Ruler170.Stationary.Series.expansion H ∧
+    Filter.Tendsto (fun N => ↑(Erdos170.F N) / √↑N) Filter.atTop (𝓝 (Ruler170.Stationary.Series.expansion H)) ∧
+      (∀ (n : ℕ), -1 ≤ Ruler170.Stationary.Series.bit H n ∧ Ruler170.Stationary.Series.bit H n ≤ 1) ∧
+        HasSum (Ruler170.Stationary.Series.summand H) (Erdos170.erdos170.answer - 2) ∧
+          (Summable fun n => |Ruler170.Stationary.Series.summand H n|) ∧
+            ∀ (n : ℕ),
+              |2 + ∑ i ∈ Finset.range n, Ruler170.Stationary.Series.summand H i - Erdos170.erdos170.answer| <
+                2147483649 / 4294967296 / 2 ^ n
+'Erdos170.erdos170.equation_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos170.erdos170.hundred_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos170.erdos170.by_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos170.erdos170.algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos170.erdos170.analytic_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos170.erdos170.series_by_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos170.erdos170.quintic :
+  (∀ x ∈ Set.Icc 0 1, Ruler170.Quintic.g x = Ruler170.Stationary.model x) ∧
+    (∀ t ∈ Set.Icc 0 1, 0.999899 ≤ 0.6266 * Ruler170.Quintic.g t + Ruler170.phi Ruler170.Quintic.g t) ∧
+      Erdos170.erdos170.answer ^ 2 ≤ (243921007760329788419 / 156250000000000000000) ^ 2 / 0.999899 ∧
+        Erdos170.erdos170.answer ^ 2 < 2.4373
+'Erdos170.erdos170.quintic' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruler170.Arithmetic.u : ℕ → ℕ :=
+fun n => (Ruler170.Arithmetic.tally (Ruler170.scale n) + 24) / 48
+def Ruler170.Arithmetic.delta : ℕ → ℤ :=
+fun n => ↑(Ruler170.Arithmetic.u (n + 1)) - 2 * ↑(Ruler170.Arithmetic.u n)
+Ruler170.Arithmetic.u_eq (n : ℕ) : Ruler170.Arithmetic.u n = Ruler170.numerator n
+Ruler170.Arithmetic.delta_eq (n : ℕ) : Ruler170.Arithmetic.delta n = Ruler170.digit n
+def Ruler170.Regroup.choose.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [inst_1 : LinearOrder K] → [FloorRing K] → ℕ → K → ℕ × ℤ :=
+fun {K} [Field K] [LinearOrder K] [FloorRing K] n a =>
+  have x := 2 ^ n * a;
+  have k := ⌊x⌋;
+  if 3 * (x - ↑k) ≤ 1 then (n, k) else if 2 ≤ 3 * (x - ↑k) then (n, k + 1) else (n + 1, 2 * k + 1)
+def Ruler170.Regroup.state.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [inst_1 : LinearOrder K] → [FloorRing K] → (ℕ → K) → ℕ → ℕ × ℤ :=
+fun {K} [Field K] [LinearOrder K] [FloorRing K] A x => Nat.brecOn x (Ruler170.Regroup.state._f A)
+structure Ruler170.Regroup.Old (A : ℕ → ℝ) (c : ℝ) : Prop
+number of parameters: 2
+fields:
+  Ruler170.Regroup.Old.start : Ruler170.Regroup.place A 0 = 0
+  Ruler170.Regroup.Old.gap : ∀ (i : ℕ),
+      Ruler170.Regroup.place A (i + 1) = Ruler170.Regroup.place A i + 1 ∨
+        Ruler170.Regroup.place A (i + 1) = Ruler170.Regroup.place A i + 2
+  Ruler170.Regroup.Old.cost : ∀ (i : ℕ), i ≤ Ruler170.Regroup.place A i ∧ Ruler170.Regroup.place A i ≤ 2 * i
+  Ruler170.Regroup.Old.exact_integer : ∀ (i : ℕ),
+      Ruler170.Regroup.integer A i = ↑(Ruler170.numerator (Ruler170.Regroup.place A i))
+  Ruler170.Regroup.Old.exact_block : ∀ (i : ℕ),
+      Ruler170.Regroup.block A i =
+        ∑ n ∈ Finset.Ico (Ruler170.Regroup.place A i) (Ruler170.Regroup.place A (i + 1)), Ruler170.term n
+  Ruler170.Regroup.Old.reviewed_integer : ∀ (i : ℕ),
+      Ruler170.Regroup.integer A i = ↑(Ruler170.Arithmetic.u (Ruler170.Regroup.place A i))
+  Ruler170.Regroup.Old.reviewed_block : ∀ (i : ℕ),
+      Ruler170.Regroup.block A i =
+        ∑ n ∈ Finset.Ico (Ruler170.Regroup.place A i) (Ruler170.Regroup.place A (i + 1)),
+          ↑(Ruler170.Arithmetic.delta n) / 2 ^ (n + 1)
+  Ruler170.Regroup.Old.truncations : ∀ (i : ℕ),
+      2 + ∑ j ∈ Finset.range i, Ruler170.Regroup.block A j = Ruler170.trunc (Ruler170.Regroup.place A i)
+  Ruler170.Regroup.Old.error : ∀ (i : ℕ), |2 + ∑ j ∈ Finset.range i, Ruler170.Regroup.block A j - c| ≤ 5 / 8 / 2 ^ i
+  Ruler170.Regroup.Old.series : HasSum (Ruler170.Regroup.block A) (c - 2)
+  Ruler170.Regroup.Old.absolute : Summable fun n => |Ruler170.Regroup.block A n|
+constructor:
+  Ruler170.Regroup.Old.mk {A : ℕ → ℝ} {c : ℝ} (start : Ruler170.Regroup.place A 0 = 0)
+    (gap :
+      ∀ (i : ℕ),
+        Ruler170.Regroup.place A (i + 1) = Ruler170.Regroup.place A i + 1 ∨
+          Ruler170.Regroup.place A (i + 1) = Ruler170.Regroup.place A i + 2)
+    (cost : ∀ (i : ℕ), i ≤ Ruler170.Regroup.place A i ∧ Ruler170.Regroup.place A i ≤ 2 * i)
+    (exact_integer : ∀ (i : ℕ), Ruler170.Regroup.integer A i = ↑(Ruler170.numerator (Ruler170.Regroup.place A i)))
+    (exact_block :
+      ∀ (i : ℕ),
+        Ruler170.Regroup.block A i =
+          ∑ n ∈ Finset.Ico (Ruler170.Regroup.place A i) (Ruler170.Regroup.place A (i + 1)), Ruler170.term n)
+    (reviewed_integer : ∀ (i : ℕ), Ruler170.Regroup.integer A i = ↑(Ruler170.Arithmetic.u (Ruler170.Regroup.place A i)))
+    (reviewed_block :
+      ∀ (i : ℕ),
+        Ruler170.Regroup.block A i =
+          ∑ n ∈ Finset.Ico (Ruler170.Regroup.place A i) (Ruler170.Regroup.place A (i + 1)),
+            ↑(Ruler170.Arithmetic.delta n) / 2 ^ (n + 1))
+    (truncations :
+      ∀ (i : ℕ), 2 + ∑ j ∈ Finset.range i, Ruler170.Regroup.block A j = Ruler170.trunc (Ruler170.Regroup.place A i))
+    (error : ∀ (i : ℕ), |2 + ∑ j ∈ Finset.range i, Ruler170.Regroup.block A j - c| ≤ 5 / 8 / 2 ^ i)
+    (series : HasSum (Ruler170.Regroup.block A) (c - 2)) (absolute : Summable fun n => |Ruler170.Regroup.block A n|) :
+    Ruler170.Regroup.Old A c
+def Ruler170.Regroup.Readout : ℚ → ℕ → Prop :=
+fun a depth =>
+  ∀ (i : ℕ),
+    have p := Ruler170.Regroup.state (fun x => a) i;
+    p.1 ≤ depth → p.2 = ↑(Ruler170.Arithmetic.u p.1)
+Ruler170.Regroup.recover {a c : ℝ} {n : ℕ} (ha : |a - c| < (1 / 2) ^ (n + 6)) {b : ℤ}
+  (hb : |↑b - 2 ^ (Ruler170.Regroup.choose n a).1 * c| ≤ 5 / 8) : (Ruler170.Regroup.choose n a).2 = b
+Ruler170.Regroup.old (A : ℕ → ℝ) (ha : ∀ (n : ℕ), |A n - SparseRulers.Reference.rulerConstant| < (1 / 2) ^ n) :
+  Ruler170.Regroup.Old A SparseRulers.Reference.rulerConstant
+Ruler170.Regroup.short : Ruler170.Regroup.Readout Ruler170.Regroup.shortQ 5
+Ruler170.Regroup.six_blocks :
+  Ruler170.Arithmetic.u 4 = 25 ∧
+    Ruler170.Arithmetic.u 5 = 50 ∧
+      Ruler170.Arithmetic.u 6 = 100 ∧
+        Ruler170.Arithmetic.u 7 = 200 ∧
+          2 * Ruler170.Arithmetic.delta 2 + Ruler170.Arithmetic.delta 3 = 1 ∧
+            Ruler170.Arithmetic.delta 4 = 0 ∧ Ruler170.Arithmetic.delta 5 = 0 ∧ Ruler170.Arithmetic.delta 6 = 0
+Erdos170.erdos170.read135 {h v p : ℝ → ℝ} (tables : Ruler170.Stationary.Tables h v p)
+  (loc : Ruler170.Branches.Certificate) (blocks : Ruler170.Borel.BlockTests) :
+  Ruler170.Regroup.Readout Ruler170.Regroup.midQ 135 ∧
+    Ruler170.Arithmetic.u 135 = 67991915388261982330580679735393136622117
+Erdos170.erdos170.read327 {h v p : ℝ → ℝ} (tables : Ruler170.Stationary.Tables h v p)
+  (loc : Ruler170.Branches.Certificate) (blocks : Ruler170.Borel.BlockTests) {u s : ℝ} {g q : ℝ → ℝ}
+  (fine : Ruler170.Stationary.Hundred u s g q) :
+  Ruler170.Regroup.Readout Ruler170.Regroup.fineQ 327 ∧
+    Ruler170.Arithmetic.u 327 =
+      426792170075923653698818836641136994848451629711477249541372188724459890573380764271094044097572329
+Erdos170.erdos170.regroup (loc : Ruler170.Branches.Certificate) (blocks : Ruler170.Borel.BlockTests) {H V P : ℝ → ℝ}
+  (trial : Ruler170.Stationary.Series.Narrow H V P) :
+  have A := Ruler170.Stationary.Series.algorithm H;
+  Ruler170.Regroup.Old A Erdos170.erdos170.answer ∧
+    (∀ (i : ℕ), Ruler170.Regroup.integer A i = Ruler170.Stationary.Series.code H (Ruler170.Regroup.place A i)) ∧
+      (∀ (i : ℕ),
+          Ruler170.Regroup.block A i =
+            ∑ n ∈ Finset.Ico (Ruler170.Regroup.place A i) (Ruler170.Regroup.place A (i + 1)),
+              Ruler170.Stationary.Series.summand H n) ∧
+        Erdos170.erdos170.answer = Ruler170.Regroup.sum A ∧
+          Filter.Tendsto (fun N => ↑(Erdos170.F N) / √↑N) Filter.atTop (𝓝 (Ruler170.Regroup.sum A))
+'Ruler170.Regroup.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler170.Regroup.old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler170.Regroup.six_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos170.erdos170.read135' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos170.erdos170.read327' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos170.erdos170.regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Balanced.projection {t : ℕ} (ht : 2 ≤ t) (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure μ]
+  (hf : SparseRulers.Feasible μ) :
+  (↑t ^ 2 - 3 / 2) / (↑t ^ 2 - 1) ≤ (SparseRulers.IntegerSeries.coefficient t + 3 / ↑t ^ 2) * μ.real (Set.Icc 0 1) ^ 2
+Ruler170.Balanced.quadratic {t : ℕ} (ht : 2 ≤ t) :
+  1 - 1 / ↑t ^ 2 ≤ (SparseRulers.IntegerSeries.coefficient t + 3 / ↑t ^ 2) * SparseRulers.Reference.rulerConstant ^ 2
+Ruler170.Balanced.asymmetric (n : ℕ) :
+  ↑(Ruler170.Arithmetic.u n) - 2 ^ n * SparseRulers.Reference.rulerConstant < 389 / 768 ∧
+    2 ^ n * SparseRulers.Reference.rulerConstant - ↑(Ruler170.Arithmetic.u n) < 161 / 288
+Ruler170.Balanced.seven :
+  Ruler170.Arithmetic.u 0 = 2 ∧
+    Ruler170.Arithmetic.u 1 = 3 ∧
+      Ruler170.Arithmetic.u 2 = 6 ∧
+        Ruler170.Arithmetic.u 3 = 12 ∧
+          Ruler170.Arithmetic.u 4 = 25 ∧
+            Ruler170.Arithmetic.u 5 = 50 ∧
+              Ruler170.Arithmetic.u 6 = 100 ∧
+                Ruler170.Arithmetic.u 7 = 200 ∧
+                  Ruler170.Arithmetic.delta 0 = -1 ∧
+                    Ruler170.Arithmetic.delta 1 = 0 ∧
+                      Ruler170.Arithmetic.delta 2 = 0 ∧
+                        Ruler170.Arithmetic.delta 3 = 1 ∧
+                          Ruler170.Arithmetic.delta 4 = 0 ∧
+                            Ruler170.Arithmetic.delta 5 = 0 ∧ Ruler170.Arithmetic.delta 6 = 0
+def Ruler170.Balanced.inspect.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [inst_1 : LinearOrder K] → [FloorRing K] → K → Option ℤ :=
+fun {K} [Field K] [LinearOrder K] [FloorRing K] x =>
+  have k := ⌊x⌋;
+  if 1000 * (x - ↑k) ≤ 492 then Option.some k else if 560 ≤ 1000 * (x - ↑k) then Option.some (k + 1) else Option.none
+def Ruler170.Balanced.readAt.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [inst_1 : LinearOrder K] → [FloorRing K] → (ℕ → K) → ℕ → Option ℤ :=
+fun {K} [Field K] [LinearOrder K] [FloorRing K] A n => Ruler170.Balanced.inspect (2 ^ n * A (n + 12))
+def Ruler170.Balanced.signed : (ℕ → Option ℤ) → ℕ → Option ℤ :=
+fun B n =>
+  match B n, B (n + 1) with
+  | Option.some a, Option.some b => Option.some (b - 2 * a)
+  | x, x_1 => Option.none
+structure Ruler170.Balanced.Reads (B : ℕ → Option ℤ) (domain : ℕ → Prop) : Prop
+number of parameters: 2
+fields:
+  Ruler170.Balanced.Reads.entry : ∀ (n : ℕ) (k : ℤ), domain n → B n = Option.some k → k = ↑(Ruler170.Arithmetic.u n)
+  Ruler170.Balanced.Reads.digit : ∀ (n : ℕ) (k : ℤ),
+      domain n → domain (n + 1) → Ruler170.Balanced.signed B n = Option.some k → k = Ruler170.Arithmetic.delta n
+  Ruler170.Balanced.Reads.four : ∀ (n : ℕ), (∀ i ≤ 3, domain (n + i)) → (Ruler170.Balanced.missing B n).card ≤ 1
+  Ruler170.Balanced.Reads.signs : ∀ (n : ℕ),
+      (∀ i ≤ 4, domain (n + i)) → (Ruler170.Balanced.missing (Ruler170.Balanced.signed B) n).card ≤ 2
+constructor:
+  Ruler170.Balanced.Reads.mk {B : ℕ → Option ℤ} {domain : ℕ → Prop}
+    (entry : ∀ (n : ℕ) (k : ℤ), domain n → B n = Option.some k → k = ↑(Ruler170.Arithmetic.u n))
+    (digit :
+      ∀ (n : ℕ) (k : ℤ),
+        domain n → domain (n + 1) → Ruler170.Balanced.signed B n = Option.some k → k = Ruler170.Arithmetic.delta n)
+    (four : ∀ (n : ℕ), (∀ i ≤ 3, domain (n + i)) → (Ruler170.Balanced.missing B n).card ≤ 1)
+    (signs :
+      ∀ (n : ℕ), (∀ i ≤ 4, domain (n + i)) → (Ruler170.Balanced.missing (Ruler170.Balanced.signed B) n).card ≤ 2) :
+    Ruler170.Balanced.Reads B domain
+Ruler170.Balanced.unbounded {A : ℕ → ℝ} (h : ∀ (n : ℕ), |A n - SparseRulers.Reference.rulerConstant| < (1 / 2) ^ n) :
+  Ruler170.Balanced.Reads (Ruler170.Balanced.readAt A) fun x => True
+Erdos170.erdos170.frequent (loc : Ruler170.Branches.Certificate) (blocks : Ruler170.Borel.BlockTests) {H V P : ℝ → ℝ}
+  (trial : Ruler170.Stationary.Series.Narrow H V P) :
+  Ruler170.Balanced.Reads (Ruler170.Balanced.readAt (Ruler170.Stationary.Series.algorithm H)) fun x => True
+Erdos170.erdos170.individuals {h v p : ℝ → ℝ} (tables : Ruler170.Stationary.Tables h v p)
+  (loc : Ruler170.Branches.Certificate) (blocks : Ruler170.Borel.BlockTests) {u s : ℝ} {g q : ℝ → ℝ}
+  (fine : Ruler170.Stationary.Hundred u s g q) :
+  (Ruler170.Balanced.Reads (Ruler170.Balanced.readAt fun x => Ruler170.Regroup.midQ) fun n => n ≤ 129) ∧
+    Ruler170.Balanced.Reads (Ruler170.Balanced.readAt fun x => Ruler170.Regroup.fineQ) fun n => n ≤ 321
+'Ruler170.Balanced.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler170.Balanced.asymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler170.Balanced.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler170.Balanced.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos170.erdos170.frequent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos170.erdos170.individuals' depends on axioms: [propext, Classical.choice, Quot.sound]

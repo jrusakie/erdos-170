@@ -1,0 +1,10 @@
+A: data/main/f9_t0.95_c13.27_e0.0024.npy  c=1327/100  N=15  deg M=28  build 0.0s
+  delta(Vhi)=0.054967 <= .055: True
+  K>0 on [0,2): nodes 15
+  beta in [114/625, 4023/20000] (0.18240,0.20115): K_beta>0 nodes 182, ratio<kappa nodes 182, eps 4.1e-21
+  beta in [4023/20000, 2199/10000] (0.20115,0.21990): K_beta>0 nodes 182, ratio<kappa nodes 182, eps 1.4e-20
+  (F1) CERTIFIED  [beta in [0.1824,0.2199]]  0.2s
+  (F2) p2 = 2c^2 int x^2 M = 10.092945 (exact rational)   (F3) E S^4/V^2 = 405.68 <= 750: True ; P(S>=.0602) <= 3.197e-04, P(S>=.06019) <= 3.204e-04 (<=3e-4: False)
+  (F4) V in [1.1220e-05,1.3524e-05]: beta/2 in [0.09121,0.10013]  certified sup D|M^|^2 <= 1.8889e-06 (numerical 1.8397e-06, 930 cells, ZT 3200)  ->  a1 I2 sup / V <= 0.0937  (<= .1: True)
+  (F4) V in [1.3524e-05,1.6300e-05]: beta/2 in [0.10013,0.10993]  certified sup D|M^|^2 <= 1.9000e-06 (numerical 1.8447e-06, 927 cells, ZT 3200)  ->  a1 I2 sup / V <= 0.0782  (<= .1: True)
+  (F4) CERTIFIED  4.0s

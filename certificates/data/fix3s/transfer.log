@@ -1,0 +1,71 @@
+  approx sup h                                                 1.59591
+  approx sup|p|                                                5.28290
+  approx sup W [b,1.2]                                         1.29828
+  approx sup|Y|                                                5.89582
+  approx sup|W'|                                               2.92098
+  approx sup|Y'|                                               36.3687
+  approx sup|h'|                                               3.45431
+  approx sup|p'|                                               24.2891
+  approx sup|W''|                                              12.9450
+  approx sup|Y''|                                              152.089
+  approx sup|h''|                                              8.79791
+  approx sup|p''|                                              92.6264
+  DEL1 (sup transfer of every window constant)                 1.00000e-20
+  max (E + strip) over the sup constants (must be < DEL1)      1.21094e-24
+  T w(b)                                                       1.05553e-31
+  T Y(b+)                                                      1.41406e-25
+  T p(b+)                                                      1.41856e-30
+  T H                                                          1.20746e-32
+  T P                                                          9.92050e-31
+  T 1/a                                                        2.17986e-33
+  l1 error We                                                  7.13521e-27
+  l1 error Y                                                   1.47034e-25
+  l1 error h                                                   4.47900e-33
+  l1 error p                                                   9.50258e-31
+  l2 error Wc                                                  3.81902e-27
+  l2 error Yc                                                  3.56612e-25
+  l2 error hc                                                  7.56301e-33
+  l2 error pc                                                  8.08267e-16
+  l2 error W                                                   2.47745e-17
+  l2 error Y                                                   9.02042e-16
+  l2 error h                                                   4.47900e-33
+  l2 error p                                                   8.08267e-16
+  l2 error We                                                  3.50365e-17
+  l2 error Yev                                                 1.27568e-15
+  T corr Fh                                                    1.13872e-26
+  T corr Wp                                                    3.76959e-26
+  T corr P5h                                                   1.13872e-26
+  T corr P5p                                                   3.76959e-26
+  T corr P6h                                                   2.34653e-25
+  T corr P6p                                                   7.76771e-25
+  T corr zeta                                                  5.07002e-25
+  T corr SpY                                                   1.55354e-24
+  T_A                                                          2.27744e-26
+  T_B                                                          5.80850e-25
+  T_C                                                          1.67322e-24
+  T_n0                                                         2.87502e-26
+  T_eps_n (smooth terms)                                       1.03810e-25
+  T_Hhat                                                       2.19951e-32
+  T_Ub                                                         1.41417e-27
+  TR_n                                                         1.32560e-25
+  T_C0                                                         1.66125e-26
+  TR_C                                                         4.98376e-26
+  Ae used                                                      1.20670
+  T_L0 (V=0 gap coupling)                                      2.26977e-17
+  T_LM (M-smoothing, delta trick)                              5.59110e-17
+  T_LDelta (k-smoothing, delta trick)                          1.07936e-15
+  T_L sliver                                                   7.38848e-16
+  T_L weights                                                  7.94322e-32
+  TR_L                                                         1.89682e-15
+  T_E0 (V=0 excess coupling)                                   2.50185e-16
+  T_EM (M-smoothing)                                           6.16279e-16
+  T_E sliver                                                   6.32331e-16
+  T_E weights                                                  6.79808e-32
+  TR_E                                                         1.49880e-15
+  l2 error f1                                                  1.88558e-15
+  l2 error L_b                                                 1.02855e-16
+  eps_phi1                                                     6.58678e-16
+  eps_phi2                                                     8.01205e-15
+  eps_rel gap                                                  8.44181e-13
+  eps_rel excess                                               5.13960e-13
+done 4.3 s

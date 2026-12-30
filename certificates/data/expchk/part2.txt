@@ -1,0 +1,114 @@
+expchk Part 2 -- sign steps of budB 3.2 and 4.2-4.3 on exact discrete instances (fmpq). margin = lhs - rhs, must be >= 0.
+
+== A. random instances, every hypothesis of ineq.hypotheses true (checked exactly), Lemma P(i) checked exactly ==
+  n=25 done (600 instances so far, 7.1 s)
+  n=40 done (780 instances so far, 11.8 s)
+  n=50 done (960 instances so far, 18.0 s)
+  n=100 done (966 instances so far, 18.6 s)
+instances: 966; individual checks: 108144; hypotheses not all true (skipped): 0; Lemma P(i) nonzero: 0; FAILURES: 0
+family                              #checks   min margin     min rel.
+G-e KW                                  966    7.675e-04    3.478e-02
+G-e g                                   966    1.718e-03    2.576e-01
+G15                                     966            0    3.390e-01
+G6                                      966            0    5.399e-01
+J1                                     4050            0            0
+Jb                                     4050            0            0
+S13                                    4050            0            0
+c_f: int c_f dG >= -gam|F|^2            966    6.242e-04    5.776e-01
+cubic                                   966    2.333e-02    9.316e-01
+cubic with e0,e2                        966    2.333e-02    9.316e-01
+e-e KW                                  966    2.618e-02    2.434e-01
+e-e g                                   966    6.621e-02    7.866e-01
+refl(t)=0 below 2b-2dl                 1956            0            0
+|c_f(t)|<=s0^-b|F|^2                  27750    9.769e-03    1.000e+00
+|c_f(t)|<=s0^-t|F|^2                  27750    2.745e-03    1.000e+00
+|c_f(x)|<=s0^-x|F|^2                   4050    3.545e-03    1.000e+00
+|refl(t)|<=ch|F|^2                    25794    1.708e-02    1.000e+00
+aggregated gap form (3.4): min margin 1.441e-03 (rel 4.443e-01);  aggregated excess form (4.3)-(4.4): min margin 1.594e-01 (rel 7.101e-01)
+
+== B. instances from a feasible mu1 (canonical split; a1 e <= sigma, e0 = sigma([b,1])/a1, e2 = sigma([2b-2dl,1])/a1) ==
+instances 60, all hypotheses true and a1 e <= sigma exactly in 60; points with u < 1/a1: 198 in total; checks 6800, FAILURES 0
+min sigma over all lags and instances: 4.167e-04;  |e| in [1.296e+00, 2.179e+00],  e0/|e| in [3.955e+00, 5.905e+00]
+aggregated gap min margin 2.612e-02, excess min margin 1.647e+01
+
+== C. one hypothesis dropped: first violation found (random search over seeds; n = 25, then n = 50) ==
+step                     dropped    -> first violation (n, seed, check, lhs-rhs, hypotheses false in that instance)
+Jb                       u_neg      -> (n=25, seed 0, Jb x=3, -5.689e-02, ['D~>=-h^ (u>=0)'])
+Jb                       K_neg      -> (n=25, seed 0, Jb x=2, -7.616e-03, ['K>=0', 'K_lam>=0', 'KW nondecreasing on [0,b)'])
+Jb                       coef_neg   -> (n=25, seed 0, Jb x=3, -9.091e-02, ["w(b)-al'Y(b)>0"])
+J1                       u_big      -> (n=25, seed 0, J1 x=3, -1.956e-01, ['D~<=1/a1-h^ (u<=1/a1)'])
+J1                       Kt_neg     -> (n=25, seed 0, J1 x=1, -1.196e-01, ['K>=0', 'K_lam>=0', 'KW nondecreasing on [0,b)'])
+J1                       c1_neg     -> (n=25, seed 0, J1 x=3, -1.972e-01, ['c_1>0'])
+S13                      u_neg      -> (n=25, seed 0, S13 x=3, -3.211e-02, ['D~>=-h^ (u>=0)'])
+S13                      Kt_neg     -> (n=25, seed 0, S13 x=2, -5.599e-03, ['K>=0', 'K_lam>=0', 'KW nondecreasing on [0,b)'])
+S13                      k_neg      -> (n=25, seed 0, S13 x=3, -4.995e-05, ['k>=0'])
+c_f: int c_f dG >= -gam|F|^2 G_signed   -> (n=25, seed 4, c_f: int c_f dG >= -gam|F|^2, -3.720e-03, ['G>=0'])
+c_f: int c_f dG >= -gam|F|^2 Lam_dec    -> none found
+c_f: int c_f dG >= -gam|F|^2 Lam_rand   -> none found
+|c_f(x)|<=s0^-x|F|^2     Lam_dec    -> (n=25, seed 1, |c_f(x)|<=s0^-x|F|^2 x=3, -1.071e-04, ['Lam nondecreasing (s0>=1)'])
+|c_f(x)|<=s0^-x|F|^2     Lam_rand   -> (n=25, seed 20, |c_f(x)|<=s0^-x|F|^2 x=1, -1.952e-02, ['Lam geometric on I'])
+G6                       W_nonmono  -> (n=25, seed 1, G6, -9.736e-06, ['KW nondecreasing on [0,b)'])
+G6                       K_neg      -> (n=25, seed 0, G6, -1.924e-04, ['K>=0', 'K_lam>=0', 'KW nondecreasing on [0,b)'])
+G6                       G_signed   -> (n=25, seed 0, G6, -1.689e-06, ['G>=0'])
+G15                      u_neg      -> (n=25, seed 1, G15, -2.738e-07, ['D~>=-h^ (u>=0)'])
+G15                      g_at0      -> (n=25, seed 4, G15, -3.132e-04, ['g=0 on (-inf,0]'])
+G15                      G_signed   -> (n=25, seed 0, G15, -3.799e-07, ['G>=0'])
+G15                      Kt_neg     -> none found
+G-e KW                   G_signed   -> (n=25, seed 0, G-e KW, -1.740e-05, ['G>=0'])
+G-e KW                   e_signed   -> (n=25, seed 0, G-e KW, -8.475e-04, ['e>=0'])
+G-e g                    u_neg      -> (n=25, seed 0, G-e g, -3.696e-03, ['D~>=-h^ (u>=0)'])
+G-e g                    G_signed   -> (n=25, seed 4, G-e g, -4.484e-03, ['G>=0'])
+G-e g                    e_signed   -> (n=25, seed 1, G-e g, -2.665e-04, ['e>=0'])
+G-e g                    Kt_neg     -> none found
+e-e KW                   e_signed   -> (n=25, seed 1, e-e KW, -1.542e-03, ['e>=0'])
+e-e KW                   e0_small   -> (n=25, seed 19, e-e KW, -1.152e-03, ['e0>=|e|'])
+e-e g                    e_signed   -> (n=25, seed 3, e-e g, -1.544e-03, ['e>=0'])
+e-e g                    e2_small   -> none found
+e-e g                    u_neg      -> none found
+e-e g                    g_at0      -> none found
+|refl(t)|<=ch|F|^2       Lam_rand   -> none found
+|refl(t)|<=ch|F|^2       Lam_dec    -> none found
+|c_f(t)|<=s0^-t|F|^2     Lam_dec    -> (n=25, seed 0, |c_f(t)|<=s0^-t|F|^2 t=10, -1.137e-03, ['Lam nondecreasing (s0>=1)'])
+|c_f(t)|<=s0^-t|F|^2     Lam_rand   -> (n=25, seed 0, |c_f(t)|<=s0^-t|F|^2 t=8, -1.154e-01, ['Lam geometric on I'])
+|c_f(t)|<=s0^-b|F|^2     Lam_dec    -> (n=25, seed 1, |c_f(t)|<=s0^-b|F|^2 t=4, -2.958e-04, ['Lam nondecreasing (s0>=1)'])
+cubic                    e_signed   -> (n=25, seed 1, cubic, -3.125e-04, ['e>=0'])
+cubic                    Lam_dec    -> none found
+cubic                    Lam_rand   -> none found
+cubic with e0,e2         e0_small   -> none found
+cubic with e0,e2         e2_small   -> none found
+
+== C2. hand-built instances (targeted.py) ==
+G15                        without K_lam>=0                  : G15: lhs -2.0572e-08 < rhs 0 (diff -2.057e-08) | false: ['K_lam>=0']
+      G = atoms at 1, b-1 (lag b-2); u = 1/a1 only at b, so g(b-2) = Lam K_lam(-2) D~(b) d < 0; bound 0
+G-e g                      without K_lam>=0                  : G-e g: lhs -2.4221e-08 < rhs 0 (diff -2.422e-08) | false: ['K_lam>=0']
+      G = atom at 1, e = atom at b+1, u = 1/a1 only at b+2: g(b) = Lam K_lam(-2) D~(b+2) d < 0; bound 0
+J1 x=1                     without K_lam>=0                  : J1 x=1: lhs -5.1399e-02 < rhs -5.1351e-02 (diff -4.807e-05) | false: ['K_lam>=0']
+      u = 1/a1 except u(1-2d) = 0: Phi_+(1) - MLf(1) = Lam K_lam(2) d/a1 < 0
+S13 x=6                    without K_lam>=0                  : S13 x=6: lhs -3.2143e-05 < rhs 0 (diff -3.214e-05) | false: ['K_lam>=0']
+      k = delta_0, u = 1/a1 only at b: MLf(b-2) = Lam K_lam(-2) D~(b) d < 0 = -Phi_-
+e-e g                      without K_lam>=0                  : e-e g: lhs -3.9530e-08 < rhs 0 (diff -3.953e-08) | false: ['K_lam>=0']
+      e = atoms at b, 3b-2d (lag 2b-2d), u = 1/a1 only at 2b: g(2b-2d) = Lam K_lam(-2) D~(2b) d < 0; bound 0
+e-e g                      without e2>=e([2b-2dl,1])         : e-e g: lhs -8.4445e-05 < rhs -6.3334e-05 (diff -2.111e-05) | false: ['e2>=e([2b-2dl,1])']
+      h^ = 1 only at 2b, u = 0: g(2b) = -Phi_-(2b) = -sup Phi_-; e = 2d at b + d at 3b; e2 := e([2b-2dl,1])/2
+e-e g                      without D~>=-h^ (u>=0)            : e-e g: lhs -6.7556e-05 < rhs 0 (diff -6.756e-05) | false: ['D~>=-h^ (u>=0)']
+      h^ = 0, u = -1/a1 at 2b: g(2b) = Lam(2b) D~(2b) < 0; bound 0
+e-e g                      without g=0 on (-inf,0]           : e-e g: lhs -4.0000e-05 < rhs 0 (diff -4.000e-05) | false: ['g=0 on (-inf,0]']
+      alpha' = 1/10, Y = -1 at -2b (two-sided), D~ = 0: g(-2b) = -1/10; bound 0
+c_f: int c_f dG            without Lam nondecreasing (s0>=1) : c_f: int c_f dG >= -gam|F|^2: lhs -1.9945e-05 < rhs -1.9603e-05 (diff -3.419e-07) | false: ['Lam nondecreasing (s0>=1)']
+      Lam geometric decreasing (s0 = 24/25), F = sqrt(Lam) f~ = +-A alternating on [b,1], G = atom at 1: c_f(1) = -(25/24)(42/43)|F|^2
+cubic                      without Lam nondecreasing (s0>=1) : cubic: lhs -2.2381e-05 < rhs -1.4141e-05 (diff -8.240e-06) | false: ['Lam nondecreasing (s0>=1)']
+      same F, e = atom at t = b+d (< 2b-2dl, no refl allowance): c_f(b+d) = -(25/24)^9 (34/43)|F|^2 < -s0^-b |F|^2
+c_f: int c_f dG            without Lam geometric on I        : c_f: int c_f dG >= -gam|F|^2: lhs -4.6875e-06 < rhs -3.1250e-06 (diff -1.563e-06) | false: ['Lam geometric on I']
+      Lam(b) = 9 Lam(b+d), f~ = (1/(6a1), -1/(2a1)) at (b, b+d) (balanced F), G = atom at 1: c_f(1) = -(3/2)|F|^2
+|refl(t)|<=ch|F|^2 t=17    without Lam geometric on I        : |refl(t)|<=ch|F|^2 t=17: lhs -5.6375e-05 < rhs 0 (diff -5.638e-05) | false: ['Lam geometric on I']
+      Lam(b) = 100 Lam(b+d), balanced F at (b, b+d): refl(2b+d) = -(10+1/10)/2 |F|^2
+cubic                      without Lam geometric on I        : cubic: lhs -1.4203e-06 < rhs -9.5017e-07 (diff -4.701e-07) | false: ['Lam geometric on I']
+      same, e = atom at 2b+d
+cubic with e0,e2           without e2>=e([2b-2dl,1])         : cubic with e0,e2: lhs -5.9853e-05 < rhs -5.7653e-05 (diff -2.200e-06) | false: ['e2>=e([2b-2dl,1])']
+      balanced F = (+A, -A) at (b, 1-b), e = atom at 1: refl(1) = -ch(1-2b)|F|^2; e2 := e(1)/2
+cubic with e0,e2           without e0>=|e|                   : cubic with e0,e2: lhs -2.0289e-05 < rhs -1.5217e-05 (diff -5.072e-06) | false: ['e0>=|e|']
+      balanced F = (+A, -A, +A) at (b, 2b, 3b), e = atom at b: c_f(b) = -(2/3) s0^-b |F|^2; e0 := |e|/2
+refl(t)=0 below 2b-2dl t=8 without supp D~ in [b,1]          : refl(t)=0 below 2b-2dl t=8: lhs -1.5904e-05 < rhs 0 (diff -1.590e-05) | false: ['supp D~ in [b,1]']
+      D~ = 1/10 at 3d and 5d (below b): refl(b) = 2 Lam(3d) f~(3d) f~(5d) d != 0
+
+Part 2 time 32.0 s

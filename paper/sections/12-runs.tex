@@ -1,0 +1,49 @@
+All runs described here are local. Run records are distributed separately to avoid self-referential hashes.
+The numerical checks ran on macOS, arm64, with CPython 3.12.14 and the pinned wheels in \id{certificates/requirements.txt}.
+The command {\footnotesize\texttt{\detokenize{validate }-{}-\detokenize{full }-{}-\detokenize{clean}}} ran from an empty directory on 27 December 2026 UTC, from 00:38:11 to 04:14:40,
+with one worker. All $163$ steps in all $14$ groups completed. The $527$ checks consist of $317$ comparisons with stated
+targets, $113$ checks of displayed decimals and $97$ logical tests. The peak reported resident size of a single process was
+$3.03$ GB. A further two steps regenerated the input approximants.
+
+For each step the archive records a digest of its programs, arguments, declared environment and inputs. It also records
+the digest of each output. Of the $369$ outputs, $164$ matched byte for byte and $205$ differed only in elapsed times.
+The check \id{checks/audit_certificates.py} accounts for each of the $1\,132$ changed durations and replays all $527$ comparisons.
+For this run it uses no numerical tolerance when comparing files. The targets themselves retain the indicated directed
+rounding or last-place conventions. The only change to the certificate package after the start of the clean run was to
+make the mutation tool reject occupied directories and invalid options. The archive retains the earlier manifest and tool.
+Rechecking against the final manifest left every step and comparison unchanged.
+
+From a directory containing only \id{constant.py}, the $40$-place and $100$-place runs took $2.72$ and $7.59$ seconds, respectively.
+The command-line precision is a request for an enclosure. To check a particular decimal string one must then compare its rational endpoints with the corresponding decimal interval. The script \id{checks/enclosures.py} does this independently.
+
+Before final pagination, \id{checks/fast.py} took
+$87.85$ seconds for $18$ stages. Its $113$ inputs included dual multipliers
+and trial coefficients. The run excluded archived bounds. An independent integer routine for localization
+checked the $114\,900$ one-sided minima, covering $15\,499\,138$ polynomial
+segments. The $57\,562$ calls count objectives, not sides.
+
+\begin{samepage}Seven damaged versions of the short
+report failed the checks, including one with a critical line removed
+and its hash recomputed. The small test \id{checks/quintic.py}
+of Proposition~\ref{prop:circle-quintic} needs no numerical library.\par\end{samepage}
+
+\noindent\textbf{Lean source audit.} The present edition lists $191$ project modules,
+including the $25$ recovered from the printed listings. The development
+audit found $4\,385$ logical declarations in these modules,
+$70\,225$ in the transitive closure and $2\,716\,771$ references.
+The $11$ compiler implementation helpers outside this closure are
+listed individually. The audit requires $682$ named declarations
+and checks $43$ dependency conditions.
+The rational runner and independent Python calculation agree at
+$318$ block states and $452$ individual readings.
+
+\noindent\textbf{Earlier timings.} A run with $173$ modules completed the two
+fresh replays in $871.9$ and $913.9$ seconds. Its report reader then
+rejected a correctly recorded Nanoda count because it expected the
+second part of a line at the beginning. We corrected the test and
+added negative cases. These timings concern the earlier run only.
+
+\noindent\textbf{Run records.} For the exact input tree, clean build counts, kernel results, logs,
+exit codes and resource use consult \file{REPORT.md} and
+\file{report.json} in the separate verification record.
+\file{REPRODUCIBILITY.md} gives the commands to regenerate it.

@@ -1,0 +1,238 @@
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<12\baselineskip\newpage\fi
+\section{The interface for the lower bound}\label{app:blocks}
+
+The upper bound follows from a single feasible measure. For the lower
+bound the quantifiers matter. Here we give the witnesses for the two
+additional hypotheses of \id{Erdos170.erdos170.by_equations} and
+match their normalizations with the paper. All names in this appendix
+are relative to \id{Ruler170}, except for those in \id{Erdos170}.
+The implications in Lean take the indicated hypotheses as arguments.
+Here and in Appendices~\ref{app:finite-loc}--\ref{app:spectrum}
+we prove them using the preceding sections and their external
+arithmetic checks.
+
+\subsection{Which competitors must be tested?}\label{app:block-loc}
+
+The first hypothesis is \id{Branches.Certificate}. Its two tests
+on finite lists are given in Appendix~\ref{app:two-lists}.
+By \id{Branches.locate} it implies \id{Borel.LocalizationTest}.
+To state the latter, start with any finite positive feasible measure
+$\mu$ with
+$\mass\mu^2\le2.43677664$. After at most one reflection,
+\id{Localization.Located} asks for two things together,
+\begin{itemize}
+\item the common linear inequalities of \id{Localization.Common},
+including three upper bounds on the slack, and
+\item all the inequalities \id{Leaf.Holds} of \emph{one} of the
+twelve rows in \file{LocalRows.lean}.
+\end{itemize}
+Linearity here refers to $\mu$ and its slack as two measures.
+The phase reduction and subdivisions of Appendix~\ref{app:loc-bernstein}
+give precisely this alternative. The final check in
+\file{checks/bernstein.py} uses \file{checks/localization.py} to compare
+the rows and the three rational step heights in \file{Intervals.lean}
+with the resulting bounds. Each row uses the very same centre for
+both second-moment estimates. In particular there is no selection of
+different orientations or different surviving boxes for different
+functionals.
+
+The deduction from these linear bounds is formal.
+\id{Located.bounds} checks the numerical implications of the twelve
+rows. The lemma \id{Localization.from_leaf} then gives
+\id{Localization.Data}, including
+\begin{gather*}
+ V\le0.00001622,\qquad a_1+\gamma\le 0.63281246,\qquad
+ G((0,0.02))\le5.70V,\\
+ e([\bref,1])\le0.00059053,\qquad e([0.2,1])\le0.00024125 .
+\end{gather*}
+Here the gap and excess measures are those of
+\eqref{eq:identity-split}. The cluster interval is $[0,1/20)$.
+An atom at $1/20$ belongs to the other part. An atom of the cross
+measure at $\bref$ belongs to the excess. These choices are also
+used in the support statements of \file{Windows.lean}.
+
+\subsection{One choice for all three blocks}\label{app:block-data}
+
+The second hypothesis, \id{Borel.BlockTests}, concerns any
+\id{Borel.Setting} satisfying these bounds, with the parameters in
+\[
+ 0.62660077360\le\aref\le0.62660077362,\qquad
+ 0.16\le\bref\le0.1601971606 .
+\]
+In the setting the primal and transpose equations and stationarity
+already hold. The variation $p$ satisfies the differentiated equation
+with right hand side $-h$. The uniqueness statements
+\id{Arc.unique} and \id{Tables.variation} in \id{Stationary} identify
+these objects with the same $h,w,p$ as in Appendices~\ref{app:reference-exact}
+and~\ref{app:auxiliary}. In particular the extension $W$ and the
+response $Y$ used in Section~\ref{sec:identity} are available.
+The clipped density is a Borel representative of the
+Radon--Nikodym derivative, bounded everywhere by $1/a_1$ and zero
+off $[\bref,1]$. Thus it is admissible in Section~\ref{sec:cluster-setting}.
+The proof uses no continuity of this density.
+
+Choose the grid of Appendix~\ref{app:spec-operators} and the two
+functions below once. Choose the measures and factors for each
+variance, before specifying the competitor. Finally choose two
+nonnegative numbers per setting, before any gap or excess point
+is specified.
+
+\paragraph{The functions.}
+Take $W,Y$ just defined. One can cut off $W$ symmetrically outside
+$[-2,2]$ to obtain a bounded Borel test. Only lags of absolute value
+at most $1$ are tested against the original discrepancy. In expanding
+the identity the extra shifts lie in the supports of $k$ and $K$,
+of radii $0.05$ and $0.11$. Even the test up to $1.2$ is unchanged.
+The two tests of \id{Borel.Corners} are \eqref{eq:identity-P1} at
+$a_1=0.6219$ and $\alpha'=-0.0048,0.0089$. For the positive part they
+ask for the two affine inequalities separately. Certificate~\ref{cert:identity-P1}
+proves them. Interpolation and the improvement as $a_1$ increases are
+proved in \file{Corners.lean}.
+
+\paragraph{The measures.}
+Put $v_d=0.95(0.055/d)^2$. Choose the large-variance kernel for
+$V\ge v_{358}$, the two-component kernel for $v_{20000}<V<v_{358}$,
+the uniform family for $0<V\le v_{20000}$ and the point mass for
+$V=0$. These choices lie in the ranges of Theorem~\ref{thm:kernels}
+since $v_{41002}<v_{20000}$. With the notation of
+\eqref{eq:identity-Klambda} take
+\[
+ K=\sum_i\eta_i M_i\conv M_i,\qquad
+ \dd H(z)=\ee^{2z}\Kl(z)\dd z .
+\]
+At $V=0$ take both measures equal to $\delta_0$.
+Choose the two factors in \eqref{eq:spec-factors} at the same time.
+Appendix~\ref{app:spec-choice} verifies \id{Borel.KernelTests}.
+Then $K$ is an even probability measure on $[-0.11,0.11]$ and
+$0\le H\le1.3K$ by \eqref{eq:identity-K1}. These are exactly the
+conditions of \id{Borel.Tilt}. Since
+$\ee^{2z}\Lambda(t-z)=\Lambda(t-z/2)$,
+\eqref{eq:identity-gDformula} gives
+\[
+ H\conv(\Lambda\Dt)=\gD,\qquad
+ \int\gD(t)\Dt(t)\dd t
+ =\sum_i\eta_i\int\Lambda f_i^2=\norm{\fL}^2 .
+\]
+The second equality uses Fubini and the evenness of each $M_i$.
+It remains valid for signed components. The absolute value in
+\id{Setting.energy} therefore leaves this quantity unchanged.
+The sign and the support of the multiplier now follow in Lean from
+the corner tests and domination of $H$, including at variance zero.
+
+\paragraph{The numbers.}
+Write
+\[
+ q=\norm{\fL}^2,\qquad X=\sum_i\eta_i\ip{\omega_1}{F_i}^2,\qquad
+ Y_2=\sum_i\eta_i\ip{\omega_2}{F_i}^2.
+\]
+Use $X,Y_2$ as the two numbers. The three scalar shares are
+\[
+ \begin{aligned}
+ P_c&=(0.041-0.0158)q+X+0.25Y_2,\\
+ P_g&=0.010q+0.5X+0.20Y_2,\\
+ P_e&=0.00894q+0.3X+0.05Y_2.
+ \end{aligned}
+\]
+Use the choices at shared endpoints specified in
+Appendix~\ref{app:four}. Use the three direct estimates of
+Proposition~\ref{prop:cluster-affine}, the two endpoint integrals
+and the projection estimates in Appendix~\ref{app:spectrum}.
+Lean derives the fourth estimate of the proposition.
+This verifies the cluster part of \id{Setting.Charges}.
+From these inputs Lean obtains $\Ecl\ge P_c+S$, where $S$ is respectively
+$0.3042V$, $0.2086V$, $0.250501V$ or $1.906\alpha'^2$ in the four
+cases above. This also follows by Theorem~\ref{thm:cluster}.
+In matching $\Ecl$, the formal
+identity retains the full response term before splitting it into
+the two summands in Table~\ref{tab:identity}. The two slots contain
+their sum and zero, so neither contribution is discarded.
+See Section~\ref{app:identity-lean}.
+
+\subsection{Which point pays for each pair?}\label{app:block-point}
+
+The two other estimates in \id{Setting.Charges} are pointwise.
+For clarity write $A_g,A_e$ for \id{Smoothed.gapTest} and
+\id{Smoothed.excessTest}. The identities proved in
+\file{GapTest.lean} and \file{ExcessTest.lean} are
+\[
+ \int A_g\dd G=\Egap,\qquad
+ \int A_e\dd e=\Eexc+a_1\int k\conv y\dd e .
+\]
+The unscaled measures in the formal integrals are $a_1G,a_1e$,
+so the right sides there also carry the factor $a_1$. An estimate
+after integration alone would be insufficient. We verify the
+particular integrands next.
+
+\paragraph{Gap.}
+In \eqref{eq:gap-exact} assign all terms multiplied by $\gamma$
+uniformly to $x$ using $\gamma=\int\dd G$. Assign the two quadratic
+terms in $G$ to the larger point. Their combined contribution at $x$
+is
+\[
+ \int_{(0,x)}\bigl[g(x-r)-KW(x-r)\bigr]\dd G(r).
+\]
+Indeed $g$ vanishes for nonpositive arguments, $KW$ is even and
+$KW(0)=0$. This accounts for the factor $1/2$ in front of $N_{KW}$
+even for atomic measures. The other terms are the slices in the
+proof of Lemma~\ref{lem:gap-exact}. By Lemma~\ref{lem:gap-signs}(ii)
+the displayed contribution is at least $-\gamma(m_x+KW(x))$.
+Steps 1--4 of Proposition~\ref{prop:gap-expansion} apply at this
+same $x$. Consequently
+\[
+ A_g(x)+q\ \ge\ \nk(x)+\sum_i\eta_i\ip{L_x^{(i)}}{F_i}.
+\]
+
+\paragraph{Excess.}
+For \eqref{eq:gap-excexact} retain the symmetric allocation of
+$-\tfrac12 N_{KW}(e,e)$ and charge the directed term involving $g$
+to the smaller point. The two contributions at $t$ are
+\[
+ -\tfrac12\int KW(r-t)\dd e(r)+\int g(r-t)\dd e(r).
+\]
+In the second integral a nonzero term requires
+$r\ge t+\bref-2\delta\ge2\bref-2\delta>0.2$. The upper bound
+$e_2$ is therefore available for this integral at every $t$.
+For the other terms use parts (a)--(c) of
+Section~\ref{app:gap-excess}, before integrating. In particular,
+$\varrho_f(t)=0$ for $t<0.2$, and the two quadratic bounds there
+give
+\[
+ A_e(t)+\bigl(0.726+2.53\one_{[0.2,1]}(t)\bigr)q
+ \ \ge\ \Ce(t)+\sum_i\eta_i\ip{E_t^{(i)}}{F_i}.
+\]
+
+\paragraph{The two tests.}
+For the gap, the last sum in its estimate is at least
+$-2\sqrt{P_g Q(x)}$ by the quadratic dual inequality and
+\eqref{eq:translation-upper}, with the same weights $\eta_i$ on
+both sides of Cauchy--Schwarz. For the excess the corresponding
+lower bound is $-2\sqrt{P_e Q_*}$, with $Q_*=(1.08(4.5+3.6))^2$
+by \eqref{eq:translation-excess-coupling}. Thus
+\begin{align*}
+ A_g(x)+q+2\sqrt{P_g Q(x)} &\ge \nk(x),\\
+ A_e(t)+\bigl(0.726+2.53\one_{[0.2,1]}(t)\bigr)q+
+ 2\sqrt{P_e Q_*}&\ge\Ce(t)\ge0.058 .
+\end{align*}
+For the first line take the five lower bounds for $\nk$ in
+paragraphs 8 and 9 of Section~\ref{app:translation}, split at
+$0.02,0.05,0.14,0.15$. They are the right sides required by
+\id{Translation.Enclosure}, with $C_0=0.00044696$ for $V\ge v_{358}$
+and $0.00021847$ otherwise. This proves both
+\id{Smoothed.GapTest} and \id{Smoothed.ExcessTest}, and completes
+the verification of \id{Borel.BlockTests}.
+
+\subsection{What the formal implication does}\label{app:block-end}
+
+From these two pointwise tests \file{PointCosts.lean} performs the
+integration, including the $0.00107q$ allowance. The lemma
+\id{Borel.pointwise} gives the certificates for every oriented
+competitor and every stationary solution. The reduction in
+\file{Attainment.lean} then treats large masses, the two orientations,
+and equality. The theorem \id{Erdos170.erdos170.analytic_value}
+combines this result with the two refinements of
+Theorem~\ref{thm:fixed-evaluation}. Its four inputs are the fixed
+tables with the two strip tests, the separate high-precision table,
+the finite-list certificate and the block tests just verified.
+Only the fixed tables without the strip tests and the two global
+hypotheses are needed by \id{Erdos170.erdos170.by_equations}.
+The unconditional limit and minimum theorems use none of these inputs.

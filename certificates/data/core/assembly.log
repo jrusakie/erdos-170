@@ -1,0 +1,57 @@
+constants: kA in [[-2.1026609 +/- 2.40e-8], [-0.92235406 +/- 1.28e-9]], kB_ET2 [0.82495221 +/- 3.11e-10], kB_s2 [-46.745720 +/- 2.48e-7], B3lo coefs [23.9787 +/- 3.47e-5] [-12.8536 +/- 3.03e-5], fl/V [2.5337683 +/- 3.17e-8], x* [0.067554957 +/- 4.61e-10], s0 >= 0.042642202, I2 0.8827796258310616, ncell 2100
+A     V in [1.122e-05, 1.63e-05] (16 pieces): min beta_core 0.30424 at [1.592e-05,1.63e-05]  (main 0.4860 KK -0.00751 LS0 -0.0156 leak -0.0664 ell -0.0820 alpha -0.01036) |M|_1 1.02315
+B     V in [6.51e-06, 1.122e-05] (24 pieces): min beta_core 0.32775 at [1.097e-05,1.122e-05]  (main 0.4535 KK -0.00172 LS0 -0.0142 leak -0.0429 ell -0.0604 alpha -0.00651) |M|_1 1.03696
+C     V in [1.5e-06, 6.51e-06] (56 pieces): min beta_core 0.32338 at [1.5e-06,1.54e-06]  (main 0.4405 KK 0.00000 LS0 -0.0079 leak -0.0975 ell -0.0111 alpha -0.00068) |M|_1 1.04614
+G43   V in [4.49e-07, 1.5e-06] (48 pieces): min beta_core 0.34514 at [4.49e-07,4.571e-07]  (main 0.3814 KK -0.00000 LS0 -0.0066 leak -0.0252 ell -0.0042 alpha -0.00020) |M|_1 1.05443
+G80c  V in [2.2422e-08, 4.49e-07] (112 pieces): min beta_core 0.41858 at [2.242e-08,2.284e-08]  (main 0.4365 KK 0.00000 LS0 -0.0045 leak -0.0129 ell -0.0004 alpha -0.00001) |M|_1 1.05430
+filtB c=358    V in [1.554e-08, 2.242e-08]: min beta_core 0.20867 (main 0.2641 LS0 -0.0052 leak -0.04982 ell -3.74e-04 alpha -7.73e-06) M1eff^2 1.15709 p2<=11.4905
+filtB c=430    V in [1.079e-08, 1.554e-08]: min beta_core 0.22911 (main 0.2598 LS0 -0.0052 leak -0.02528 ell -2.90e-04 alpha -5.37e-06) M1eff^2 1.15602 p2<=11.5167
+filtB c=516    V in [7.476e-09, 1.079e-08]: min beta_core 0.23859 (main 0.2568 LS0 -0.0051 leak -0.01290 ell -2.26e-04 alpha -3.72e-06) M1eff^2 1.15528 p2<=11.5354
+filtB c=620    V in [5.192e-09, 7.476e-09]: min beta_core 0.24295 (main 0.2547 LS0 -0.0050 leak -0.00653 ell -1.77e-04 alpha -2.58e-06) M1eff^2 1.15477 p2<=11.5485
+filtB c=744    V in [3.612e-09, 5.192e-09]: min beta_core 0.24481 (main 0.2532 LS0 -0.0049 leak -0.00334 ell -1.39e-04 alpha -1.80e-06) M1eff^2 1.15441 p2<=11.5573
+filtB c=892    V in [2.51e-09, 3.612e-09]: min beta_core 0.24559 (main 0.2523 LS0 -0.0049 leak -0.00173 ell -1.10e-04 alpha -1.25e-06) M1eff^2 1.15417 p2<=11.5629
+filtB c=1070   V in [1.743e-09, 2.51e-09]: min beta_core 0.24596 (main 0.2518 LS0 -0.0048 leak -0.00091 ell -8.68e-05 alpha -8.68e-07) M1eff^2 1.15400 p2<=11.5662
+filtB c=1284   V in [1.212e-09, 1.743e-09]: min beta_core 0.24618 (main 0.2515 LS0 -0.0049 leak -0.00037 ell -8.19e-05 alpha -7.92e-07) M1eff^2 1.15389 p2<=11.5678
+filtB c=1540   V in [8.415e-10, 1.212e-09]: min beta_core 0.24637 (main 0.2515 LS0 -0.0048 leak -0.00020 ell -6.51e-05 alpha -5.51e-07) M1eff^2 1.15381 p2<=11.5680
+filtB c=1848   V in [5.842e-10, 8.415e-10]: min beta_core 0.24662 (main 0.2516 LS0 -0.0048 leak -0.00011 ell -5.19e-05 alpha -3.82e-07) M1eff^2 1.15375 p2<=11.5674
+filtB c=2218   V in [4.055e-10, 5.842e-10]: min beta_core 0.24693 (main 0.2518 LS0 -0.0047 leak -0.00006 ell -4.15e-05 alpha -2.65e-07) M1eff^2 1.15371 p2<=11.5662
+filtB c=2662   V in [2.817e-10, 4.055e-10]: min beta_core 0.24729 (main 0.2521 LS0 -0.0047 leak -0.00004 ell -3.33e-05 alpha -1.84e-07) M1eff^2 1.15368 p2<=11.5645
+filtB c=3194   V in [1.957e-10, 2.817e-10]: min beta_core 0.24767 (main 0.2524 LS0 -0.0047 leak -0.00002 ell -2.68e-05 alpha -1.28e-07) M1eff^2 1.15367 p2<=11.5625
+filtB c=3832   V in [1.359e-10, 1.957e-10]: min beta_core 0.24808 (main 0.2527 LS0 -0.0046 leak -0.00002 ell -2.16e-05 alpha -8.88e-08) M1eff^2 1.15365 p2<=11.5603
+filtB c=4598   V in [9.438e-11, 1.359e-10]: min beta_core 0.24849 (main 0.2531 LS0 -0.0046 leak -0.00001 ell -1.74e-05 alpha -6.17e-08) M1eff^2 1.15365 p2<=11.5580
+filtB c=5518   V in [6.553e-11, 9.438e-11]: min beta_core 0.24890 (main 0.2535 LS0 -0.0046 leak -0.00001 ell -1.41e-05 alpha -4.28e-08) M1eff^2 1.15364 p2<=11.5557
+filtB c=6622   V in [4.551e-11, 6.553e-11]: min beta_core 0.24931 (main 0.2539 LS0 -0.0045 leak -0.00001 ell -1.15e-05 alpha -2.97e-08) M1eff^2 1.15364 p2<=11.5535
+filtB c=7946   V in [3.16e-11, 4.551e-11]: min beta_core 0.24970 (main 0.2542 LS0 -0.0045 leak -0.00000 ell -9.32e-06 alpha -2.06e-08) M1eff^2 1.15363 p2<=11.5512
+filtB c=9536   V in [2.194e-11, 3.16e-11]: min beta_core 0.25008 (main 0.2546 LS0 -0.0045 leak -0.00000 ell -7.60e-06 alpha -1.43e-08) M1eff^2 1.15363 p2<=11.5491
+filtB c=11444  V in [1.524e-11, 2.194e-11]: min beta_core 0.25045 (main 0.2549 LS0 -0.0045 leak -0.00000 ell -6.20e-06 alpha -9.94e-09) M1eff^2 1.15363 p2<=11.5470
+filtB c=13732  V in [1.058e-11, 1.524e-11]: min beta_core 0.25080 (main 0.2552 LS0 -0.0044 leak -0.00000 ell -5.07e-06 alpha -6.90e-09) M1eff^2 1.15363 p2<=11.5451
+filtB c=16478  V in [7.35e-12, 1.058e-11]: min beta_core 0.25112 (main 0.2555 LS0 -0.0044 leak -0.00000 ell -4.15e-06 alpha -4.79e-09) M1eff^2 1.15363 p2<=11.5432
+filtB c=19774  V in [5.104e-12, 7.35e-12]: min beta_core 0.25143 (main 0.2558 LS0 -0.0044 leak -0.00000 ell -3.40e-06 alpha -3.33e-09) M1eff^2 1.15363 p2<=11.5414
+filtB c=23728  V in [3.544e-12, 5.104e-12]: min beta_core 0.25172 (main 0.2561 LS0 -0.0044 leak -0.00000 ell -2.79e-06 alpha -2.31e-09) M1eff^2 1.15363 p2<=11.5398
+filtB c=28474  V in [2.462e-12, 3.544e-12]: min beta_core 0.25199 (main 0.2564 LS0 -0.0044 leak -0.00000 ell -2.30e-06 alpha -1.60e-09) M1eff^2 1.15363 p2<=11.5382
+filtB c=34168  V in [1.709e-12, 2.462e-12]: min beta_core 0.25224 (main 0.2566 LS0 -0.0043 leak -0.00000 ell -1.89e-06 alpha -1.11e-09) M1eff^2 1.15363 p2<=11.5368
+cover: [1.70938e-12, 1.63e-05], 360 pieces, no gap
+asym (0, 1.709e-12]: p2<=11.54 s4/V<=0.0001 leak/V<=1e-06 M1eff^2<=1.15363 -> beta_core >= 0.25081  (main 0.2560 LS0 -0.0052 leak -0.0000 ell -1.6e-06 alpha -7.8e-10)
+asym (0, 1.709e-12]: p2<=11.6 s4/V<=0.001 leak/V<=0.02 M1eff^2<=1.2 -> beta_core >= 0.21789  (main 0.2458 LS0 -0.0079 leak -0.0200 ell -1.6e-06 alpha -7.9e-10)
+asym (0, 1.709e-12]: p2<=12 s4/V<=0.01 leak/V<=0.05 M1eff^2<=1.5 -> beta_core >= 0.10926  (main 0.1766 LS0 -0.0174 leak -0.0500 ell -2.0e-06 alpha -1.3e-09)
+asym (0, 1.709e-12]: p2<=12.5 s4/V<=0.01 leak/V<=0.1 M1eff^2<=2 -> beta_core >= -0.02277  (main 0.0949 LS0 -0.0176 leak -0.1000 ell -2.7e-06 alpha -1.5e-09)
+asym (0, 1.709e-12]: p2<=13 s4/V<=0.01 leak/V<=0.05 M1eff^2<=2 -> beta_core >= -0.05480  (main 0.0131 LS0 -0.0179 leak -0.0500 ell -2.7e-06 alpha -1.5e-09)
+asym needs: s4/V <= 1e-4, leak/V <= 0, M1eff^2 <= 1.2, p2 <= 13.06  =>  beta_core >= 0.00215 (target .00114)
+asym needs: s4/V <= 1e-4, leak/V <= 0, M1eff^2 <= 1.2, p2 <= 12.76  =>  beta_core >= 0.05123 (target .05)
+asym needs: s4/V <= 1e-3, leak/V <= .02, M1eff^2 <= 1.5, p2 <= 12.92  =>  beta_core >= 0.00180 (target .00114)
+asym needs: s4/V <= 1e-3, leak/V <= .02, M1eff^2 <= 1.5, p2 <= 12.62  =>  beta_core >= 0.05091 (target .05)
+asym needs: s4/V <= 1e-2, leak/V <= .05, M1eff^2 <= 2, p2 <= 12.65  =>  beta_core >= 0.00262 (target .00114)
+asym needs: s4/V <= 1e-2, leak/V <= .05, M1eff^2 <= 2, p2 <= 12.36  =>  beta_core >= 0.05019 (target .05)
+asym needs: s4/V <= 1e-2, leak/V <= .1, M1eff^2 <= 2, p2 <= 12.35  =>  beta_core >= 0.00184 (target .00114)
+asym needs: s4/V <= 1e-2, leak/V <= .1, M1eff^2 <= 2, p2 <= 12.05  =>  beta_core >= 0.05105 (target .05)
+V = 0: {'B0_0': 2.30176507581717, 'B3_0': -12.7500706334, 'N2': 22.74692361368419, 'bracket_plus_min': 1.9066314284268535, 'bracket_minus_min': 2.1225253171350933}
+
+| filter | V-range | certified min beta_core | at | binding term (value/V) |
+| A | [1.122e-05, 1.63e-05] | 0.3042 | [1.59e-05, 1.63e-05] | ell (-0.0820) |
+| B | [6.51e-06, 1.122e-05] | 0.3277 | [1.1e-05, 1.12e-05] | ell (-0.0604) |
+| C | [1.5e-06, 6.51e-06] | 0.3234 | [1.5e-06, 1.54e-06] | leak (-0.0975) |
+| G43 | [4.49e-07, 1.5e-06] | 0.3451 | [4.49e-07, 4.57e-07] | leak (-0.0252) |
+| G80c | [2.242e-08, 4.49e-07] | 0.4186 | [2.24e-08, 2.28e-08] | leak (-0.0129) |
+| filtB c=358..34168 | [1.709e-12, 2.242e-08] | 0.2087 | [1.55e-08, 1.7e-08] | leak (-0.0498) |
+min over [1.709e-12, 1.63e-05]: 0.20867 ;  beta_core - 5.70*2e-4 >= 0.20753
+wrote ./data/core/assembly.json (5.3s)

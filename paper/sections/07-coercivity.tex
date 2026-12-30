@@ -1,0 +1,241 @@
+% Section 7. Local macros (harmless if defined elsewhere with the same meaning).
+\providecommand{\grp}[1]{\textsf{#1}}            % names of the groups of the identity
+\providecommand{\QC}{\mathcal Q_{\mathrm C}}     % the explicit quadratic form (operator on L^2(I'))
+\providecommand{\Kfl}{\mathcal K}                % floor operator: Fourier multiplier \chi_V
+\providecommand{\Ep}{\mathcal E}                 % pair operator, kernel (1/2)e^{-lambda|x-y|/2} on b<=|x-y|<=1
+\providecommand{\rE}{r_{\mathcal E}}             % its top eigenvalue on L^2(I')
+\providecommand{\Leak}{\mathrm L}                % leakage functional of a smoothing kernel
+\providecommand{\Qst}{Q^{*}}                     % cost of a linear coupling
+
+\section{The coercivity inequality}\label{sec:coercivity}
+
+Among the cluster groups of Table~\ref{tab:identity} only one is quadratic in the function $f=M\conv\Dt$, the group \grp{Q}. Together with the part $\frac1{2\mref}(\int\Dt)^2$ of \grp{J2} it forms the quadratic part of $\Ecl$. All other terms that contain $f$ are linear in it, or they are cubic with a small factor. This section proves that the quadratic part is positive definite with room to spare. It bounds the quadratic part from below by an explicit quadratic form $\QC$ that does not depend on the measure $\mu$ except through the two numbers $a_1$ and $\alpha'$ (Lemma~\ref{lem:formreduction}), it states the lower bound for $\QC$ (Theorem~\ref{thm:coercivity}), and it fixes how this lower bound is shared among the linear and cubic terms of the later sections (Lemma~\ref{lem:coercivity-shares}, Table~\ref{tab:allocation}). Complete proofs are in Appendix~\ref{app:coercivity}.
+
+\subsection{An explicit lower bound for the quadratic part}\label{sec:coercivity-form}
+
+The notation is that of Section~\ref{sec:identity}. Recall $\Lambda(x)=\ell_0\ee^{\lambda(x-\bref)}$ with $\lambda=4$, $\ell_0=0.055$, and $\theta=0.95$. The weight $\Lambda$ is removed by passing to
+\begin{equation}\label{eq:coercivity-fL}
+ \fL:=\sqrt\Lambda\,f,\qquad f=M\conv\Dt,\qquad \supp\fL\subset I_\delta:=[\bref-\delta,1+\delta]\subset I':=[\bref-0.055,\,1.055].
+\end{equation}
+We write $\norm\cdot$ and $\ip\cdot\cdot$ for the norm and the inner product of $L^2$. Put $v:=1-\mref W$. Since $\int M=1$, we have $\int f=\int\Dt$, and the quadratic part is
+\begin{equation}\label{eq:coercivity-quadratic}
+ \grp{Q}+\frac1{2\mref}\Bigl(\int\Dt\Bigr)^2
+ =\frac1{2\mref}\ip{v\conv f}{f}+a_1\ip{\Lambda f}{k\conv f}+\ip{\Lambda f}{u\ac f}+\ip{\Lambda f}{f\ac\hap}+\alpha'\ip{Y}{f\ac f}.
+\end{equation}
+The first, the fourth and the fifth term are quadratic forms in $\fL$ with explicit kernels. The other two contain the unknown objects $k$ and $u$. They enter only through three facts: $k=\eta\ac\eta$ for a probability measure $\eta$ on $[0,\cutp)$ of variance $V$; $0\le u\le1/a_1$; and $u=0$ outside $[\bref,1]$. The following definitions express the worst case.
+
+\paragraph{The floor of $\widehat k$.} The Fourier transform of $k$ is $\widehat k=\abs{\widehat\eta}^2\ge0$, and for small frequencies it cannot be small, since $\widehat k(\xi)\ge\cos^2(\sqrt V\,\xi)$ for $\sqrt V\abs\xi\le\pi/2$ (Lemma~\ref{lem:coercivity-cosine}). We use this bound up to the frequency $\Omega=\sqrt{\theta/V}$ and continue it by a constant. For $V\ge0$ let
+\begin{equation}\label{eq:coercivity-floor}
+ \chi_V(\xi):=\cos^2\bigl(\min\{\sqrt V\,\abs\xi,\sqrt\theta\}\bigr),\qquad
+ \ip{F}{\Kfl_VF}:=\frac1{2\pi}\int\chi_V(\xi)\,\abs{\widehat F(\xi)}^2\dd\xi ,
+\end{equation}
+where $\widehat F(\zeta)=\int F(x)\ee^{-\ii\zeta x}\dd x$. Thus $k_\theta\le\Kfl_V\le1$ with $k_\theta:=\cos^2\sqrt\theta=0.31520741\ldots$
+
+\paragraph{The worst density $u$.} Let $\Ep$ be the integral operator with the nonnegative symmetric kernel
+\begin{equation}\label{eq:coercivity-pair}
+ \Ep(x,y):=\tfrac12\,\ee^{-\lambda\abs{x-y}/2}\,\one_{\{\bref\le\abs{x-y}\le1\}},\qquad
+ \rE:=\text{the largest eigenvalue of }\Ep\text{ on }L^2(I').
+\end{equation}
+
+\paragraph{The form.} With $E(x):=\ee^{-\lambda(x-\bref)/2}$, so that $1/\sqrt{\Lambda(x)\Lambda(y)}=E(x)E(y)/\ell_0$, let
+\begin{equation}\label{eq:coercivity-c}
+ c(x,y):=\frac{E(x)E(y)}{2\ell_0}\Bigl[\frac{v(x-y)}{\mref}+\alpha'\,Y(\abs{x-y})\Bigr]
+ +\cosh\bigl(\tfrac\lambda2(x-y)\bigr)\,\hap(x+y)+\frac{\Ep(x,y)}{2a_1},
+\end{equation}
+where $\hap=h+\alpha'p$ and $Y$ is the response function \eqref{eq:identity-Y}; both vanish to the left of $\bref$, and $\hap$ also vanishes to the right of $1$. We define the bounded self-adjoint operator
+\begin{equation}\label{eq:coercivity-QC}
+ \QC:=a_1\Kfl_V-\frac{\rE}{2a_1}+C ,\qquad C:=\text{integral operator on }L^2(I')\text{ with kernel }c .
+\end{equation}
+It depends on $(a_1,\alpha')$ and, through $\Kfl_V$ only, on $V$. For $x,y\in I'$ one has $\abs{x-y}\le1-\bref+0.11<0.9499$, so the cut-off at $1$ in \eqref{eq:coercivity-pair} is never active, and only the values of $Y$ on $[\bref,0.95]$ occur.
+
+\paragraph{The two losses.} The factor $\Lambda$ does not commute with $k$, which costs a small multiple of $V$; and the frequencies above $\Omega$ are not covered by the cosine bound. For a smoothing kernel $M$ let
+\begin{equation}\label{eq:coercivity-leak}
+ \Leak_V(M):=\sup_{\abs\xi\ge\Omega}\Bigl(\cos^2\sqrt\theta-\cos_+^2(\sqrt V\,\xi)\Bigr)\,\bigl\lvert\widehat M(\xi+\tfrac{\ii\lambda}2)\bigr\rvert^2 ,
+ \qquad \cos_+(s):=\cos(s)\,\one_{\{\abs s\le\pi/2\}},
+\end{equation}
+and $\Leak_0(M):=0$. For a single kernel this is the quantity $\Leak$ of \eqref{eq:kernels-leak} in condition (K4); for a mixture, $\Leak=\sum_i\eta_i\Leak_V(M_i)$. Finally, let $I_2$ be the largest value of $\int\Lambda\Dt^2$ allowed by the bounds of Lemma~\ref{lem:split}:
+\begin{equation}\label{eq:coercivity-I2}
+ I_2:=\sup_{(a_1,\alpha')}\int_{\bref}^1\Lambda\,\max\Bigl\{\hap^2,\Bigl(\frac1{a_1}-\hap\Bigr)^2\Bigr\}\dd x,
+\end{equation}
+where $(a_1,\alpha')$ ranges over the rectangle $[0.621922,0.630288]\times[-0.004679,0.006212]$.
+
+\begin{lem}[Reduction to an explicit form]\label{lem:formreduction}
+Let $0\le V\le\Vo=1.63\cdot10^{-5}$ and $0\le\delta\le0.055$. Let $k=\eta\ac\eta$ with a probability measure $\eta$ on $[0,\cutp)$ of variance $V$, let $M$ be a smoothing kernel (Section~\ref{sec:identity-kernel}) with support in $[-\delta,\delta]$, let $a_1>0$ and $\alpha'$ be real numbers, and let $u$ be a Borel function with $0\le u\le1/a_1$ on $[\bref,1]$ and $u=0$ elsewhere. Then, with $\Dt=u-\hap$ and $f$, $\fL$ as in \eqref{eq:coercivity-fL},
+\begin{equation}\label{eq:coercivity-reduction}
+ \grp{Q}+\frac1{2\mref}\Bigl(\int\Dt\Bigr)^2\ \ge\ \ip{\fL}{\QC\,\fL}-\frac{\lambda^2}4\cosh\Bigl(\frac{\lambda\cutp}2\Bigr)a_1V\,\norm{\fL}^2-a_1\Leak_V(M)\int\Lambda\Dt^2 .
+\end{equation}
+If $(a_1,\alpha')$ lies in the rectangle used in \eqref{eq:coercivity-I2}, then the last two terms are at least $-2.5338\,V\norm{\fL}^2$ and $-a_1I_2\,\Leak_V(M)$, and $I_2\le0.8827797$. \status{paper + Certificate~\ref{cert:coercivity-I2}}
+\end{lem}
+
+We call the second term the \emph{floor loss} and the third the \emph{leakage}. At $V=\Vo$ the floor loss is at most $4.1301\cdot10^{-5}\norm{\fL}^2$, which is about one thousandth of what is available. For the selected kernels the leakage is bounded by a small multiple of $V$ because the kernels of Section~\ref{sec:kernels} are designed to make $\Leak_V(M)$ small; it is paid in the cluster budget.
+
+The complete proof is in Section~\ref{app:coercivity-reduction}. It has one step for each term. (1) $\frac1{2\mref}\ip{v\conv f}f$, $\ip{\Lambda f}{f\ac\hap}$ and $\alpha'\ip Y{f\ac f}$ are the corresponding parts of $\ip{\fL}{C\fL}$, after symmetrization in $x$ and $y$. (2) $a_1\ip{\Lambda f}{k\conv f}=a_1\int\cosh(\lambda z/2)(\fL\ac\fL)(z)\dd k(z)$; replacing the hyperbolic cosine by $1$ costs the floor loss, and then Parseval's formula and the bound for $\widehat k$ give $a_1\ip{\fL}{\Kfl_V\fL}$ minus the leakage. (3) In $\ip{\Lambda f}{u\ac f}=\int_{\bref}^1u(s)\,\ee^{-\lambda s/2}(\fL\ac\fL)(s)\dd s$ write $u=\frac1{2a_1}(1+\omega)$ with $\abs\omega\le1$. The part with $1$ is $\frac1{2a_1}\ip{\fL}{\Ep\fL}$, and the part with $\omega$ is at least $-\frac1{2a_1}\ip{\abs{\fL}}{\Ep\abs{\fL}}\ge-\frac{\rE}{2a_1}\norm{\fL}^2$, because $\Ep$ has a nonnegative kernel.
+
+\begin{rem}[Mixtures]\label{rem:coercivity-mixtures}
+For a mixture $K=\sum_i\eta_iM_i\conv M_i$ the group \grp{Q} is $\sum_i\eta_i\grp{Q}(f_i)$ with $f_i=M_i\conv\Dt$, and $(\int\Dt)^2=\sum_i\eta_i(\int f_i)^2$ because $\int M_i=1$ for every $i$. The lemma applies to each $i$. The right side of \eqref{eq:coercivity-reduction} becomes $\sum_i\eta_i\ip{F_i}{\QC F_i}$ with $F_i:=\sqrt\Lambda f_i$, minus the floor loss with $\sum_i\eta_i\norm{F_i}^2$, minus the leakage with $\sum_i\eta_i\Leak_V(M_i)$.
+\end{rem}
+
+\subsection{The inequality}\label{sec:coercivity-theorem}
+
+The kernel of $C$ is square integrable on $I'\times I'$.
+For $V>0$ the compression of $\Kfl_V-k_\theta$ to $L^2(I')$ also
+has a square integrable kernel because its multiplier before compression
+is bounded with bounded support. Both operators are compact. Hence for
+$V>0$ the essential spectrum of $\QC$ consists of
+$a_1 k_\theta-\rE/(2a_1)$. For $V=0$ we have $\Kfl_0=1$, and the
+corresponding point is $a_1-\rE/(2a_1)$. The proof below treats both
+cases by comparison with $\Kfl_{\Vo}$ and keeps two positive terms
+in the directions needed to estimate the gap.
+
+Let $w_c:=W-W(\bref)$ on $[\bref,1]$ and $w_c:=0$ on $(-\infty,\bref)$; let $h_c:=0$ on $(-\infty,\bref)$, $h_c:=h$ on $[\bref,1]$, $h_c:=1/\aref$ on $(1,\infty)$. On $[\bref,1]$ put
+\begin{equation}\label{eq:coercivity-f1Lb}
+ f_1:=\frac{W'}{\sqrt\Lambda}+\sqrt\Lambda\,h',\qquad
+ L_{\bref}(r):=\frac{w_c(r)-w_c(r-\bref)}{\sqrt{\Lambda(r)}}+\sqrt{\Lambda(r)}\,\bigl(h_c(r+\bref)-h(r)\bigr),
+\end{equation}
+and extend both functions by $0$. The derivatives exist except at finitely many points. Then
+\begin{equation}\label{eq:coercivity-omega}
+ \omega_1:=\frac{f_1}{\norm{f_1}},\qquad \omega_2:=\frac{L_{\bref}-\ip{L_{\bref}}{\omega_1}\omega_1}{n_2},\qquad n_2:=\bigl\lVert L_{\bref}-\ip{L_{\bref}}{\omega_1}\omega_1\bigr\rVert .
+\end{equation}
+These are two fixed orthonormal functions, independent of $\mu$, $a_1$, $\alpha'$, $V$ and of the kernel $M$. Their certified constants are
+\begin{equation}\label{eq:coercivity-omegaconst}
+ \norm{f_1}=5.725347019\ldots,\qquad \ip{L_{\bref}}{\omega_1}=0.692379399\ldots,\qquad n_2=0.288523568\ldots
+\end{equation}
+They come from the gap. For $V=0$, $M=\delta_0$ and $\alpha'=0$, a unit mass of $G$ at the point $x$ acts on $\fL$ through the function
+$L_x(r)=[w_c(r)-w_c(r-x)]/\sqrt{\Lambda(r)}+\sqrt{\Lambda(r)}\,[h_c(r+x)-h_c(r)]$ (Section~\ref{sec:gapexcess}). On $[\bref,1]$ this is $x f_1+o(x)$ in $L^2$ as $x\downarrow0$,
+by bounded difference quotients and dominated convergence.
+For $x=\bref$ it is $L_{\bref}$ on that interval. So $\omega_1,\omega_2$ span the directions of the gap couplings at the two ends of $(0,\bref)$. Nothing in the proof depends on this motivation.
+
+\begin{thm}[Coercivity inequality]\label{thm:coercivity}
+Let
+\[
+ \varrho_0:=0.041,\qquad \varrho_1:=1,\qquad \varrho_2:=0.25 .
+\]
+For every $(a_1,\alpha')\in[0.6219,0.6303]\times[-0.0048,0.0071]$, every $V\in[0,\Vo]$ and every $F\in L^2(I')$,
+\begin{equation}\label{eq:coercivity-main}
+ \ip F{\QC F}\ \ge\ (\varrho_0+0.00593)\,\norm F^2+\varrho_1\ip{\omega_1}F^2+\varrho_2\ip{\omega_2}F^2 .
+\end{equation}
+In particular \eqref{eq:coercivity-main} holds for all $F$ supported in $I_\delta$, for every $\delta\in[0,0.055]$. \status{paper + Certificate~\ref{cert:integer-coercivity}. See also \ref{cert:coercivity-P1} and \ref{cert:coercivity-P0}}
+\end{thm}
+
+The rectangle contains all pairs $(a_1,\alpha')$ allowed by (D1) and (D7). The surplus $0.00593$ is not used anywhere below; it is a safety margin.
+
+\begin{cor}[Lower bound for the quadratic part]\label{cor:coercivity-use}
+Let $V$, $\delta$, $k$, $M$, $u$ be as in Lemma~\ref{lem:formreduction}, and let $(a_1,\alpha')\in[0.621922,0.630288]\times[-0.004679,0.006212]$. Then
+\[
+ \grp{Q}+\frac1{2\mref}\Bigl(\int\Dt\Bigr)^2\ \ge\ (\varrho_0-2.5338\,V)\norm{\fL}^2+\varrho_1\ip{\omega_1}{\fL}^2+\varrho_2\ip{\omega_2}{\fL}^2-a_1I_2\,\Leak_V(M).
+\]
+For mixtures the same holds with $\sum_i\eta_i$ in front of the terms formed with $F_i$ and $M_i$. \status{paper + certificates}
+\end{cor}
+
+\begin{proof}
+Lemma~\ref{lem:formreduction}, Theorem~\ref{thm:coercivity} for $F=\fL\in L^2(I_\delta)$, and Remark~\ref{rem:coercivity-mixtures}.
+\end{proof}
+
+\subsection{How the theorem is proved}\label{sec:coercivity-proof}
+
+\emph{Three reductions make the problem finite.} First, $\chi_V$ decreases when $V$ increases, so $V=\Vo$ is the worst case. Secondly, for fixed $F$ the difference of the two sides of \eqref{eq:coercivity-main} is
+\[
+ \text{const}+a_1\ip F{\Kfl_{\Vo}F}+\alpha'\times\text{const}-\frac1{2a_1}\ip F{(\rE-\Ep)F},
+\]
+and $\rE-\Ep\ge0$. This is a concave function of $(a_1,\alpha')$, so its minimum over the rectangle is attained at one of the \emph{four corners}. Thirdly, $\rE$ may be replaced by any upper bound and $I'$ by the slightly larger interval of Section~\ref{app:coercivity-finite}.
+
+\emph{At a corner the operator is discretized, and the discarded part is bounded.} Let $P$ be the orthogonal projection onto a space of piecewise polynomials on a uniform mesh of width $t$ that has $\bref$ and $1$ among its nodes. The compression of the operator to the range of $P$ is a finite matrix whose entries are one-dimensional integrals of piecewise polynomials, exponentials and sine integrals; they are enclosed in ball arithmetic. For the complement one needs $\norm{(1-P)CF}$. The kernel $c$ is piecewise smooth and jumps across the lines $\abs{x-y}=\bref$ and $x+y=1$. Hence $CF$ has a square integrable derivative with an explicit bound, and a Poincar\'e inequality on each cell gives $\norm{(1-P)C}\le\beta_C$ with $\beta_C$ of order $t$. The floor operator needs separate care. Its band-limited part $\Kfl^{\mathrm s}:=\Kfl_{\Vo}-k_\theta$ oscillates at the frequency $\Omega_0=\sqrt{\theta/\Vo}\approx241$, and the crude norm of its derivative would spoil the estimate. But $\Kfl^{\mathrm s}\ge0$, so that its coupling with the complement can be kept as a matrix and compared with the form itself. A Schur complement argument then reduces the theorem to the positivity of an explicit real symmetric matrix.
+
+\emph{An integer test suffices.} The proof in
+Section~\ref{app:coercivity-integer} integrates the regular derivative
+in the sum and difference variables. A Fourier bound handles the
+unresolved part of the band operator. Each remaining matrix is compared
+with an integer Gram matrix, with a strictly positive residual certified
+by diagonal dominance. The choice of factor is unrestricted. In particular,
+a floating-point routine can propose a factor without any assumption about
+its numerical accuracy. The proof from the integer tests and
+operator estimates, including the passage through the four corners
+to the quadratic bound, is formalized as described in
+Appendix~\ref{app:spectrum}.
+
+\emph{Two further tests.} The matrix is shown to be positive definite in floating-point arithmetic with a proved error bound. A Cholesky factorization that runs to completion certifies positivity up to an explicit shift, here below $3\cdot10^{-9}$ (Demmel's criterion~\cite{demmel}), or its residual is bounded a posteriori (Appendix~\ref{app:coercivity-floating}).
+
+This was done twice, with different element spaces, different treatments of the complement and of the floor operator, separately written programs, and different positivity tests. The two computations share the formula for $\QC$, the approximations of the reference functions and a library for piecewise polynomials in ball arithmetic. Table~\ref{tab:coercivity-corners} shows the outcome. Each of the two columns ``certified'' proves the theorem; the smaller one is quoted in \eqref{eq:coercivity-main}.
+
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{piecewise linear, $N=600$} & \multicolumn{2}{c}{piecewise constant, $N=1252$}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+corner $(a_1,\alpha')$ & certified & Galerkin value & certified & Galerkin value\\
+\midrule
+$(0.6219,\,-0.0048)$ & $0.00593$ & $0.00638$ & $0.00626$ & $0.00686$\\
+$(0.6219,\,\phantom{-}0.0071)$ & $0.00684$ & $0.00731$ & $0.00709$ & $0.00774$\\
+$(0.6303,\,-0.0048)$ & $0.01076$ & $0.01122$ & $0.01106$ & $0.01168$\\
+$(0.6303,\,\phantom{-}0.0071)$ & $0.01158$ & $0.01205$ & $0.01181$ & $0.01246$\\
+\bottomrule
+\end{tabular}
+\caption{Lower bounds for $\QC-\varrho_0-\varrho_1\ip{\omega_1}{\cdot}\omega_1-\varrho_2\ip{\omega_2}{\cdot}\omega_2$ at the corners, rounded down. The ``Galerkin values'' are the smallest eigenvalues of the finite matrices, rounded to nearest and computed without error control. They approximate the bottom of the spectrum from above, are printed for orientation only, and are not used in the proof. The two halves of the table belong to two slightly different intervals containing $I'$, so a value of one half is not a bound for the other.}
+\label{tab:coercivity-corners}
+\end{table}
+
+\subsection{Paying for linear terms: the shares}\label{sec:coercivity-shares}
+
+The remaining terms with $f$ have the form $\ip L{\fL}$ for explicit functions $L$. They are absorbed by completing the square against parts of the right side of Corollary~\ref{cor:coercivity-use}. A \emph{share} is a triple $(r,r_1,r_2)$ with $r>0$, $r_1,r_2\ge0$; it stands for the form $r\norm F^2+r_1\ip{\omega_1}F^2+r_2\ip{\omega_2}F^2$. The \emph{cost} of $L\in L^2(I')$ at this share is
+\begin{equation}\label{eq:coercivity-Qstar}
+ \Qst(L):=\frac{c_1^2}{4(r+r_1)}+\frac{c_2^2}{4(r+r_2)}+\frac{\norm{L-c_1\omega_1-c_2\omega_2}^2}{4r},\qquad c_i:=\ip L{\omega_i}.
+\end{equation}
+
+\begin{lem}[Shares]\label{lem:coercivity-shares}
+Let $(r,r_1,r_2)$ be a share.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For all $F,L\in L^2(I')$: $\ \ip LF+r\norm F^2+r_1\ip{\omega_1}F^2+r_2\ip{\omega_2}F^2\ge-\Qst(L)$, and $-\Qst(L)$ is the minimum over $F$.
+\item Let $\nu$ be a finite positive measure on a measurable space, $\mass\nu\le\nu_0$, and let $(L_x)$ be a measurable family in $L^2(I')$ with $\int\norm{L_x}^2\dd\nu(x)<\infty$. Then for all $F\in L^2(I')$
+\[
+ \int\ip{L_x}F\dd\nu(x)+r\norm F^2+r_1\ip{\omega_1}F^2+r_2\ip{\omega_2}F^2\ \ge\ -\nu_0\int\Qst(L_x)\dd\nu(x).
+\]
+\item Let $\eta_i\ge0$, $F_i\in L^2(I')$ and $L^{(i)}_x$ be finitely many weights, functions and families as in \textup{(ii)}. Then
+\[
+ \sum_i\eta_i\Bigl[\int\ip{L^{(i)}_x}{F_i}\dd\nu(x)+r\norm{F_i}^2+r_1\ip{\omega_1}{F_i}^2+r_2\ip{\omega_2}{F_i}^2\Bigr]\ge-\nu_0\int\sum_i\eta_i\,\Qst\bigl(L^{(i)}_x\bigr)\dd\nu(x).
+\]
+\end{enumerate}\status{paper}
+\end{lem}
+
+\begin{proof}
+(i) Decompose $F=x_1\omega_1+x_2\omega_2+F^\perp$ with $F^\perp$ orthogonal to $\omega_1,\omega_2$, and $L$ in the same way with components $c_1,c_2,L^\perp$. The left side is
+\[
+ \bigl[(r+r_1)x_1^2+c_1x_1\bigr]+\bigl[(r+r_2)x_2^2+c_2x_2\bigr]+\bigl[r\norm{F^\perp}^2+\ip{L^\perp}{F^\perp}\bigr],
+\]
+and the three brackets are minimized separately. (ii) Let $n:=\mass\nu$. If $n=0$ there is nothing to prove. Otherwise the left side is $\int\frac1n\bigl[\ip{nL_x}F+r\norm F^2+r_1\ip{\omega_1}F^2+r_2\ip{\omega_2}F^2\bigr]\dd\nu(x)$. By (i) it is at least $-\frac1n\int\Qst(nL_x)\dd\nu=-n\int\Qst(L_x)\dd\nu$, and $n\le\nu_0$, $\Qst\ge0$. (iii) is (ii) for each $i$, multiplied by $\eta_i$ and summed.
+\end{proof}
+
+Part (ii) pays for the whole family $(L_x)$ with a single share. The cost is quadratic in the mass of $\nu$: a gap measure $G$ of mass $\gamma$ costs $\gamma\int\Qst(L_x)\dd G(x)$, and this is compared with terms that are linear in $G$. By (iii) mixtures need no additional room: every component $F_i$ carries its own copy of the inequality with weight $\eta_i$.
+
+Table~\ref{tab:allocation} distributes the right side of Corollary~\ref{cor:coercivity-use}. Two entries pay cubic terms. In the gap budget the pairing of $\Lambda f$ with $G\ac f$ is bounded by $\gamma\norm{\fL}^2$, and $\gamma\le0.004416$ by (D7). In the excess budget the cubic terms are bounded by $0.00107\,\norm{\fL}^2$. Both bounds are proved in Section~\ref{sec:gapexcess}.
+
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{54mm}lll@{}}
+\toprule
+used by & for & part of $\varrho_0$ & part of $\varrho_1$ & part of $\varrho_2$\\
+\midrule
+cluster budget, Section~\ref{sec:cluster} & linear terms \grp{ell} and those with the factor $\alpha'$; floor loss & $0.0158$ & $0$ & $0$\\
+gap budget, Section~\ref{sec:gapexcess} & linear couplings $L_x$ & $0.010$ & $0.5$ & $0.20$\\
+gap budget & cubic term $\le\gamma\norm{\fL}^2$ & $0.004416$ & $0$ & $0$\\
+excess budget, Section~\ref{sec:gapexcess} & linear couplings $E_t$ & $0.00894$ & $0.3$ & $0.05$\\
+excess budget & cubic terms & $0.00107$ & $0$ & $0$\\
+\midrule
+total & & $0.040226$ & $0.8$ & $0.25$\\
+available & Theorem~\ref{thm:coercivity} & $0.041$ & $1$ & $0.25$\\
+\midrule
+remainder & & $0.000774$ & $0.2$ & $0$\\
+\bottomrule
+\end{tabular}
+\caption{Allocation of the coercivity inequality. All entries are exact decimals.}
+\label{tab:allocation}
+\end{table}
+
+The table is exact arithmetic:
+\begin{equation}\label{eq:coercivity-allocation}
+\begin{gathered}
+ 0.041-0.0158-0.010-0.004416-0.00894-0.00107=0.000774>0,\\
+ 1-0.5-0.3=0.2,\qquad 0.25-0.20-0.05=0 .
+\end{gathered}
+\end{equation}
+No part is used twice: Sections~\ref{sec:cluster} and~\ref{sec:gapexcess} state their results with exactly these shares, and Section~\ref{sec:assembly} adds them.

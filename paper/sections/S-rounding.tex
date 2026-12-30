@@ -1,0 +1,180 @@
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<12\baselineskip\newpage\fi
+\section{Reading individual terms of the earlier series}\label{app:rounding}
+
+The rule of thirds in Theorem~\ref{thm:regroup} gives exact sums of
+consecutive terms. Here we ask which signs can also be determined
+individually. We prove a uniform estimate for the original finite
+optimization. It gives the first seven signs without using the
+identification in Theorem~\ref{thm:main}. Given approximations with
+a specified accuracy, it also determines at least two of every four
+consecutive signs, at arbitrary positions.
+
+\subsection{Rounding cumulative masses}\label{app:cumulative}
+
+For $t\ge2$ an integer put $m=t^3$, $s=m-t$ and $l=m-2t+1$.
+Following the integer formula of \cite{anon}, Section~6.2, let
+\[
+ A_t=t^{-5}\max_{\substack{r_i\in\mathbb Z_{\ge0}\\
+                    \sum_{i=0}^{m-1}r_i=t^4}}
+       \min_{0\le d\le l}\ \sum_{i=0}^{m-d-1}r_i r_{i+d}.
+\]
+All indices in the sums and extrema are integers. The lag zero is
+allowed. It cannot lower the minimum by Cauchy--Schwarz.
+These are exactly the coefficients of Section~\ref{sec:prefix}.
+
+\begin{thm}\label{thm:quadratic}
+For every feasible measure $\mu$ of mass $M$,
+\begin{equation}\label{eq:quadratic}
+ 1-\frac1{t^2}\le\frac{t^2-3/2}{t^2-1}
+ \le \left(A_t+\frac3{t^2}\right)M^2 .
+\end{equation}
+In particular the inequalities hold with $M=c$.
+\status{Lean, \id{Ruler170.Balanced.projection}, \id{lower} and \id{quadratic}}
+\end{thm}
+
+The previous lower estimate was $A_t c^2\ge(1-1/t)^2/(1+1/t)$.
+The error on this side is now quadratic in $1/t$. Our proof uses
+two choices in passing from a measure to an integer vector.
+A point is divided between adjacent translates of a window, and
+the real vector is rounded using its cumulative sums.
+
+\begin{proof}
+For $0\le x\le1$ let $a=\min(\lfloor sx\rfloor,s-1)$ and $p=sx-a$,
+so $0\le p\le1$, including $p=1$ at $x=1$.
+With $J_a(i)=\mathbf 1_{[a,a+t)}(i)$ put
+\[
+ W_i(x)=(1-p)J_a(i)+pJ_{a+1}(i),\qquad
+ w_i=\int W_i(x)\dd\mu(x)\qquad(0\le i<m).
+\]
+The bounded Borel weights sum to $t$, whence $\sum_i w_i=tM$.
+
+\paragraph{The four overlaps.}
+For a second point $y$ use $b,q$ in place of $a,p$. For any
+$0\le d\le l$,
+\begin{equation}\label{eq:tent}
+ \sum_{i=0}^{m-d-1} W_i(x) W_{i+d}(y)
+ \ge \big(t-\max(1,|s(y-x)-d|)\big)_+ .
+\end{equation}
+Indeed, for $e,f\in\{0,1\}$ the overlap of $J_{a+e}(i)$ and
+$J_{b+f}(i+d)$ is $(t-|b+f-a-e-d|)_+$. The index range loses
+nothing since both untranslated windows lie in $[0,m)$.
+Average with $e,f$ independent Bernoulli variables of means $p,q$.
+If the integer $b-a-d$ is nonzero, the four offsets have a common
+weak sign. The average absolute offset is then $|s(y-x)-d|$.
+Otherwise all four absolute offsets are at most one. These two
+cases give \eqref{eq:tent}.
+
+By feasibility the integral of the right side against
+$\dd\mu(x)\dd\mu(y)$ is bounded below by the integral of the same
+nonnegative test against length in the lag variable $y-x$ on $[-1,1]$.
+With $u=s(y-x)-d$ the available interval contains $[-t,t-1]$
+because $s\ge t$ and $d+t\le s+1$. The triangle $(t-|u|)_+$
+has area $t^2$. Capping it at $t-1$ removes one unit. The missing
+rightmost interval removes another half unit. Hence
+\begin{equation}\label{eq:tent-area}
+ \sum_{i=0}^{m-d-1} w_i w_{i+d}\ge (t^2-3/2)/s .
+\end{equation}
+
+\paragraph{The single integer vector.}
+Put $z_i=t^3 w_i/M$, $Z_i=\sum_{j<i}z_j$ and
+$r_i=\lfloor Z_{i+1}\rfloor-\lfloor Z_i\rfloor$. These are
+nonnegative integers of total $t^4$, since $Z_m=t^4$.
+For $\epsilon_i=r_i-z_i$ the sum on any interval of indices
+has absolute value at most one, being a difference of two fractional
+parts. For each fixed $x$, summing $\epsilon_i$ against $W_{i+d}(x)$
+over $0\le i<m-d$ gives a convex combination of two such interval
+sums. This also applies with the shift on the errors. Integrating gives
+\[
+ \left|\sum_i\epsilon_i z_{i+d}\right|\le t^3,\qquad
+ \left|\sum_i z_i\epsilon_{i+d}\right|\le t^3 .
+\]
+Finally $\sum_i\epsilon_i\epsilon_{i+d}\ge-m$ since each error is at
+most one in absolute value. The same vector therefore satisfies
+\[
+ \sum_i r_i r_{i+d}
+     \ge \frac{t^6}{M^2}\frac{t^2-3/2}{s}-3t^3
+     \qquad(0\le d\le l).
+\]
+Division by $t^5$ yields \eqref{eq:quadratic}. The first inequality
+is equivalent to $t^2\ge2$. The last assertion follows by taking
+the infimum, or from attainment in Proposition~\ref{prop:reduction}.
+\end{proof}
+
+\subsection{The cost of deciding one numerator}\label{app:spacing}
+
+\begin{prop}\label{prop:asymmetric}
+For the original integer numerators,
+\begin{equation}\label{eq:asymmetric}
+ -161/288 < u_n-2^n c < 389/768\qquad(n\ge0).
+\end{equation}
+Consequently $(u_0,\ldots,u_7)=(2,3,6,12,25,50,100,200)$ and
+$(d_0,\ldots,d_6)=(-1,0,0,1,0,0,0)$.
+\status{Lean, \id{Ruler170.Balanced.asymmetric} and \id{seven}}
+\end{prop}
+\begin{proof}
+Write $t=48\cdot2^n$. We claim
+\begin{equation}\label{eq:asym-cut}
+ tc-17/6 < t/\sqrt{A_t} < tc+15/t .
+\end{equation}
+For the left inequality the end correction in
+\id{IntegerSeries.coefficient_bounds} gives
+$tc-t/\sqrt{A_t}\le2\sqrt{2-1/t}<17/6$.
+For the right one use Proposition~\ref{prop:circle-quintic},
+so $c^2<2.4373$ and $c<1.5612$. By Theorem~\ref{thm:quadratic},
+$A_tc^2\ge1-9/t^2$. For $x=9/t^2\le1/4$ we have
+$(1+x)^2(1-x)=1+x(1-x-x^2)\ge1$. Thus
+$t/\sqrt{A_t}\le tc+9c/t<tc+15/t$.
+
+The upper cap $3t$ is inactive. Since $24$ and $48$ are integers,
+\[
+ u_n=\left\lfloor \frac{t/\sqrt{A_t}+24}{48}\right\rfloor .
+\]
+Using \eqref{eq:asym-cut} and $t\ge48$ gives \eqref{eq:asymmetric}.
+Together with $1.56027794204<c<1.5612$, these inequalities determine
+$u_1,\ldots,u_7$ by integrality. In particular $u_3<8(1.5612)+389/768<13$
+and $u_3>11$. The special check of $u_0$ is in Proposition~\ref{prop:prefix}.
+\end{proof}
+
+\begin{thm}\label{thm:spacing}
+With $A$ as in Theorem~\ref{thm:regroup}, one call to $A(n+12)$
+suffices to report $u_n$ or an omission. At most one of any four
+consecutive numerators is omitted. At most two of any four consecutive
+signed digits are omitted when we report $d_n$ whenever both of its
+numerators are known.
+\status{Lean, \id{Ruler170.Balanced.unbounded} and \id{Erdos170.erdos170.frequent}}
+\end{thm}
+\begin{proof}
+Put $x=2^n A(n+12)$, $k=\lfloor x\rfloor$. Report $k$ when
+$x-k\le0.492$ and $k+1$ when $x-k\ge0.560$. In both cases
+\eqref{eq:asymmetric} and $|x-2^n c|<1/4096$ exclude all other
+integers. When neither test succeeds we have
+$0.491<2^n c-k<0.561$. Two omissions at distance $j=1,2$ or $3$
+would therefore put an integer in the open interval
+\[
+ \big(2^j\cdot0.491-0.561,\ 2^j\cdot0.561-0.491\big).
+\]
+For the three values of $j$ the intervals lie respectively in
+$(0,1)$, $(1,2)$ and $(3,4)$. This proves the first assertion.
+A missing digit requires an omission in its own position or in the
+next one. Each of the two runs of four numerator positions has at
+most one omission.
+\end{proof}
+
+\paragraph{What can be executed.}
+At any precision the rational comparisons \id{inspect} and
+\id{readAt} in \file{Thirds.lean} implement this rule.
+The results about the finite grid and the seven signs require no
+table or analytic test. The application of the reading rule at
+arbitrary precision with the specific evaluator $A_H$ uses the
+same hypotheses as Theorem~\ref{thm:regroup}.
+The two fixed rational trials of that theorem allow a direct
+shorter calculation. With the middle trial to index $129$ we obtain
+$120$ of $130$ numerators and $109$ of $129$ signs. With the fine
+trial to index $321$ we obtain $299$ of $322$ numerators and
+$275$ of $321$ signs. This calculation uses the identification
+in Theorem~\ref{thm:main} through the two enclosures for $c$.
+The formal implication is \id{Erdos170.erdos170.individuals}.
+The two programs at the end of Appendix~\ref{app:evaluation}
+produce identical outputs for the $452$ individual readings.
+A question mark denotes an omission, and a dot means the next
+input is beyond the requested precision.

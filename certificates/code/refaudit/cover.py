@@ -1,0 +1,30 @@
+# Erdos Problem 170, certificate package.  Piece refaudit: Section 3 and Appendix A; verify.py group(s): reference.
+# Tags in square brackets such as [core-01] are explained in certificates/INDEX.md; run from the work directory made by verify.py.
+"""refaudit: strong convexity of a -> m(a) along the whole branch b in [B0,B1] (arb).  Usage: cover.py B0 B1 d0 part nparts
+Each window |b-b_j|<=d0 gets its own approximant (hpsolve at rational b_j) and certify(); consecutive windows overlap and the solutions are glued by the
+uniqueness radius of the Newton iteration.  Log: data/refaudit/cover_<part>.log ; one line per window."""
+import sys,time; sys.path.insert(0,'code/refaudit')
+from certify import *
+import hpsolve
+class Dd: pass
+def node(b,n=13,digits=20):
+    s,A,h,w,p,G,st=hpsolve.solve(b,n,(),digits,verbose=False,want_p=True); D=Dd(); D.b=b; D.aq=frac(dec(A,30)); D.a=arb(D.aq); D.P=s.P; D.n=n; D.one=fmpq(1); k=s.top; D.top=k; m=len(s.P)-1-k
+    D.h=PW(s.P,h.f[:k]+[arb_poly([1/D.a])]*m); D.w=w; D.p=PW(s.P,p.f[:k]+[arb_poly([-1/D.a**2])]*m); return D
+def uniq_radius(R,D):
+    K,Pm,PeC=R['K'],R['Pm'],R['PeC']; pbl=lo(D.p.f[0](arb(-1))-PeC-1000*R['d0']); th=arb('0.02')
+    while not bool(2*K*(2-2*arb(D.b))*th*(1+(Pm+PeC)/pbl)<1): th=th*arb('0.8')
+    return lo(th)
+if __name__=='__main__':
+    B0,B1=frac(sys.argv[1]),frac(sys.argv[2]); d0=float(sys.argv[3]); part,np_=int(sys.argv[4]),int(sys.argv[5]); ctx.prec=170
+    dq=frac(sys.argv[3]); step=2*dq*fmpq(98,100); N=int(((B1-B0)/step).ceil() if hasattr((B1-B0)/step,'ceil') else float(arb((B1-B0)/step))+1); lo_,hi_=part*N//np_,min(N,(part+1)*N//np_+1)
+    log=open(OUT+'cover_%d.log'%part,'w'); prev=None; t=time.time(); cmin=None
+    for j in range(lo_,hi_+1):
+        b=B0+step*j; b=frac(dec(arb(b),12)); D=node(b)
+        try: R=certify(D,d0,n=260,verbose=False,stationary=False); ok=True
+        except (AssertionError,ArithmeticError) as e: print('FAIL b=%.6f'%float(arb(b)),repr(e),file=log,flush=True); prev=None; continue
+        ru=uniq_radius(R,D); glue='first'
+        if prev is not None:
+            D0,R0=prev; dh=supnorm(add(D.h,D0.h,-1)); da=up(D.a-D0.a); glue='glued' if bool(R0['raB']+da<ru) and bool(R0['rH']+dh+10*R0['d0']<ru) and D0.b+dq>=D.b-dq else 'NOT GLUED'
+        cmin=float(R['c']) if cmin is None else min(cmin,float(R['c']))
+        print('b=%.8f a=%.9f m=%.12f m^2=%.9f 1-F(0)=%+.6f c>=%.4f K<=%.3f da>=%.2e rH=%.2e %s'%(float(arb(b)),fl(D.a),fl(R['m']),fl(R['m'])**2,fl(R['g'][0]),float(R['c']),float(R['K']),float(R['da']),float(R['rH']),glue),file=log,flush=True); prev=(D,R)
+    print('DONE part',part,'windows',hi_-lo_+1,'min c',cmin,'time %.0f'%(time.time()-t),file=log,flush=True)

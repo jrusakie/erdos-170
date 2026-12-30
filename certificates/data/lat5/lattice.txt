@@ -1,0 +1,158 @@
+== 0. bookkeeping: images of the 13 groups sum to (2.4), auxiliary terms cancel, every coefficient once: True
+
+== A. free instances (only the p-equation, sum k = 1 and evenness of k, M hold; alpha' unrelated to a1 - a0)
+instances: 837; |E_core| from 0.000283 to 1.28e+03
+   (2.4)                            exactly 0 on  837 /  837
+   map TW                           exactly 0 on  837 /  837
+   map KK                           exactly 0 on  837 /  837
+   map P1                           exactly 0 on  837 /  837
+   map b0                           exactly 0 on  837 /  837
+   map P1+b0 (2.2)                  exactly 0 on  837 /  837
+   map psi                          exactly 0 on  837 /  837
+   map ell                          exactly 0 on  837 /  837
+   map LS                           exactly 0 on  837 /  837
+   map A1                           exactly 0 on  837 /  837
+   map B                            exactly 0 on  837 /  837
+   map Lrho                         exactly 0 on  837 /  837
+   map KYD                          exactly 0 on  837 /  837
+   map Q+J2                         exactly 0 on  837 /  837
+   (2.1) pointwise                  exactly 0 on  837 /  837
+   (2.3) pointwise                  exactly 0 on  837 /  837
+   F-paired PSI_A                   exactly 0 on  837 /  837
+   F-paired rho_r                   exactly 0 on  837 /  837
+   F-paired LR2                     exactly 0 on  837 /  837
+   one-variable A1                  exactly 0 on  837 /  837
+   one-variable B0                  exactly 0 on  837 /  837
+   one-variable B3                  exactly 0 on  837 /  837
+   one-variable KK                  exactly 0 on  837 /  837
+   (6.2)                            exactly 0 on  420 /  420
+   kernel 1.3(a)                    exactly 0 on  420 /  420
+   Prop 7.1 exact part              exactly 0 on  420 /  420
+   expchk groups (13)               exactly 0 on  189 /  189
+   distinct (mixture, k, M, sign) classes: 54; alpha'>0: 279, <0: 279, =0: 279; k = delta_0: 279; M = delta_0: 138; both: 46; mixtures: 420
+   size of the groups (min, max of |value| over the instances, number of exact zeros):
+     TW 0..3.8e+02 (46); KK 0..6.3 (359); P1 5.1e-05..1.8e+02 (0); b0 0..12 (310); psi 0..24 (310); ell 0..70 (279); LS 0..4.5 (46); A1 0..59 (279); B 0..7.7 (279); Lrho 0..1e+02 (279); KYD 0..13 (279); Q 2.2e-05..1.3e+03 (0); J2c 1.2e-10..0.23 (0)
+   size of the terms of (2.4) with their coefficients:
+     Main 0.00021..4.2e+02 (0); KK 0..6.3 (359); LS 0..4.5 (46); ELL 0..70 (279); Q+J2 1.3e-05..1.3e+03 (0); Pos 0.00032..1.8e+02 (0); <MLf,omega> 0..25 (310); A1 0..41 (279); PSI_B 0..42 (372); PSI_A 0..18 (465); <MLf,rho_r> 0..2.4 (465); B0 0..7.1 (279); B3 0..27 (279); LR2 0..76 (279); KYD' 0..13 (279)
+
+== B. full instances (all reference facts exact at once: p-equation, sum p = -1, F = 1 on [b,1+2dl+c), F(0) = 1, H1, Y-equation; mu1 = a1 eta + tau with G, e)
+instances: 63; |E_total| from 0.209 to 3.34e+11; alpha'>0: 31, <0: 32; gamma in [0.000774, 0.348], |e| in [0.117, 0.403]
+   (2.4)                                                        exactly 0 on  63 /  63
+   map TW                                                       exactly 0 on  63 /  63
+   map KK                                                       exactly 0 on  63 /  63
+   map P1                                                       exactly 0 on  63 /  63
+   map b0                                                       exactly 0 on  63 /  63
+   map P1+b0 (2.2)                                              exactly 0 on  63 /  63
+   map psi                                                      exactly 0 on  63 /  63
+   map ell                                                      exactly 0 on  63 /  63
+   map LS                                                       exactly 0 on  63 /  63
+   map A1                                                       exactly 0 on  63 /  63
+   map B                                                        exactly 0 on  63 /  63
+   map Lrho                                                     exactly 0 on  63 /  63
+   map KYD                                                      exactly 0 on  63 /  63
+   map Q+J2                                                     exactly 0 on  63 /  63
+   (2.1) pointwise                                              exactly 0 on  63 /  63
+   (2.3) pointwise                                              exactly 0 on  63 /  63
+   F-paired PSI_A                                               exactly 0 on  63 /  63
+   F-paired rho_r                                               exactly 0 on  63 /  63
+   F-paired LR2                                                 exactly 0 on  63 /  63
+   one-variable A1                                              exactly 0 on  63 /  63
+   one-variable B0                                              exactly 0 on  63 /  63
+   one-variable B3                                              exactly 0 on  63 /  63
+   one-variable KK                                              exactly 0 on  63 /  63
+   one-variable Main (3.1)                                      exactly 0 on  63 /  63
+   (6.2)                                                        exactly 0 on  63 /  63
+   kernel 1.3(a)                                                exactly 0 on  63 /  63
+   Prop 7.1 exact part                                          exactly 0 on  63 /  63
+   J = int D~ + |e|                                             exactly 0 on  63 /  63
+   E_total = (2.4) + gap + exc + |e|^2/2m                       exactly 0 on  63 /  63
+   expchk groups (13 + Gmain, GD, Gg, e, J2, E_total)           exactly 0 on  48 /  48
+   V = 0 (k = delta_0, M = delta_0; eta a point mass anywhere in [0,c)): 16 instances; Main, KK, LS, ELL, Pos, <MLf,omega>, A1, PSI_A, PSI_B, <MLf,rho_r>, B0 + V~, B3 - <Y,p+p o p>, and
+     E_core = (Q+J2) + alpha'^2 [B0 + alpha' B3 + LR2 + KYD'] all exactly 0: True 
+
+== C. expchk's own stress references (full_instance of code/expchk/model.py; the p-equation is FALSE there)
+   groups equal expchk's (12 named core groups, (int D~)^2/2m, Gmain, GD, Gg, e, J2, E_total): 11 / 11 instances
+   (2.4) residual = alpha' int_{x>=b} MLf (X + S_h p) exactly and nonzero: 11 / 11; residuals [(25, 0, 1, '0.00467'), (25, 1, 3, '-0.0976'), (25, 2, 1, '0.0111'), (25, 3, 3, '-0.13'), (25, 4, 1, '-0.163'), (25, 5, 3, '0.0363'), (25, 6, 1, '-0.512'), (25, 7, 3, '-0.0822'), (40, 0, 1, '-54.6'), (50, 0, 1, '-0.165'), (50, 1, 3, '-0.385')]
+
+== D. hypothesis controls (each row: 3 instances; "0" = exactly zero).  regr = residual of (2.4); the other columns: which identities fail
+  -- (i) hypotheses that budA uses: broken one at a time -> nonzero
+   baseline (no alteration)                                       (2.4): 0, 0, 0                            fails: -
+   p-equation broken: h(b+d) += 1/100                             (2.4): -1.16e-06, 6.43e-06, -6.17e-06     fails: map Lrho, (2.3)
+   p-equation broken: h(1) += 1/100                               (2.4): 2.34e-05, 1.06e-05, 4.42e-06       fails: map Lrho, (2.3)
+   sum k = 11/10                                                  (2.4): -0.0019, 0.000588, 0.00225         fails: map psi, map Lrho, (2.1), (2.3), 1-var A1
+   k not even (k(1) += 1/20, k(-1) -= 1/20)                       (2.4): 0.00504, -0.000408, -0.000274      fails: map Lrho, map KYD, (2.3), 1-var A1
+   u != h^ + D~: u(b) += d/10                                     (2.4): -3.2e-08, -9.82e-05, 6.9e-07       fails: map b0, map P1+b0 (2.2)
+   M not even (int M kept)                                        (2.4): -0.00307, -0.00142, -0.00042       fails: map B, map KYD, F-paired PSI_A, F-paired rho_r, F-paired LR2, 1-var A1, 1-var B0, 1-var B3
+   K != sum eta_i M_i*M_i (K(1), K(-1) += 1/50, K(0) -= 1/25)     (2.4): -0.000362, -0.000392, 1.57e-05     fails: map KYD, F-paired PSI_A
+   mixture K, couplings with the averaged filter                  (2.4): -0.00257, -3.17e-05, -2.17e-05     fails: map KYD, F-paired PSI_A
+   b - 2 delta <= 0 (filter sees x <= 0)                          (2.4): 0.00506, 0.000134, 0.000884        fails: map psi, map Lrho, 1-var A1, 1-var B0
+   int M = 2 ((int M)^2 != 1): (int D~)^2 != (int f~)^2           (2.4): -0.138, -0.000315, -0.0262         fails: map Q+J2
+  -- (ii) facts that (2.4) does not use: false -> still zero
+   int M = -1                                                     (2.4): 0, 0, 0                            fails: -
+   c + 2 delta > b, b - 2 delta > 0                               (2.4): 0, 0, 0                            fails: 1-var A1
+   W not even                                                     (2.4): 0, 0, 0                            fails: 1-var A1, 1-var B0
+   Y != 0 on [0,b)                                                (2.4): 0, 0, 0                            fails: 1-var A1, 1-var B0
+   Y != 0 on [-3d,b)                                              (2.4): 0, 0, 0                            fails: 1-var A1, 1-var B0
+   X_b := X_b + 1 (any constant)                                  (2.4): 0, 0, 0                            fails: -
+   beta0 := beta0 + 1 (any constant)                              (2.4): 0, 0, 0                            fails: -
+   alpha' := alpha' + 1/7 with a1 fixed (u, h^ rebuilt)           (2.4): 0, 0, 0                            fails: -
+      (H1, F = 1 on [b,inf), F(0) = 1, the Y-equation, sum p = -1, alpha' = a1 + gamma - a0, m = |mu*|, Lam exponential, positivity are false in all of A already)
+  -- (iii) sign of one regrouped piece reversed -> nonzero
+   reversed: psiB sign                                            (2.4): -0.00135, -0.011, -0.00485         fails: map psi, (2.1)
+   reversed: X_b chi sign                                         (2.4): -0.000638, -0.00174, 0.00102       fails: map Lrho, (2.3)
+   reversed: s~ sign                                              (2.4): 0.000335, 0.000659, -0.000845      fails: map Lrho, (2.3)
+   reversed: beta0<tau,h> sign                                    (2.4): -3.79e-05, 0.00393, 0.00193        fails: map A1, 1-var A1
+   reversed: beta0<tau,p> sign                                    (2.4): 2.12e-05, -0.00259, -0.000459      fails: map B, 1-var B0
+  -- (iv) the one-variable forms (3.1), (5.1), (5.3), Prop 5.3 on full instances: facts removed one at a time (columns "fails")
+   full baseline                                                  (2.4): 0, 0, 0                            fails: -
+   F = 1 broken: W(+-(b+d)) += 1/50                               (2.4): 0, 0, 0                            fails: 1-var Main
+   H1 broken: L(+-1) += d/50                                      (2.4): 0, 0, 0                            fails: 1-var Main
+   W(+-(b-1d)) = 1/50 (W != 0 on (-b,b))                          (2.4): 0, 0, 0                            fails: 1-var A1, 1-var Main
+   W(0) = 1/50 (KW(0) != 0)                                       (2.4): 0, 0, 0                            fails: 1-var A1, 1-var B0, 1-var Main
+   Y-equation broken: Y(b+d) += 1/50                              (2.4): 0, 0, 0                            fails: -
+   K_total: int K = 4 (int M = 2)                                 (2.4): -1.06, -0.631, -1.07               fails: map Q+J2
+   c + 2 delta > b, b - 2 delta > 0                               (2.4): 0, 0, 0                            fails: 1-var A1, 1-var Main
+
+== E. every group (left side) and every regrouped term (right side) dropped or doubled once: residual = -+ the term, must be nonzero
+   group TW             residual (dropped, doubled) x 4 instances: -0.00938, 0.00938, -0.056, 0.056, -0.035, 0.035, -0.00233, 0.00233
+   group KK             residual (dropped, doubled) x 4 instances: 0.000559, -0.000559, 0.0595, -0.0595, 0.00138, -0.00138, 9.78e-05, -9.78e-05
+   group P1             residual (dropped, doubled) x 4 instances: -0.00353, 0.00353, 0.242, -0.242, 0.000941, -0.000941, 0.0285, -0.0285
+   group b0             residual (dropped, doubled) x 4 instances: 0.00143, -0.00143, -0.00247, 0.00247, 0.00196, -0.00196, -0.000573, 0.000573
+   group psi            residual (dropped, doubled) x 4 instances: -0.00248, 0.00248, 0.0143, -0.0143, -0.0269, 0.0269, -0.000604, 0.000604
+   group ell            residual (dropped, doubled) x 4 instances: -0.000308, 0.000308, -0.0118, 0.0118, 0.417, -0.417, 0.0442, -0.0442
+   group LS             residual (dropped, doubled) x 4 instances: -0.000418, 0.000418, 0.0739, -0.0739, 0.000993, -0.000993, -0.000272, 0.000272
+   group A1             residual (dropped, doubled) x 4 instances: -0.0485, 0.0485, 0.11, -0.11, 0.0303, -0.0303, 0.0002, -0.0002
+   group B              residual (dropped, doubled) x 4 instances: -0.00101, 0.00101, -0.0113, 0.0113, -0.0197, 0.0197, -4.19e-05, 4.19e-05
+   group Lrho           residual (dropped, doubled) x 4 instances: 4.73e-06, -4.73e-06, -0.0165, 0.0165, -0.149, 0.149, 0.000957, -0.000957
+   group KYD            residual (dropped, doubled) x 4 instances: -0.000161, 0.000161, -0.00552, 0.00552, 0.0334, -0.0334, -2.33e-05, 2.33e-05
+   group Q              residual (dropped, doubled) x 4 instances: -0.00057, 0.00057, -0.371, 0.371, -0.397, 0.397, -0.126, 0.126
+   group J2c            residual (dropped, doubled) x 4 instances: -0.000453, 0.000453, -0.0457, 0.0457, -0.218, 0.218, -0.205, 0.205
+   term Main            residual (dropped, doubled) x 4 instances: -0.231, 0.231, -0.453, 0.453, 0.0376, -0.0376, -0.0287, 0.0287
+   term KK              residual (dropped, doubled) x 4 instances: -0.000559, 0.000559, -0.0595, 0.0595, -0.00138, 0.00138, -9.78e-05, 9.78e-05
+   term LS              residual (dropped, doubled) x 4 instances: 0.000418, -0.000418, -0.0739, 0.0739, -0.000993, 0.000993, 0.000272, -0.000272
+   term ELL             residual (dropped, doubled) x 4 instances: 0.000308, -0.000308, 0.0118, -0.0118, -0.417, 0.417, -0.0442, 0.0442
+   term Q+J2            residual (dropped, doubled) x 4 instances: 0.00102, -0.00102, 0.416, -0.416, 0.616, -0.616, 0.331, -0.331
+   term Pos             residual (dropped, doubled) x 4 instances: 0.247, -0.247, 0.246, -0.246, -0.00451, 0.00451, 0.00248, -0.00248
+   term <MLf,omega>     residual (dropped, doubled) x 4 instances: 6.43e-06, -6.43e-06, -0.0164, 0.0164, 0.00112, -0.00112, -0.000133, 0.000133
+   term A1              residual (dropped, doubled) x 4 instances: 0.0442, -0.0442, -0.0884, 0.0884, -0.0312, 0.0312, 0.00042, -0.00042
+   term PSI_B           residual (dropped, doubled) x 4 instances: 0.00184, -0.00184, -0.00492, 0.00492, 0.0287, -0.0287, 0.000661, -0.000661
+   term PSI_A           residual (dropped, doubled) x 4 instances: 0.000643, -0.000643, -0.00939, 0.00939, -0.00177, 0.00177, -5.67e-05, 5.67e-05
+   term <MLf,rho_r>     residual (dropped, doubled) x 4 instances: -2.1e-06, 2.1e-06, 0.0251, -0.0251, 0.127, -0.127, -0.000851, 0.000851
+   term B0              residual (dropped, doubled) x 4 instances: 0.00113, -0.00113, 0.00836, -0.00836, 0.0351, -0.0351, 4.5e-05, -4.5e-05
+   term B3              residual (dropped, doubled) x 4 instances: 0.000104, -0.000104, 0.00488, -0.00488, -0.0155, 0.0155, -3.02e-07, 3.02e-07
+   term LR2             residual (dropped, doubled) x 4 instances: -9.06e-06, 9.06e-06, 0.00782, -0.00782, 0.0211, -0.0211, 2.67e-05, -2.67e-05
+   term KYD'            residual (dropped, doubled) x 4 instances: 0.000161, -0.000161, 0.00552, -0.00552, -0.0334, 0.0334, 2.33e-05, -2.33e-05
+
+== F. near-physical exact references (float Newton, rounded, then every fact made exact): same residuals; the values against the certified continuum ones (NUMERICAL comparison)
+   n=25 V=1.6e-05 alpha'=+0.0050 comps 1: nonzero residuals: [] of 27; u in [0,1/a1], K >= 0, sigma_a >= 0: True
+      a0 0.63138, beta0 4.7727, Yb -7.317, wb 0.15285, B0 2.8896, B3 -21.003, m 1.5767, E_core 0.10239, Main/V -13.632, A1/V -316.03, s2/V 103.33
+   n=50 V=1.6e-05 alpha'=+0.0050 comps 1: nonzero residuals: [] of 27; u in [0,1/a1], K >= 0, sigma_a >= 0: True
+      a0 0.62868, beta0 4.2733, Yb -6.5475, wb 0.15706, B0 2.5631, B3 -15.869, m 1.5688, E_core 0.023246, Main/V -12.494, A1/V -225.09, s2/V 94.003
+   n=50 V=1.6e-05 alpha'=-0.0045 comps 3: nonzero residuals: [] of 27; u in [0,1/a1], K >= 0, sigma_a >= 0: True
+      a0 0.62868, beta0 4.2733, Yb -6.5475, wb 0.15706, B0 2.5635, B3 -15.963, m 1.5688, E_core 0.030256, Main/V -11.077, A1/V -204.74, s2/V 84.735
+   n=50 V=0 alpha'=+0.0050 comps 1 (M = k = delta_0): nonzero residuals: [] of 27; u in [0,1/a1], K >= 0, sigma_a >= 0: True
+      a0 0.62868, beta0 4.2733, Yb -6.5475, wb 0.15706, B0 2.5686, B3 -16.648, m 1.5688, E_core 0.073374
+      certified continuum values: a0 .62660, beta0 3.85626, Y(b+) -5.89582, w(b) .16193, B0(V=0) 2.30177, B3(V=0) -12.7501, m 1.56102 (lattice values differ by O(d))
+
+UNEXPECTED RESULTS: 0 
+time 99.6 s

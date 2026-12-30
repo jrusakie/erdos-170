@@ -1,0 +1,8 @@
+pieces 13, residual of the approximant [2.57428e-30 +/- 3.90e-36]
+piece 0, coefficient 0 changed by 1e-6: residual bound [6.55065e-7 +/- 1.12e-13]
+piece 0, coefficient 1 changed by 1e-6: residual bound [6.27444e-7 +/- 1.34e-13]
+piece 6, coefficient 0 changed by 1e-6: residual bound [6.26601e-7 +/- 2.27e-13]
+piece 6, coefficient 3 changed by 1e-6: residual bound [1.08323e-6 +/- 2.98e-12]
+piece 12, coefficient 0 changed by 1e-6: residual bound [6.26601e-7 +/- 2.27e-13]
+piece 12, coefficient 2 changed by 1e-6: residual bound [6.26601e-7 +/- 2.27e-13]
+negative control OK

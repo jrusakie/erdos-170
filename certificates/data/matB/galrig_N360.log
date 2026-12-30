@@ -1,0 +1,14 @@
+N 360 t 0.00233279 k1 24 nc 408 I'=[0.104210, 1.055987]
+  V      408 shifts  max|E| 2.395e-03  max rad 4.10e-32  (0.1 s)
+  Y      408 shifts  max|E| 1.362e-02  max rad 2.38e-31  (0.1 s)
+  B      408 shifts  max|E| 8.414e-04  max rad 9.75e-83  (0.0 s)
+  K      408 shifts  max|E| 7.549e-02  max rad 2.34e-35  (0.1 s)
+  K3     408 shifts  max|E| 2.876e+02  max rad 8.71e-31  (0.1 s)
+  V1     815 shifts  max|E| 1.167e-02  max rad 2.00e-31  (0.2 s)
+  Y1     815 shifts  max|E| 7.705e-02  max rad 1.32e-30  (0.2 s)
+  B1     408 shifts  max|E| 1.683e-03  max rad 1.95e-82  (0.0 s)
+  Hh     815 shifts  max|E| 3.723e-03  max rad 6.37e-32  (0.1 s)
+  Hp     815 shifts  max|E| 9.891e-03  max rad 1.71e-31  (0.1 s)
+  Hh1    815 shifts  max|E| 8.058e-03  max rad 1.38e-31  (0.1 s)
+  Hp1    815 shifts  max|E| 5.666e-02  max rad 9.70e-31  (0.1 s)
+done 1.2 s

@@ -1,0 +1,288 @@
+% Section 10. Local macros (harmless if defined elsewhere with the same meaning).
+\providecommand{\grp}[1]{\textsf{#1}}
+\providecommand{\Qst}{Q^{*}}
+\providecommand{\EE}{\mathsf E}          % expectation
+\providecommand{\tailK}{\mathfrak t}     % tail functional of K (Section 8)
+\providecommand{\tailE}{\mathfrak e}     % truncated first moment of K (Section 8)
+\providecommand{\Leak}{\mathrm L}        % leakage functional (Section 7)
+
+\section{Assembly and proof of the Main Theorem}\label{sec:assembly}
+
+All parts are now available. This section adds them. Section~\ref{sec:asm-local} proves Theorem~\ref{thm:local}, line by line. Section~\ref{sec:asm-regimes} checks that the ranges of $V$ fit together, including $V=0$ and mixtures. Section~\ref{sec:asm-interface} is a table of what each part needs from the others. Section~\ref{sec:asm-main} proves Theorem~\ref{thm:main}.
+
+\subsection{Proof of Theorem~\ref{thm:local}}\label{sec:asm-local}
+
+Let $\mu$ be feasible and satisfy (D1)--(D10). Let $a_1$, $\eta$, $V=\Var(\eta)$, $k$, $G$, $\gamma$, $u$, $e$, $\alpha'$, $\Dt$ be defined as in Section~\ref{sec:identity}. By (D2), $0\le V\le\Vo$, and by (D7) the pair $(a_1,\gamma)$ lies in $\mathcal B$. We have to show that $J=\mass\mu-\mref\ge0$.
+
+\paragraph{Step 1: the kernel.}
+Take the kernel that Table~\ref{tab:kernels} assigns to $V$; take $M=\delta_0$ if $V=0$. If two rows contain $V$, choose either, using its own estimates throughout. By Theorem~\ref{thm:kernels} it satisfies (K1)--(K4), $\delta\le0.055$ and $\int M_i=1$. We use the notation for mixtures: $f_i=M_i\conv\Dt$, $F_i=\sqrt\Lambda f_i$ and
+\begin{equation}\label{eq:asm-notation}
+ \norm{\fL}^2=\sum_i\eta_i\norm{F_i}^2,\qquad \ip{\omega_l}{\fL}^2:=\sum_i\eta_i\ip{\omega_l}{F_i}^2\quad(l=1,2) .
+\end{equation}
+
+\paragraph{Step 2: the dual inequality.}
+By (D1) and (D7), $(a_1,\alpha')\in[0.621922,0.630288]\times[-0.004679,0.006212]$, which is contained in the rectangle of Certificate~\ref{cert:identity-P1}. So \eqref{eq:identity-P1} holds, and with (K1) Lemma~\ref{lem:positivity} gives $k\conv y\ge0$ on $[-1,1]$. Since $\mu$ is feasible, Lemma~\ref{lem:consequence} applies:
+\begin{equation}\label{eq:asm-dual}
+ J+\frac{J^2}{2\mref}\ \ge\ \Phi=\Ecl+\Egap+\Bigl(\Eexc+a_1\int k\conv y\dd e\Bigr)+\frac{\mass e^2}{2\mref} .
+\end{equation}
+In this decomposition $J=\int\Dt+\mass e$ has been inserted in the group \grp{J2}, so that $\frac{J^2}{2\mref}$ is the sum of $\frac1{2\mref}(\int\Dt)^2$, which is in $\Ecl$, of $\frac{\mass e}{\mref}\int\Dt$, which is in $\Eexc$, and of $\frac{\mass e^2}{2\mref}$.
+
+\paragraph{Step 3. The three budgets.}
+We bound each term of \eqref{eq:asm-dual} from below.
+\begin{itemize}
+\item \emph{Cluster.} Theorem~\ref{thm:cluster} gives, for $V>0$,
+\begin{equation}\label{eq:asm-cluster}
+ \Ecl\ge V\bcl(V)+(0.041-0.0158)\norm{\fL}^2+1\cdot\ip{\omega_1}{\fL}^2+0.25\,\ip{\omega_2}{\fL}^2 .
+\end{equation}
+The coercivity inequality (Theorem~\ref{thm:coercivity}) and the leakage of the kernel have been used here, and only here.
+\item \emph{Gap.} Theorem~\ref{thm:gap}(iv) gives
+\begin{equation}\label{eq:asm-gap}
+ \Egap\ge-5.70\,C_0V-(0.010+\gamma)\norm{\fL}^2-0.5\,\ip{\omega_1}{\fL}^2-0.20\,\ip{\omega_2}{\fL}^2 .
+\end{equation}
+\item \emph{Excess.} Theorem~\ref{thm:excess}(iii), with (D8) and (D9), gives
+\begin{equation}\label{eq:asm-excess}
+ \Eexc+a_1\int k\conv y\dd e\ge-(0.00894+0.00107)\norm{\fL}^2-0.3\,\ip{\omega_1}{\fL}^2-0.05\,\ip{\omega_2}{\fL}^2 .
+\end{equation}
+\end{itemize}
+
+\paragraph{Step 4: addition.}
+Insert \eqref{eq:asm-cluster}--\eqref{eq:asm-excess} in \eqref{eq:asm-dual} and drop $\mass e^2/(2\mref)\ge0$:
+\begin{equation}\label{eq:asm-sum}
+\begin{aligned}
+ \Phi\ge{}&V\bigl(\bcl(V)-5.70\,C_0\bigr)\\
+ &+\bigl(0.041-0.0158-0.010-\gamma-0.00894-0.00107\bigr)\norm{\fL}^2\\
+ &+(1-0.5-0.3)\ip{\omega_1}{\fL}^2+(0.25-0.20-0.05)\ip{\omega_2}{\fL}^2 .
+\end{aligned}
+\end{equation}
+Since $\gamma\le0.004416$, the coefficient of $\norm{\fL}^2$ is at least
+\[
+ 0.041-0.0158-0.010-0.004416-0.00894-0.00107=0.000774>0 .
+\]
+The coefficients in the last line are $0.2$ and exactly $0$.
+
+\paragraph{Step 5: the coefficient of $V$.}
+The values of $\bcl$ are those of Theorem~\ref{thm:cluster}(b), the values of $C_0$ those of Section~\ref{sec:gap-results}:
+
+\begin{center}\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+range of $V$ & kernel & $\bcl\ge$ & $C_0\le$ & $\bcl-5.70\,C_0\ge$\\
+\midrule
+$[\Vs,\Vo]$ & Legendre A, B, C, G43, G80c & $0.3042$ & $4.4696\cdot10^{-4}$ & $0.30165$\\
+$[\Vm,\Vs]$ & two-component & $0.2086$ & $2.1847\cdot10^{-4}$ & $0.20735$\\
+$(0,\,7.184375\cdot10^{-12}]$ & uniform family & $0.250501$ & $2.1847\cdot10^{-4}$ & $0.24925$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent So $\Phi\ge0.20735\,V\ge0$ for $0<V\le\Vo$. The case $V=0$ is treated in Section~\ref{sec:asm-regimes}; there $\Phi\ge0$ as well. The arithmetic of steps 4 and 5 is Certificate~\ref{cert:assembly}.
+The script \file{checks/assembly.py} checks the subtractions in fractions
+and compares the cuts in \file{Ruler170/Assembly.lean} with the tables.
+
+\paragraph{Step 6: from $\Phi\ge0$ to $J\ge0$.}
+We have proved
+\[
+ J+\frac{J^2}{2\mref}=J\Bigl(1+\frac J{2\mref}\Bigr)\ge0 .
+\]
+This alone would also allow $J\le-2\mref$. But $\mass\mu\ge0$, hence $J=\mass\mu-\mref\ge-\mref$ and $1+\frac J{2\mref}\ge\frac12>0$. Therefore $J\ge0$, that is, $\mass\mu\ge\mref$. \qed
+
+\subsection{The ranges of \texorpdfstring{$V$}{V}, the point \texorpdfstring{$V=0$}{V=0}, and mixtures}\label{sec:asm-regimes}
+
+\paragraph{Common end points.}
+The numbers
+\[
+ \Vs=\theta\Bigl(\frac{0.055}{358}\Bigr)^2,\qquad \Vm=\theta\Bigl(\frac{0.055}{41002}\Bigr)^2,\qquad \theta\Bigl(\frac{0.055}{20000}\Bigr)^2=7.184375\cdot10^{-12}
+\]
+are exact rational numbers, and $0<\Vm<7.184375\cdot10^{-12}<\Vs<\Vo$. All ranges in the certificates are closed intervals, except the range of the uniform family, which is half-open at $0$.
+\begin{itemize}
+\item At $V=\Vs$ both the Legendre kernel G80c and the two-component kernel with $\Delta=358$ are admissible. Certificates~\ref{cert:gapexcess-large} and~\ref{cert:gapexcess-small} both contain this value, and so does the cluster budget in both ranges.
+\item Between two Legendre kernels, and between two two-component kernels, the ranges share their end points as well (Section~\ref{sec:kernels-cover}).
+\item The two-component range starts exactly at $\Vm$. The uniform family is available for all $0<V\le7.184375\cdot10^{-12}$, and this includes $\Vm$ and a neighbourhood of it.
+\end{itemize}
+Hence $(0,\Vo]$ is covered, and at a common end point either choice proves the theorem. The number $0.004416$, the box $\mathcal B$, the bounds (D8) and (D9) and the factor $5.70$ in (D10) are the same for all $V$. The bound (D10) itself is proportional to $V$. This is essential: it lets $V\bcl(V)$ pay for the term with $C_0$, and it makes this term disappear for $V=0$.
+
+\paragraph{$V=0$.}
+Then $\eta=\delta_{y_0}$ is a point mass, $k=\delta_0$, and we take $M=K=\Kl=\delta_0$. Steps 1 and 2 hold for this choice (Section~\ref{sec:identity-positivity}). Instead of \eqref{eq:asm-cluster} we use Theorem~\ref{thm:cluster}(c), in which $V\bcl(V)$ is replaced by $1.906\,\alpha'^2\ge0$. In the gap budget $G((0,0.02))\le5.70\,V=0$, so that the term with $C_0$ disappears; Theorems~\ref{thm:gap} and~\ref{thm:excess} are valid for $V=0$. The sum \eqref{eq:asm-sum} becomes
+\[
+ \Phi\ge1.906\,\alpha'^2+0.000774\,\norm{\fL}^2+0.2\,\ip{\omega_1}{\fL}^2\ge0 .
+\]
+The point mass may be at any $y_0\in[0,\cutp)$; no part of the proof assumes $y_0=0$.
+
+\paragraph{Mixtures.}
+For the two-component rows and the uniform family the kernel is a mixture. The identity then contains the groups \grp{Q} and \grp{ell} as weighted sums over the components (Proposition~\ref{prop:identity-mixture}), and every linear coupling has the form $\sum_i\eta_i\ip{L^{(i)}}{F_i}$. The coercivity inequality is applied to each $F_i$ separately and gives
+\[
+ \sum_i\eta_i\bigl[\varrho_0\norm{F_i}^2+\varrho_1\ip{\omega_1}{F_i}^2+\varrho_2\ip{\omega_2}{F_i}^2\bigr],
+\]
+which is what \eqref{eq:asm-notation} abbreviates. The shares of Table~\ref{tab:allocation} are taken with the same proportions in every component. So for each $i$ the coupling of the component $i$ is paid with the part of the form that belongs to the component $i$ (Lemma~\ref{lem:coercivity-shares}(iii)), and nothing is used twice. The part $\frac1{2\mref}(\int\Dt)^2$ is $\frac1{2\mref}\sum_i\eta_i(\int f_i)^2$, because $\int M_i=+1$ for every $i$. The cubic terms $c_f$ and $\varrho_f$ of Appendix~\ref{app:gapexcess} come from $\sum_i\eta_iM_i\conv(\Lambda f_i)$, so each of them is a weighted sum of quadratic forms in the $F_i$ and is bounded by a constant times $\norm{\fL}^2$ with the meaning \eqref{eq:asm-notation}.
+
+\subsection{What each part needs from the others}\label{sec:asm-interface}
+
+The parts of the proof are linked by numerical hypotheses and by a few structural ones: supports, normalizations, ranges of validity. Table~\ref{tab:asm-interface} lists both kinds, with what is needed, what is provided, and the place. All inequalities between the third and the fourth column hold with the direction indicated. Constants that are produced and used inside one appendix are not listed.
+
+\begin{table}[p]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{29mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{38mm}>{\raggedright\arraybackslash}p{44mm}@{}}
+\toprule
+used in & hypothesis & needed & provided\\
+\midrule
+Lemma~\ref{lem:positivity} & (P1) for $(a_1,\alpha')$ & rectangle of (D1), (D7) & $[0.6219,0.6303]\times[-0.0048,0.0089]$, $\Xi(x)\ge0.016845$ on $[\bref,1]$ (\ref{cert:identity-P1})\\
+Lemmas~\ref{lem:positivity}, \ref{lem:cluster-kernel}, \ref{lem:gap-signs} & (K1), $\kappa=1.3$ & for every kernel used & Theorem~\ref{thm:kernels}; necessarily $\kappa\ge\ee^{\lambda\delta}$, $\ee^{0.22}\le1.2461$\\
+Lemma~\ref{lem:consequence} & $a_1e\le\sigma$ on $(0,1]$ & as measures & Lemma~\ref{lem:split}(ii), feasibility\\
+identity; all budgets & $\cutp+2\delta<\bref$ & $\bref=0.160197\ldots$ & $\cutp+2\delta\le0.16$\\
+identity; all budgets & $k$ is an even probability measure on $(-\cutp,\cutp)$, $\int z^2\dd k=2V$ & for every law $\eta$ & \eqref{eq:identity-cluster}, $k=\eta\ac\eta$\\
+identity; Lemma~\ref{lem:positivity} & equation \eqref{eq:identity-Y} of $Y$, and $W-\alpha'Y\ge0$, at points shifted by $k$ and $K$ & on $[\bref,1+2\delta+\cutp]\subset[\bref,1.16]$ & \eqref{eq:identity-Y} and \ref{cert:identity-P1} on $[\bref,1.2]$, with $W-\alpha'Y\ge0.2097$ on $[1,1.2]$\\
+split of \grp{J2}; Corollary~\ref{cor:coercivity-use}; Theorems~\ref{thm:gap}, \ref{thm:excess} & $\int M_i$ for every component $i$ & $=1$ & \eqref{eq:kernels-norm}, by construction\\
+\midrule
+Theorem~\ref{thm:coercivity} & $(a_1,\alpha')$ & rectangle of (D1), (D7) & $[0.6219,0.6303]\times[-0.0048,0.0071]$, surplus $0.00593$\\
+Lemma~\ref{lem:formreduction} & $V\le\Vo$; $0\le u\le1/a_1$ & $\Vo=1.63\cdot10^{-5}$ & (D2): $V\le1.6220\cdot10^{-5}$; Lemma~\ref{lem:split}(i)\\
+Theorem~\ref{thm:cluster}(a) & $c_2^+$, $c_2^-$ & $>0$ & $\ge1.594$, $\ge1.885$ (Theorem~\ref{thm:cluster}(b))\\
+Theorem~\ref{thm:cluster}(b) & $p_2$, $E S^4$ and $\Leak$ of the kernel & Table~\ref{tab:kernels} (Legendre, uniform); Table~\ref{tab:cluster-two} & Theorem~\ref{thm:kernels}, Table~\ref{tab:kernels-two}; more digits of $C_4$: Certificate~\ref{cert:cluster-functionals}\\
+Theorem~\ref{thm:cluster}(b) & $E\abs S$, $E\abs S^3$ and the functionals $\tailK$, $\tailE$ of \eqref{eq:cluster-tails} & Table~\ref{tab:cluster-legendre}; formula \eqref{eq:cluster-two} & Certificate~\ref{cert:cluster-functionals}; from $p_2$ and $E S^4$\\
+Theorem~\ref{thm:cluster}(b) & $\sum_i\eta_i\norm{M_i}_1^2$, two-component and uniform & Table~\ref{tab:cluster-two}, all values $\ge1.1536$; $1.1158$ & $\le1.1170$; $\le1.1158$ (Theorem~\ref{thm:kernels}(b))\\
+\midrule
+Theorems~\ref{thm:gap}, \ref{thm:excess} & \eqref{eq:kernels-H} for $V\le\Vs$; these are (H1)--(H3) of Section~\ref{app:gap-smallV} & $1.08$; $7\cdot10^{-4}$; $3\cdot10^{-6}$ & $1.0767$; $6.36\cdot10^{-4}$; $2.89\cdot10^{-6}$ (Lemma~\ref{lem:gap-moments})\\
+Theorems~\ref{thm:gap}, \ref{thm:excess} & $\EE S^2\le11.6\,V/\theta$ for $V\le\Vs$ & $11.6$ & $11.568050$, $11.544913$ (Table~\ref{tab:kernels})\\
+Theorems~\ref{thm:gap}, \ref{thm:excess} & $(a_1,\gamma)\in\mathcal B$ & $a_1+\gamma\le0.6328125$ & (D7), rounded up from $0.63281245$\\
+Theorem~\ref{thm:gap}(iv) & $\gamma$ in front of $\norm{\fL}^2$ & $\le0.004416$ & (D7), rounded up from $0.00441565$\\
+Theorem~\ref{thm:gap}(iv) & $G((0,0.02))$ & $\le5.70\,V$ & (D10), from $5.6981\,V$\\
+Theorem~\ref{thm:gap}(iv) & $C_0$ & $5.70\,C_0<\bcl$ & $5.70\,C_0\le0.002548$, $\bcl\ge0.2086$\\
+Proposition~\ref{prop:gap-expansion} & $KW$ nondecreasing on $[0,\bref)$ & $W'>0$ on $[\bref,\bref+0.11]$ & $W'\ge1.9436$ (Table~\ref{tab:gap-window})\\
+Theorem~\ref{thm:excess} & $\mass e\le e_0$ & $5.9053\cdot10^{-4}$ & (D8), from $5.90529\cdot10^{-4}$\\
+Theorem~\ref{thm:excess} & $e([0.2,1])\le e_2$ & $2.4125\cdot10^{-4}$ & (D9), from $2.41244\cdot10^{-4}$\\
+Proposition~\ref{prop:gap-excexpansion} & $2\bref-2\delta\ge0.2$ & $0.2$ & $0.21039$\\
+Proposition~\ref{prop:gap-excexpansion} & cubic coefficient & $\le0.00107$ & $1.03868\cdot10^{-3}$\\
+\midrule
+Theorem~\ref{thm:local} & sum of the shares & $\le(0.041,\,1,\,0.25)$ & $(0.040226,\,0.8,\,0.25)$\\
+Theorem~\ref{thm:main} & threshold & $\Mbound\ge\mref^2$ & $\Mbound-\mref^2\ge2.19\cdot10^{-9}$\\
+\bottomrule
+\end{tabularx}
+\caption{Interface of the parts of the proof. Condition (H0) of Section~\ref{app:gap-smallV} collects the support and the integral of $M_i$, (K1), and the bound for $\EE S^2$.}
+\label{tab:asm-interface}
+\end{table}
+
+Two entries deserve a comment. The share of $\varrho_2$ is used completely, with remainder $0$; this is an equality between exact decimals, not a rounding. And the certificates for the gap and the excess use the budget box $\mathcal B$ with the same end points as (D7): the upper bound $\frac{81}{128}$ for $a_1+\gamma$ is an exact rational number in both places.
+
+\subsection{Proof of the Main Theorem}\label{sec:asm-main}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The existence of exactly one solution of the integral equations in the window is Theorem~\ref{thm:reference}, and $\mref=\mass{\muref}$ is defined by it. By Proposition~\ref{prop:reduction} the limit $c=\lim F(N)/\sqrt N$ exists, and
+\[
+ c=\min\{\mass\mu:\mu\ \text{feasible}\},
+\]
+where the minimum is attained.
+
+\emph{Upper bound.} By Proposition~\ref{prop:feasible} the measure $\muref$ is feasible with mass $\mref$. So $c\le\mref$ (Corollary~\ref{cor:upper}).
+
+\emph{Lower bound.} Let $\mu$ be a feasible measure. We show that $\mass\mu\ge\mref$.
+
+(1) If $\mass\mu^2>\Mbound=2.43677664$, then $\mass\mu>\mref$, because $\mref^2<\Mbound$ by \eqref{eq:reference-Theta}.
+
+(2) Let $\mass\mu^2\le\Mbound$. The image $\mu^{\mathrm r}$ of $\mu$ under $x\mapsto1-x$ has the same autocorrelation and the same mass as $\mu$; so it is feasible, and it suffices to prove the inequality for one of the two measures. By Theorem~\ref{thm:localization} and Proposition~\ref{prop:data}, $\mu$ or $\mu^{\mathrm r}$ lies in one of the twelve boxes and satisfies all of (D1)--(D10). Apply Theorem~\ref{thm:local} to this measure. It gives $\mass\mu=\mass{\mu^{\mathrm r}}\ge\mref$.
+
+So every feasible measure has mass at least $\mref$. Applied to a measure of mass $c$, which exists by Proposition~\ref{prop:reduction}, this gives $c\ge\mref$.
+\end{proof}
+
+The proof of the lower bound does not use that the minimum is attained; it would be enough that $c$ is the infimum of the masses. It also does not use that $\mu$ is optimal, that $\mu$ has a density, or that $\mu$ has a cluster: the last fact is a conclusion of the localization. The only information about $\mu$ that enters is feasibility and $\mass\mu^2\le\Mbound$.
+
+\subsection{The equality case}\label{sec:asm-sharp}
+
+The following test uses only the very longest distances. It applies even to
+measures with atoms at the endpoints of the test intervals.
+
+\begin{lem}[Endpoint masses]\label{lem:endpoint-masses}
+For any feasible $\nu$ and $0<r\le1$,
+\begin{equation}\label{eq:endpoint-test}
+ r\le \nu([0,r))\,\nu((1-r,1]).
+\end{equation}
+\status{Lean, \id{Ruler170.Endpoint.masses}}
+\end{lem}
+\begin{proof}
+The autocorrelation gives $(1-r,1]$ mass at least $r$. If $x,y\in[0,1]$
+and $y-x>1-r$, then $x<r$ and $y>1-r$. Thus all contributing ordered pairs
+belong to $[0,r)\times(1-r,1]$. Taking their product measure gives the bound.
+\end{proof}
+
+\begin{prop}[Stability in the localized orientation]\label{prop:stability}
+Suppose $\mu$ satisfies the hypotheses of Theorem~\ref{thm:local}. Put
+$T=J+J^2/(2\mref)$. Then
+\[
+  0.20735\,V\le T .
+\]
+When $V=0$, every Borel set $S\subseteq[\bref,1]$ satisfies
+\[
+  \bigl(\mu(S)-\muref(S)\bigr)^2\le 33000\,T.
+\]
+\end{prop}
+\begin{proof}
+For the first inequality use Steps 4 and 5 above and the zero-variance
+estimate in Section~\ref{sec:asm-regimes}. For the second, write
+$q=\norm{\fL}^2$ and $z=\mass e$. Keep the last term of \eqref{eq:asm-dual}.
+At $V=0$ we have $M=\delta_0$, so $q=\int\Lambda\Dt^2$ and
+\[
+ T\ge 1.906\,\alpha'^2+0.000774\,q+\frac{z^2}{2\mref}.
+\]
+The law $\eta$ is concentrated at its mean $y_0\in[0,\cutp)$.
+If $y_0>0$, then $\mu([0,y_0))=0$, contrary to
+\eqref{eq:endpoint-test} at $r=y_0$. Thus $y_0=0$ and $\hb=\tau$.
+Lemma~\ref{lem:split} now gives, on $[\bref,1]$,
+$\mu-\muref=(\alpha'p+\Dt)\,\dd x+e$, including any atom at $\bref$.
+Using $\int\abs{p}<2.429$ (Appendix~\ref{app:auxiliary}) and
+$\Lambda\ge0.055$ there, Cauchy--Schwarz yields
+\[
+ \abs{\mu(S)-\muref(S)}
+ \le 3\abs{\alpha'}+\sqrt{q/0.055}+z
+ \le 3\abs{\alpha'}+5\sqrt q+z.
+\]
+Put $d=3\abs{\alpha'}+z$. Since $\mref\le2$,
+\[
+ (d+5\sqrt q)^2\le 51d^2+25.5\,q
+ \le 918\,\alpha'^2+102z^2+25.5\,q\le 33000\,T .
+\]
+The first inequality follows by expanding $(10d-\sqrt q)^2\ge0$.
+\end{proof}
+
+\begin{cor}[Rigidity]\label{cor:rigidity}
+The only feasible measures of mass $\mref$ are $\muref$ and its reflection.
+\end{cor}
+\begin{proof}
+Both measures are feasible by Proposition~\ref{prop:feasible} and reflection invariance.
+Conversely, $\mass\mu=\mref$ puts $\mu$ below the cutoff. Orient it as in
+Theorem~\ref{thm:localization}. Now $T=0$, so Proposition~\ref{prop:stability}
+gives $V=0$ and $\mu|_{[\bref,1]}=\muref|_{[\bref,1]}$.
+For $0<r\le\bref$, we have $1-r\ge1-\bref>\bref$. The density is $1/\aref$
+on this last interval by Theorem~\ref{thm:reference}(ii). Hence
+\[
+ \mu((1-r,1])=r/\aref,\qquad
+ r\le\mu([0,r))\,r/\aref
+\]
+by Lemma~\ref{lem:endpoint-masses}. Let $r$ decrease to zero.
+Continuity from above gives $\mu(\{0\})\ge\aref$.
+Thus $\mu\ge\muref$ everywhere, and equality of mass implies equality of measures.
+\end{proof}
+
+\begin{rem}[Formal scope]\label{rem:asm-status}
+The theorem \id{Erdos170.erdos170.by_equations} identifies the
+answer with the value given by the three equations. It takes the
+fixed tests in Theorem~\ref{thm:fixed-evaluation}(i) and the two
+hypotheses of Appendix~\ref{app:blocks}.
+The first input concerns two lists of at most $1062$ weighted points
+each (Appendix~\ref{app:finite-loc}). Lean extends the implication
+to arbitrary competitors, chooses the orientation and deduces
+(D1)--(D10).
+The second supplies the fixed grid and corner tests, kernels for
+each variance, three estimates on the cluster terms, the spectral
+inputs and two pointwise estimates
+(Appendices~\ref{app:cluster-affine} and~\ref{app:spectrum}).
+All three block payments are conclusions. The identity is derived for this competitor, including its clipped
+density and its actual difference law $k$. The proof integrates the
+pointwise estimates and handles $V=0$ separately.
+In particular, the hypothesis \id{Ruler170.Dual.Certificates} of
+the intermediate theorem \id{Erdos170.erdos170.from_certificates}
+is now a conclusion of \id{Ruler170.Borel.pointwise}.
+The simultaneous statement with the approximation algorithm, the
+two decimal intervals and the equality case is
+\id{Erdos170.erdos170.analytic_value}. It uses two more strip
+tests and the high-precision table. The earlier series and minimum
+theorems have no such hypotheses.
+\end{rem}

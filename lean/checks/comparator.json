@@ -1,0 +1,12 @@
+{
+  "challenge_module": "FormalConjectures.ErdosProblems.«170»",
+  "solution_module": "Ruler170.Limit",
+  "theorem_names": [
+    "Erdos170.erdos170",
+    "Erdos170.erdos170.existing_bounds",
+    "Erdos170.trivial_ruler_is_perfect"
+  ],
+  "definition_names": ["Erdos170.erdos170.answer"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

@@ -1,0 +1,116 @@
+\section{Correspondence between the paper and the package}\label{app:correspondence}
+
+Table~\ref{tab:correspondence} links 35 certificates to \id{verify.py} groups and \file{certificates/code} directories.
+See Table~\ref{tab:correspondence-names} for abbreviations and \file{INDEX.md} and \file{CERTIFICATES.md} in \file{certificates/} for step details.
+Check the other five certificates from the full archive root.
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{}}
+\ref{cert:digits} & \verb|python3 -IB constant.py --digits 100|\\
+\ref{cert:loc-bernstein} & \verb|python3 -IB checks/bernstein.py --controls|\\
+\ref{cert:integer-coercivity} & \verb|python3 -IB checks/coercivity.py|\\
+\ref{cert:translation} & \verb|python3 -IB checks/gap_inputs.py --controls|\\
+ & \verb|python3 -IB checks/translate.py --controls|\\
+\ref{cert:cluster-affine} & \verb|python3 -IB checks/cluster_split.py --controls|\\
+\end{tabular}
+\end{center}
+\noindent The \id{coercivity} group (\id{matA}, \id{matB}) covers \ref{cert:coercivity-P1} and \ref{cert:coercivity-P0}. The integer proof of \ref{cert:integer-coercivity} is separate.\par
+\ref{cert:loc-bernstein} uses multipliers from \file{data/l1fin}. In \ref{cert:translation}, \file{translate.py} calls \file{translation_kernels.py} and
+\file{translation_budget.py}. See \file{lean/Ruler170/Translation.lean} for the final comparisons.
+
+In \file{checks/}, \file{band.py} and \file{mixtures.py} prove the two-component bounds of Appendix~\ref{app:kernels}.
+From the printed coefficients \file{legendre.py} proves the five full-strip bounds independently of
+the \id{filtA} splitting. The \id{filtB} and \id{asym} lag grids allow comparison.
+For \ref{cert:cluster-evaluation}, \file{cluster.py} uses \file{cluster_inputs.py} for an independent endpoint proof.
+
+\begin{center}\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{34mm}>{\raggedright\arraybackslash}p{66mm}>{\raggedright\arraybackslash}p{50mm}@{}}
+\caption{Groups of the verifier.}\label{tab:correspondence}\\
+\toprule
+group & certificates & directories\\
+\midrule
+\endfirsthead
+\toprule
+group & certificates & directories\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\id{reference} & \ref{cert:reference-residuals}, \ref{cert:reference-norms}, \ref{cert:reference-criterion}, \ref{cert:reference-window}, \ref{cert:reference-table} & \id{refaudit}, \id{ref2}\\
+\id{auxiliary} & \ref{cert:identity-P1}, \ref{cert:auxiliary-Y}, \ref{cert:auxiliary-values}, \ref{cert:auxiliary-H1}, \ref{cert:auxiliary-H2} & \id{ref2}\\
+\id{localization} & \ref{cert:localization-chain}, \ref{cert:localization-ball} & \id{l1fin}, \id{l1audit}, \id{iface}\\
+
+\id{data} & \ref{cert:data} & \id{e2run}, \id{vcert}\\
+\id{identity} & \ref{cert:identity-lattice} & \id{ident}, \id{expchk}\\
+\id{kernels-legendre} & \ref{cert:kernels-legendre}, \ref{cert:kernels-legendre-leakage} & \id{filtA}\\
+\id{kernels-mixture} & \ref{cert:kernels-mixture}, \ref{cert:kernels-mixture-leakage} & \id{filtB}, \id{asym}\\
+\id{kernels-uniform} & \ref{cert:kernels-profile}, \ref{cert:kernels-uniform-near}, \ref{cert:kernels-uniform}, \ref{cert:kernels-uniform-moments} & \id{asym}\\
+\id{coercivity} & \ref{cert:coercivity-P1}, \ref{cert:coercivity-P0} & \id{matA}, \id{matB}\\
+\id{cluster} & \ref{cert:coercivity-I2}, \ref{cert:cluster-onevariable}, \ref{cert:cluster-couplings}, \ref{cert:cluster-functionals}, \ref{cert:cluster-evaluation}, \ref{cert:cluster-lattice} & \id{core}, \id{v-core}, \id{lat5}\\
+\id{gap-excess-large} & \ref{cert:gapexcess-large} & \id{fix3g}, \id{e2run}\\
+\id{gap-excess-small} & \ref{cert:gapexcess-small} & \id{fix3s}, \id{e2run}\\
+\id{assembly} & \ref{cert:assembly} & \id{coreT4}, \id{referee2}\\
+\id{transfer} & \ref{cert:cluster-transfer}, \ref{cert:transfer} & \id{coreT4}, \id{xfer4}, \id{loose5}\\
+\end{longtable}
+\end{center}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.00}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{76mm}>{\raggedright\arraybackslash}p{74mm}@{}}
+\caption{Names in the paper and in the programs.}\label{tab:correspondence-names}\\
+\toprule
+in this paper & in the programs\\
+\midrule
+\endfirsthead
+\toprule
+in this paper & in the programs\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Localization Theorem (Theorem~\ref{thm:localization}) & \id{L1}\\
+Local Minimality Theorem (Theorem~\ref{thm:local}) & \id{L3-E}\\
+box 1, \dots, box 12 & \id{b0_0_0}, \id{b0_0_1}, \id{b0_1_0}, \id{b0_1_1}, \id{b1_0_0}, \id{b1_0_1}, \id{b1_1_0}, \id{b1_1_1}, \id{b2_0_0}, \id{b2_0_1}, \id{b2_1_0}, \id{b2_1_1}\\
+stages 0 to 10 of the localization & \id{stage1_K12}, \id{p_test1}, \id{p_test4}, \id{q1}, \id{q2}, \id{q3}, \id{run1}, \id{chain_root}, \id{chain_16_*}, \id{deep80/a*} and \id{deep80/b*}, \id{deep80/fin}\\
+smoothing kernel $M$ & filter\\
+conditions (K1)--(K4) & (F1)--(F4)\\
+Legendre kernels A, B, C, G43, G80c & \id{A}, \id{B}, \id{C}, \id{G43}, \id{G80c} (\id{filtA})\\
+two-component kernels & \id{filtB}\\
+uniform family, $\Delta\ge20000$ & \id{asym}; $\Delta$ is called \id{c}\\
+coercivity inequality; $\varrho_0,\varrho_1,\varrho_2$; $\omega_1,\omega_2$ & (C); \id{R1}, \id{mu1}, \id{mu2}; \id{phi1}, \id{phi2}\\
+cluster budget, $\bcl$ & \id{core}, \id{beta_core}\\
+gap budget, excess budget & \id{gap}, \id{exc}\\
+$U=W\conv\muref$; $\fL$; $f$; $\Dt$; $\hap$ & \id{F}; $F$ in comments on the form; \id{ft}; \id{Dt}; \id{hh}\\
+$\Vtwo$ & \id{-Vt} (the programs use the negative number)\\
+$\Mbound$ & \id{M}\\
+\end{longtable}
+\end{center}
+
+Table~\ref{tab:correspondence-letters} lists the most important letters that have a second meaning in some part of the paper. Letters introduced
+inside a proof are local to it, and Appendix~\ref{app:localization} lists its own local letters.
+
+\begin{center}\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{9mm}>{\raggedright\arraybackslash}p{47mm}>{\raggedright\arraybackslash}p{94mm}@{}}
+\caption{Letters with two meanings.}\label{tab:correspondence-letters}\\
+\toprule
+letter & main meaning & other meaning\\
+\midrule
+\endfirsthead
+\toprule
+letter & main meaning & other meaning\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$\eta$ & law of the cluster & weight of the second component in \eqref{eq:kernels-two} and in Appendix~\ref{app:kernels}; $\eta_i$ are the weights of a mixture\\
+$\beta$ & $\aref h'(\bref+)$ & $\lambda\delta$ for the Legendre kernels, Section~\ref{sec:kernels-cover} and Appendix~\ref{app:kernels}\\
+$\gamma$ & mass of the gap measure $G$ & a factor $\gamma(v)$ or $\gamma(t)$ in Appendix~\ref{app:kernels}\\
+$\Delta$ & $\Omega\delta$, the parameter of a kernel & difference of two functions or measures in Appendices~\ref{app:reference} and~\ref{app:identity}\\
+$S$ & random variable with density $K$ & total waste in Section~\ref{sec:localization} and Appendix~\ref{app:localization}; $S_f$ is an operator\\
+$T$ & random variable $S+Z$ & operator \eqref{eq:coercivity-T} in Appendix~\ref{app:coercivity}\\
+$E$ & expectation, also written $\mathsf E$ & weight $E(x)$ in Section~\ref{sec:coercivity-form} and Appendix~\ref{app:coercivity}; with an index, a group of terms, a coupling or an error bound\\
+$C$ & operator in \eqref{eq:coercivity-QC} & functions $C(t)$ and $\Ce(t)$ in Section~\ref{sec:gap-excess}; $C_0$, $C_4$, $C_{\min}$ are constants\\
+$J$ & $\mass\mu-\mref$ & function $J(\xi)$ in Section~\ref{app:gap-smallV}\\
+$f_1$ & $M_1\conv\Dt$ & function \eqref{eq:coercivity-f1Lb}\\
+$d_1$ & coefficient in \eqref{eq:cluster-x} & $1/a_1-\hap(1)$ in Section~\ref{sec:gapexcess} and Appendix~\ref{app:gapexcess}\\
+\end{longtable}
+\end{center}

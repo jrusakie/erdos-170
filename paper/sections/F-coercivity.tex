@@ -1,0 +1,750 @@
+% Appendix F. Local macros (harmless if defined elsewhere with the same meaning).
+\providecommand{\grp}[1]{\textsf{#1}}
+\providecommand{\QC}{\mathcal Q_{\mathrm C}}
+\providecommand{\Kfl}{\mathcal K}
+\providecommand{\Ep}{\mathcal E}
+\providecommand{\rE}{r_{\mathcal E}}
+\providecommand{\Leak}{\mathrm L}
+\providecommand{\Is}{I^{\sharp}}                 % mesh interval containing I'
+\providecommand{\Kb}{\Kfl^{\mathrm s}}           % band-limited part of the floor operator
+\providecommand{\Jop}{\mathcal J}                % jump part of the derivative of C
+\providecommand{\uu}{\mathsf u}                  % unit roundoff
+\providecommand{\eps}{\epsilon}
+\providecommand{\fl}{\operatorname{fl}}
+
+\section{Proof of the coercivity inequality}\label{app:coercivity}
+
+For a short route through the matrix comparison, use
+Sections~\ref{app:coercivity-finite} and~\ref{app:coercivity-derivative},
+the mesh and entry formulas of Section~\ref{app:coercivity-second},
+then Sections~\ref{app:coercivity-model} and~\ref{app:coercivity-integer}.
+The two older positivity tests are included as separate checks.
+
+This appendix proves Lemma~\ref{lem:formreduction} and Theorem~\ref{thm:coercivity}. Section~\ref{app:coercivity-reduction} contains the proof of the lemma. Section~\ref{app:coercivity-finite} reduces the theorem to one operator $T$ at four parameter points, and Section~\ref{app:coercivity-derivative} describes the derivative of the integral part. Sections~\ref{app:coercivity-first} and~\ref{app:coercivity-second} give two proofs of $T\ge\eps$ that do not depend on each other. Section~\ref{app:coercivity-floating} proves the statements on floating-point arithmetic that are used, Section~\ref{app:coercivity-model} bounds the effect of the approximations of the reference functions, and Section~\ref{app:coercivity-certificates} contains the certificates.
+
+Throughout, $\lambda=4$, $\ell_0=0.055$, $\theta=0.95$, $k_\theta=\cos^2\sqrt\theta=0.31520741\ldots$, $E(x)=\ee^{-\lambda(x-\bref)/2}$, $s_0:=\sqrt{\Vo}=0.00403732\ldots$, $\Omega_0:=\sqrt{\theta/\Vo}=241.41\ldots$, and $\widehat F(\zeta)=\int F(x)\ee^{-\ii\zeta x}\dd x$. Functions on an interval are extended by $0$. The norm of an operator is its norm on $L^2$.
+
+%======================================================================
+\subsection{Reduction to an explicit form}\label{app:coercivity-reduction}
+
+\begin{lem}\label{lem:coercivity-cosine}
+Let $\eta$ be a probability measure on $\R$ with bounded support and variance $V$. If $\sqrt V\,\abs\xi\le\pi/2$, then $\abs{\widehat\eta(\xi)}\ge\cos(\sqrt V\,\xi)\ge0$. Hence $\widehat k(\xi)=\abs{\widehat\eta(\xi)}^2\ge\cos^2(\sqrt V\,\xi)$ for $k=\eta\ac\eta$. \status{paper + Lean for the normalized front}
+\end{lem}
+
+\begin{proof}
+Let $s_\xi:=\sqrt V\abs\xi$; we may assume $s_\xi>0$. For fixed $s_*\in(0,\pi/2]$ consider
+\[
+ g(s):=\cos s-\cos s_*+\frac{\sin s_*}{2s_*}\,(s^2-s_*^2),\qquad g'(s)=s\Bigl(\frac{\sin s_*}{s_*}-\frac{\sin s}{s}\Bigr).
+\]
+The function $\sin s/s$ decreases strictly on $(0,\pi]$, and for $s>\pi$ it is less than $1/\pi<2/\pi\le\sin s_*/s_*$. So $g'<0$ on $(0,s_*)$ and $g'>0$ on $(s_*,\infty)$. As $g$ is even and $g(s_*)=0$, we have $g\ge0$ on $\R$. Let $y$ have law $\eta$ and mean $\bar y$, take $s=\xi(y-\bar y)$ and $s_*=s_\xi$. Since $E s^2=\xi^2V=s_*^2$, the expectation of $g(s)\ge0$ gives $E\cos(\xi(y-\bar y))\ge\cos s_*$. Finally $\abs{\widehat\eta(\xi)}=\abs{E\,\ee^{-\ii\xi(y-\bar y)}}\ge E\cos(\xi(y-\bar y))$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:formreduction}]
+Here $\Dt$ is bounded with compact support, and $M$ is a finite
+signed measure with compact support, including the case $M=\delta_0$.
+Thus $f$ is bounded and supported in $I_\delta$. Only bounded portions
+of $\Lambda$ and $v$ occur in the pairings. Fubini's theorem applies
+to the spatial integrals. Write $f=\fL/\sqrt\Lambda$ and $F:=\fL$. Note that $\sqrt{\Lambda(x)/\Lambda(y)}=\ee^{\lambda(x-y)/2}$.
+
+\emph{The terms with explicit kernels.} The kernel $v(x-y)$ is symmetric because $v=1-\mref W$ is even. So $\frac1{2\mref}\ip{v\conv f}f$ has, as a form in $F$, the kernel $E(x)E(y)v(x-y)/(2\ell_0\mref)$. Next,
+\[
+ \ip{\Lambda f}{f\ac\hap}=\iint\Lambda(x)f(x)f(y)\,\hap(x+y)\dd x\dd y ,
+\]
+and the symmetric part of $\Lambda(x)/\sqrt{\Lambda(x)\Lambda(y)}=\ee^{\lambda(x-y)/2}$ is $\cosh(\lambda(x-y)/2)$. Finally $\alpha'\ip Y{f\ac f}=\frac{\alpha'}2\iint Y(\abs{x-y})f(x)f(y)\dd x\dd y$, because $Y=0$ on $(-\infty,\bref)$. The three terms together are $\ip F{CF}-\frac1{2a_1}\ip F{\Ep F}$, by the definition \eqref{eq:coercivity-c} of $c$.
+
+\emph{The term with $k$.} Put $A:=F\ac F$, that is $A(z)=\int F(x)F(x+z)\dd x$. This is an even function with $\abs A\le A(0)=\norm F^2$. We have
+\[
+ a_1\ip{\Lambda f}{k\conv f}=a_1\iint\ee^{\lambda z/2}F(x)F(x-z)\dd x\dd k(z)=a_1\int\cosh\bigl(\tfrac{\lambda z}2\bigr)A(z)\dd k(z),
+\]
+since $k$ and $A$ are even. The measure $\eta$ gives full mass to $[0,\cutp)$, so $\abs z<\cutp$ for $k$-almost all $z$, and $\int z^2\dd k=2V$. From $\cosh r-1=2\sinh^2\frac r2\le\frac{r^2}2\cosh^2\frac r2\le\frac{r^2}2\cosh r$ we get
+\[
+ a_1\int\Bigl(\cosh\bigl(\tfrac{\lambda z}2\bigr)-1\Bigr)A\dd k\ \ge\ -a_1\,\frac{\lambda^2}8\cosh\Bigl(\frac{\lambda\cutp}2\Bigr)\,2V\,\norm F^2 ,
+\]
+which is the second term on the right of \eqref{eq:coercivity-reduction}. Since $F\in L^1\cap L^2$, $A$ is continuous and
+$\widehat A=\abs{\widehat F}^2\in L^1$. Fourier inversion followed
+by integration against the finite even measure $k$ gives $a_1\int A\dd k=\frac{a_1}{2\pi}\int\widehat k\,\abs{\widehat F}^2\dd\xi$. If $V=0$, then $k=\delta_0$, $\widehat k=1=\chi_0$, and nothing is lost. Let $V>0$. For $\abs\xi\le\Omega$ Lemma~\ref{lem:coercivity-cosine} gives $\widehat k\ge\chi_V$. For $\abs\xi>\Omega$ the same lemma and $\widehat k\ge0$ give $\widehat k\ge\cos_+^2(\sqrt V\,\xi)$, so that $\widehat k-\chi_V\ge-\bigl(\cos^2\sqrt\theta-\cos_+^2(\sqrt V\,\xi)\bigr)$, and the bracket is nonnegative. Now
+\[
+ F(x)=\int\sqrt{\Lambda(x)}\,\Dt(x-s)\dd M(s)=\int\ee^{\lambda s/2}\bigl(\sqrt\Lambda\,\Dt\bigr)(x-s)\dd M(s) ,
+\]
+hence $\widehat F(\xi)=\widehat M(\xi+\tfrac{\ii\lambda}2)\,(\sqrt\Lambda\,\Dt)^{\wedge}(\xi)$. Therefore
+\[
+ \frac{a_1}{2\pi}\int\widehat k\,\abs{\widehat F}^2\dd\xi\ \ge\ a_1\ip F{\Kfl_VF}-\frac{a_1}{2\pi}\Leak_V(M)\int\bigl\lvert(\sqrt\Lambda\,\Dt)^\wedge\bigr\rvert^2\dd\xi
+ =a_1\ip F{\Kfl_VF}-a_1\Leak_V(M)\int\Lambda\Dt^2 .
+\]
+
+\emph{The term with $u$.} Since $u$ lives on $[\bref,1]$,
+\[
+ \ip{\Lambda f}{u\ac f}=\iint\Lambda(x)f(x)\,u(s)\,f(x+s)\dd x\dd s=\int_{\bref}^1u(s)\,\ee^{-\lambda s/2}A(s)\dd s .
+\]
+Write $u=\frac1{2a_1}(1+\omega)$ on $[\bref,1]$; then $\abs\omega\le1$. By \eqref{eq:coercivity-pair}, $\int_{\bref}^1\ee^{-\lambda s/2}A(s)\dd s=\ip F{\Ep F}$, and $\abs{\int_{\bref}^1\omega(s)\ee^{-\lambda s/2}A(s)\dd s}\le\ip{\abs F}{\Ep\abs F}\le\rE\norm F^2$. So the term is at least $\frac1{2a_1}\ip F{\Ep F}-\frac{\rE}{2a_1}\norm F^2$.
+
+Adding the three parts gives \eqref{eq:coercivity-reduction}.
+
+\emph{The numerical statements.} For $a_1\le0.630288$ the factor in front of $V\norm F^2$ is at most $0.630288\cdot4\cosh(0.1)=2.53376\ldots\le2.5338$. By Lemma~\ref{lem:split}(i), $-\hap\le\Dt\le1/a_1-\hap$ on $[\bref,1]$, so $\int\Lambda\Dt^2$ is at most the integral in \eqref{eq:coercivity-I2}. For fixed $x$ the numbers $\hap(x)$ and $1/a_1-\hap(x)$ are affine functions of $(1/a_1,\alpha')$. Their squares are convex, so the maximum of the two squares and its integral are convex functions of $(1/a_1,\alpha')$. A convex function on a rectangle attains its maximum at a vertex. The four vertex values are in Certificate~\ref{cert:coercivity-I2}.
+\end{proof}
+
+%======================================================================
+\subsection{Reduction to four parameter points}\label{app:coercivity-finite}
+
+Let $\Is=[l,l']$ be an interval with $I'\subset\Is$, $2l>\bref$ and $l'-l<1$. Then the kernel \eqref{eq:coercivity-c} is defined on $\Is\times\Is$ by the same formula; the restriction $\abs{x-y}\le1$ in \eqref{eq:coercivity-pair} is void, and $x+y>\bref$. Let $r^+$ be a number not smaller than the largest eigenvalue of $\Ep$ on $L^2(\Is)$. Define on $L^2(\Is)$
+\begin{equation}\label{eq:coercivity-T}
+\begin{gathered}
+ T=T_{a_1,\alpha'}:=d+a_1\Kb+C-\varrho_1\,\omega_1\otimes\omega_1-\varrho_2\,\omega_2\otimes\omega_2,\\
+ d:=a_1k_\theta-\frac{r^+}{2a_1}-\varrho_0,\qquad \Kb:=\Kfl_{\Vo}-k_\theta ,
+\end{gathered}
+\end{equation}
+where $\omega\otimes\omega$ is the operator $F\mapsto\ip\omega F\omega$ and $\Kb$, $C$ are compressed to $L^2(\Is)$. The operator $\Kb$ has the Fourier multiplier $(\cos^2(s_0\xi)-k_\theta)\one_{\{\abs\xi\le\Omega_0\}}$. It is nonnegative, since $s_0\Omega_0=\sqrt\theta<\pi/2$; so
+\[
+ \Kb\ge0 .
+\]
+
+\begin{lem}\label{lem:coercivity-corners}
+If $T_{a_1,\alpha'}\ge\eps$ on $L^2(\Is)$ at the four vertices of $[0.6219,0.6303]\times[-0.0048,0.0071]$, then, for all $(a_1,\alpha')$ in this rectangle, all $V\in[0,\Vo]$ and all $F\in L^2(I')$,
+\[
+ \ip F{\QC F}\ge(\varrho_0+\eps)\norm F^2+\varrho_1\ip{\omega_1}F^2+\varrho_2\ip{\omega_2}F^2 .
+\]\status{paper}
+\end{lem}
+
+\begin{proof}
+\emph{The variance.} If $V\le\Vo$, then $\min\{\sqrt V\abs\xi,\sqrt\theta\}\le\min\{\sqrt{\Vo}\abs\xi,\sqrt\theta\}$ and both numbers lie in $[0,\sqrt\theta]\subset[0,\pi/2]$, where $\cos^2$ decreases. So $\chi_V\ge\chi_{\Vo}$ and $\Kfl_V\ge\Kfl_{\Vo}$. As $a_1>0$, it suffices to take $V=\Vo$.
+
+\emph{The interval.} Extend $F\in L^2(I')$ by $0$ to $\Is$. The largest eigenvalue of a self-adjoint operator does not increase under compression to a subspace, so $\rE\le r^+$. Hence $\ip F{\QC F}-\varrho_0\norm F^2-\sum_j\varrho_j\ip{\omega_j}F^2\ge\ip F{TF}$. The dependence on $\delta$ is contained in this step: $L^2(I_\delta)\subset L^2(I')$ for $\delta\le0.055$.
+
+\emph{The parameters.} For fixed $F\in L^2(\Is)$, by \eqref{eq:coercivity-c} and \eqref{eq:coercivity-T},
+\[
+ \ip F{T_{a_1,\alpha'}F}=c_0+a_1\ip F{\Kfl_{\Vo}F}+\alpha'c_1-\frac1{2a_1}\ip F{(r^+-\Ep)F}
+\]
+with $c_0,c_1$ independent of $(a_1,\alpha')$; here it is used that $\omega_1,\omega_2$ do not depend on the parameters. Since $r^+-\Ep\ge0$ and $-1/a_1$ is concave for $a_1>0$, the right side is a concave function of $(a_1,\alpha')$. It attains its minimum over a rectangle at a vertex, and there it is at least $\eps\norm F^2$.
+\end{proof}
+
+It remains to prove $T\ge\eps$ at the four vertices.
+
+%======================================================================
+\subsection{The derivative of the integral part}\label{app:coercivity-derivative}
+
+Put $s=x-y$, $r=x+y$, and
+\[
+ \varphi(s):=\frac{1}{2\ell_0}\Bigl[\frac{v(s)}{\mref}+\alpha'\,Y(\abs s)\Bigr],\qquad
+ c(x,y)=E(x)E(y)\,\varphi(s)+\cosh\bigl(\tfrac{\lambda s}2\bigr)\hap(r)+\frac{1}{4a_1}\ee^{-\lambda\abs s/2}\one_{\{\abs s\ge\bref\}} .
+\]
+The functions $h$, $p$, $W$ and $Y$ are Lipschitz on $[\bref,1]$. So $c$ is bounded, and it is Lipschitz except for jumps across the lines $s=\pm\bref$ and $r=1$. (On $\Is\times\Is$ we have $r>\bref$, so the jump of $\hap$ at $\bref$ is not met.)
+
+\begin{lem}\label{lem:coercivity-derivative}
+For $u\in L^2(\Is)$ the function $Cu$ belongs to $H^1(\Is)$ and $(Cu)'=C'u+\Jop u$. Here $C'$ is the integral operator with the kernel
+\begin{equation}\label{eq:coercivity-cprime}
+\begin{split}
+ c'(x,y)={}&E(x)E(y)\bigl[\varphi'-\tfrac\lambda2\varphi\bigr](s)+\tfrac\lambda2\sinh\bigl(\tfrac{\lambda s}2\bigr)\hap(r)+\cosh\bigl(\tfrac{\lambda s}2\bigr)\hap'(r)\\
+ &-\frac{\lambda\sgn(s)}{8a_1}\,\ee^{-\lambda\abs s/2}\one_{\{\abs s\ge\bref\}},
+\end{split}
+\end{equation}
+in which the derivatives are taken piecewise, and, with terms omitted when the argument of $u$ is outside $\Is$,
+\begin{equation}\label{eq:coercivity-J}
+\begin{gathered}
+ \Jop u(x)=c_-(x)\,u(x-\bref)-c_-(x+\bref)\,u(x+\bref)+c_r(x)\,u(1-x),\\
+ c_-(x)=\frac{\alpha'Y(\bref)-W(\bref)}{2\ell_0}\,\ee^{-\lambda(x-3\bref/2)}+\frac{\ee^{-\lambda\bref/2}}{4a_1},\qquad
+ c_r(x)=-\cosh\bigl(\tfrac\lambda2(2x-1)\bigr)\Bigl(\frac1{\aref}-\frac{\alpha'}{\aref^2}\Bigr).
+\end{gathered}
+\end{equation}
+Moreover
+\begin{equation}\label{eq:coercivity-Jschur}
+ \norm{\Jop}\le\sup_{x\in\Is}\Bigl(\abs{c_-(x)}\one_{\{x-\bref\in\Is\}}+\abs{c_-(x+\bref)}\one_{\{x+\bref\in\Is\}}+\abs{c_r(x)}\one_{\{1-x\in\Is\}}\Bigr).
+\end{equation}\status{paper}
+\end{lem}
+
+\begin{proof}
+For continuous $u$ split the integral $\int c(x,y)u(y)\dd y$ at the points $y=x\mp\bref$ and $y=1-x$, and differentiate. The interior gives $C'u$. A line $y=\sigma(x)$ with $\abs{\sigma'}=1$ gives the jump of $c(\cdot,y)$ in the direction of increasing $x$, times $u(\sigma(x))$. At $s=\bref$ the term with $v=1-\mref W$ jumps by $-\mref W(\bref)$, $Y$ jumps by $Y(\bref)$ and the last term of $c$ by $\ee^{-\lambda\bref/2}/(4a_1)$; since $E(x)E(x-\bref)=\ee^{-\lambda(x-3\bref/2)}$ this is $c_-(x)$. At $s=-\bref$ the same quantities jump with the opposite sign and $E(x)E(x+\bref)=\ee^{-\lambda(x+\bref-3\bref/2)}$. At $r=1$ the function $\hap$ falls from $h(1)+\alpha'p(1)=1/\aref-\alpha'/\aref^2$ to $0$. For general $u\in L^2$ use density: both sides of $(Cu)'=C'u+\Jop u$ are continuous from $L^2$ to the distributions on $\Is$, and the right side is in $L^2$.
+
+The operator $\Jop$ acts by weighted translations and a weighted reflection. For the row $x$ the sum of the absolute weights is the bracket in \eqref{eq:coercivity-Jschur}. The column $y$ receives $\abs{c_-(y+\bref)}$ from $x=y+\bref$, $\abs{c_-(y)}$ from $x=y-\bref$ and $\abs{c_r(1-y)}=\abs{c_r(y)}$ from $x=1-y$, which is the same bracket at $y$. Schur's test gives the bound.
+\end{proof}
+
+\begin{lem}[Projection constants]\label{lem:coercivity-projection}
+Let $J$ be an interval of length $t$ and let $\Pi_0,\Pi_1$ be the orthogonal projections of $L^2(J)$ onto the polynomials of degree at most $0$ and at most $1$. For $g\in H^1(J)$
+\[
+ \norm{g-\Pi_0g}\le\frac t\pi\norm{g'},\qquad\norm{g-\Pi_1g}\le\frac t{2\pi}\norm{g'} .
+\]\status{paper}
+\end{lem}
+
+\begin{proof}
+Let $J=(0,t)$, $\rho:=g-\Pi_ig$ and $\psi(x):=\int_0^x\rho$. Since $\rho\perp1$, $\psi(0)=\psi(t)=0$. Since $\rho\perp\Pi_ig$,
+\[
+ \norm\rho^2=\ip g\rho=\ip g{\psi'}=-\ip{g'}\psi\le\norm{g'}\norm\psi .
+\]
+A function in $H^1_0(0,t)$ satisfies $\norm\psi\le\frac t\pi\norm{\psi'}$, which settles $i=0$ because $\psi'=\rho$. If $i=1$, then in addition $\int_0^t\psi=-\int_0^tx\rho(x)\dd x=0$. So $\psi$ extends to a $t$-periodic function in $H^1$ with mean $0$, for which $\norm\psi\le\frac t{2\pi}\norm{\psi'}$.
+\end{proof}
+
+If $P$ is the projection of $L^2(\Is)$ onto the functions that are polynomials of degree at most $i$ on each cell of a uniform mesh of width $t$, the lemma holds cell by cell. Hence, with $t_0:=t/\pi$ and $t_1:=t/(2\pi)$,
+\begin{equation}\label{eq:coercivity-betaC}
+ \norm{(1-P)C}\le t_i\bigl(\norm{C'}+\norm{\Jop}\bigr)=:\beta_C .
+\end{equation}
+The same argument for $\Ep$, whose derivative has the regular kernel $-\frac\lambda4\sgn(s)\ee^{-\lambda\abs s/2}\one_{\{\abs s\ge\bref\}}$ and the two jump coefficients $\pm\frac12\ee^{-\lambda\bref/2}$, gives a bound for $\norm{(1-P)\Ep}$.
+
+\begin{lem}[The number $r^+$]\label{lem:coercivity-pair}
+Let $\rho\ge\lambda_{\max}(P\Ep P)$ and $\beta\ge\norm{(1-P)\Ep}$. The largest eigenvalue of $\Ep$ on $L^2(\Is)$ is at most the largest eigenvalue of $\bigl(\begin{smallmatrix}\rho&\beta\\\beta&\beta\end{smallmatrix}\bigr)$; if $\rho>\beta$, this is at most $\rho+\beta^2/(\rho-\beta)$. \status{paper}
+\end{lem}
+
+\begin{proof}
+For $F=u+w$ with $u=PF$ we have $\ip F{\Ep F}\le\rho\norm u^2+2\beta\norm u\norm w+\beta\norm w^2$, since $\ip w{\Ep w}=\ip w{(1-P)\Ep w}$. The larger root $x$ of $(x-\rho)(x-\beta)=\beta^2$ satisfies $x\ge\rho$, so $x-\rho=\beta^2/(x-\beta)\le\beta^2/(\rho-\beta)$.
+\end{proof}
+
+%======================================================================
+\subsection{First discretization: piecewise linear functions}\label{app:coercivity-first}
+
+\paragraph{Mesh.} Let $N=600$, $t=(1-\bref)/N=0.0013996\ldots$, and let the nodes be $\bref+jt$ for $-40\le j\le640$. Then $\bref$ and $1$ are nodes, $40t=0.0559\ldots>0.055$, and
+\[
+ \Is=[\bref-40t,\,1+40t]=[0.104210\ldots,\,1.055986\ldots]\supset I',\qquad \abs{\Is}=0.951776\ldots<1 .
+\]
+Let $S$ be the space of functions that are affine on each of the $680$ cells, without continuity conditions; $\dim S=1360$. A basis $(e_i)$ of $S$ is formed by $t^{-1/2}$ and $\sqrt3\,t^{-1/2}\cdot2(x-x_c)/t$ on each cell with centre $x_c$; it is orthonormal. For $u\in S$ let $\mathbf u\in\R^{1360}$ be its coefficient vector.
+
+\begin{lem}[Block lemma]\label{lem:coercivity-block}
+Let $T$ be as in \eqref{eq:coercivity-T} and let $P$ be the orthogonal projection onto a finite-dimensional space $S\subset L^2(\Is)$ with orthonormal basis $(e_i)$. Let $\beta_C\ge\norm{(1-P)C}$, let $\Gamma\succeq0$ be a matrix with $\norm{(1-P)a_1\Kb u}^2\le\mathbf u^{\mathsf T}\Gamma\mathbf u$ for $u\in S$, let $q_j\ge\norm{(1-P)\omega_j}^2$, let $\mathbf a_j$ be the coefficient vector of $P\omega_j$, and $A:=(\ip{e_i}{Te_k})_{i,k}$. Let $z_1,z_2,z_{31},z_{32}>0$ and
+\begin{equation}\label{eq:coercivity-m2}
+ m_2:=d-\beta_C-z_1-z_2-\sum_{j=1}^2\bigl(\varrho_jq_j+z_{3j}\bigr).
+\end{equation}
+If $m_1$ is a number with
+\begin{equation}\label{eq:coercivity-m1}
+ A-\frac1{z_1}\Gamma-\frac{\beta_C^2}{z_2}-\sum_{j=1}^2\frac{\varrho_j^2q_j}{z_{3j}}\,\mathbf a_j\mathbf a_j^{\mathsf T}\ \succeq\ m_1 ,
+\end{equation}
+then $T\ge\min\{m_1,m_2\}$ on $L^2(\Is)$. \status{paper}
+\end{lem}
+
+\begin{proof}
+Let $F=u+w$ with $u=PF$. Since $\Kb\ge0$, the term $\ip w{\Kb w}$ may be dropped, and
+\begin{align*}
+ a_1\ip F{\Kb F}&\ge a_1\ip u{\Kb u}+2\ip w{(1-P)a_1\Kb u}\ge a_1\ip u{\Kb u}-z_1\norm w^2-\tfrac1{z_1}\mathbf u^{\mathsf T}\Gamma\mathbf u,\\
+ \ip F{CF}&=\ip u{Cu}+2\ip w{(1-P)Cu}+\ip w{(1-P)Cw}\\
+ &\ge\ip u{Cu}-z_2\norm w^2-\tfrac{\beta_C^2}{z_2}\norm u^2-\beta_C\norm w^2 .
+\end{align*}
+Moreover $\ip{\omega_j}F=\mathbf a_j\cdot\mathbf u+\ip{(1-P)\omega_j}w$, so that
+\[
+ \varrho_j\ip{\omega_j}F^2\le\varrho_j(\mathbf a_j\cdot\mathbf u)^2+\tfrac{\varrho_j^2q_j}{z_{3j}}(\mathbf a_j\cdot\mathbf u)^2+z_{3j}\norm w^2+\varrho_jq_j\norm w^2 .
+\]
+Add $d\norm F^2=d\norm u^2+d\norm w^2$ and collect. The terms with $u$ alone are $\ip u{Tu}$ minus the three corrections in \eqref{eq:coercivity-m1}.
+\end{proof}
+
+\paragraph{The coupling with the floor operator.} The kernel of $\Kb$ is an entire function. With $S_0(z):=\sin(\Omega_0z)/z=\int_0^{\Omega_0}\cos(\xi z)\dd\xi$ and $c_\theta:=\frac12-k_\theta$,
+\begin{equation}\label{eq:coercivity-ks}
+ k^{\mathrm s}(z)=\frac1\pi\Bigl[c_\theta S_0(z)+\tfrac14S_0(z+2s_0)+\tfrac14S_0(z-2s_0)\Bigr],\qquad k^{\mathrm s}(0)=32.51\ldots,
+\end{equation}
+because $\cos^2(s_0\xi)-k_\theta=c_\theta+\frac12\cos(2s_0\xi)$. For $u\in S$ the function $\Kb u$ on $\Is$ is the restriction of $k^{\mathrm s}\conv u$, and Lemma~\ref{lem:coercivity-projection} gives
+\[
+ \norm{(1-P)a_1\Kb u}^2\le t_1^2a_1^2\,\norm{(k^{\mathrm s}\conv u)'}_{L^2(\R)}^2=t_1^2a_1^2\,\frac1{2\pi}\int\xi^2\,\widehat{k^{\mathrm s}}(\xi)^2\abs{\widehat u(\xi)}^2\dd\xi .
+\]
+So one may take $\Gamma:=t_1^2a_1^2\bigl(\ip{e_i}{k_3\conv e_k}\bigr)_{i,k}$, where $k_3$ has the Fourier transform $\xi^2(\widehat{k^{\mathrm s}})^2$. Squaring $c_\theta+\frac12\cos(2s_0\xi)$ gives
+\[
+ k_3=-k_2'',\quad k_2(z)=\frac1\pi\Bigl[\bigl(c_\theta^2+\tfrac18\bigr)S_0(z)+\tfrac{c_\theta}2\bigl(S_0(z+2s_0)+S_0(z-2s_0)\bigr)+\tfrac1{16}\bigl(S_0(z+4s_0)+S_0(z-4s_0)\bigr)\Bigr].
+\]
+The factor $\xi^2$ makes $\Gamma$ large only at high frequencies, and there the form of $A$ is far above its smallest eigenvalue. This is why the term $\Gamma/z_1$ costs little in \eqref{eq:coercivity-m1}.
+
+\paragraph{The constant $\beta_C$.} The number $\norm\Jop$ is bounded by \eqref{eq:coercivity-Jschur}; the supremum is enclosed on $4000$ subintervals of $\Is$. For $\norm{C'}$ we use the matrix of $PC'P$ and one more derivative:
+\begin{equation}\label{eq:coercivity-derivnorm}
+ \norm{C'}\le\norm{PC'P}+\norm{(1-P)C'}+\norm{(1-P)(C')^*}\le\norm{PC'P}+t_1(D_x+D_y),
+\end{equation}
+where $D_x$ and $D_y$ bound the operators that map $u$ to $(C'u)'$ and to $((C')^*u)'$. We estimate them crudely. An integral operator on $\Is$ with a kernel bounded by $B$ has norm at most $\abs{\Is}B$, and a weighted translation or reflection has norm at most the supremum of its weight. On $\Is\times\Is$ we have $E(x)E(y)\le\ee^{\lambda(\bref-l)}$, and $E(x)E(y)\le\ee^{\lambda(\bref-l-\abs z/2)}$ on the line $x-y=z$. Let $[\cdot]_z$ denote the absolute value of a jump at $z$. The second derivatives of the three parts of $c$ are
+\begin{gather*}
+ E(x)E(y)\bigl[\varphi''-\lambda\varphi'+\tfrac{\lambda^2}4\varphi\bigr],\qquad
+ \tfrac{\lambda^2}{16a_1}\ee^{-\lambda\abs s/2}\one_{\{\abs s\ge\bref\}},\\
+ \tfrac{\lambda^2}4\cosh(\tfrac{\lambda s}2)\hap+\lambda\sinh(\tfrac{\lambda s}2)\hap'+\cosh(\tfrac{\lambda s}2)\hap'',
+\end{gather*}
+so that $D_x$ may be taken as the sum of
+\begin{align*}
+ &\ee^{\lambda(\bref-l)}\abs{\Is}\Bigl(\sup\abs{\varphi''}+\lambda\sup\abs{\varphi'}+\tfrac{\lambda^2}4\sup\abs\varphi\Bigr)
+ +\sum_z\ee^{\lambda(\bref-l-\abs z/2)}\Bigl([\varphi']_z+\tfrac\lambda2[\varphi]_z\Bigr),\\
+ &\abs{\Is}\Bigl(\tfrac{\lambda^2}4c_h\sup\abs{\hap}+\lambda s_h\sup\abs{\hap'}+c_h\sup\abs{\hap''}\Bigr)
+ +\sum_z\Bigl(\tfrac\lambda2s_h[\hap]_z+c_h[\hap']_z\Bigr),\qquad \frac{\lambda\,\ee^{-\lambda\bref/2}}{2a_1},
+\end{align*}
+with $c_h=\cosh(\lambda\abs{\Is}/2)$, $s_h=\sinh(\lambda\abs{\Is}/2)$. The last term is the $L^1$ norm $\frac{\lambda}{4a_1}\ee^{-\lambda\bref/2}$ of the regular part of $(\frac1{4a_1}\ee^{-\lambda\abs s/2}\one_{\{\abs s\ge\bref\}})''$ plus its two jump weights $\frac{\lambda}{8a_1}\ee^{-\lambda\bref/2}$. The operator $((C')^*u)'$ has kernels in which some of these terms cancel and none is new, so $D_y:=D_x$ is allowed. In $\varphi$ the parts with $v$ and with $Y$ are bounded separately. We use the following upper bounds for the suprema. Each of them is the largest $\ell^1$ norm of the Chebyshev coefficients of a polynomial piece, rounded up, and is therefore slightly larger than the supremum itself (for example $\sup\abs{v'}\approx4.56$):
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{\qquad}lrrr@{}}
+\toprule
+ & $\sup\abs\cdot$ & $\sup\abs{\cdot'}$ & $\sup\abs{\cdot''}$ & & $\sup\abs\cdot$ & $\sup\abs{\cdot'}$ & $\sup\abs{\cdot''}$\\
+\midrule
+$v$ & $1.0397$ & $4.712$ & $20.31$ & $h$ & $1.5975$ & $3.477$ & $8.864$\\
+$Y$ & $5.9154$ & $30.671$ & $153.69$ & $p$ & $5.2953$ & $24.600$ & $96.165$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The parts with $v$, with $Y$, with $\hap$ and the last term contribute at most $339.55$, $18.29$, $107.30$, $2.34$ for $\alpha'=-0.0048$ and $339.55$, $27.05$, $109.03$, $2.34$ for $\alpha'=0.0071$. So $D_x\le467.5$ and $D_x\le478.0$, and $t_1(D_x+D_y)\le0.2130$. The norm of the matrix $PC'P$ is bounded by a positivity test for $\sigma_C^2-(PC'P)^{\mathsf T}(PC'P)$ with a suitable number $\sigma_C$; the test and its error budget are described in Section~\ref{app:coercivity-floating}.
+
+\paragraph{The number $r^+$.} The regular part of $(\Ep u)'$ is a convolution with a function of $L^1$ norm $\ee^{-\lambda\bref/2}$, and the two jumps have the sum of weights $\ee^{-\lambda\bref/2}$. So $\norm{(1-P)\Ep}\le t_1\cdot2\ee^{-\lambda\bref/2}\le3.2340\cdot10^{-4}$. The largest eigenvalue of $P\Ep P$ is at most $0.1511850004$, by a positivity test for $0.1511850004-P\Ep P$ (Section~\ref{app:coercivity-floating}). Lemma~\ref{lem:coercivity-pair} gives $r^+=0.151185694$.
+
+\paragraph{The projections of $\omega_1,\omega_2$.} The coefficients of $P\omega_j$ and the numbers $\norm{(1-P)\omega_j}^2=1-\abs{\mathbf a_j}^2$ are integrals of polynomials times exponentials, enclosed in ball arithmetic:
+\[
+ q_1=5.5187\cdot10^{-7},\qquad q_2=3.1806\cdot10^{-6} .
+\]
+
+\paragraph{The entries.} Every kernel in $A$, $\Gamma$, $P\Ep P$ and $PC'P$ is a finite sum of kernels $\ee^{\nu_1x}G(x\mp y)\ee^{\nu_2y}$ with a function $G$ of one variable. For two cells with centres $x_c$, $y_c$ the substitution $x=x_c+\cdot$, $y=y_c+\cdot$ gives
+\[
+ \iint\ee^{\nu_1x}G(x\mp y)\ee^{\nu_2y}e_i(x)e_k(y)\dd x\dd y=\ee^{\nu_1x_c+\nu_2y_c}\;t\int_{-1}^1G\bigl(x_c\mp y_c+t\rho\bigr)\Psi_{ik}(\rho)\dd\rho ,
+\]
+where $\Psi_{ik}$ is an explicit function, the correlation of two affine functions with exponential weights. So the matrices are determined by about $680$ or $1359$ values of $x_c\mp y_c$ for each kernel. The functions $v,Y,h,p$ and their derivatives are represented by piecewise polynomials with rational break points (Section~\ref{app:coercivity-model}), and the integrals are split at the break points and evaluated exactly up to ball rounding. Exponentials are replaced by Taylor polynomials with the Lagrange remainder. For $S_0$ the bound $\abs{S_0^{(n)}}\le\Omega_0^{n+1}/(n+1)$ gives explicit remainders of Taylor polynomials. All radii of these integrals are at most $4.8\cdot10^{-33}$.
+
+\paragraph{Result.} Table~\ref{tab:coercivity-first} lists the data of the block lemma at the four vertices, with $z_{31}=z_{32}=0.001$ and $z_2=0.014$. The parameters $z_1$ were found by a numerical search; no property of the search is used. The numbers $m_1$ and $m_2$ are certified.
+
+\begin{table}[htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$(a_1,\alpha')$ & $d\ge$ & $\norm{PC'P}\le$ & $\norm{C'}\le$ & $\norm{\Jop}\le$ & $\beta_C\le$ & $z_1$ & $m_1\ge$ & $m_2\ge$\\
+\midrule
+$(0.6219,-0.0048)$ & $0.0334760$ & $3.6548$ & $3.8631$ & $4.8925$ & $0.00195042$ & $0.009586$ & $0.0059311$ & $0.0059382$\\
+$(0.6219,\phantom{-}0.0071)$ & $0.0334760$ & $3.3317$ & $3.5446$ & $5.3948$ & $0.00199137$ & $0.008617$ & $0.0068468$ & $0.0068663$\\
+$(0.6303,-0.0048)$ & $0.0377436$ & $3.6529$ & $3.8611$ & $4.8964$ & $0.00195086$ & $0.009023$ & $0.0107620$ & $0.0107684$\\
+$(0.6303,\phantom{-}0.0071)$ & $0.0377436$ & $3.3298$ & $3.5428$ & $5.3987$ & $0.00199182$ & $0.008148$ & $0.0115840$ & $0.0116025$\\
+\bottomrule
+\end{tabular}
+\caption{First discretization, $N=600$. Upper bounds are rounded up, lower bounds down.}
+\label{tab:coercivity-first}
+\end{table}
+
+The same programs certify $T\ge0.00567,\,0.00655,\,0.01047,\,0.01132$ with $N=480$ and $T\ge0.00509,\,0.00595,\,0.00988,\,0.01072$ with $N=360$, in the order of the table.
+
+%======================================================================
+\subsection{Second discretization: piecewise constant functions}\label{app:coercivity-second}
+
+\paragraph{Mesh.} Let $N=1252$, $t=(1-\bref)/N=6.70769\ldots\cdot10^{-4}$, with $82$ cells added on each side. Then $82t=0.0550030\ldots>0.055$,
+\[
+ \Is=[0.105194\ldots,\,1.055003\ldots]\supset I',\qquad\abs{\Is}=0.949808\ldots,
+\]
+there are $n=1416$ cells $J_i=(x_i,x_{i+1})$, and $\bref$, $1$ are nodes. This is important, since $\omega_1$ and $\omega_2$ jump at $\bref$ and $1$. Let $S$ be spanned by the orthonormal functions $e_i=t^{-1/2}\one_{J_i}$, let $P$ be the projection onto $S$, and denote matrices with respect to this basis by $[\cdot]$.
+
+\begin{prop}\label{prop:coercivity-schur}
+Let $T$ be as in \eqref{eq:coercivity-T}, $\beta_C\ge\norm{(1-P)C}$, $\mathbf a_j$ the coefficient vector of $P\omega_j$, and
+\begin{gather*}
+ A:=[PTP],\qquad \Gamma:=\bigl(\ip{\Kb e_i}{\Kb e_k}_{L^2(\Is)}\bigr)_{i,k},\qquad X:=a_1^2\bigl(\Gamma-[P\Kb P]^2\bigr),\\
+ M_R:=\sum_{j,l=1}^2\varrho_j\varrho_l\,\ip{(1-P)\omega_j}{(1-P)\omega_l}\,\mathbf a_j\mathbf a_l^{\mathsf T},\qquad
+ d_\perp:=d-\beta_C-\sum_{j=1}^2\varrho_j\norm{(1-P)\omega_j}^2 .
+\end{gather*}
+Let $p_1,p_2,p_3>0$ with $p_1+p_2+p_3\le1$ and $0\le\eps<d_\perp$. If
+\begin{equation}\label{eq:coercivity-schur}
+ A-\eps-\frac1{d_\perp-\eps}\Bigl(\frac1{p_1}X+\frac{\beta_C^2}{p_2}+\frac1{p_3}M_R\Bigr)\succeq0 ,
+\end{equation}
+then $T\ge\eps$ on $L^2(\Is)$. \status{paper}
+\end{prop}
+
+\begin{proof}
+Let $F=u+w$, $u=PF$. Then $\ip F{TF}=\ip u{Tu}+2\ip{(1-P)Tu}w+\ip w{Tw}$. By $\Kb\ge0$ and $\ip w{Cw}=\ip w{(1-P)Cw}$ we have $\ip w{Tw}\ge d_\perp\norm w^2$; here the rank-two part is bounded by $\sum_j\varrho_j\ip{(1-P)\omega_j}w^2$. The mixed term is governed by
+\[
+ (1-P)Tu=a_1(1-P)\Kb u+(1-P)Cu-\sum_j\varrho_j(\mathbf a_j\cdot\mathbf u)(1-P)\omega_j .
+\]
+The squared norms of the three parts are $a_1^2(\norm{\Kb u}^2-\norm{P\Kb u}^2)=\mathbf u^{\mathsf T}X\mathbf u$, at most $\beta_C^2\norm u^2$, and $\mathbf u^{\mathsf T}M_R\mathbf u$. By the Cauchy--Schwarz inequality $(a+b+c)^2\le a^2/p_1+b^2/p_2+c^2/p_3$ if $p_1+p_2+p_3\le1$. Minimizing over $\norm w$,
+\[
+ \ip F{(T-\eps)F}\ge\ip u{(T-\eps)u}-\frac{\norm{(1-P)Tu}^2}{d_\perp-\eps},
+\]
+and the right side is nonnegative by \eqref{eq:coercivity-schur}.
+\end{proof}
+
+Since $\omega_1,\omega_2$ are orthonormal, $\ip{(1-P)\omega_j}{(1-P)\omega_l}=\delta_{jl}-\mathbf a_j\cdot\mathbf a_l$. The certified values are $\norm{(1-P)\omega_1}^2\le9.5702\cdot10^{-7}$, $\norm{(1-P)\omega_2}^2\le7.5150\cdot10^{-6}$ and $\mathbf a_1\cdot\mathbf a_2=1.19605\ldots\cdot10^{-6}$. We use $(p_1,p_2,p_3)=(0.30,0.67,0.03)$ if $\alpha'<0$ and $(0.25,0.72,0.03)$ if $\alpha'>0$.
+
+\paragraph{The entries of $A$.} For a kernel $\tau(x-y)$ and cells with centres $x_c,y_c$, substitute $\sigma=(x-x_c)-(y-y_c)$ and the sum of the two local variables. The square becomes $\{\abs\sigma+\abs{\sigma'}\le t\}$. With the weight $\varpi(\sigma):=\frac2\lambda\sinh\bigl(\frac\lambda2(t-\abs\sigma)\bigr)$ the entries for the kernels $E(x)\tau(x-y)E(y)$ and $\cosh(\frac\lambda2(x-y))\hap(x+y)$ are
+\[
+ \frac{E(x_c)E(y_c)}t\int_{-t}^t\tau(x_c-y_c+\sigma)\,\varpi(\sigma)\dd\sigma
+ \quad\text{and}\quad
+ \frac{\cosh\bigl(\frac\lambda2(x_c-y_c)\bigr)}t\int_{-t}^t\hap(x_c+y_c+\sigma)\,\varpi(\sigma)\dd\sigma .
+\]
+In the second formula the part with $\sinh(\frac\lambda2(x_c-y_c))$ is odd in the integration variable and vanishes. For a kernel $\tau(x-y)$ without the factors $E$ the weight is $t-\abs\sigma$. The entries of $[P\Kb P]$ are second differences:
+\begin{gather*}
+ t^{-1}\bigl[H\bigl((m+1)t\bigr)-2H(mt)+H\bigl((m-1)t\bigr)\bigr],\qquad m=\abs{i-k},\\
+ H(z)=\frac1\pi\Bigl[c_\theta H_0(z)+\tfrac14H_0(z+2s_0)+\tfrac14H_0(z-2s_0)\Bigr],
+\end{gather*}
+with $H_0(z)=z\operatorname{Si}(\Omega_0z)+\cos(\Omega_0z)/\Omega_0$, because $H_0''=S_0$. All these numbers are computed in ball arithmetic with radii at most $2.9\cdot10^{-44}$.
+
+\paragraph{The constant $\beta_C$.} In \eqref{eq:coercivity-betaC} the operator $C'$ is bounded by its Hilbert--Schmidt norm. The square $\Is\times\Is$ is divided into $1000\times1000$ equal squares; on each of them $\abs{c'}$ is bounded with one-dimensional interval enclosures of the functions of $s$ and $r$ in \eqref{eq:coercivity-cprime}, where a square that meets a jump line receives both one-sided values. For $\Jop$ we add the suprema of its three weights. In the first two weights $\ee^{-\lambda(x-3\bref/2)}$ enters linearly, so the supremum is attained at an end point; in the third it is attained at $x=l$ or $x=1-l$.
+
+\paragraph{The number $r^+$.} Here $\norm{(1-P)\Ep}\le\frac t\pi(0.38073+2\cdot0.36294)\le2.37\cdot10^{-4}$, where the first number bounds the Hilbert--Schmidt norm of the regular part of the derivative and $0.36294\ge\frac12\ee^{-\lambda\bref/2}$. With $\lambda_{\max}(P\Ep P)\le0.1508908$ Lemma~\ref{lem:coercivity-pair} gives, for the unrounded numbers, $r^+=0.150891161$.
+
+\paragraph{The matrix $\Gamma$.} Let $H_1(z)=\frac1\pi[c_\theta\operatorname{Si}(\Omega_0z)+\frac14\operatorname{Si}(\Omega_0(z+2s_0))+\frac14\operatorname{Si}(\Omega_0(z-2s_0))]$, a primitive of $k^{\mathrm s}$. Then
+\[
+ \Kb e_i(x)=t^{-1/2}\bigl[H_1(x-x_i)-H_1(x-x_{i+1})\bigr],
+\]
+and $\Gamma_{ik}$ is the sum over the $1416$ cells of the integrals of $\Kb e_i\cdot\Kb e_k$. On each cell the $10$-point Gauss formula is applied. Its error is bounded by the next lemma.
+
+\begin{lem}\label{lem:coercivity-gauss}
+Let $g$ be holomorphic in a neighbourhood of the closed region bounded by the ellipse with foci $\pm1$ and semiaxis sum $R>1$, and $\abs g\le M$ there. The $q$-point Gauss formula on $[-1,1]$, $q\ge2$, has an error of at most $\frac{64}{15}\,M\,R^{2-2q}/(R^2-1)$. \status{paper}
+\end{lem}
+
+\begin{proof}
+The Chebyshev coefficients of $g$ satisfy $\abs{a_k}\le2MR^{-k}$ for $k\ge1$. The formula is exact up to degree $2q-1$. For odd $k$ the integral of $T_k$ and its Gauss sum vanish. For even $k\ge2q$ the integral is at most $2/(k^2-1)\le2/15$ in absolute value and the Gauss sum at most $2$. So the error is at most $\sum_{j\ge q}2MR^{-2j}\cdot\frac{32}{15}=\frac{64}{15}M\,R^{-2q}/(1-R^{-2})$.
+\end{proof}
+
+We take $R=4$. Since $\widehat{k^{\mathrm s}}\ge0$ is supported in $[-\Omega_0,\Omega_0]$, we have $\abs{k^{\mathrm s}(z)}\le k^{\mathrm s}(0)\cosh(\Omega_0\operatorname{Im}z)$ for complex $z$, hence $\abs{\Kb e_i(z)}\le\sqrt t\,k^{\mathrm s}(0)\cosh(\Omega_0\operatorname{Im}z)$. After scaling a cell to $[-1,1]$ the ellipse reaches $\abs{\operatorname{Im}z}\le\frac t2\cdot\frac{4-1/4}2$, and $M=t\,k^{\mathrm s}(0)^2\cosh^2(\frac{15}{16}\Omega_0t)\le0.726$. The quadrature error of an entry of $\Gamma$ is at most $1416\cdot\frac t2\cdot\frac{64}{15}\cdot0.726\cdot4^{-18}/15\le1.43\cdot10^{-12}$, so the quadrature error of $\Gamma$ has a norm of at most $1416\cdot1.43\cdot10^{-12}\le2.025\cdot10^{-9}$. The rounding errors of the values $\Kb e_i$ and of the matrix products add less than $5\cdot10^{-12}$. So $\Gamma-[P\Kb P]^2$ is known up to an error of norm at most $2.03\cdot10^{-9}$. Its norm times $a_1^2$ is about $4.7\cdot10^{-5}$.
+
+\paragraph{Result.} Table~\ref{tab:coercivity-second} contains the constants and the certified $\eps$ in Proposition~\ref{prop:coercivity-schur}. The mesh with $N=1023$ gives $\eps=0.00602,\,0.00683,\,0.01082,\,0.01155$ in the same order.
+
+\begin{table}[htb]
+\centering\footnotesize
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$(a_1,\alpha')$ & $d\ge$ & $\norm{C'}_{\mathrm{HS}}\le$ & $\norm\Jop\le$ & $\beta_C\le$ & $d_\perp\ge$ & $\eps$\\
+\midrule
+$(0.6219,-0.0048)$ & $0.0337128$ & $5.1289$ & $5.6805$ & $0.0023080$ & $0.0314021$ & $0.0062606$\\
+$(0.6219,\phantom{-}0.0071)$ & $0.0337128$ & $4.6500$ & $6.7576$ & $0.0024357$ & $0.0312743$ & $0.0070961$\\
+$(0.6303,-0.0048)$ & $0.0379773$ & $5.1260$ & $5.6882$ & $0.0023090$ & $0.0356655$ & $0.0110657$\\
+$(0.6303,\phantom{-}0.0071)$ & $0.0379773$ & $4.6472$ & $6.7654$ & $0.0024368$ & $0.0355377$ & $0.0118130$\\
+\bottomrule
+\end{tabular}
+\caption{Second discretization, $N=1252$. Upper bounds are rounded up, lower bounds and $\eps$ down; $d_\perp$ is computed from the unrounded $d$ and $\beta_C$.}
+\label{tab:coercivity-second}
+\end{table}
+
+\begin{rem}[What is lost]
+The operator $T$ in \eqref{eq:coercivity-T} depends on $\Is$ and $r^+$. The two discretizations therefore bound the spectra of two different operators, and a bound for one says nothing about the other. By the variational principle the smallest eigenvalue of the matrix $[PTP]$ is an upper bound for the bottom of the spectrum of the same $T$. With these eigenvalues (Table~\ref{tab:coercivity-corners}; they are computed without error control) the bottom at the first vertex lies in $[0.00593,\,0.00638]$ for the first operator and in $[0.00626,\,0.00686]$ for the second. The first interval $\Is$ exceeds $I'$ by almost $10^{-3}$ at each end, which explains its smaller values; the second exceeds $I'$ only by $3.1\cdot10^{-6}$. So the largest surplus that one can expect in Theorem~\ref{thm:coercivity} for the chosen $\varrho_0,\varrho_1,\varrho_2$ is a little below $0.0069$, compared with the proved $0.00593$ and $0.00626$. Nothing in the proof depends on this remark.
+\end{rem}
+
+%======================================================================
+\subsection{Positive definiteness in floating-point arithmetic}\label{app:coercivity-floating}
+
+\paragraph{Assumptions.} Scalars and one-dimensional integrals are computed in ball arithmetic~\cite{flint}. The matrices are rounded to IEEE~754 binary64 numbers and the rest is done in this format, with the unit roundoff $\uu=2^{-53}$. We assume:
+\begin{enumerate}[label=(\alph*)]
+\item the operations $+,-,\times,\div,\sqrt{\ }$ are rounded to nearest: $\fl(a\circ b)=(a\circ b)(1+\zeta)$ with $\abs\zeta\le\uu$, and also $a\circ b=\fl(a\circ b)(1+\zeta')$ with $\abs{\zeta'}\le\uu$;
+\item no overflow or invalid operation occurs in a successful run (an infinity or a NaN makes the final comparison false), and an underflow adds an absolute error of at most $2^{-1074}$ per operation, which is negligible against all reserves below;
+\item the programs are compiled without the option that lets a compiler use algebraic identities that fail in rounded arithmetic (``fast math'').
+\end{enumerate}
+Let $\eps_n:=n\uu/(1-n\uu)$. The error of an inner product of length $n$ satisfies
+\begin{equation}\label{eq:coercivity-inner}
+ \Bigl\lvert\fl\Bigl(\sum_{i\le n}a_ib_i\Bigr)-\sum_{i\le n}a_ib_i\Bigr\rvert\le\eps_n\sum_{i\le n}\abs{a_i}\abs{b_i}
+\end{equation}
+\emph{for every order of summation}. In any order the sum is evaluated along a binary tree with $n$ leaves. Each product $a_ib_i$ passes one rounding of the multiplication and at most $n-1$ roundings of additions, so it is multiplied by at most $n$ factors $1+\zeta$, and $\abs{\prod(1+\zeta)-1}\le\eps_n$. This is why blocking, vectorization and threads in a matrix library do not affect the bound. A fused multiply--add only removes a rounding. What \eqref{eq:coercivity-inner} does not cover is a matrix product of Strassen type, in which the entries are not computed as inner products. See \cite[Sections~3.1, 3.5]{higham}.
+
+\begin{lem}[Cholesky factorization as a test]\label{lem:coercivity-demmel}
+Let $H$ be a symmetric $n\times n$ matrix of binary64 numbers, $\eps_{n+1}<1$. Suppose that the usual Cholesky algorithm, which computes
+\[
+ l_{jj}=\Bigl(h_{jj}-\sum_{k<j}l_{jk}^2\Bigr)^{1/2},\qquad l_{ij}=\Bigl(h_{ij}-\sum_{k<j}l_{ik}l_{jk}\Bigr)\Big/l_{jj}\quad(i>j),
+\]
+runs to completion in binary64 with all pivots positive. Then $\lambda_{\min}(H)\ge-\dfrac{\eps_{n+1}}{1-\eps_{n+1}}\operatorname{tr}H$. \status{paper}
+\end{lem}
+
+\begin{proof}
+This is Demmel's argument~\cite{demmel}; see \cite[Theorems~10.3, 10.5]{higham}. By the argument for \eqref{eq:coercivity-inner} the computed numbers satisfy $\sum_{k\le\min(i,j)}l_{ik}l_{jk}=h_{ij}+\Delta_{ij}$ with $\abs{\Delta_{ij}}\le\eps_{n+1}\sum_k\abs{l_{ik}}\abs{l_{jk}}$. Let $r_i^2:=\sum_kl_{ik}^2$. Then $\abs{\Delta_{ij}}\le\eps_{n+1}r_ir_j$, and for $i=j$ we get $r_j^2\le h_{jj}+\eps_{n+1}r_j^2$, that is $r_j^2\le h_{jj}/(1-\eps_{n+1})$. For a unit vector $x$,
+\[
+ x^{\mathsf T}Hx=\abs{L^{\mathsf T}x}^2-x^{\mathsf T}\Delta x\ge-\eps_{n+1}\Bigl(\sum_ir_i\abs{x_i}\Bigr)^2\ge-\eps_{n+1}\sum_ir_i^2 .\qedhere
+\]
+\end{proof}
+
+\begin{lem}[A posteriori test]\label{lem:coercivity-posteriori}
+Let $\widetilde M$ be an $n\times n$ matrix of binary64 numbers, $s>0$ a binary64 number, $H:=\fl(\widetilde M-s)$, and let $L$ be any lower triangular matrix of binary64 numbers. Compute $G:=\fl(LL^{\mathsf T})$, $G_1:=\fl(\abs L\abs L^{\mathsf T})$, $R:=\fl(G-H)$, where $\abs{\,\cdot\,}$ is taken entrywise and products are formed by inner products. Then, entrywise,
+\[
+ \bigl\lvert LL^{\mathsf T}-(\widetilde M-s)\bigr\rvert\le B:=(1+\uu)\abs R+\eps_{n+2}(1+2\eps_{n+2})G_1+\uu\,\abs{\operatorname{diag}H} .
+\]
+If $M$ is a symmetric matrix with $\norm{M-\widetilde M}\le\beta_M$, then $\lambda_{\min}(M)\ge s-\beta_B-\beta_M$, where $\beta_B$ is the larger one of the maximal row sum and the maximal column sum of $B$. \status{paper}
+\end{lem}
+
+\begin{proof}
+By \eqref{eq:coercivity-inner}, $\abs{LL^{\mathsf T}-G}\le\eps_n\abs L\abs L^{\mathsf T}\le\frac{\eps_n}{1-\eps_n}G_1$. By (a), $\abs{G-H-R}\le\uu\abs R$, and $\widetilde M-s-H$ is diagonal with entries at most $\uu\abs{h_{jj}}$. This gives the first claim. For a unit vector $x$, $x^{\mathsf T}Mx\ge x^{\mathsf T}\widetilde Mx-\beta_M$ and $x^{\mathsf T}\widetilde Mx\ge s+\abs{L^{\mathsf T}x}^2-\norm B$, and $\norm B\le\beta_B$. (The sums that form $\beta_B$ are rounded up.)
+\end{proof}
+
+In the second test the way in which $L$ was obtained is irrelevant, so a library routine may be used for the factorization.
+
+\paragraph{Application to the first discretization.} Lemma~\ref{lem:coercivity-demmel} is used for three kinds of matrices of size $n=1360$:
+\begin{itemize}
+\item $H_1$, the left side of \eqref{eq:coercivity-m1} minus $m_1$, at each vertex;
+\item $H_2:=\sigma_C^2-\widetilde K^{\mathsf T}\widetilde K$, at each vertex, where $\widetilde K$ is the stored matrix of $PC'P$;
+\item $H_3:=0.1511850004-P\Ep P$, once.
+\end{itemize}
+The test is always the same. Let $H$ be one of these symmetric matrices, let $\widetilde H$ be the stored symmetric matrix of binary64 numbers, and let $\beta_H\ge\norm{H-\widetilde H}$. The factorization is applied to $\fl(\widetilde H-\sigma)$ with a shift $\sigma>0$. If it runs to completion, the diagonal entries of this matrix are positive; as $\sigma$ exceeds $\uu\,\tilde h_{jj}$ in all cases, they are at most $\tilde h_{jj}$, and the rounding error of the shift is at most $\uu\max_j\tilde h_{jj}$. Since $\eps_{n+1}/(1-\eps_{n+1})\le1.512\cdot10^{-13}$, Lemma~\ref{lem:coercivity-demmel} gives
+\begin{equation}\label{eq:coercivity-shift}
+ \lambda_{\min}(H)\ \ge\ \sigma-\sigma_*,\qquad \sigma_*:=\beta_H+1.512\cdot10^{-13}\operatorname{tr}\widetilde H+\uu\max_j\tilde h_{jj} .
+\end{equation}
+So $H\succeq0$ is proved if $\sigma\ge\sigma_*$. The numbers $\sigma_*$ of the three tests are very different, because the traces are:
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+matrix & $\beta_H\le$ & $\operatorname{tr}\widetilde H\le$ & $\sigma_*\le$ & shift $\sigma\ge$\\
+\midrule
+$H_1$, all vertices & $3.9\cdot10^{-14}$ & $57.2$ & $8.7\cdot10^{-12}$ & $2.14\cdot10^{-10}$\\
+$H_2$, $\alpha'=-0.0048$ & $1.1\cdot10^{-11}$ & $18140$ & $2.76\cdot10^{-9}$ & $2.95\cdot10^{-9}$\\
+$H_2$, $\alpha'=0.0071$ & $1.1\cdot10^{-11}$ & $15075$ & $2.30\cdot10^{-9}$ & $2.49\cdot10^{-9}$\\
+$H_3$ & $1.2\cdot10^{-15}$ & $205.7$ & $3.2\cdot10^{-11}$ & $2.36\cdot10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bounds $\beta_H$ are obtained as follows. Every entry of the matrix in \eqref{eq:coercivity-m1} and of the matrices of $PC'P$ and $P\Ep P$ is a sum of products formed with fewer than $60$ operations. If $\abs M_{\mathrm{abs}}$ denotes the matrix $M$ with every term replaced by its absolute value, the stored matrix $\widetilde M$ satisfies $\abs{M-\widetilde M}\le\eps_{60}\abs M_{\mathrm{abs}}$ entrywise, up to the ball radii. For $H_1$ and $H_3$ the row sums give $\beta_H$. The matrix of $PC'P$ is not symmetric; for it the row sums and the column sums together give $\norm{PC'P-\widetilde K}\le1.0\cdot10^{-13}$. In $H_2$ there is also the rounding error of the product $\widetilde K^{\mathsf T}\widetilde K$; by \eqref{eq:coercivity-inner} its norm is at most $\eps_n\bigl\lVert\abs{\widetilde K}^{\mathsf T}\abs{\widetilde K}\bigr\rVert\le\eps_n\norm{\widetilde K}_{\mathrm{HS}}^2\le1.1\cdot10^{-11}$. From $H_2\succeq0$ we get $\norm{PC'P}\le\sigma_C+1.0\cdot10^{-13}$, where
+\[
+ \sigma_C=3.654761,\quad3.331653,\quad3.652832,\quad3.329796
+\]
+(rounded up) in the order of Table~\ref{tab:coercivity-first}, below the numbers used there. There is room for the shifts because $m_1$, $\sigma_C^2$ and $0.1511850004$ were chosen at distances of $2.0\cdot10^{-7}$, at least $1.1\cdot10^{-8}$ and $1.0\cdot10^{-9}$ from the extreme eigenvalues computed by a library, respectively; this choice needs no justification. The factorizations and the product $\widetilde K^{\mathsf T}\widetilde K$ are computed by plain loops, not by a library.
+
+\paragraph{Application to the second discretization.} Lemma~\ref{lem:coercivity-posteriori} is applied to the matrix in \eqref{eq:coercivity-schur} with $n=1416$. The bound $\beta_M$ is between $1.03\cdot10^{-7}$ and $1.36\cdot10^{-7}$; it comes almost entirely from the error $2.03\cdot10^{-9}$ of $\Gamma-[P\Kb P]^2$, multiplied by $a_1^2/(p_1(d_\perp-\eps))$. The number $s$ is about $2\beta_M$, and $s-\beta_B-\beta_M>1.0\cdot10^{-7}$ in all four cases. The same lemma, applied to $0.1508908-[P\Ep P]$, proves the bound for $\lambda_{\max}(P\Ep P)$ that is used for $r^+$. The stored matrices are symmetric up to $3\cdot10^{-18}$ in the norm of row sums. The matrix products are done by a numerical library. To make the certificate independent of the algorithm of the library, all products were also evaluated by plain loops; the certified values are the same.
+
+%======================================================================
+\subsection{Exact and approximate reference functions}\label{app:coercivity-model}
+
+The computations use explicit approximations: rational numbers $\tilde a,\tilde b$ and functions $\tilde h,\tilde w,\tilde p,\widetilde Y$ on $[\tilde b,1]$ that are polynomials with rational coefficients on each of $13$ intervals with rational end points. The number $\mref$ is represented by a ball of radius $10^{-40}$. The mesh and the interval $\Is$ are formed with $\tilde b$; the inclusion $I'\subset\Is$ holds with a reserve of at least $3\cdot10^{-6}$. We use the following bounds of Appendices~\ref{app:reference} and~\ref{app:auxiliary}, in which $w=W|_{[\bref,1]}$ and the suprema are over the common domain:
+\begin{equation}\label{eq:coercivity-distances}
+\begin{gathered}
+ \abs{\aref-\tilde a}\le8.5\cdot10^{-34},\qquad\abs{\bref-\tilde b}\le1.5\cdot10^{-33},\qquad\sup\abs{h-\tilde h}\le4.5\cdot10^{-33},\\
+ \sup\abs{h'-\tilde h'}\le6\cdot10^{-32},\qquad\sup\abs{w-\tilde w}\le9.5\cdot10^{-32},\\
+ \sup\abs{w'-\tilde w'}\le2\cdot10^{-29},\qquad\sup\abs{p-\tilde p}\le10^{-29} .
+\end{gathered}
+\end{equation}
+
+\paragraph{The function $Y$.} On $[\bref,1]$ the equation \eqref{eq:identity-Y} involves only the values of $Y$ on $[\bref,1]$, and
+\begin{equation}\label{eq:coercivity-Yinverse}
+ \bigl\lVert(\aref+S_h^T)^{-1}\bigr\rVert_{L^\infty(\bref,1)}\le4.4493
+\end{equation}
+by Appendix~\ref{app:reference}. The residual $\tilde a\widetilde Y+S^T_{\tilde h}\widetilde Y-\widetilde W-\widetilde W\conv\tilde p$ is a piecewise polynomial, computed exactly. Its supremum is at most the largest $\ell^1$ norm of the Chebyshev coefficients of its pieces. Two approximations were computed by collocation, one for each discretization: with $21$ Chebyshev points per interval, residual at most $1.4725\cdot10^{-14}$, and with $16$ points, residual at most $1.330\cdot10^{-14}$. The passage from $\tilde a,\tilde h,\tilde w,\tilde p$ to $\aref,h,w,p$ changes the residual by less than $10^{-28}$. With \eqref{eq:coercivity-Yinverse},
+\[
+ \sup_{[\bref,1]}\abs{Y-\widetilde Y}\le6.56\cdot10^{-14}\quad\text{and}\quad\le5.92\cdot10^{-14},\text{ respectively.}
+\]
+
+\paragraph{The effect on $T$.} Let $\widetilde T$ be formed with the approximations. The difference of the kernels of $T$ and $\widetilde T$ is estimated in the Hilbert--Schmidt norm on $\Is\times\Is$.
+\begin{itemize}
+\item \emph{The term with $Y$} contributes at most $\frac{\abs{\alpha'}}{2\ell_0}\sup\abs{Y-\widetilde Y}\int_{\Is}E^2$, and $\int_{\Is}E^2\dd x\le\frac1\lambda\ee^{\lambda(\bref-l)}\le0.313$. This is at most $1.4\cdot10^{-15}$.
+\item \emph{The strips.} The two jump lines $x-y=\pm\bref$ are displaced by at most $1.5\cdot10^{-33}$. The two strips between the exact and the displaced lines have a total area below $3\cdot10^{-33}$ in $\Is\times\Is$, and the kernels are bounded by $20$ there; this contributes less than $1.2\cdot10^{-15}$. The change of $r^+$ is below $10^{-16}$. The support of $\hap$ ends at $1$ for the exact and for the approximate functions, and its left end is not met.
+\item \emph{All other differences of kernels} are smaller than $10^{-26}$ pointwise.
+\item \emph{The functions $\omega_j$.} By \eqref{eq:coercivity-f1Lb}, $\abs{f_1}\le20$ and $\abs{L_{\bref}}\le20$. The approximations $\tilde f_1$, $\widetilde L_{\bref}$ differ from $f_1$, $L_{\bref}$ by at most $10^{-27}$ on the common domain and by at most $20$ on an interval of length $1.5\cdot10^{-33}$ at $\bref$. The function $L_{\bref}$ has no jump at the break points $2\bref$ and $1-\bref$, because $w_c(\bref)=0$ and $h(1)=1/\aref$. So both differences are at most $8\cdot10^{-16}$ in $L^2$. With \eqref{eq:coercivity-omegaconst} this gives $\norm{\omega_1-\tilde\omega_1}\le3\cdot10^{-16}$ and $\norm{\omega_2-\tilde\omega_2}\le1.5\cdot10^{-14}$. The change of $\varrho_j\,\omega_j\otimes\omega_j$ is at most $2\varrho_j\norm{\omega_j-\tilde\omega_j}$, together at most $1\cdot10^{-14}$.
+\end{itemize}
+The certificates subtract $\norm{T-\widetilde T}\le8.4\cdot10^{-14}$ in the first and $\le1.02\cdot10^{-13}$ in the second discretization, more than the sum of these contributions. Both are irrelevant for the digits that are printed. The approximation errors also cause small artificial jumps of $\widetilde Y$ (at most $2\cdot10^{-14}$) and of the other functions at the interior break points. They are included in the bounds of $\norm{\Jop}$.
+
+%======================================================================
+\subsection{A proof with integer matrix products}\label{app:coercivity-integer}
+
+Here is a separate route to the required bound $0.00593$.
+Use the mesh of Section~\ref{app:coercivity-second}, with $\tilde b$
+in the nodes, $n=1416$, and let $\Is=[l,l']$ be its closed span.
+The calculation starts from the coefficients of the approximation in
+Appendix~\ref{app:reference} and the degree-$27$ approximation to $Y$ in
+Appendix~\ref{app:auxiliary}. No matrix or enclosure from either of
+the preceding discretizations is an input. Appendix~\ref{app:spectrum} gives the formal implications of the
+entry tests and projection estimates. There are two changes in
+the proof. A Fourier upper bound replaces the quadrature for the
+coupling to the complement. We verify the five matrix inequalities by
+integer multiplication and diagonal dominance.
+
+\paragraph{The operator tested.}
+In $C,\Ep,\omega_j$ use the indicated approximations, their own support
+endpoints, and $\tilde m=\tilde a+\int\tilde h$. In the two functions
+to be orthonormalized in \eqref{eq:coercivity-f1Lb} replace the
+exponentials by their Taylor polynomials through degree $48$. The
+orthonormalization is that of these functions in the full function
+space, before projection. Write a tilde for the resulting quantities.
+We use the same $r^+=0.150900$ for both $T$ and $\widetilde T$.
+
+The perturbation in operator norm is less than $10^{-10}$. To see this,
+$|\tilde m-\mref|<10^{-28}$ by \eqref{eq:coercivity-distances} and the
+length of the strip. Use the same strip and direction estimates as in
+Section~\ref{app:coercivity-model}. The error in $Y$ on the common
+interval is now below $2\cdot10^{-27}$. All exponential arguments to
+which we apply Taylor's formula have absolute value at most $4$, so
+the additional errors in the exponential factors are bounded by
+$55\cdot4^{49}/49!<10^{-30}$. For a direct check, the input polynomials
+and their first derivatives have absolute values below $100$ on each
+piece by the coefficient sums after rescaling to $[-1,1]$. Thus the
+exponential errors in the two functions are below $10^{-26}$, and the
+normalizing denominators exceed $5$ and $0.28$. These estimates give
+the asserted tolerance even with the jumps at the ends. For $\Ep$ alone
+the displacement changes the operator norm by less than $10^{-15}$
+by the same area estimate.
+
+\paragraph{A Toeplitz upper bound.}
+Write $P$ for cell averaging, $Q=1-P$ and $c_\theta=1/2-k_\theta$.
+For $u=Pu$ extend the derivative norm beyond the mesh:
+\[
+ \norm{Q\Kb u}^2\le\frac{t^2}{\pi^2}
+       \int_\R|(\Kb u)'|^2
+       =\mathbf u^{\mathsf T}D\,\mathbf u .
+\]
+On the right $\Kb$ denotes the whole-line Fourier multiplier acting on
+the zero extension of $u$. Put $B_j=B(jt)$, with $S_0$ as in
+Section~\ref{app:coercivity-first}. Then
+\begin{align*}
+ \pi B(y)&=(c_\theta^2+1/8)S_0(y)
+ +\tfrac12c_\theta\bigl(S_0(y-2s_0)+S_0(y+2s_0)\bigr)\\
+ &\hspace{12mm}+\tfrac1{16}\bigl(S_0(y-4s_0)+S_0(y+4s_0)\bigr),\\
+ D_{ij}&=\frac t{\pi^2}\bigl(2B_{i-j}-B_{i-j-1}-B_{i-j+1}\bigr).
+\end{align*}
+In fact $B$ is the inverse transform of the square of the multiplier
+$(c_\theta+\frac12\cos(2s_0\xi))\one_{\{|\xi|\le\Omega_0\}}$.
+In Plancherel's formula the derivative times a normalized cell
+indicator contributes the factor $(2-2\cos(t\xi))/t$ after squaring.
+This proves the formula including its scale.
+
+Fix $e=0.00594$, $\beta=0.00243$, $b_R=0.00120$ and
+$g=d-\beta-0.000003-e$, with $d$ as in \eqref{eq:coercivity-T}.
+Let $q_j=\norm{Q\tilde\omega_j}^2$. The numerical conditions are
+\begin{equation}\label{eq:integer-conditions}
+ \norm{Q\widetilde C}\le\beta,\qquad
+ q_1+q_2/4<0.000003,\qquad q_1+q_2/16<b_R^2,\qquad g>0.025 .
+\end{equation}
+They imply $\ip w{\widetilde T w}\ge(g+e)\norm w^2$ for $w=Qw$.
+For $u=Pu$ the part in the mixed block coming from the two fixed
+directions has norm at most $\sqrt{q_1+q_2/16}\norm u$, by
+Cauchy--Schwarz and Bessel's inequality. Therefore
+\[
+ \norm{Q\widetilde T u}^2\le
+  5a_1^2\,\mathbf u^{\mathsf T}D\,\mathbf u+
+  \frac54(\beta+b_R)^2\norm u^2 .
+\]
+This is the weighted square inequality with weights $1/5,4/5$.
+Completing the square as in Proposition~\ref{prop:coercivity-schur}
+reduces $\widetilde T\ge e$ to
+\begin{equation}\label{eq:integer-schur}
+ [P\widetilde T P]-e\,{\rm Id}-
+ \frac{5a_1^2}{g}D-\frac{5(\beta+b_R)^2}{4g}\,{\rm Id}\succeq0 .
+\end{equation}
+To justify $r^+$, the regular derivative of $\widetilde{\Ep}$ has
+Hilbert--Schmidt norm below $1$ and the sum of the jump weights is
+below $1$. Thus $\norm{Q\widetilde{\Ep}}<2t/\pi<0.00043$.
+Lemma~\ref{lem:coercivity-pair} with $\rho=0.150897$ gives a bound
+below $0.150899$, provided that
+\begin{equation}\label{eq:integer-pair}
+ 0.150897\,{\rm Id}-[P\widetilde{\Ep} P]\succeq0 .
+\end{equation}
+The displacement estimate above leaves $r^+$ valid for $\Ep$.
+
+\paragraph{Computing the scalar bounds.}
+The Hilbert--Schmidt norm of the regular derivative can be computed
+by one-dimensional polynomial primitives. In the variables
+$s=|x-y|$, $r=x+y$ the domain has
+$0\le s\le l'-l$, $2l+s\le r\le2l'-s$. With tildes on the profiles
+understood, use the four factors
+\[
+ G(r)=(\ee^{-2(r-2\tilde b)},\,\hap(r),\,\hap'(r),\,1)
+\]
+and the two coefficient vectors
+\begin{align*}
+ U(s)&=(-2\varphi(s),\,0,\,\cosh(2s),\,0),\\
+ V(s)&=(\varphi'(s),\,2\sinh(2s),\,0,\,
+        -\ee^{-2s}\one_{\{s\ge\tilde b\}}/(2a_1)).
+\end{align*}
+On the two halves the integrand before squaring is $G\cdot(U\pm V)$
+by \eqref{eq:coercivity-cprime}. Averaging the squares accounts for
+the Jacobian $1/2$. Integrate each $G_iG_j$ between the affine limits,
+multiply by $U_iU_j+V_iV_j$ and integrate in $s$, splitting at all knots
+and at all images of knots under the affine limits. Use degree-$48$
+Taylor polynomials for the exponentials. The error in the norm is below
+$10^{-18}$ by the preceding bounds on the factors and the area below
+one. Add the absolute jumps separately. On a difference line
+$|x-y|=s$ they are the jumps of $\varphi$ times
+$\ee^{-2(r-2\tilde b)}$, with $\ee^{-2\tilde b}/(4a_1)$ added to
+the signed jump at $s=\tilde b$. The largest absolute value occurs
+at an end of the $r$ interval. Count both signs of the difference.
+On a sum line $x+y=r$ use the jump of $\hap$ times
+$\cosh(2\min(r-2l,2l'-r))$. This includes every internal seam.
+Use \eqref{eq:coercivity-betaC} with the resulting sum.
+
+\paragraph{The integer test.}
+Let $M$ be any one of the five real symmetric matrices to be tested,
+and $D_0=2^{60}$. Compute a symmetric integer matrix $H$ and a
+rational $b_0$ with
+\[
+ |D_0M_{ij}-H_{ij}|\le b_0,\qquad nb_0<10^{-6}D_0 .
+\]
+This needs only $O(n)$ real enclosures. The band and pair terms and
+the scalar diagonal depend on $|i-j|$ only. The other entries are
+products. In Section~\ref{app:coercivity-second} the exponential factor
+depends on $i+j$ and the other factor on $|i-j|$. In the term with
+$\hap$, these roles are reversed. Finally the two negative rank-one
+terms are outer products of the projected direction vectors, with
+the second vector halved.
+
+Round each single term after scaling by $2^{60}$. For a product of
+two vectors round the factors after scaling by $2^a,2^{60-a}$
+respectively. The pairs of exponents for the difference and sum factors
+are $(34,26)$ for the exponential term and $(24,36)$ for the term with
+$\hap$. Use $(30,30)$ for the outer products. In each case verify the
+scaled rounding error is below $0.51$. For rounded factors bounded by
+$A_0,B_0$ in absolute value the product contributes at most
+$0.51(A_0+B_0)+1$ to $b_0$. The sum of the corresponding integer
+magnitude bounds is below $D_0$.
+
+Obtain any integer matrix $L$ and set $Z=H-LL^{\mathsf T}$. The test is
+\begin{equation}\label{eq:integer-test}
+ \min_i\Bigl(Z_{ii}-\sum_{j\ne i}|Z_{ij}|\Bigr)>nb_0 .
+\end{equation}
+It works because a symmetric matrix with entries bounded by $b_0$
+has operator norm at most $nb_0$. The location of every eigenvalue
+above the row lower bound follows also by $2|x_i x_j|\le x_i^2+x_j^2$.
+There is no rounding assumption on the computation proposing $L$.
+Each squared row norm of $L$ is checked below $D_0$ with unbounded
+integers. Cauchy--Schwarz then bounds even the sum of the absolute
+products in every dot product by $D_0$. Integer multiplication and
+addition in signed $64$-bit words are exact here. Before summing the
+off-diagonal absolute residuals the program checks that $n$ times the
+largest one is below $2^{62}$.
+
+\begin{certificate}{checks/coercivity.py}{Integer comparison at the four vertices}\label{cert:integer-coercivity}
+\certfield{Statement} Conditions \eqref{eq:integer-conditions}
+and the matrix inequalities \eqref{eq:integer-schur},
+\eqref{eq:integer-pair} hold for the model above.
+\certfield{Arithmetic} Run \texttt{checks/coercivity.py}. Use $1024$-bit
+balls in the scalar calculations to allow for cancellation in the
+power basis. For entries use the formulas of
+Section~\ref{app:coercivity-second}. Replace $\sinh(2u)/2$ on
+$0\le u\le t$ by its polynomial through order $10$, with error
+below $2(2t)^{11}/11!<10^{-38}$. After the cell integration and
+division by $t$ add $10^{-31}$ to the radii of the resulting profile
+integrals and $10^{-28}$ to those for $\widetilde{\Ep}$. Both allowances
+follow from the polynomial size and Taylor bounds above. For the
+proposed $L$ the program uses a numerical Cholesky factor after a small
+downward diagonal shift, multiplied by $2^{30}$ and rounded.
+The acceptance test uses only the integer entries and the rational
+allowance in \eqref{eq:integer-test}.
+\certfield{Success} The discarded squared norms $q_1,q_2$ are below
+$9.58\cdot10^{-7}$ and $7.52\cdot10^{-6}$. In the order of
+Table~\ref{tab:coercivity-second} the bounds for $\norm{Q\widetilde C}$
+are below $0.002300$, $0.002428$, $0.002301$ and $0.002429$.
+For each of the five matrices the verified margin in
+\eqref{eq:integer-test}, divided by $D_0$, exceeds $10^{-6}$.
+\certfield{Used in} Theorem~\ref{thm:coercivity}.
+\end{certificate}
+
+\begin{proof}[Conclusion of the integer proof]
+By \eqref{eq:integer-schur}, $\widetilde T\ge0.00594$ at the four
+vertices. Since $0.00594-10^{-10}>0.00593$, the same argument gives
+$T\ge0.00593$ for the exact profiles. Apply
+Lemma~\ref{lem:coercivity-corners}.
+\end{proof}
+
+The same independent program checks the four integrals in
+Certificate~\ref{cert:coercivity-I2}. On each polynomial piece centre
+and rescale to $[-1,1]$ and test the sign of
+$\hap-1/(2a_1)$ by comparing the constant coefficient with the sum of
+the other absolute coefficients. Bisect if undecided. At depth $50$
+a remaining absolute value below $10^{-8}$ allows either square with
+an error of $10^{-6}$ times the length, since the difference of the
+squares is $2(\hap-1/(2a_1))/a_1$ and $\Lambda<2$. The weight uses
+the same Taylor bound as before. An allowance of $10^{-18}$ covers
+this and the passage back to the exact profiles by
+\eqref{eq:coercivity-distances}. In particular
+\[
+ 0.88277962583<I_2<0.882779625831062 .
+\]
+The shorter decimal on the left is used as a lower bound when
+dividing the stored leakage cost in \texttt{core/printed\_formula.py}.
+
+\subsection{Certificates and conclusion}\label{app:coercivity-certificates}
+
+\begin{certificate}{cluster}{The integral $I_2$}\label{cert:coercivity-I2}
+\certfield{Statement} The integral in \eqref{eq:coercivity-I2} at the four vertices satisfies
+\begin{center}\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$(a_1,\alpha')$ & $(0.621922,-0.004679)$ & $(0.621922,0.006212)$ & $(0.630288,-0.004679)$ & $(0.630288,0.006212)$\\
+value $\le$ & $0.8827797$ & $0.8482037$ & $0.8817065$ & $0.8471497$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Hence $I_2\le0.8827797$.
+\certfield{Arithmetic} Ball arithmetic with $300$ bits. The larger one of the two squares is $\hap^2$ where $\hap\ge1/(2a_1)$ and the other one elsewhere. The sign of $\hap-1/(2a_1)$ is decided by bisection with enclosures on each polynomial piece. The cells that remain undecided have a total length below $10^{-18}$ and are estimated by $\Lambda\cdot9$, where $9$ exceeds both squares. On the other cells polynomials times $\ee^{\lambda x}$ are integrated with an explicit Taylor remainder.
+\certfield{Success} The four enclosures have radii below $4\cdot10^{-11}$ and their upper ends are below the printed values.
+\certfield{Used in} Lemma~\ref{lem:formreduction}; the leakage term of the cluster budget.
+\end{certificate}
+
+\begin{certificate}{coercivity}{Coercivity, piecewise linear elements}\label{cert:coercivity-P1}
+\certfield{Statement} For $N=600$ and each of the four vertices the hypotheses of Lemma~\ref{lem:coercivity-block} hold with the constants of Table~\ref{tab:coercivity-first}, $\Gamma=t_1^2a_1^2(\ip{e_i}{k_3\conv e_k})$, $q_1=5.5187\cdot10^{-7}$, $q_2=3.1806\cdot10^{-6}$ and $r^+=0.151185694$. Consequently $T\ge0.00593$, $0.00684$, $0.01076$, $0.01158$, after subtraction of $\norm{T-\widetilde T}$.
+\certfield{Arithmetic} Integrals, suprema, jumps, $\beta_C$, $d$ and $m_2$: ball arithmetic with $200$ to $300$ bits. The matrices of size $1360$: binary64 with the entrywise bound $\eps_{60}\abs M_{\mathrm{abs}}$. Three kinds of positivity tests by Lemma~\ref{lem:coercivity-demmel}, with loops written out: for \eqref{eq:coercivity-m1}, for $\norm{PC'P}$, and for $\lambda_{\max}(P\Ep P)$, each with its own error budget \eqref{eq:coercivity-shift}.
+\certfield{Success} All nine factorizations run to completion. The shift $\sigma$ exceeds the required $\sigma_*$ in each of them; it is at most $2.15\cdot10^{-10}$ for \eqref{eq:coercivity-m1}, $2.97\cdot10^{-9}$ for $\norm{PC'P}$ and $2.37\cdot10^{-10}$ for $\lambda_{\max}(P\Ep P)$. The smaller one of $m_1$ and $m_2$ is at least $0.0059311$, $0.0068468$, $0.0107620$, $0.0115840$.
+\certfield{Used in} Theorem~\ref{thm:coercivity}.
+\end{certificate}
+
+\begin{certificate}{coercivity}{Coercivity, piecewise constant elements}\label{cert:coercivity-P0}
+\certfield{Statement} For $N=1252$ and each of the four vertices the matrix inequality \eqref{eq:coercivity-schur} holds with the constants of Table~\ref{tab:coercivity-second}, $r^+=0.150891161$ and the weights $(p_1,p_2,p_3)$ given in Section~\ref{app:coercivity-second}. Consequently $T\ge0.00626$, $0.00709$, $0.01106$, $0.01181$.
+\certfield{Arithmetic} Entries, norms of $(1-P)\omega_j$ and jumps: ball arithmetic with $160$ bits. Hilbert--Schmidt norm: binary64 intervals widened outward after each operation. Matrices of size $1416$: binary64 with entrywise error bounds; quadrature error of $\Gamma$ by Lemma~\ref{lem:coercivity-gauss}; positivity by Lemma~\ref{lem:coercivity-posteriori}.
+\certfield{Success} $s-\beta_B-\beta_M>0$ at the printed $\eps$; the reserve is at least $1.0\cdot10^{-7}$.
+\certfield{Used in} Theorem~\ref{thm:coercivity}, as a second proof. The two proofs share the reductions of Sections~\ref{app:coercivity-finite} and~\ref{app:coercivity-derivative}, the approximations $\tilde a,\tilde b,\tilde h,\tilde w,\tilde p$ with their error bounds, and a library for piecewise polynomials in ball arithmetic.
+\end{certificate}
+
+\begin{proof}[Two further checks of Theorem~\ref{thm:coercivity}]
+By Certificate~\ref{cert:coercivity-P1} and Lemma~\ref{lem:coercivity-block}, $T\ge0.00593$ on $L^2(\Is)$ at the four vertices of $[0.6219,0.6303]\times[-0.0048,0.0071]$. Lemma~\ref{lem:coercivity-corners} with $\eps=0.00593$ is the assertion. Certificate~\ref{cert:coercivity-P0} and Proposition~\ref{prop:coercivity-schur} give the same conclusion, with $\eps=0.00626$, without Certificate~\ref{cert:coercivity-P1}.
+\end{proof}

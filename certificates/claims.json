@@ -1,0 +1,3546 @@
+{
+ "README": "Numbers claimed in the paper. \"value\" is the number as printed, \"rational\" the same number as a fraction; the comparison is made in exact rational arithmetic by driver/check.py. \"paper\": label in the LaTeX source. \"shares\": Table tab:allocation, weights (rho_0, rho_1, rho_2). \"printed\": further decimals of the certificate boxes, which the outputs must reproduce up to two units of the last printed digit (\"unit\").",
+ "constants": {
+  "m_star": {
+   "value": "1.5610178211032992034381358678503554035819193",
+   "rational": "15610178211032992034381358678503554035819193/10000000000000000000000000000000000000000000",
+   "text": "printed value of m_*"
+  },
+  "a_star": {
+   "value": "0.62660077361009238625512363220770",
+   "rational": "6266007736100923862551236322077/10000000000000000000000000000000",
+   "text": "printed value of a_*"
+  },
+  "b_star": {
+   "value": "0.16019716051723549163002297770994",
+   "rational": "8009858025861774581501148885497/50000000000000000000000000000000",
+   "text": "printed value of b_*"
+  },
+  "M_bound": {
+   "value": "2.43677664",
+   "rational": "7614927/3125000",
+   "text": "threshold for the squared mass"
+  },
+  "V_0": {
+   "value": "1.63e-5",
+   "rational": "163/10000000",
+   "text": "V_0"
+  },
+  "V_s": {
+   "value": "2299/102531200000",
+   "rational": "2299/102531200000",
+   "text": "V_s = theta (0.055/358)^2"
+  },
+  "V_m": {
+   "value": "121/70785852800000",
+   "rational": "121/70785852800000",
+   "text": "V_m = theta (0.055/41002)^2"
+  },
+  "V_u": {
+   "value": "7.184375e-12",
+   "rational": "2299/320000000000000",
+   "text": "V_u = theta (0.055/20000)^2"
+  },
+  "V_AB": {
+   "value": "1.122e-5",
+   "rational": "561/50000000",
+   "text": "common end point of the ranges of A and B"
+  },
+  "V_BC": {
+   "value": "6.51e-6",
+   "rational": "651/100000000",
+   "text": "B and C"
+  },
+  "V_CG": {
+   "value": "1.5e-6",
+   "rational": "3/2000000",
+   "text": "C and G43"
+  },
+  "V_GG": {
+   "value": "4.49e-7",
+   "rational": "449/1000000000",
+   "text": "G43 and G80c"
+  },
+  "chebyshev": {
+   "value": "5.70",
+   "rational": "57/10",
+   "text": "factor in (D10): G((0,0.02)) <= 5.70 V"
+  }
+ },
+ "shares": {
+  "available": [
+   "0.041",
+   "1",
+   "0.25"
+  ],
+  "cluster": [
+   "0.0158",
+   "0",
+   "0"
+  ],
+  "gap": [
+   "0.010",
+   "0.5",
+   "0.20"
+  ],
+  "gap cubic": [
+   "0.004416",
+   "0",
+   "0"
+  ],
+  "excess": [
+   "0.00894",
+   "0.3",
+   "0.05"
+  ],
+  "excess cubic": [
+   "0.00107",
+   "0",
+   "0"
+  ]
+ },
+ "claims": {
+  "reference.digits": {
+   "group": "reference",
+   "relation": "<",
+   "value": "3.2e-43",
+   "rational": "1/3125000000000000000000000000000000000000000",
+   "text": "|m_* - printed value of m_*|",
+   "paper": "thm:main, thm:reference, sec:digits"
+  },
+  "reference.a-error": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "8.5e-34",
+   "rational": "17/20000000000000000000000000000000000",
+   "text": "|a_* - a of the approximant|",
+   "paper": "thm:reference"
+  },
+  "reference.b-error": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "1.6e-33",
+   "rational": "1/625000000000000000000000000000000",
+   "text": "|b_* - b of the approximant|",
+   "paper": "thm:reference"
+  },
+  "reference.convexity": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "2.29",
+   "rational": "229/100",
+   "text": "convexity constant of the mass on the window |b - b~| <= 10^-6",
+   "paper": "thm:reference"
+  },
+  "reference.threshold": {
+   "group": "reference",
+   "relation": "<",
+   "value": "2.43677664",
+   "rational": "7614927/3125000",
+   "text": "m_*^2 is below the threshold",
+   "paper": "thm:localization"
+  },
+  "reference.waste-at-0": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "0.2582",
+   "rational": "1291/5000",
+   "text": "waste of mu_* at lag 0+",
+   "paper": "prop:feasible"
+  },
+  "reference.waste-slope": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "1.6123",
+   "rational": "16123/10000",
+   "text": "c in: waste(t) >= c (b_* - t) on (0, b_*)",
+   "paper": "prop:feasible"
+  },
+  "reference.w-at-b": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "0.16192",
+   "rational": "506/3125",
+   "text": "w(b_*+) > 0",
+   "paper": "sec:reference"
+  },
+  "reference.dual-slack": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "3.9537",
+   "rational": "39537/10000",
+   "text": "c in: 1 - U(x) >= c x^2 on (0, b_*)",
+   "paper": "sec:reference"
+  },
+  "auxiliary.P1-left": {
+   "group": "auxiliary",
+   "relation": ">=",
+   "value": "0.01684",
+   "rational": "421/25000",
+   "text": "minimum over [b_*, 1] in (P1), alpha' = -0.0048",
+   "paper": "lem:positivity, cert:identity-P1"
+  },
+  "auxiliary.P1-right": {
+   "group": "auxiliary",
+   "relation": ">=",
+   "value": "0.10279",
+   "rational": "10279/100000",
+   "text": "minimum over [b_*, 1] in (P1), alpha' = 0.0089",
+   "paper": "lem:positivity, cert:identity-P1"
+  },
+  "auxiliary.P1-tail": {
+   "group": "auxiliary",
+   "relation": ">=",
+   "value": "0.2097",
+   "rational": "2097/10000",
+   "text": "minimum of W - alpha' Y on [1, 1.2]",
+   "paper": "lem:positivity, cert:identity-P1"
+  },
+  "auxiliary.Q1-curvature": {
+   "group": "auxiliary",
+   "relation": ">=",
+   "value": "3.42e-5",
+   "rational": "171/5000000",
+   "text": "minimum on [0, 0.16] of Q_1'' - 2.1528 + 22.6 z^2",
+   "paper": "cert:auxiliary-H1"
+  },
+  "auxiliary.Q1-curvature-left": {
+   "group": "auxiliary",
+   "relation": ">=",
+   "value": "0",
+   "rational": "0",
+   "text": "the same for q''",
+   "paper": "app:auxiliary"
+  },
+  "auxiliary.theta-upper": {
+   "group": "auxiliary",
+   "relation": ">=",
+   "value": "0.00635",
+   "rational": "127/20000",
+   "text": "minimum on [1e-6, 0.11] of (w(b) beta x^2 (1 + 2.7 x^2) - theta(x))/x^4",
+   "paper": "cert:auxiliary-H2"
+  },
+  "auxiliary.Y-error": {
+   "group": "auxiliary",
+   "relation": "<=",
+   "value": "4.8e-26",
+   "rational": "3/62500000000000000000000000",
+   "text": "sup |Y - approximant| on [b, 1]",
+   "paper": "cert:auxiliary-Y"
+  },
+  "auxiliary.beta0-lower": {
+   "group": "auxiliary",
+   "relation": ">=",
+   "value": "3.85625688",
+   "rational": "48203211/12500000",
+   "text": "beta_0",
+   "paper": "app:auxiliary"
+  },
+  "auxiliary.beta0-upper": {
+   "group": "auxiliary",
+   "relation": "<=",
+   "value": "3.85625689",
+   "rational": "385625689/100000000",
+   "text": "beta_0",
+   "paper": "app:auxiliary"
+  },
+  "auxiliary.Y-sup": {
+   "group": "auxiliary",
+   "relation": "<=",
+   "value": "5.8959",
+   "rational": "58959/10000",
+   "text": "sup |Y| on [b_*, 1.2]",
+   "paper": "app:auxiliary"
+  },
+  "localization.boxes": {
+   "group": "localization",
+   "relation": "=",
+   "value": "12",
+   "rational": "12",
+   "text": "number of surviving boxes",
+   "paper": "thm:localization"
+  },
+  "data.a1-min": {
+   "group": "data",
+   "relation": ">=",
+   "value": "0.621922",
+   "rational": "310961/500000",
+   "text": "a_1",
+   "paper": "prop:data (D1)"
+  },
+  "data.a1-max": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.630288",
+   "rational": "39393/62500",
+   "text": "a_1",
+   "paper": "prop:data (D1)"
+  },
+  "data.alpha-min": {
+   "group": "data",
+   "relation": ">=",
+   "value": "-0.0046781",
+   "rational": "-46781/10000000",
+   "text": "alpha",
+   "paper": "prop:data (D1)"
+  },
+  "data.alpha-max": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.0036864",
+   "rational": "288/78125",
+   "text": "alpha",
+   "paper": "prop:data (D1)"
+  },
+  "data.variance": {
+   "group": "data",
+   "relation": "<=",
+   "value": "1.6220e-5",
+   "rational": "811/50000000",
+   "text": "V",
+   "paper": "prop:data (D2)"
+  },
+  "data.first-moment": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.004616",
+   "rational": "577/125000",
+   "text": "integral of x over [0, 0.05)",
+   "paper": "prop:data (D3)"
+  },
+  "data.mean": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.007382",
+   "rational": "3691/500000",
+   "text": "mean of eta",
+   "paper": "prop:data (D3)"
+  },
+  "data.tail-0.015": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.109788",
+   "rational": "27447/250000",
+   "text": "P_eta(y >= 0.015)",
+   "paper": "prop:data (D4)"
+  },
+  "data.tail-0.02": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.050249",
+   "rational": "50249/1000000",
+   "text": "P_eta(y >= 0.02)",
+   "paper": "prop:data (D4)"
+  },
+  "data.tail-0.025": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.029782",
+   "rational": "14891/500000",
+   "text": "P_eta(y >= 0.025)",
+   "paper": "prop:data (D4)"
+  },
+  "data.tail-0.03": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.019933",
+   "rational": "19933/1000000",
+   "text": "P_eta(y >= 0.03)",
+   "paper": "prop:data (D4)"
+  },
+  "data.tail-0.035": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.014121",
+   "rational": "14121/1000000",
+   "text": "P_eta(y >= 0.035)",
+   "paper": "prop:data (D4)"
+  },
+  "data.tail-0.04": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.010457",
+   "rational": "10457/1000000",
+   "text": "P_eta(y >= 0.04)",
+   "paper": "prop:data (D4)"
+  },
+  "data.mass-0.16": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.004008",
+   "rational": "501/125000",
+   "text": "mu([0.05, 0.16])",
+   "paper": "prop:data (D5)"
+  },
+  "data.mass-0.18": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.004031",
+   "rational": "4031/1000000",
+   "text": "mu([0.05, 0.18])",
+   "paper": "prop:data (D5)"
+  },
+  "data.mass-0.2": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.007665",
+   "rational": "1533/200000",
+   "text": "mu([0.05, 0.2])",
+   "paper": "prop:data (D5)"
+  },
+  "data.mass-from-0.06": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.002731",
+   "rational": "2731/1000000",
+   "text": "mu([0.06, 0.16])",
+   "paper": "prop:data (D5)"
+  },
+  "data.mass-from-0.08": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.001507",
+   "rational": "1507/1000000",
+   "text": "mu([0.08, 0.16])",
+   "paper": "prop:data (D5)"
+  },
+  "data.mass-from-0.1": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.000956",
+   "rational": "239/250000",
+   "text": "mu([0.1, 0.16])",
+   "paper": "prop:data (D5)"
+  },
+  "data.mass-from-0.12": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.000679",
+   "rational": "679/1000000",
+   "text": "mu([0.12, 0.16])",
+   "paper": "prop:data (D5)"
+  },
+  "data.mass-from-0.14": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.000645",
+   "rational": "129/200000",
+   "text": "mu([0.14, 0.16])",
+   "paper": "prop:data (D5)"
+  },
+  "data.waste-0.16": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.000735",
+   "rational": "147/200000",
+   "text": "two-sided waste of [0.16, 1]",
+   "paper": "prop:data (D6)"
+  },
+  "data.waste-0.2": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.000301",
+   "rational": "301/1000000",
+   "text": "two-sided waste of [0.2, 1]",
+   "paper": "prop:data (D6)"
+  },
+  "data.waste-0.4": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.000095",
+   "rational": "19/200000",
+   "text": "two-sided waste of [0.4, 1]",
+   "paper": "prop:data (D6)"
+  },
+  "data.gap-mass": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.004416",
+   "rational": "69/15625",
+   "text": "gamma",
+   "paper": "prop:data (D7)"
+  },
+  "data.budget": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.6328125",
+   "rational": "81/128",
+   "text": "a_1 + gamma",
+   "paper": "prop:data (D7)"
+  },
+  "data.alphaprime-max": {
+   "group": "data",
+   "relation": "<=",
+   "value": "0.006212",
+   "rational": "1553/250000",
+   "text": "alpha'",
+   "paper": "prop:data (D7)"
+  },
+  "data.e0": {
+   "group": "data",
+   "relation": "<=",
+   "value": "5.9053e-4",
+   "rational": "59053/100000000",
+   "text": "|e|",
+   "paper": "prop:data (D8)"
+  },
+  "data.e2": {
+   "group": "data",
+   "relation": "<=",
+   "value": "2.4125e-4",
+   "rational": "193/800000",
+   "text": "e([0.2, 1])",
+   "paper": "prop:data (D9)"
+  },
+  "data.gap-chebyshev": {
+   "group": "data",
+   "relation": "<=",
+   "value": "5.70",
+   "rational": "57/10",
+   "text": "factor f in G((0, 0.02)) <= f V",
+   "paper": "prop:data (D10)"
+  },
+  "data.gap-near-0": {
+   "group": "data",
+   "relation": "<=",
+   "value": "7.912e-5",
+   "rational": "989/12500000",
+   "text": "G((0, 0.02))",
+   "paper": "prop:data (D10)"
+  },
+  "identity.float-residual": {
+   "group": "identity",
+   "relation": "<=",
+   "value": "1e-14",
+   "rational": "1/100000000000000",
+   "text": "largest residual of the identity in floating point (control)",
+   "paper": "prop:identity"
+  },
+  "coercivity.first-certificate": {
+   "group": "coercivity",
+   "relation": ">=",
+   "value": "0.00593",
+   "rational": "593/100000",
+   "text": "smallest eigenvalue bound, piecewise linear elements, N = 600",
+   "paper": "thm:coercivity, cert:coercivity-P1"
+  },
+  "coercivity.second-certificate": {
+   "group": "coercivity",
+   "relation": ">=",
+   "value": "0.00626",
+   "rational": "313/50000",
+   "text": "the same, piecewise constant elements, N = 1252",
+   "paper": "thm:coercivity, cert:coercivity-P0"
+  },
+  "coercivity.I2": {
+   "group": "coercivity",
+   "relation": "<=",
+   "value": "0.8827797",
+   "rational": "8827797/10000000",
+   "text": "I_2",
+   "paper": "lem:formreduction, cert:coercivity-I2"
+  },
+  "kernels-legendre.p2-A": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "10.092946",
+   "rational": "5046473/500000",
+   "text": "p_2 of kernel A",
+   "paper": "tab:kernels"
+  },
+  "kernels-legendre.S4-A": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "6.62e-3",
+   "rational": "331/50000",
+   "text": "E S^4/V, kernel A",
+   "paper": "tab:kernels"
+  },
+  "kernels-legendre.tail-A": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "6.40e-4",
+   "rational": "2/3125",
+   "text": "P(|S| >= 0.0602), kernel A",
+   "paper": "tab:kernels"
+  },
+  "kernels-legendre.leak-A": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "0.0938",
+   "rational": "469/5000",
+   "text": "leakage/V, kernel A",
+   "paper": "tab:kernels"
+  },
+  "kernels-legendre.p2-B": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "10.300594",
+   "rational": "5150297/500000",
+   "text": "p_2 of kernel B",
+   "paper": "tab:kernels"
+  },
+  "kernels-legendre.S4-B": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "6.09e-3",
+   "rational": "609/100000",
+   "text": "E S^4/V, kernel B",
+   "paper": "tab:kernels"
+  },
+  "kernels-legendre.tail-B": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "1.36e-4",
+   "rational": "17/125000",
+   "text": "P(|S| >= 0.0602), kernel B",
+   "paper": "tab:kernels"
+  },
+  "kernels-legendre.leak-B": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "0.0718",
+   "rational": "359/5000",
+   "text": "leakage/V, kernel B",
+   "paper": "tab:kernels"
+  },
+  "kernels-legendre.p2-C": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "10.406882",
+   "rational": "5203441/500000",
+   "text": "p_2 of kernel C",
+   "paper": "tab:kernels"
+  },
+  "kernels-legendre.S4-C": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "4.67e-3",
+   "rational": "467/100000",
+   "text": "E S^4/V, kernel C",
+   "paper": "tab:kernels"
+  },
+  "kernels-legendre.tail-C": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "6.13e-5",
+   "rational": "613/10000000",
+   "text": "P(|S| >= 0.0602), kernel C",
+   "paper": "tab:kernels"
+  },
+  "kernels-legendre.leak-C": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "0.0976",
+   "rational": "61/625",
+   "text": "leakage/V, kernel C",
+   "paper": "tab:kernels"
+  },
+  "kernels-legendre.p2-G43": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "10.771071",
+   "rational": "10771071/1000000",
+   "text": "p_2 of kernel G43",
+   "paper": "tab:kernels"
+  },
+  "kernels-legendre.S4-G43": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "2.57e-3",
+   "rational": "257/100000",
+   "text": "E S^4/V, kernel G43",
+   "paper": "tab:kernels"
+  },
+  "kernels-legendre.tail-G43": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "1.07e-6",
+   "rational": "107/100000000",
+   "text": "P(|S| >= 0.0602), kernel G43",
+   "paper": "tab:kernels"
+  },
+  "kernels-legendre.leak-G43": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "0.0253",
+   "rational": "253/10000",
+   "text": "leakage/V, kernel G43",
+   "paper": "tab:kernels"
+  },
+  "kernels-legendre.p2-G80c": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "10.436861",
+   "rational": "10436861/1000000",
+   "text": "p_2 of kernel G80c",
+   "paper": "tab:kernels"
+  },
+  "kernels-legendre.S4-G80c": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "9.77e-4",
+   "rational": "977/1000000",
+   "text": "E S^4/V, kernel G80c",
+   "paper": "tab:kernels"
+  },
+  "kernels-legendre.tail-G80c": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "1.75e-8",
+   "rational": "7/400000000",
+   "text": "P(|S| >= 0.0602), kernel G80c",
+   "paper": "tab:kernels"
+  },
+  "kernels-legendre.leak-G80c": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "0.0129",
+   "rational": "129/10000",
+   "text": "leakage/V, kernel G80c",
+   "paper": "tab:kernels"
+  },
+  "kernels-mixture.p2": {
+   "group": "kernels-mixture",
+   "relation": "<=",
+   "value": "11.568050",
+   "rational": "231361/20000",
+   "text": "p_2 of the two-component kernels",
+   "paper": "tab:kernels"
+  },
+  "kernels-mixture.S4": {
+   "group": "kernels-mixture",
+   "relation": "<=",
+   "value": "1.20e-4",
+   "rational": "3/25000",
+   "text": "E S^4/V",
+   "paper": "tab:kernels"
+  },
+  "kernels-mixture.tail": {
+   "group": "kernels-mixture",
+   "relation": "<=",
+   "value": "1.18e-6",
+   "rational": "59/50000000",
+   "text": "P(|S| >= 0.0602)",
+   "paper": "tab:kernels"
+  },
+  "kernels-mixture.leak": {
+   "group": "kernels-mixture",
+   "relation": "<=",
+   "value": "0.0444",
+   "rational": "111/2500",
+   "text": "leakage/V",
+   "paper": "tab:kernels"
+  },
+  "kernels-mixture.leak-rest": {
+   "group": "kernels-mixture",
+   "relation": "<",
+   "value": "0.0225",
+   "rational": "9/400",
+   "text": "leakage/V for every profile except the first",
+   "paper": "tab:kernels"
+  },
+  "kernels-uniform.p2": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "11.544913",
+   "rational": "11544913/1000000",
+   "text": "p_2, every parameter >= 20000",
+   "paper": "tab:kernels, thm:kernels"
+  },
+  "kernels-uniform.S4": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "3.8e-5",
+   "rational": "19/500000",
+   "text": "E S^4/V",
+   "paper": "thm:kernels"
+  },
+  "kernels-uniform.tail": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "5.02e-11",
+   "rational": "251/5000000000000",
+   "text": "P(|S| >= 0.0602)",
+   "paper": "tab:kernels"
+  },
+  "kernels-uniform.leak": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "7.46e-6",
+   "rational": "373/50000000",
+   "text": "leakage/V",
+   "paper": "tab:kernels"
+  },
+  "kernels-uniform.norm": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "1.1158",
+   "rational": "5579/5000",
+   "text": "sum of eta_i |M_i|_1^2",
+   "paper": "thm:kernels"
+  },
+  "kernels-uniform.F3a": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "1.59e-5",
+   "rational": "159/10000000",
+   "text": "fourth-moment term of the budget",
+   "paper": "app:kernels"
+  },
+  "kernels-uniform.ratio": {
+   "group": "kernels-uniform",
+   "relation": ">",
+   "value": "1",
+   "rational": "1",
+   "text": "smallest ratio in the test for lags up to 400",
+   "paper": "app:kernels"
+  },
+  "cluster.beta-large": {
+   "group": "cluster",
+   "relation": ">=",
+   "value": "0.3042",
+   "rational": "1521/5000",
+   "text": "beta_cl on [V_s, V_0]",
+   "paper": "thm:cluster, cert:cluster-evaluation"
+  },
+  "cluster.beta-small": {
+   "group": "cluster",
+   "relation": ">=",
+   "value": "0.2086",
+   "rational": "1043/5000",
+   "text": "beta_cl on [V_m, V_s]",
+   "paper": "thm:cluster, cert:cluster-evaluation"
+  },
+  "cluster.beta-uniform": {
+   "group": "cluster",
+   "relation": ">=",
+   "value": "0.250501",
+   "rational": "250501/1000000",
+   "text": "beta_cl on (0, 7.184375e-12]",
+   "paper": "thm:cluster, cert:cluster-evaluation"
+  },
+  "cluster.zero-plus": {
+   "group": "cluster",
+   "relation": ">=",
+   "value": "1.906",
+   "rational": "953/500",
+   "text": "V = 0, alpha > 0",
+   "paper": "thm:cluster"
+  },
+  "cluster.zero-minus": {
+   "group": "cluster",
+   "relation": ">=",
+   "value": "2.122",
+   "rational": "1061/500",
+   "text": "V = 0, alpha < 0",
+   "paper": "thm:cluster"
+  },
+  "cluster.c2plus": {
+   "group": "cluster",
+   "relation": ">=",
+   "value": "1.594",
+   "rational": "797/500",
+   "text": "c_2^+",
+   "paper": "cert:cluster-evaluation"
+  },
+  "cluster.c2minus": {
+   "group": "cluster",
+   "relation": ">=",
+   "value": "1.885",
+   "rational": "377/200",
+   "text": "c_2^-",
+   "paper": "cert:cluster-evaluation"
+  },
+  "gap-excess-large.gap-ratio": {
+   "group": "gap-excess-large",
+   "relation": "<=",
+   "value": "0.58779",
+   "rational": "58779/100000",
+   "text": "quadratic/linear part, gap",
+   "paper": "thm:gap"
+  },
+  "gap-excess-large.gap-coefficient": {
+   "group": "gap-excess-large",
+   "relation": ">=",
+   "value": "8.5318e-4",
+   "rational": "42659/50000000",
+   "text": "linear coefficient of the gap on [0.02, b_*)",
+   "paper": "thm:gap"
+  },
+  "gap-excess-large.C0": {
+   "group": "gap-excess-large",
+   "relation": "<=",
+   "value": "4.4696e-4",
+   "rational": "5587/12500000",
+   "text": "C_0",
+   "paper": "thm:gap"
+  },
+  "gap-excess-large.excess-ratio": {
+   "group": "gap-excess-large",
+   "relation": "<=",
+   "value": "0.14622",
+   "rational": "7311/50000",
+   "text": "quadratic/linear part, excess",
+   "paper": "thm:excess"
+  },
+  "gap-excess-large.excess-coefficient": {
+   "group": "gap-excess-large",
+   "relation": ">=",
+   "value": "0.081493",
+   "rational": "81493/1000000",
+   "text": "C_e",
+   "paper": "thm:excess"
+  },
+  "gap-excess-large.slope-W": {
+   "group": "gap-excess-large",
+   "relation": ">",
+   "value": "0",
+   "rational": "0",
+   "text": "minimum of W' on [b_*, b_* + 0.11]",
+   "paper": "app:gapexcess"
+  },
+  "gap-excess-large.excess-cubic": {
+   "group": "gap-excess-large",
+   "relation": "<=",
+   "value": "1.0386765e-3",
+   "rational": "2077353/2000000000",
+   "text": "cubic coefficient of the excess",
+   "paper": "thm:excess"
+  },
+  "gap-excess-small.gap-ratio": {
+   "group": "gap-excess-small",
+   "relation": "<=",
+   "value": "0.32720",
+   "rational": "409/1250",
+   "text": "quadratic/linear part, gap",
+   "paper": "thm:gap"
+  },
+  "gap-excess-small.gap-coefficient": {
+   "group": "gap-excess-small",
+   "relation": ">=",
+   "value": "8.5889e-4",
+   "rational": "85889/100000000",
+   "text": "linear coefficient of the gap",
+   "paper": "thm:gap"
+  },
+  "gap-excess-small.C0": {
+   "group": "gap-excess-small",
+   "relation": "<=",
+   "value": "2.1847e-4",
+   "rational": "21847/100000000",
+   "text": "C_0",
+   "paper": "thm:gap"
+  },
+  "gap-excess-small.excess-ratio": {
+   "group": "gap-excess-small",
+   "relation": "<=",
+   "value": "0.21558",
+   "rational": "10779/50000",
+   "text": "quadratic/linear part, excess",
+   "paper": "thm:excess"
+  },
+  "gap-excess-small.excess-coefficient": {
+   "group": "gap-excess-small",
+   "relation": ">=",
+   "value": "0.081938",
+   "rational": "40969/500000",
+   "text": "C_e",
+   "paper": "thm:excess"
+  },
+  "gap-excess-small.near-b-ratio": {
+   "group": "gap-excess-small",
+   "relation": "<=",
+   "value": "0.14405",
+   "rational": "2881/20000",
+   "text": "gap ratio on [0.159, b_*)",
+   "paper": "app:gapexcess"
+  },
+  "gap-excess-small.near-b-coefficient": {
+   "group": "gap-excess-small",
+   "relation": ">=",
+   "value": "0.019910",
+   "rational": "1991/100000",
+   "text": "gap coefficient on [0.159, b_*)",
+   "paper": "app:gapexcess"
+  },
+  "gap-excess-small.S-max": {
+   "group": "gap-excess-small",
+   "relation": "<=",
+   "value": "3.3866",
+   "rational": "16933/5000",
+   "text": "supremum used in the excess cubic term",
+   "paper": "app:gapexcess"
+  },
+  "gap-excess-small.sens-gap-ratio": {
+   "group": "gap-excess-small",
+   "relation": "<=",
+   "value": "0.56613",
+   "rational": "56613/100000",
+   "text": "sensitivity run: gap ratio with inflated inputs",
+   "paper": "app:gapexcess"
+  },
+  "gap-excess-small.sens-C0": {
+   "group": "gap-excess-small",
+   "relation": "<=",
+   "value": "3.6817e-4",
+   "rational": "36817/100000000",
+   "text": "sensitivity run: C_0",
+   "paper": "app:gapexcess"
+  },
+  "gap-excess-small.yfac2-excess-ratio": {
+   "group": "gap-excess-small",
+   "relation": "<=",
+   "value": "0.21952",
+   "rational": "686/3125",
+   "text": "excess ratio with the bound of Y doubled",
+   "paper": "app:gapexcess"
+  },
+  "gap-excess-small.H1": {
+   "group": "gap-excess-small",
+   "relation": "<=",
+   "value": "1.08",
+   "rational": "27/25",
+   "text": "(H1)",
+   "paper": "eq:kernels-H"
+  },
+  "gap-excess-small.H2": {
+   "group": "gap-excess-small",
+   "relation": "<=",
+   "value": "7e-4",
+   "rational": "7/10000",
+   "text": "(H2)",
+   "paper": "eq:kernels-H"
+  },
+  "gap-excess-small.H3": {
+   "group": "gap-excess-small",
+   "relation": "<=",
+   "value": "3e-6",
+   "rational": "3/1000000",
+   "text": "(H3)",
+   "paper": "eq:kernels-H"
+  },
+  "assembly.large": {
+   "group": "assembly",
+   "relation": ">=",
+   "value": "0.301695",
+   "rational": "60339/200000",
+   "text": "beta_cl - 5.70 C_0 on [V_s, V_0], from the computed outputs",
+   "paper": "cert:assembly"
+  },
+  "assembly.large-claimed": {
+   "group": "assembly",
+   "relation": ">=",
+   "value": "0.30165",
+   "rational": "6033/20000",
+   "text": "the same from the rounded constants of the theorems",
+   "paper": "sec:assembly"
+  },
+  "assembly.small": {
+   "group": "assembly",
+   "relation": ">=",
+   "value": "0.207420",
+   "rational": "10371/50000",
+   "text": "beta_cl - 5.70 C_0 on [V_m, V_s], from the computed outputs",
+   "paper": "cert:assembly"
+  },
+  "assembly.small-claimed": {
+   "group": "assembly",
+   "relation": ">=",
+   "value": "0.20735",
+   "rational": "4147/20000",
+   "text": "the same from the rounded constants of the theorems",
+   "paper": "sec:assembly"
+  },
+  "assembly.uniform": {
+   "group": "assembly",
+   "relation": ">=",
+   "value": "0.249256",
+   "rational": "31157/125000",
+   "text": "beta_cl - 5.70 C_0 on (0, V_u], from the computed outputs",
+   "paper": "cert:assembly"
+  },
+  "assembly.uniform-claimed": {
+   "group": "assembly",
+   "relation": ">=",
+   "value": "0.24925",
+   "rational": "997/4000",
+   "text": "the same from the rounded constants of the theorems",
+   "paper": "sec:assembly"
+  },
+  "assembly.spare": {
+   "group": "assembly",
+   "relation": ">=",
+   "value": "0.000774",
+   "rational": "387/500000",
+   "text": "unused part of the weight 0.041",
+   "paper": "tab:allocation, sec:assembly"
+  },
+  "transfer.p-second": {
+   "group": "transfer",
+   "relation": "<=",
+   "value": "2.921e-28",
+   "rational": "2921/10000000000000000000000000000000",
+   "text": "|p'' - approximant|",
+   "paper": "app:transfer"
+  },
+  "transfer.Y-second": {
+   "group": "transfer",
+   "relation": "<=",
+   "value": "3.322e-23",
+   "rational": "1661/50000000000000000000000000",
+   "text": "|Y'' - approximant|",
+   "paper": "app:transfer"
+  },
+  "transfer.n": {
+   "group": "transfer",
+   "relation": "<=",
+   "value": "1e-12",
+   "rational": "1/1000000000000",
+   "text": "effect of the transfer on the gap coefficient, against the added slack",
+   "paper": "app:transfer"
+  },
+  "transfer.C": {
+   "group": "transfer",
+   "relation": "<=",
+   "value": "1e-12",
+   "rational": "1/1000000000000",
+   "text": "effect on the excess coefficient",
+   "paper": "app:transfer"
+  },
+  "transfer.Q": {
+   "group": "transfer",
+   "relation": "<=",
+   "value": "2.183e-15",
+   "rational": "2183/1000000000000000000",
+   "text": "effect on the square root of the quadratic part (slack added: 1e-12)",
+   "paper": "app:transfer"
+  },
+  "transfer.sites": {
+   "group": "transfer",
+   "relation": "=",
+   "value": "39",
+   "rational": "39",
+   "text": "places where a slack is added in the cluster budget",
+   "paper": "cert:cluster-transfer"
+  },
+  "transfer.site-margin": {
+   "group": "transfer",
+   "relation": ">=",
+   "value": "83",
+   "rational": "83",
+   "text": "smallest quotient added/error",
+   "paper": "cert:cluster-transfer"
+  },
+  "transfer.W-fourth": {
+   "group": "transfer",
+   "relation": "<=",
+   "value": "396.2",
+   "rational": "1981/5",
+   "text": "sup |W''''| on (-5, 5)",
+   "paper": "app:transfer"
+  },
+  "reference.data-eps1": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "2.2248e-44",
+   "rational": "2781/125000000000000000000000000000000000000000000000",
+   "text": "upper bound of Table tab:reference-data",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-eps1p": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "1.4993e-40",
+   "rational": "14993/100000000000000000000000000000000000000000000",
+   "text": "upper bound of Table tab:reference-data",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-eps1pp": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "1.3786e-36",
+   "rational": "6893/5000000000000000000000000000000000000000",
+   "text": "upper bound of Table tab:reference-data",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-eps2": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "3.1148e-44",
+   "rational": "7787/250000000000000000000000000000000000000000000000",
+   "text": "upper bound of Table tab:reference-data",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-eps3": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "9.3499e-34",
+   "rational": "93499/100000000000000000000000000000000000000",
+   "text": "upper bound of Table tab:reference-data",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-eps3p": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "6.1304e-30",
+   "rational": "7663/1250000000000000000000000000000000",
+   "text": "upper bound of Table tab:reference-data",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-eps3pp": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "2.0333e-26",
+   "rational": "20333/1000000000000000000000000000000",
+   "text": "upper bound of Table tab:reference-data",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-eps4": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "2.6261e-43",
+   "rational": "26261/100000000000000000000000000000000000000000000000",
+   "text": "upper bound of Table tab:reference-data",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-eps5": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "3.2696e-46",
+   "rational": "4087/12500000000000000000000000000000000000000000000000",
+   "text": "upper bound of Table tab:reference-data",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-H": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "1.5959125",
+   "rational": "127673/80000",
+   "text": "upper bound of Table tab:reference-data",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-H1": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "0.9344171",
+   "rational": "9344171/10000000",
+   "text": "upper bound of Table tab:reference-data",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-L": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "3.4543088",
+   "rational": "2158943/625000",
+   "text": "upper bound of Table tab:reference-data",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-T": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "3.1918251",
+   "rational": "31918251/10000000",
+   "text": "upper bound of Table tab:reference-data",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-W": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "1.2982751",
+   "rational": "12982751/10000000",
+   "text": "upper bound of Table tab:reference-data",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-W1": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "0.7805090",
+   "rational": "780509/1000000",
+   "text": "upper bound of Table tab:reference-data",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-P": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "5.2829045",
+   "rational": "10565809/2000000",
+   "text": "upper bound of Table tab:reference-data",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-P1": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "2.4280919",
+   "rational": "24280919/10000000",
+   "text": "upper bound of Table tab:reference-data",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-Lp": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "24.28908",
+   "rational": "607227/25000",
+   "text": "upper bound of Table tab:reference-data",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-j": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "1.4142e-43",
+   "rational": "7071/50000000000000000000000000000000000000000000000",
+   "text": "upper bound of Table tab:reference-data",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-jw": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "1.7719e-33",
+   "rational": "17719/10000000000000000000000000000000000000",
+   "text": "upper bound of Table tab:reference-data",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-nu": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "2.301765075817",
+   "rational": "2301765075817/1000000000000",
+   "text": "lower bound of the approximation",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-p_at_b": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "5.282904404",
+   "rational": "1320726101/250000000",
+   "text": "lower bound of the approximation",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.data-w_min": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "0.1619284",
+   "rational": "404821/2500000",
+   "text": "lower bound of the approximation",
+   "paper": "tab:reference-data, cert:reference-residuals"
+  },
+  "reference.window6-R": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "6.51373",
+   "rational": "651373/100000",
+   "text": "criterion, half-width 10^-6: R",
+   "paper": "cert:reference-norms"
+  },
+  "reference.window6-R_T": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "4.44929",
+   "rational": "444929/100000",
+   "text": "criterion, half-width 10^-6: R_T",
+   "paper": "cert:reference-norms"
+  },
+  "reference.window6-c_plus": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "3.062515",
+   "rational": "612503/200000",
+   "text": "criterion, half-width 10^-6: c_plus",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window6-sigma_plus": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "1.918978",
+   "rational": "959489/500000",
+   "text": "criterion, half-width 10^-6: sigma_plus",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window6-r_a": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "2.9470e-6",
+   "rational": "2947/1000000000",
+   "text": "criterion, half-width 10^-6: r_a",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window6-R_h": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "3.1137e-5",
+   "rational": "31137/1000000000",
+   "text": "criterion, half-width 10^-6: R_h",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window6-E_T": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "3.7621e-4",
+   "rational": "37621/100000000",
+   "text": "criterion, half-width 10^-6: E_T",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window6-r_w": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "2.7016e-4",
+   "rational": "3377/12500000",
+   "text": "criterion, half-width 10^-6: r_w",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window6-C_g": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "4.8883",
+   "rational": "48883/10000",
+   "text": "criterion, half-width 10^-6: C_g",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window6-P_c": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "1.5638e-3",
+   "rational": "7819/5000000",
+   "text": "criterion, half-width 10^-6: P_c",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window6-Z": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "1.4267e-3",
+   "rational": "14267/10000000",
+   "text": "criterion, half-width 10^-6: Z",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window6-P_hat": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "5.2832",
+   "rational": "3302/625",
+   "text": "criterion, half-width 10^-6: P_hat",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window6-c_2": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "3.0629",
+   "rational": "30629/10000",
+   "text": "criterion, half-width 10^-6: c_2",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window6-Gamma": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "1.7258",
+   "rational": "8629/5000",
+   "text": "criterion, half-width 10^-6: Gamma",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window4-R": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "7.72599",
+   "rational": "772599/100000",
+   "text": "criterion, half-width 10^-4: R",
+   "paper": "cert:reference-norms"
+  },
+  "reference.window4-R_T": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "4.98339",
+   "rational": "498339/100000",
+   "text": "criterion, half-width 10^-4: R_T",
+   "paper": "cert:reference-norms"
+  },
+  "reference.window4-c_plus": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "3.063047",
+   "rational": "3063047/1000000",
+   "text": "criterion, half-width 10^-4: c_plus",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window4-sigma_plus": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "1.919644",
+   "rational": "479911/250000",
+   "text": "criterion, half-width 10^-4: sigma_plus",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window4-r_a": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "3.5465e-4",
+   "rational": "7093/20000000",
+   "text": "criterion, half-width 10^-4: r_a",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window4-R_h": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "3.7463e-3",
+   "rational": "37463/10000000",
+   "text": "criterion, half-width 10^-4: R_h",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window4-E_T": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "4.5333e-2",
+   "rational": "45333/1000000",
+   "text": "criterion, half-width 10^-4: E_T",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window4-r_w": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "3.5572e-2",
+   "rational": "8893/250000",
+   "text": "criterion, half-width 10^-4: r_w",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window4-C_g": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "4.9767",
+   "rational": "49767/10000",
+   "text": "criterion, half-width 10^-4: C_g",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window4-P_c": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "0.21658",
+   "rational": "10829/50000",
+   "text": "criterion, half-width 10^-4: P_c",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window4-Z": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "0.19588",
+   "rational": "4897/25000",
+   "text": "criterion, half-width 10^-4: Z",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window4-P_hat": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "5.3155",
+   "rational": "10631/2000",
+   "text": "criterion, half-width 10^-4: P_hat",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window4-c_2": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "3.1038",
+   "rational": "15519/5000",
+   "text": "criterion, half-width 10^-4: c_2",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window4-Gamma": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "1.8246",
+   "rational": "9123/5000",
+   "text": "criterion, half-width 10^-4: Gamma",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window6-sigma_minus": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "1.918967",
+   "rational": "1918967/1000000",
+   "text": "criterion, half-width 10^-6: sigma_minus",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window6-p_0": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "5.2826",
+   "rational": "26413/5000",
+   "text": "criterion, half-width 10^-6: p_0",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window6-c_1": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "3.0621",
+   "rational": "30621/10000",
+   "text": "criterion, half-width 10^-6: c_1",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window6-slope_margin": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "5.2813",
+   "rational": "52813/10000",
+   "text": "criterion, half-width 10^-6: slope_margin",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window6-convexity": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "2.2938",
+   "rational": "11469/5000",
+   "text": "criterion, half-width 10^-6: convexity",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window6-dual_margin": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "0.1011",
+   "rational": "1011/10000",
+   "text": "criterion, half-width 10^-6: dual_margin",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window4-sigma_minus": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "1.918633",
+   "rational": "1918633/1000000",
+   "text": "criterion, half-width 10^-4: sigma_minus",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window4-p_0": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "5.2479",
+   "rational": "52479/10000",
+   "text": "criterion, half-width 10^-4: p_0",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window4-c_1": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "3.0218",
+   "rational": "15109/5000",
+   "text": "criterion, half-width 10^-4: c_1",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window4-slope_margin": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "5.0639",
+   "rational": "50639/10000",
+   "text": "criterion, half-width 10^-4: slope_margin",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window4-convexity": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "1.1794",
+   "rational": "5897/5000",
+   "text": "criterion, half-width 10^-4: convexity",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.window4-dual_margin": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "0.0648",
+   "rational": "81/1250",
+   "text": "criterion, half-width 10^-4: dual_margin",
+   "paper": "tab:reference-criterion, cert:reference-criterion"
+  },
+  "reference.E_a": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "8.48e-34",
+   "rational": "53/62500000000000000000000000000000000",
+   "text": "error bound of the criterion, half-width 10^-6",
+   "paper": "cert:reference-criterion"
+  },
+  "reference.E_b": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "1.47e-33",
+   "rational": "147/100000000000000000000000000000000000",
+   "text": "error bound of the criterion, half-width 10^-6",
+   "paper": "cert:reference-criterion"
+  },
+  "reference.E_h": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "4.48e-33",
+   "rational": "7/1562500000000000000000000000000000",
+   "text": "error bound of the criterion, half-width 10^-6",
+   "paper": "cert:reference-criterion"
+  },
+  "reference.E_w": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "9.42e-32",
+   "rational": "471/5000000000000000000000000000000000",
+   "text": "error bound of the criterion, half-width 10^-6",
+   "paper": "cert:reference-criterion"
+  },
+  "reference.E_m": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "3.03e-43",
+   "rational": "303/1000000000000000000000000000000000000000000000",
+   "text": "error bound of the criterion, half-width 10^-6",
+   "paper": "cert:reference-criterion"
+  },
+  "reference.defect0": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "3.89e-33",
+   "rational": "389/100000000000000000000000000000000000",
+   "text": "error bound of the criterion, half-width 10^-6",
+   "paper": "cert:reference-criterion"
+  },
+  "reference.defect0_over_2cvx": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "8.5e-34",
+   "rational": "17/20000000000000000000000000000000000",
+   "text": "error bound of the criterion, half-width 10^-6",
+   "paper": "cert:reference-criterion"
+  },
+  "reference.d_over_Gamma": {
+   "group": "reference",
+   "relation": ">=",
+   "value": "5.79e-7",
+   "rational": "579/1000000000",
+   "text": "d/Gamma, half-width 10^-6",
+   "paper": "cert:reference-criterion"
+  },
+  "reference.comparison-function": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "4.4e-4",
+   "rational": "11/25000",
+   "text": "sup |f^0 - approximant of h_*|",
+   "paper": "thm:reference, cert:reference-window"
+  },
+  "reference.uniqueness": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "0.9405",
+   "rational": "1881/2000",
+   "text": "uniqueness factor for half-width 10^-4 and radius 0.018",
+   "paper": "thm:reference, cert:reference-window"
+  },
+  "reference.second-inverse": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "4.3703",
+   "rational": "43703/10000",
+   "text": "norm of the inverse of a + S_h^T, second program",
+   "paper": "cert:reference-norms"
+  },
+  "reference.transfer-E1h": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "5.1e-32",
+   "rational": "51/1000000000000000000000000000000000",
+   "text": "exact minus approximate function: h'",
+   "paper": "tab:reference-transfer"
+  },
+  "reference.transfer-E2h": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "8.4e-31",
+   "rational": "21/25000000000000000000000000000000",
+   "text": "exact minus approximate function: h''",
+   "paper": "tab:reference-transfer"
+  },
+  "reference.transfer-E1phi": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "2.9e-32",
+   "rational": "29/1000000000000000000000000000000000",
+   "text": "exact minus approximate function: phi'",
+   "paper": "tab:reference-transfer"
+  },
+  "reference.transfer-E2phi": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "5.2e-31",
+   "rational": "13/25000000000000000000000000000000",
+   "text": "exact minus approximate function: phi''",
+   "paper": "tab:reference-transfer"
+  },
+  "reference.transfer-E1w": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "1.1e-29",
+   "rational": "11/1000000000000000000000000000000",
+   "text": "exact minus approximate function: w'",
+   "paper": "tab:reference-transfer"
+  },
+  "reference.transfer-E2w": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "3.3e-26",
+   "rational": "33/1000000000000000000000000000",
+   "text": "exact minus approximate function: w''",
+   "paper": "tab:reference-transfer"
+  },
+  "reference.transfer-EW": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "3.0e-27",
+   "rational": "3/1000000000000000000000000000",
+   "text": "exact minus approximate function: W on [1, 5]",
+   "paper": "tab:reference-transfer"
+  },
+  "reference.transfer-EW1": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "2.3e-26",
+   "rational": "23/1000000000000000000000000000",
+   "text": "exact minus approximate function: W'",
+   "paper": "tab:reference-transfer"
+  },
+  "reference.transfer-EW2": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "2.2e-25",
+   "rational": "11/50000000000000000000000000",
+   "text": "exact minus approximate function: W''",
+   "paper": "tab:reference-transfer"
+  },
+  "reference.transfer-EF": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "9.5e-32",
+   "rational": "19/200000000000000000000000000000000",
+   "text": "exact minus approximate function: U",
+   "paper": "tab:reference-transfer"
+  },
+  "reference.transfer-EF1": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "5.8e-31",
+   "rational": "29/50000000000000000000000000000000",
+   "text": "exact minus approximate function: U'",
+   "paper": "tab:reference-transfer"
+  },
+  "reference.transfer-EF2": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "5.6e-29",
+   "rational": "7/125000000000000000000000000000",
+   "text": "exact minus approximate function: U''",
+   "paper": "tab:reference-transfer"
+  },
+  "auxiliary.theta-fourth": {
+   "group": "auxiliary",
+   "relation": "<=",
+   "value": "0.83121",
+   "rational": "83121/100000",
+   "text": "quartic coefficient of theta near 0",
+   "paper": "cert:auxiliary-H2"
+  },
+  "auxiliary.theta-fourth-room": {
+   "group": "auxiliary",
+   "relation": ">=",
+   "value": "0.83898",
+   "rational": "41949/50000",
+   "text": "2.7 w(b) beta",
+   "paper": "cert:auxiliary-H2"
+  },
+  "auxiliary.residual": {
+   "group": "auxiliary",
+   "relation": "<=",
+   "value": "2.58e-30",
+   "rational": "129/50000000000000000000000000000000",
+   "text": "residual of the approximant of Y",
+   "paper": "cert:auxiliary-Y"
+  },
+  "auxiliary.Y-error-2": {
+   "group": "auxiliary",
+   "relation": "<=",
+   "value": "8.8e-26",
+   "rational": "11/125000000000000000000000000",
+   "text": "the same on [1, 1 + b]",
+   "paper": "cert:auxiliary-Y"
+  },
+  "auxiliary.Y-error-3": {
+   "group": "auxiliary",
+   "relation": "<=",
+   "value": "1.5e-25",
+   "rational": "3/20000000000000000000000000",
+   "text": "the same on [1 + b, 1.2]",
+   "paper": "cert:auxiliary-Y"
+  },
+  "auxiliary.dY-error": {
+   "group": "auxiliary",
+   "relation": "<=",
+   "value": "1.3e-24",
+   "rational": "13/10000000000000000000000000",
+   "text": "sup |Y' - approximant| on [b, 1]",
+   "paper": "cert:auxiliary-Y"
+  },
+  "auxiliary.zeta-error": {
+   "group": "auxiliary",
+   "relation": "<=",
+   "value": "2.9e-25",
+   "rational": "29/100000000000000000000000000",
+   "text": "sup |zeta - approximant|",
+   "paper": "cert:auxiliary-Y"
+  },
+  "auxiliary.dzeta-error": {
+   "group": "auxiliary",
+   "relation": "<=",
+   "value": "7.7e-25",
+   "rational": "77/100000000000000000000000000",
+   "text": "the same for zeta'",
+   "paper": "cert:auxiliary-Y"
+  },
+  "auxiliary.ddzeta-error": {
+   "group": "auxiliary",
+   "relation": "<=",
+   "value": "5.0e-24",
+   "rational": "1/200000000000000000000000",
+   "text": "the same for zeta''",
+   "paper": "cert:auxiliary-Y"
+  },
+  "localization.certificates": {
+   "group": "localization",
+   "relation": "=",
+   "value": "57745",
+   "rational": "57745",
+   "text": "certificates evaluated by the first program",
+   "paper": "tab:loc-chain, cert:localization-chain"
+  },
+  "localization.functionals": {
+   "group": "localization",
+   "relation": "=",
+   "value": "2832",
+   "rational": "2832",
+   "text": "certificates of the final functionals",
+   "paper": "cert:localization-chain"
+  },
+  "localization.files": {
+   "group": "localization",
+   "relation": "=",
+   "value": "64",
+   "rational": "64",
+   "text": "certificate files scanned",
+   "paper": "cert:localization-chain"
+  },
+  "localization.table-error": {
+   "group": "localization",
+   "relation": "<=",
+   "value": "1e-13",
+   "rational": "1/10000000000000",
+   "text": "error of the trigonometric tables, checked in ball arithmetic",
+   "paper": "app:loc-float"
+  },
+  "localization.certificates-ball": {
+   "group": "localization",
+   "relation": "=",
+   "value": "57562",
+   "rational": "57562",
+   "text": "certificates evaluated by the second program",
+   "paper": "cert:localization-ball"
+  },
+  "localization.functionals-ball": {
+   "group": "localization",
+   "relation": "=",
+   "value": "2832",
+   "rational": "2832",
+   "text": "final functionals evaluated by the second program",
+   "paper": "cert:localization-ball"
+  },
+  "localization.node-margin-ball": {
+   "group": "localization",
+   "relation": ">=",
+   "value": "7.36e-6",
+   "rational": "23/3125000",
+   "text": "smallest margin of an empty node, stages 0 to 6, second program",
+   "paper": "cert:localization-ball"
+  },
+  "localization.claim-margin-ball": {
+   "group": "localization",
+   "relation": ">=",
+   "value": "8.8e-6",
+   "rational": "11/1250000",
+   "text": "smallest margin of a claim, stages 0 to 6, second program",
+   "paper": "cert:localization-ball"
+  },
+  "coercivity.first-vertex0": {
+   "group": "coercivity",
+   "relation": ">=",
+   "value": "0.00593",
+   "rational": "593/100000",
+   "text": "bound at a_1 = 0.6219, alpha' = -0.0048",
+   "paper": "cert:coercivity-P1"
+  },
+  "coercivity.second-vertex0": {
+   "group": "coercivity",
+   "relation": ">=",
+   "value": "0.00626",
+   "rational": "313/50000",
+   "text": "bound at a_1 = 0.6219, alpha' = -0.0048",
+   "paper": "cert:coercivity-P0"
+  },
+  "coercivity.I2-vertex0": {
+   "group": "coercivity",
+   "relation": "<=",
+   "value": "0.8827797",
+   "rational": "8827797/10000000",
+   "text": "I_2 at a_1 = 0.621922, alpha' = -0.004679",
+   "paper": "cert:coercivity-I2"
+  },
+  "coercivity.first-vertex1": {
+   "group": "coercivity",
+   "relation": ">=",
+   "value": "0.00684",
+   "rational": "171/25000",
+   "text": "bound at a_1 = 0.6219, alpha' = 0.0071",
+   "paper": "cert:coercivity-P1"
+  },
+  "coercivity.second-vertex1": {
+   "group": "coercivity",
+   "relation": ">=",
+   "value": "0.00709",
+   "rational": "709/100000",
+   "text": "bound at a_1 = 0.6219, alpha' = 0.0071",
+   "paper": "cert:coercivity-P0"
+  },
+  "coercivity.I2-vertex1": {
+   "group": "coercivity",
+   "relation": "<=",
+   "value": "0.8482037",
+   "rational": "8482037/10000000",
+   "text": "I_2 at a_1 = 0.621922, alpha' = 0.006212",
+   "paper": "cert:coercivity-I2"
+  },
+  "coercivity.first-vertex2": {
+   "group": "coercivity",
+   "relation": ">=",
+   "value": "0.01076",
+   "rational": "269/25000",
+   "text": "bound at a_1 = 0.6303, alpha' = -0.0048",
+   "paper": "cert:coercivity-P1"
+  },
+  "coercivity.second-vertex2": {
+   "group": "coercivity",
+   "relation": ">=",
+   "value": "0.01106",
+   "rational": "553/50000",
+   "text": "bound at a_1 = 0.6303, alpha' = -0.0048",
+   "paper": "cert:coercivity-P0"
+  },
+  "coercivity.I2-vertex2": {
+   "group": "coercivity",
+   "relation": "<=",
+   "value": "0.8817065",
+   "rational": "1763413/2000000",
+   "text": "I_2 at a_1 = 0.630288, alpha' = -0.004679",
+   "paper": "cert:coercivity-I2"
+  },
+  "coercivity.first-vertex3": {
+   "group": "coercivity",
+   "relation": ">=",
+   "value": "0.01158",
+   "rational": "579/50000",
+   "text": "bound at a_1 = 0.6303, alpha' = 0.0071",
+   "paper": "cert:coercivity-P1"
+  },
+  "coercivity.second-vertex3": {
+   "group": "coercivity",
+   "relation": ">=",
+   "value": "0.01181",
+   "rational": "1181/100000",
+   "text": "bound at a_1 = 0.6303, alpha' = 0.0071",
+   "paper": "cert:coercivity-P0"
+  },
+  "coercivity.I2-vertex3": {
+   "group": "coercivity",
+   "relation": "<=",
+   "value": "0.8471497",
+   "rational": "8471497/10000000",
+   "text": "I_2 at a_1 = 0.630288, alpha' = 0.006212",
+   "paper": "cert:coercivity-I2"
+  },
+  "kernels-legendre.p2-exact-A": {
+   "group": "kernels-legendre",
+   "relation": "=",
+   "value": "2219462144796073769/219902325555200000",
+   "rational": "2219462144796073769/219902325555200000",
+   "text": "p_2 of kernel A",
+   "paper": "cert:kernels-legendre"
+  },
+  "kernels-legendre.C4-A": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "405.68",
+   "rational": "10142/25",
+   "text": "C_4 of kernel A",
+   "paper": "tab:kernels-legendre"
+  },
+  "kernels-legendre.leak-all-A": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "0.0938",
+   "rational": "469/5000",
+   "text": "leakage/V of kernel A on the whole certified range",
+   "paper": "cert:kernels-legendre-leakage"
+  },
+  "kernels-legendre.p2-exact-B": {
+   "group": "kernels-legendre",
+   "relation": "=",
+   "value": "169884339792269/16492674416640",
+   "rational": "169884339792269/16492674416640",
+   "text": "p_2 of kernel B",
+   "paper": "cert:kernels-legendre"
+  },
+  "kernels-legendre.C4-B": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "542.39",
+   "rational": "54239/100",
+   "text": "C_4 of kernel B",
+   "paper": "tab:kernels-legendre"
+  },
+  "kernels-legendre.leak-all-B": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "0.0718",
+   "rational": "359/5000",
+   "text": "leakage/V of kernel B on the whole certified range",
+   "paper": "cert:kernels-legendre-leakage"
+  },
+  "kernels-legendre.p2-exact-C": {
+   "group": "kernels-legendre",
+   "relation": "=",
+   "value": "2929276676732343/281474976710656",
+   "rational": "2929276676732343/281474976710656",
+   "text": "p_2 of kernel C",
+   "paper": "cert:kernels-legendre"
+  },
+  "kernels-legendre.C4-C": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "716.06",
+   "rational": "35803/50",
+   "text": "C_4 of kernel C",
+   "paper": "tab:kernels-legendre"
+  },
+  "kernels-legendre.leak-all-C": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "0.0976",
+   "rational": "61/625",
+   "text": "leakage/V of kernel C on the whole certified range",
+   "paper": "cert:kernels-legendre-leakage"
+  },
+  "kernels-legendre.p2-exact-G43": {
+   "group": "kernels-legendre",
+   "relation": "=",
+   "value": "48508588669867005/4503599627586494",
+   "rational": "48508588669867005/4503599627586494",
+   "text": "p_2 of kernel G43",
+   "paper": "cert:kernels-legendre"
+  },
+  "kernels-legendre.C4-G43": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "1712.87",
+   "rational": "171287/100",
+   "text": "C_4 of kernel G43",
+   "paper": "tab:kernels-legendre"
+  },
+  "kernels-legendre.leak-all-G43": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "0.0982",
+   "rational": "491/5000",
+   "text": "leakage/V of kernel G43 on the whole certified range",
+   "paper": "cert:kernels-legendre-leakage"
+  },
+  "kernels-legendre.p2-exact-G80c": {
+   "group": "kernels-legendre",
+   "relation": "=",
+   "value": "68852694087695/6597069766656",
+   "rational": "68852694087695/6597069766656",
+   "text": "p_2 of kernel G80c",
+   "paper": "cert:kernels-legendre"
+  },
+  "kernels-legendre.C4-G80c": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "2174.50",
+   "rational": "4349/2",
+   "text": "C_4 of kernel G80c",
+   "paper": "tab:kernels-legendre"
+  },
+  "kernels-legendre.leak-all-G80c": {
+   "group": "kernels-legendre",
+   "relation": "<=",
+   "value": "0.0996",
+   "rational": "249/2500",
+   "text": "leakage/V of kernel G80c on the whole certified range",
+   "paper": "cert:kernels-legendre-leakage"
+  },
+  "kernels-mixture.weight-reserve": {
+   "group": "kernels-mixture",
+   "relation": ">=",
+   "value": "233",
+   "rational": "233",
+   "text": "weight of the second component divided by the least weight that suffices",
+   "paper": "cert:kernels-mixture"
+  },
+  "kernels-mixture.third-inequality": {
+   "group": "kernels-mixture",
+   "relation": ">=",
+   "value": "0.17696",
+   "rational": "553/3125",
+   "text": "least value of the third left side, normalised",
+   "paper": "cert:kernels-mixture"
+  },
+  "kernels-mixture.norm": {
+   "group": "kernels-mixture",
+   "relation": "<=",
+   "value": "1.0568760",
+   "rational": "264219/250000",
+   "text": "integral of |M|",
+   "paper": "cert:kernels-mixture-leakage"
+  },
+  "kernels-mixture.first-absolute-moment": {
+   "group": "kernels-mixture",
+   "relation": "<=",
+   "value": "5.61e-4",
+   "rational": "561/1000000",
+   "text": "integral of |x| |M|",
+   "paper": "cert:kernels-mixture-leakage"
+  },
+  "kernels-mixture.second-absolute-moment": {
+   "group": "kernels-mixture",
+   "relation": "<=",
+   "value": "2.89e-6",
+   "rational": "289/100000000",
+   "text": "integral of x^2 |M|",
+   "paper": "cert:kernels-mixture-leakage"
+  },
+  "kernels-uniform.profile-min": {
+   "group": "kernels-uniform",
+   "relation": ">=",
+   "value": "0.9999999",
+   "rational": "9999999/10000000",
+   "text": "minimum of r on [0, 1]",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.profile-max": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "41.1271",
+   "rational": "411271/10000",
+   "text": "maximum of r on [0, 1]",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.profile-integral": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "0.51280538",
+   "rational": "25640269/50000000",
+   "text": "integral of the profile",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.a-low": {
+   "group": "kernels-uniform",
+   "relation": ">=",
+   "value": "6.37665",
+   "rational": "127533/20000",
+   "text": "y^4 a(y) for y >= 300",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.a0": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "6.58335",
+   "rational": "131667/20000",
+   "text": "constant a_0",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.a1": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "26.54032",
+   "rational": "165877/6250",
+   "text": "constant a_1",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.a2": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "133.94396",
+   "rational": "3348599/25000",
+   "text": "constant a_2",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.a3": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "812.36725",
+   "rational": "3249469/4000",
+   "text": "constant a_3",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.b0": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "248.22751",
+   "rational": "24822751/100000",
+   "text": "constant b_0",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.b1": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "995.99990",
+   "rational": "9959999/10000",
+   "text": "constant b_1",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.b2": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "4998.68081",
+   "rational": "499868081/100000",
+   "text": "constant b_2",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.b3": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "30123.49028",
+   "rational": "753087257/25000",
+   "text": "constant b_3",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.m0": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "1.05625435",
+   "rational": "21125087/20000000",
+   "text": "absolute moment m_0",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.m1": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "2.41301492",
+   "rational": "60325373/25000000",
+   "text": "absolute moment m_1",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.m2": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "13.5988483",
+   "rational": "135988483/10000000",
+   "text": "absolute moment m_2",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.m3": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "230.513169",
+   "rational": "230513169/1000000",
+   "text": "absolute moment m_3",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.m4": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "8724.14893",
+   "rational": "872414893/100000",
+   "text": "absolute moment m_4",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.E100": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "85.095992",
+   "rational": "10636999/125000",
+   "text": "E_100",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.E400": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "80.890367",
+   "rational": "80890367/1000000",
+   "text": "E_400",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.E800": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "80.679674",
+   "rational": "40339837/500000",
+   "text": "E_800",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.near-K": {
+   "group": "kernels-uniform",
+   "relation": ">=",
+   "value": "1.6286e-10",
+   "rational": "8143/50000000000000",
+   "text": "minimum of the limit autocorrelation on [0, 400]",
+   "paper": "cert:kernels-uniform-near"
+  },
+  "kernels-uniform.near-ratio": {
+   "group": "kernels-uniform",
+   "relation": ">=",
+   "value": "7.33",
+   "rational": "733/100",
+   "text": "quotient of the two sides for lags up to 400",
+   "paper": "cert:kernels-uniform-near"
+  },
+  "kernels-uniform.kappa": {
+   "group": "kernels-uniform",
+   "relation": ">=",
+   "value": "0.2977975",
+   "rational": "119119/400000",
+   "text": "kappa_A",
+   "paper": "cert:kernels-uniform-near"
+  },
+  "kernels-uniform.coefficient": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "7.2242778",
+   "rational": "36121389/5000000",
+   "text": "c_A",
+   "paper": "cert:kernels-uniform-near"
+  },
+  "kernels-uniform.corner": {
+   "group": "kernels-uniform",
+   "relation": ">=",
+   "value": "7.0930e6",
+   "rational": "7093000",
+   "text": "lower bound at the lag 400, parameter 20000 (scaled)",
+   "paper": "cert:kernels-uniform"
+  },
+  "kernels-uniform.corner-below": {
+   "group": "kernels-uniform",
+   "relation": ">=",
+   "value": "7.0916e6",
+   "rational": "7091600",
+   "text": "the same for the parameter 19999",
+   "paper": "cert:kernels-uniform"
+  },
+  "kernels-uniform.middle": {
+   "group": "kernels-uniform",
+   "relation": ">=",
+   "value": "76.68",
+   "rational": "1917/25",
+   "text": "least scaled value for lags up to 0.6 of the parameter",
+   "paper": "cert:kernels-uniform"
+  },
+  "kernels-uniform.middle-relative": {
+   "group": "kernels-uniform",
+   "relation": ">=",
+   "value": "0.9384",
+   "rational": "1173/1250",
+   "text": "the same relative to the positive terms",
+   "paper": "cert:kernels-uniform"
+  },
+  "kernels-uniform.far": {
+   "group": "kernels-uniform",
+   "relation": ">=",
+   "value": "0.013119",
+   "rational": "13119/1000000",
+   "text": "least scaled value for lags above 0.6 of the parameter",
+   "paper": "cert:kernels-uniform"
+  },
+  "kernels-uniform.far-relative": {
+   "group": "kernels-uniform",
+   "relation": ">=",
+   "value": "0.9920",
+   "rational": "124/125",
+   "text": "the same relative to the positive term",
+   "paper": "cert:kernels-uniform"
+  },
+  "kernels-uniform.p21": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "11.520920",
+   "rational": "288023/25000",
+   "text": "p_2 of the first component",
+   "paper": "cert:kernels-uniform-moments"
+  },
+  "kernels-uniform.eta-p22": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "0.0240131",
+   "rational": "240131/10000000",
+   "text": "eta times p_2 of the second component",
+   "paper": "cert:kernels-uniform-moments"
+  },
+  "kernels-uniform.fourth-moment": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "4.7602e6",
+   "rational": "4760200",
+   "text": "E S^4 in unit coordinates",
+   "paper": "cert:kernels-uniform-moments"
+  },
+  "kernels-uniform.leak1": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "8.893e-17",
+   "rational": "8893/100000000000000000000",
+   "text": "leakage of the first component",
+   "paper": "cert:kernels-uniform-moments"
+  },
+  "kernels-uniform.leak2": {
+   "group": "kernels-uniform",
+   "relation": "<=",
+   "value": "4.138e-12",
+   "rational": "2069/500000000000000",
+   "text": "leakage of the second component",
+   "paper": "cert:kernels-uniform-moments"
+  },
+  "transfer.second-estimate": {
+   "group": "transfer",
+   "relation": "<=",
+   "value": "3.92e-22",
+   "rational": "49/125000000000000000000000",
+   "text": "second estimate of all transfer errors of second derivatives",
+   "paper": "cert:cluster-transfer"
+  },
+  "localization.stage9-ball": {
+   "group": "localization",
+   "relation": "=",
+   "value": "32019",
+   "rational": "32019",
+   "text": "certificates of stage 9 evaluated by the second program",
+   "paper": "cert:localization-ball"
+  },
+  "localization.stages0to8-ball": {
+   "group": "localization",
+   "relation": "=",
+   "value": "22711",
+   "rational": "22711",
+   "text": "certificates of stages 0 to 8 evaluated by the second program",
+   "paper": "cert:localization-ball"
+  },
+  "coercivity.I2-radius": {
+   "group": "coercivity",
+   "relation": "<=",
+   "value": "4e-11",
+   "rational": "1/25000000000",
+   "text": "radius of the four enclosures of I_2",
+   "paper": "cert:coercivity-I2"
+  },
+  "reference.mass-approximation": {
+   "group": "reference",
+   "relation": "<=",
+   "value": "2e-45",
+   "rational": "1/500000000000000000000000000000000000000000000",
+   "text": "distance of a + integral of h (approximation) from the printed value 1.56101782110329920343813586785035540358191931",
+   "paper": "cert:reference-criterion"
+  },
+  "cluster.rows": {
+   "group": "cluster",
+   "relation": "=",
+   "value": "360",
+   "rational": "360",
+   "text": "rows of the evaluation",
+   "paper": "cert:cluster-evaluation"
+  },
+  "gap-excess-small.m-abs": {
+   "group": "gap-excess-small",
+   "relation": "<=",
+   "value": "1.0741",
+   "rational": "10741/10000",
+   "text": "integral of |m| over [-100, 100]",
+   "paper": "cert:gapexcess-small"
+  },
+  "gap-excess-small.m-abs-second": {
+   "group": "gap-excess-small",
+   "relation": "<=",
+   "value": "14.406",
+   "rational": "7203/500",
+   "text": "integral of x^2 |m| over [-100, 100]",
+   "paper": "cert:gapexcess-small"
+  },
+  "transfer.total-n": {
+   "group": "transfer",
+   "relation": "<=",
+   "value": "3.0807e-26",
+   "rational": "30807/1000000000000000000000000000000",
+   "text": "total effect on n_k, V in [V_s, V_0]",
+   "paper": "thm:transfer-large, cert:transfer"
+  },
+  "transfer.total-C": {
+   "group": "transfer",
+   "relation": "<=",
+   "value": "4.4684e-27",
+   "rational": "11171/2500000000000000000000000000000",
+   "text": "total effect on C_e",
+   "paper": "thm:transfer-large, cert:transfer"
+  },
+  "transfer.total-Q": {
+   "group": "transfer",
+   "relation": "<=",
+   "value": "2.1826e-15",
+   "rational": "10913/5000000000000000000",
+   "text": "total effect on the square root of Q*",
+   "paper": "thm:transfer-large, cert:transfer"
+  },
+  "transfer.small-n": {
+   "group": "transfer",
+   "relation": "<=",
+   "value": "1.4e-25",
+   "rational": "7/50000000000000000000000000",
+   "text": "effect of the transfer, V in [0, V_s]: n_k",
+   "paper": "thm:transfer-small"
+  },
+  "transfer.small-C": {
+   "group": "transfer",
+   "relation": "<=",
+   "value": "5.0e-26",
+   "rational": "1/20000000000000000000000000",
+   "text": "effect of the transfer, V in [0, V_s]: C_e",
+   "paper": "thm:transfer-small"
+  },
+  "transfer.small-L": {
+   "group": "transfer",
+   "relation": "<=",
+   "value": "1.9e-15",
+   "rational": "19/10000000000000000",
+   "text": "effect of the transfer, V in [0, V_s]: gap coupling",
+   "paper": "thm:transfer-small"
+  },
+  "transfer.small-E": {
+   "group": "transfer",
+   "relation": "<=",
+   "value": "1.5e-15",
+   "rational": "3/2000000000000000",
+   "text": "effect of the transfer, V in [0, V_s]: excess coupling",
+   "paper": "thm:transfer-small"
+  },
+  "transfer.small-rel-gap": {
+   "group": "transfer",
+   "relation": "<=",
+   "value": "8.5e-13",
+   "rational": "17/20000000000000",
+   "text": "effect of the transfer, V in [0, V_s]: relative change of Q*, gap",
+   "paper": "thm:transfer-small"
+  },
+  "transfer.small-rel-excess": {
+   "group": "transfer",
+   "relation": "<=",
+   "value": "5.2e-13",
+   "rational": "13/25000000000000",
+   "text": "effect of the transfer, V in [0, V_s]: relative change of Q*, excess",
+   "paper": "thm:transfer-small"
+  }
+ },
+ "printed": {
+  "reference.printed-MX": {
+   "group": "reference",
+   "value": "2.7690",
+   "rational": "2769/1000",
+   "unit": "1/10000",
+   "text": "row-sum norm of M (a + M)^-1, n = 400",
+   "paper": "cert:reference-norms"
+  },
+  "reference.printed-MX-T": {
+   "group": "reference",
+   "value": "1.6385",
+   "rational": "3277/2000",
+   "unit": "1/10000",
+   "text": "row-sum norm of M' (a + M')^-1, n = 400",
+   "paper": "cert:reference-norms"
+  },
+  "reference.printed-W-residual": {
+   "group": "reference",
+   "value": "5.44e-36",
+   "rational": "17/3125000000000000000000000000000000000",
+   "unit": "1/100000000000000000000000000000000000000",
+   "text": "residual of the approximant of W on [1, 5]",
+   "paper": "cert:reference-table"
+  },
+  "reference.printed-control-a": {
+   "group": "reference",
+   "value": "1.9e-11",
+   "rational": "19/1000000000000",
+   "unit": "1/1000000000000",
+   "text": "E_m after adding 1e-12 to a",
+   "paper": "cert:reference-criterion"
+  },
+  "reference.printed-control-w": {
+   "group": "reference",
+   "value": "1.3e-20",
+   "rational": "13/1000000000000000000000",
+   "unit": "1/1000000000000000000000",
+   "text": "E_m after adding 1e-10 to w on one interval",
+   "paper": "cert:reference-criterion"
+  },
+  "auxiliary.printed-H1-min": {
+   "group": "auxiliary",
+   "value": "3.42218534e-5",
+   "rational": "171109267/5000000000000",
+   "unit": "1/10000000000000",
+   "text": "minimum in (H1)",
+   "paper": "cert:auxiliary-H1"
+  },
+  "auxiliary.printed-Q1-second-0": {
+   "group": "auxiliary",
+   "value": "2.15283422185",
+   "rational": "43056684437/20000000000",
+   "unit": "1/100000000000",
+   "text": "Q_1''(0)",
+   "paper": "cert:auxiliary-H1"
+  },
+  "auxiliary.printed-Q1-second-016": {
+   "group": "auxiliary",
+   "value": "1.61669430684",
+   "rational": "40417357671/25000000000",
+   "unit": "1/100000000000",
+   "text": "Q_1''(0.16)",
+   "paper": "cert:auxiliary-H1"
+  },
+  "auxiliary.printed-q-transfer": {
+   "group": "auxiliary",
+   "value": "4.3e-26",
+   "rational": "43/1000000000000000000000000000",
+   "unit": "1/1000000000000000000000000000",
+   "text": "transfer error of q_e''",
+   "paper": "cert:auxiliary-H1"
+  },
+  "auxiliary.printed-theta-transfer": {
+   "group": "auxiliary",
+   "value": "2.2e-25",
+   "rational": "11/50000000000000000000000000",
+   "unit": "1/100000000000000000000000000",
+   "text": "transfer error of theta''",
+   "paper": "cert:auxiliary-H1"
+  },
+  "auxiliary.printed-H2-a": {
+   "group": "auxiliary",
+   "value": "0.006353",
+   "rational": "6353/1000000",
+   "unit": "1/1000000",
+   "text": "quotient in (a)",
+   "paper": "cert:auxiliary-H2"
+  },
+  "auxiliary.printed-H2-b": {
+   "group": "auxiliary",
+   "value": "0.8312095",
+   "rational": "1662419/2000000",
+   "unit": "1/10000000",
+   "text": "left side of (b)",
+   "paper": "cert:auxiliary-H2"
+  },
+  "auxiliary.printed-H2-b-right": {
+   "group": "auxiliary",
+   "value": "0.8389872",
+   "rational": "524367/625000",
+   "unit": "1/10000000",
+   "text": "right side of (b)",
+   "paper": "cert:auxiliary-H2"
+  },
+  "auxiliary.printed-P1-low": {
+   "group": "auxiliary",
+   "value": "0.0168451",
+   "rational": "168451/10000000",
+   "unit": "1/10000000",
+   "text": "minimum of Xi, lowest alpha'",
+   "paper": "cert:identity-P1"
+  },
+  "auxiliary.printed-P1-high": {
+   "group": "auxiliary",
+   "value": "0.1027928",
+   "rational": "128491/1250000",
+   "unit": "1/10000000",
+   "text": "minimum of Xi, highest alpha'",
+   "paper": "cert:identity-P1"
+  },
+  "auxiliary.printed-P1-W-low": {
+   "group": "auxiliary",
+   "value": "0.2097280",
+   "rational": "3277/15625",
+   "unit": "1/10000000",
+   "text": "minimum of W - alpha' Y, lowest alpha'",
+   "paper": "cert:identity-P1"
+  },
+  "auxiliary.printed-P1-W-high": {
+   "group": "auxiliary",
+   "value": "0.2576901",
+   "rational": "2576901/10000000",
+   "unit": "1/10000000",
+   "text": "minimum of W - alpha' Y, highest alpha'",
+   "paper": "cert:identity-P1"
+  },
+  "localization.printed-node-margin": {
+   "group": "localization",
+   "value": "6.4e-6",
+   "rational": "1/156250",
+   "unit": "1/10000000",
+   "text": "smallest margin of an empty node, first program",
+   "paper": "cert:localization-chain"
+  },
+  "localization.printed-claim-margin": {
+   "group": "localization",
+   "value": "6.8e-6",
+   "rational": "17/2500000",
+   "unit": "1/10000000",
+   "text": "smallest margin of a claim, first program",
+   "paper": "cert:localization-chain"
+  },
+  "localization.printed-node-margin-ball": {
+   "group": "localization",
+   "value": "7.4e-6",
+   "rational": "37/5000000",
+   "unit": "1/10000000",
+   "text": "smallest margin of an empty node, second program",
+   "paper": "cert:localization-ball"
+  },
+  "localization.printed-claim-margin-ball": {
+   "group": "localization",
+   "value": "8.8e-6",
+   "rational": "11/1250000",
+   "unit": "1/10000000",
+   "text": "smallest margin of a claim, second program",
+   "paper": "cert:localization-ball"
+  },
+  "data.printed-V": {
+   "group": "data",
+   "value": "1.62117e-5",
+   "rational": "162117/10000000000",
+   "unit": "1/10000000000",
+   "text": "V",
+   "paper": "cert:data"
+  },
+  "data.printed-mean": {
+   "group": "data",
+   "value": "0.00738147",
+   "rational": "738147/100000000",
+   "unit": "1/100000000",
+   "text": "mean of eta",
+   "paper": "cert:data"
+  },
+  "data.printed-tail": {
+   "group": "data",
+   "value": "0.01993229",
+   "rational": "1993229/100000000",
+   "unit": "1/100000000",
+   "text": "P_eta(y >= 0.03)",
+   "paper": "cert:data"
+  },
+  "data.printed-gamma": {
+   "group": "data",
+   "value": "0.00441565",
+   "rational": "88313/20000000",
+   "unit": "1/100000000",
+   "text": "gamma",
+   "paper": "cert:data"
+  },
+  "data.printed-a1-gamma": {
+   "group": "data",
+   "value": "0.63281245",
+   "rational": "12656249/20000000",
+   "unit": "1/100000000",
+   "text": "a_1 + gamma",
+   "paper": "cert:data"
+  },
+  "data.printed-e0": {
+   "group": "data",
+   "value": "5.90529e-4",
+   "rational": "590529/1000000000",
+   "unit": "1/1000000000",
+   "text": "mass of e",
+   "paper": "cert:data"
+  },
+  "data.printed-e2": {
+   "group": "data",
+   "value": "2.41244e-4",
+   "rational": "60311/250000000",
+   "unit": "1/1000000000",
+   "text": "e([0.2, 1])",
+   "paper": "cert:data"
+  },
+  "data.printed-G": {
+   "group": "data",
+   "value": "7.91126e-5",
+   "rational": "395563/5000000000",
+   "unit": "1/10000000000",
+   "text": "G((0, 0.02))",
+   "paper": "cert:data"
+  },
+  "identity.printed-control-25": {
+   "group": "identity",
+   "value": "-6.340e-6",
+   "rational": "-317/50000000",
+   "unit": "1/1000000000",
+   "text": "residual after changing Y(1) by 1/1000, n = 25",
+   "paper": "cert:identity-lattice"
+  },
+  "identity.printed-control-50": {
+   "group": "identity",
+   "value": "-2.538e-5",
+   "rational": "-1269/50000000",
+   "unit": "1/100000000",
+   "text": "the same for n = 50",
+   "paper": "cert:identity-lattice"
+  },
+  "coercivity.printed-q1": {
+   "group": "coercivity",
+   "value": "5.5187e-7",
+   "rational": "55187/100000000000",
+   "unit": "1/100000000000",
+   "text": "q_1",
+   "paper": "cert:coercivity-P1"
+  },
+  "coercivity.printed-q2": {
+   "group": "coercivity",
+   "value": "3.1806e-6",
+   "rational": "15903/5000000000",
+   "unit": "1/10000000000",
+   "text": "q_2",
+   "paper": "cert:coercivity-P1"
+  },
+  "coercivity.printed-r-plus-P1": {
+   "group": "coercivity",
+   "value": "0.151185694",
+   "rational": "75592847/500000000",
+   "unit": "1/1000000000",
+   "text": "r^+, first discretisation",
+   "paper": "cert:coercivity-P1"
+  },
+  "coercivity.printed-shift": {
+   "group": "coercivity",
+   "value": "2.15e-10",
+   "rational": "43/200000000000",
+   "unit": "1/1000000000000",
+   "text": "largest shift sigma, test of m_1",
+   "paper": "cert:coercivity-P1"
+  },
+  "coercivity.printed-shift-K1": {
+   "group": "coercivity",
+   "value": "2.97e-9",
+   "rational": "297/100000000000",
+   "unit": "1/100000000000",
+   "text": "largest shift, test of the norm of P C P",
+   "paper": "cert:coercivity-P1"
+  },
+  "coercivity.printed-shift-B": {
+   "group": "coercivity",
+   "value": "2.37e-10",
+   "rational": "237/1000000000000",
+   "unit": "1/1000000000000",
+   "text": "shift, test of the largest eigenvalue of P E P",
+   "paper": "cert:coercivity-P1"
+  },
+  "coercivity.printed-first-m0": {
+   "group": "coercivity",
+   "value": "0.0059311",
+   "rational": "59311/10000000",
+   "unit": "1/10000000",
+   "text": "the smaller one of m_1 and m_2, vertex 1",
+   "paper": "cert:coercivity-P1"
+  },
+  "coercivity.printed-first-m1": {
+   "group": "coercivity",
+   "value": "0.0068468",
+   "rational": "17117/2500000",
+   "unit": "1/10000000",
+   "text": "the smaller one of m_1 and m_2, vertex 2",
+   "paper": "cert:coercivity-P1"
+  },
+  "coercivity.printed-first-m2": {
+   "group": "coercivity",
+   "value": "0.0107620",
+   "rational": "5381/500000",
+   "unit": "1/10000000",
+   "text": "the smaller one of m_1 and m_2, vertex 3",
+   "paper": "cert:coercivity-P1"
+  },
+  "coercivity.printed-first-m3": {
+   "group": "coercivity",
+   "value": "0.0115840",
+   "rational": "181/15625",
+   "unit": "1/10000000",
+   "text": "the smaller one of m_1 and m_2, vertex 4",
+   "paper": "cert:coercivity-P1"
+  },
+  "coercivity.printed-r-plus-P0": {
+   "group": "coercivity",
+   "value": "0.150891161",
+   "rational": "150891161/1000000000",
+   "unit": "1/1000000000",
+   "text": "r^+, second discretisation",
+   "paper": "cert:coercivity-P0"
+  },
+  "coercivity.printed-reserve": {
+   "group": "coercivity",
+   "value": "1.0e-7",
+   "rational": "1/10000000",
+   "unit": "1/100000000",
+   "text": "least reserve s - beta_B - beta_M",
+   "paper": "cert:coercivity-P0"
+  },
+  "kernels-legendre.printed-intervals-A": {
+   "group": "kernels-legendre",
+   "value": "743",
+   "rational": "743",
+   "unit": "1",
+   "text": "number of intervals of v, kernel A",
+   "paper": "cert:kernels-legendre"
+  },
+  "kernels-legendre.printed-intervals-B": {
+   "group": "kernels-legendre",
+   "value": "801",
+   "rational": "801",
+   "unit": "1",
+   "text": "number of intervals of v, kernel B",
+   "paper": "cert:kernels-legendre"
+  },
+  "kernels-legendre.printed-intervals-C": {
+   "group": "kernels-legendre",
+   "value": "891",
+   "rational": "891",
+   "unit": "1",
+   "text": "number of intervals of v, kernel C",
+   "paper": "cert:kernels-legendre"
+  },
+  "kernels-legendre.printed-intervals-G43": {
+   "group": "kernels-legendre",
+   "value": "1909",
+   "rational": "1909",
+   "unit": "1",
+   "text": "number of intervals of v, kernel G43",
+   "paper": "cert:kernels-legendre"
+  },
+  "kernels-legendre.printed-intervals-G80c": {
+   "group": "kernels-legendre",
+   "value": "3697",
+   "rational": "3697",
+   "unit": "1",
+   "text": "number of intervals of v, kernel G80c",
+   "paper": "cert:kernels-legendre"
+  },
+  "kernels-uniform.printed-b0-star": {
+   "group": "kernels-uniform",
+   "value": "259.919",
+   "rational": "259919/1000",
+   "unit": "1/1000",
+   "text": "constant b_0^*",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.printed-b1-star": {
+   "group": "kernels-uniform",
+   "value": "1067.172",
+   "rational": "266793/250",
+   "unit": "1/1000",
+   "text": "constant b_1^*",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.printed-a-lower-100": {
+   "group": "kernels-uniform",
+   "value": "5.5420",
+   "rational": "2771/500",
+   "unit": "1/10000",
+   "text": "lower bound of y^4 a(y) for y >= 100",
+   "paper": "cert:kernels-profile"
+  },
+  "kernels-uniform.printed-near-300-400": {
+   "group": "kernels-uniform",
+   "value": "7.3347",
+   "rational": "73347/10000",
+   "unit": "1/10000",
+   "text": "least quotient on [300, 400]",
+   "paper": "cert:kernels-uniform-near"
+  },
+  "kernels-uniform.printed-near-0-10": {
+   "group": "kernels-uniform",
+   "value": "17844",
+   "rational": "17844",
+   "unit": "1",
+   "text": "on [0, 10]",
+   "paper": "cert:kernels-uniform-near"
+  },
+  "kernels-uniform.printed-near-10-40": {
+   "group": "kernels-uniform",
+   "value": "660",
+   "rational": "660",
+   "unit": "1",
+   "text": "on [10, 40]",
+   "paper": "cert:kernels-uniform-near"
+  },
+  "kernels-uniform.printed-near-40-100": {
+   "group": "kernels-uniform",
+   "value": "131",
+   "rational": "131",
+   "unit": "1",
+   "text": "on [40, 100]",
+   "paper": "cert:kernels-uniform-near"
+  },
+  "kernels-uniform.printed-near-100-200": {
+   "group": "kernels-uniform",
+   "value": "30.3",
+   "rational": "303/10",
+   "unit": "1/10",
+   "text": "on [100, 200]",
+   "paper": "cert:kernels-uniform-near"
+  },
+  "kernels-uniform.printed-near-200-300": {
+   "group": "kernels-uniform",
+   "value": "13.1",
+   "rational": "131/10",
+   "unit": "1/10",
+   "text": "on [200, 300]",
+   "paper": "cert:kernels-uniform-near"
+  },
+  "kernels-uniform.printed-corner-main": {
+   "group": "kernels-uniform",
+   "value": "7.5190e6",
+   "rational": "7519000",
+   "unit": "100",
+   "text": "main term at the corner",
+   "paper": "cert:kernels-uniform"
+  },
+  "kernels-uniform.printed-corner-err": {
+   "group": "kernels-uniform",
+   "value": "4.0658e5",
+   "rational": "406580",
+   "unit": "10",
+   "text": "term 0.3 Err at the corner",
+   "paper": "cert:kernels-uniform"
+  },
+  "kernels-uniform.printed-corner-e1": {
+   "group": "kernels-uniform",
+   "value": "1.9399e4",
+   "rational": "19399",
+   "unit": "1",
+   "text": "term with E at the corner",
+   "paper": "cert:kernels-uniform"
+  },
+  "kernels-mixture.printed-weight-reserve-last": {
+   "group": "kernels-mixture",
+   "value": "1.0e9",
+   "rational": "1000000000",
+   "unit": "100000000",
+   "text": "weight reserve of the profile 34168",
+   "paper": "cert:kernels-mixture"
+  },
+  "kernels-mixture.printed-quadrature-8": {
+   "group": "kernels-mixture",
+   "value": "1.6e-25",
+   "rational": "1/6250000000000000000000000",
+   "unit": "1/100000000000000000000000000",
+   "text": "c_h for h = 1/8 (exact formula)",
+   "paper": "cert:kernels-mixture"
+  },
+  "kernels-mixture.printed-quadrature-2": {
+   "group": "kernels-mixture",
+   "value": "2.8e-15",
+   "rational": "7/2500000000000000",
+   "unit": "1/10000000000000000",
+   "text": "c_h for h = 1/2 (exact formula)",
+   "paper": "cert:kernels-mixture"
+  },
+  "cluster.printed-HA-2100": {
+   "group": "cluster",
+   "value": "102.1892",
+   "rational": "255473/2500",
+   "unit": "1/10000",
+   "text": "bound for H_A with 2100 cells",
+   "paper": "cert:cluster-couplings"
+  },
+  "cluster.printed-HA-840": {
+   "group": "cluster",
+   "value": "102.22",
+   "rational": "5111/50",
+   "unit": "1/100",
+   "text": "with 840 cells",
+   "paper": "cert:cluster-couplings"
+  },
+  "cluster.printed-HA-84": {
+   "group": "cluster",
+   "value": "102.68",
+   "rational": "2567/25",
+   "unit": "1/100",
+   "text": "with 84 cells",
+   "paper": "cert:cluster-couplings"
+  },
+  "cluster.printed-minimum": {
+   "group": "cluster",
+   "value": "0.208666003",
+   "rational": "208666003/1000000000",
+   "unit": "1/1000000000",
+   "text": "least row",
+   "paper": "cert:cluster-evaluation"
+  },
+  "cluster.printed-minimum-large": {
+   "group": "cluster",
+   "value": "0.304243074",
+   "rational": "152121537/500000000",
+   "unit": "1/1000000000",
+   "text": "least row for V >= V_s",
+   "paper": "cert:cluster-evaluation"
+  },
+  "cluster.printed-uniform": {
+   "group": "cluster",
+   "value": "0.250501724",
+   "rational": "62625431/250000000",
+   "unit": "1/1000000000",
+   "text": "row of the uniform family",
+   "paper": "cert:cluster-evaluation"
+  },
+  "cluster.printed-formula-small": {
+   "group": "cluster",
+   "value": "0.20866584",
+   "rational": "2608323/12500000",
+   "unit": "1/100000000",
+   "text": "the formula with the printed coefficients, least value",
+   "paper": "cert:cluster-evaluation"
+  },
+  "cluster.printed-formula-large": {
+   "group": "cluster",
+   "value": "0.30424135",
+   "rational": "6084827/20000000",
+   "unit": "1/100000000",
+   "text": "the same for V >= V_s",
+   "paper": "cert:cluster-evaluation"
+  },
+  "cluster.printed-formula-uniform": {
+   "group": "cluster",
+   "value": "0.25050162",
+   "rational": "12525081/50000000",
+   "unit": "1/100000000",
+   "text": "the same for the uniform family",
+   "paper": "cert:cluster-evaluation"
+  },
+  "transfer.printed-second-derivatives": {
+   "group": "transfer",
+   "value": "4.9e9",
+   "rational": "4900000000",
+   "unit": "100000000",
+   "text": "least quotient added/error for second derivatives",
+   "paper": "cert:cluster-transfer"
+  },
+  "transfer.printed-small-n": {
+   "group": "transfer",
+   "value": "1.3257e-25",
+   "rational": "13257/100000000000000000000000000000",
+   "unit": "1/100000000000000000000000000000",
+   "text": "effect of the transfer on n_k, V in [0, V_s]",
+   "paper": "cert:transfer"
+  },
+  "transfer.printed-small-C": {
+   "group": "transfer",
+   "value": "4.9838e-26",
+   "rational": "24919/500000000000000000000000000000",
+   "unit": "1/1000000000000000000000000000000",
+   "text": "on C_e",
+   "paper": "cert:transfer"
+  },
+  "transfer.printed-small-L": {
+   "group": "transfer",
+   "value": "1.8969e-15",
+   "rational": "18969/10000000000000000000",
+   "unit": "1/10000000000000000000",
+   "text": "on the gap coupling",
+   "paper": "cert:transfer"
+  },
+  "transfer.printed-small-E": {
+   "group": "transfer",
+   "value": "1.4988e-15",
+   "rational": "3747/2500000000000000000",
+   "unit": "1/10000000000000000000",
+   "text": "on the excess coupling",
+   "paper": "cert:transfer"
+  },
+  "transfer.printed-small-rel-gap": {
+   "group": "transfer",
+   "value": "8.4419e-13",
+   "rational": "84419/100000000000000000",
+   "unit": "1/100000000000000000",
+   "text": "relative, on Q*, gap",
+   "paper": "cert:transfer"
+  },
+  "transfer.printed-small-rel-excess": {
+   "group": "transfer",
+   "value": "5.1397e-13",
+   "rational": "51397/100000000000000000",
+   "unit": "1/100000000000000000",
+   "text": "relative, on Q*, excess",
+   "paper": "cert:transfer"
+  },
+  "gap-excess-large.printed-Sigma0": {
+   "group": "gap-excess-large",
+   "value": "3.20342",
+   "rational": "160171/50000",
+   "unit": "1/100000",
+   "text": "Sigma_0 in the critical cell",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-Sigma1": {
+   "group": "gap-excess-large",
+   "value": "11.4434",
+   "rational": "57217/5000",
+   "unit": "1/10000",
+   "text": "Sigma_1 there",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-A": {
+   "group": "gap-excess-large",
+   "value": "852.974",
+   "rational": "426487/500",
+   "unit": "1/1000",
+   "text": "A there",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-B": {
+   "group": "gap-excess-large",
+   "value": "3.018141",
+   "rational": "3018141/1000000",
+   "unit": "1/1000000",
+   "text": "B there",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-V": {
+   "group": "gap-excess-large",
+   "value": "1.5034935e-5",
+   "rational": "3006987/200000000000",
+   "unit": "1/1000000000000",
+   "text": "V at the right end of the cell",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-alpha": {
+   "group": "gap-excess-large",
+   "value": "0.0062118",
+   "rational": "31059/5000000",
+   "unit": "1/10000000",
+   "text": "bound of |alpha'|",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-term-1": {
+   "group": "gap-excess-large",
+   "value": "0.1155041",
+   "rational": "1155041/10000000",
+   "unit": "1/10000000",
+   "text": "square root of Q_g, term 1",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-term-2": {
+   "group": "gap-excess-large",
+   "value": "0.0507547",
+   "rational": "507547/10000000",
+   "unit": "1/10000000",
+   "text": "term 2",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-term-3": {
+   "group": "gap-excess-large",
+   "value": "0.0371892",
+   "rational": "92973/2500000",
+   "unit": "1/10000000",
+   "text": "term 3",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-term-4": {
+   "group": "gap-excess-large",
+   "value": "0.1343719",
+   "rational": "1343719/10000000",
+   "unit": "1/10000000",
+   "text": "term 4",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-triples-gap": {
+   "group": "gap-excess-large",
+   "value": "113400",
+   "rational": "113400",
+   "unit": "1",
+   "text": "triples (delta-cell, rectangle, x-cell)",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-triples-excess": {
+   "group": "gap-excess-large",
+   "value": "78400",
+   "rational": "78400",
+   "unit": "1",
+   "text": "triples (delta-cell, alpha'-interval, t-cell)",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-ratio": {
+   "group": "gap-excess-large",
+   "value": "0.5877880",
+   "rational": "146947/250000",
+   "unit": "1/10000000",
+   "text": "worst gap ratio",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-n-low": {
+   "group": "gap-excess-large",
+   "value": "8.5739e-4",
+   "rational": "85739/100000000",
+   "unit": "1/100000000",
+   "text": "lower bound of n there",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-n0-low": {
+   "group": "gap-excess-large",
+   "value": "1.01572e-3",
+   "rational": "25393/25000000",
+   "unit": "1/100000000",
+   "text": "its main part",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-law": {
+   "group": "gap-excess-large",
+   "value": "-1.25813e-4",
+   "rational": "-125813/1000000000",
+   "unit": "1/1000000000",
+   "text": "its law term",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-interpolation": {
+   "group": "gap-excess-large",
+   "value": "3.2527e-5",
+   "rational": "32527/1000000000",
+   "unit": "1/1000000000",
+   "text": "its interpolation term",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-Q": {
+   "group": "gap-excess-large",
+   "value": "0.114123",
+   "rational": "114123/1000000",
+   "unit": "1/1000000",
+   "text": "upper bound of Q there",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-Xi": {
+   "group": "gap-excess-large",
+   "value": "0.026875",
+   "rational": "43/1600",
+   "unit": "1/1000000",
+   "text": "norm of Xi",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-l-x": {
+   "group": "gap-excess-large",
+   "value": "10.151",
+   "rational": "10151/1000",
+   "unit": "1/1000",
+   "text": "l_x",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-l-delta": {
+   "group": "gap-excess-large",
+   "value": "2.9598",
+   "rational": "14799/5000",
+   "unit": "1/10000",
+   "text": "l_delta",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-cell-left": {
+   "group": "gap-excess-large",
+   "value": "0.050278",
+   "rational": "25139/500000",
+   "unit": "1/1000000",
+   "text": "left end of the delta-cell",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-large.printed-cell-right": {
+   "group": "gap-excess-large",
+   "value": "0.052791",
+   "rational": "52791/1000000",
+   "unit": "1/1000000",
+   "text": "right end of the delta-cell",
+   "paper": "cert:gapexcess-large"
+  },
+  "gap-excess-small.printed-ratio": {
+   "group": "gap-excess-small",
+   "value": "0.3271999808",
+   "rational": "51124997/156250000",
+   "unit": "1/10000000000",
+   "text": "worst gap ratio",
+   "paper": "cert:gapexcess-small"
+  },
+  "gap-excess-small.printed-Q": {
+   "group": "gap-excess-small",
+   "value": "0.0636390",
+   "rational": "63639/1000000",
+   "unit": "1/10000000",
+   "text": "Q there",
+   "paper": "cert:gapexcess-small"
+  },
+  "gap-excess-small.printed-n-low": {
+   "group": "gap-excess-small",
+   "value": "8.5889e-4",
+   "rational": "85889/100000000",
+   "unit": "1/100000000",
+   "text": "n there",
+   "paper": "cert:gapexcess-small"
+  },
+  "gap-excess-small.printed-C0": {
+   "group": "gap-excess-small",
+   "value": "2.1846718e-4",
+   "rational": "10923359/50000000000",
+   "unit": "1/100000000000",
+   "text": "C_0",
+   "paper": "cert:gapexcess-small"
+  },
+  "gap-excess-small.printed-excess": {
+   "group": "gap-excess-small",
+   "value": "0.2155722786",
+   "rational": "1077861393/5000000000",
+   "unit": "1/10000000000",
+   "text": "worst excess ratio",
+   "paper": "cert:gapexcess-small"
+  },
+  "gap-excess-small.printed-Q-excess": {
+   "group": "gap-excess-small",
+   "value": "30.0511",
+   "rational": "300511/10000",
+   "unit": "1/10000",
+   "text": "Q there",
+   "paper": "cert:gapexcess-small"
+  },
+  "gap-excess-small.printed-C-excess": {
+   "group": "gap-excess-small",
+   "value": "0.0823205",
+   "rational": "164641/2000000",
+   "unit": "1/10000000",
+   "text": "C_e there",
+   "paper": "cert:gapexcess-small"
+  },
+  "gap-excess-small.printed-C-min": {
+   "group": "gap-excess-small",
+   "value": "0.0819388885",
+   "rational": "163877777/2000000000",
+   "unit": "1/10000000000",
+   "text": "least C_e",
+   "paper": "cert:gapexcess-small"
+  },
+  "assembly.printed-sum-large": {
+   "group": "assembly",
+   "value": "0.3016954",
+   "rational": "1508477/5000000",
+   "unit": "1/10000000",
+   "text": "combined coefficient, V in [V_s, V_0]",
+   "paper": "cert:assembly"
+  },
+  "assembly.printed-sum-small": {
+   "group": "assembly",
+   "value": "0.2074207",
+   "rational": "2074207/10000000",
+   "unit": "1/10000000",
+   "text": "V in [V_m, V_s]",
+   "paper": "cert:assembly"
+  },
+  "assembly.printed-sum-uniform": {
+   "group": "assembly",
+   "value": "0.2492564",
+   "rational": "623141/2500000",
+   "unit": "1/10000000",
+   "text": "V <= V_m",
+   "paper": "cert:assembly"
+  }
+ }
+}

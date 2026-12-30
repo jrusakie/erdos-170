@@ -1,0 +1,256 @@
+% Section 8: the cluster budget.  Local macros (harmless if defined elsewhere with the same meaning).
+\providecommand{\grp}[1]{\textsf{#1}}   % names of the groups of the identity
+\providecommand{\gD}{g_{D}}             % M*(Lambda f)
+\providecommand{\Uh}{U_h}               % W*h = U - a_* W
+\providecommand{\taub}{\tau_b}          % K_2 * 1_{(-infinity,b)}
+\providecommand{\Leak}{\mathrm L}       % leakage functional
+\providecommand{\tailK}{\mathfrak t}    % tail functional of K
+\providecommand{\tailE}{\mathfrak e}    % truncated first moment of K
+\providecommand{\Meff}{M_{\mathrm{eff}}}% (sum eta_i |M_i|_1^2)^{1/2}
+
+\section{The cluster budget}\label{sec:cluster}
+
+We now bound the cluster part $\Ecl$ of the identity, defined in \eqref{eq:identity-Ecl}, from below. It consists of twelve whole groups of Table~\ref{tab:identity} and of the part $\frac1{2\mref}(\int\Dt)^2$ of \grp{J2}. Among the three parts of \eqref{eq:identity-assembly} it is the only one that produces a positive multiple of the cluster variance $V$. That multiple is what pays, in Section~\ref{sec:assembly}, for gap mass close to $0$.
+
+This section states the bound, explains where the positive term comes from and shows how every loss is paid. The complete proofs, the input constants and the certificates are in Appendix~\ref{app:cluster}.
+
+\subsection{Setting}\label{sec:cluster-setting}
+
+Throughout, $a_1$ and $\alpha'$ are two \emph{independent} parameters in the box
+\begin{equation}\label{eq:cluster-box}
+ 0.621922\le a_1\le0.630288,\qquad -0.004679\le\alpha'\le0.006212 .
+\end{equation}
+By (D1) and (D7) the box contains the pair $(a_1,\alpha')$ of every measure that we have to treat. Let $0<V\le\Vo$, let $\eta$ be a probability measure on $[0,\cutp)$ with variance $V$, and let $k=\eta\ac\eta$. Let $(\eta_i,M_i)$ be a kernel for $V$ in the sense of Definition~\ref{defn:kernels-admissible}. Finally let $u$ be \emph{admissible}: a Borel function that vanishes outside $[\bref,1]$ and satisfies $0\le u\le1/a_1$ there. As before
+\[
+ \Dt=u-\hap,\qquad f_i=M_i\conv\Dt,\qquad \gD=\sum_i\eta_iM_i\conv(\Lambda f_i).
+\]
+So $\Ecl$ is a function of $a_1$, $\alpha'$, $\eta$, the kernel and $u$. Feasibility is not used in this section, and neither is the relation $\alpha'=a_1+\gamma-\aref$. For a mixture we write
+\begin{equation}\label{eq:cluster-mixnorm}
+ \norm{\fL}^2:=\sum_i\eta_i\int\Lambda f_i^2,\qquad
+ \ip{\omega}{\fL}^2:=\sum_i\eta_i\Bigl(\int\omega\sqrt\Lambda f_i\Bigr)^2,\qquad
+ \Meff^2:=\sum_i\eta_i\Bigl(\int\abs{M_i}\Bigr)^2 .
+\end{equation}
+For a single kernel these are the usual quantities and $\Meff=\int\abs M$.
+
+\paragraph{Random variables.} By (K1) the function $K$ is a probability density. Let $S$ have density $K$; let $Z=y'-y$ with $y,y'$ independent of law $\eta$, so that $Z$ has law $k$; let $Z'$ be a copy of $Z$; and let all of these be independent. Put
+\[
+ T:=S+Z,\qquad R:=Z+Z' .
+\]
+All four variables are symmetric, $E Z^2=2V$, and $\abs T<2\delta+\cutp\le0.16<\bref$. Convolution with $K$, with $K_2=k\conv K$ and with $k\conv k$ is averaging over $S$, $T$ and $R$. We use the normalized moments
+\begin{equation}\label{eq:cluster-moments}
+\begin{gathered}
+ s_1:=E\abs S,\qquad s_2:=\frac{E S^2}V=\frac{p_2}\theta,\qquad s_3:=\frac{E\abs S^3}V,\qquad s_4:=\frac{E S^4}V,\\
+ t_2:=s_2+2,\qquad t_3:=s_3+6s_1+2\cutp,\qquad t_4:=s_4+12s_2V+2\cutp^2,
+\end{gathered}
+\end{equation}
+for which $E T^2=t_2V$, $E\abs T^3\le t_3V$, $E T^4\le t_4V$ (Lemma~\ref{lem:cluster-moments}), and the two tail functionals
+\begin{equation}\label{eq:cluster-tails}
+ \tailK:=E\bigl[(\bref-\abs S)^{-2};\ \abs S>\bref-2\cutp\bigr],\qquad
+ \tailE:=\frac1V\,E(S-r_0)_+,\quad r_0:=0.042642202 .
+\end{equation}
+
+\subsection{The theorem}\label{sec:cluster-theorem}
+
+The bound is an explicit function of $V$ and of the functionals $s_j$, $\tailK$, $\tailE$, $\Meff$, $\Leak$ of the kernel. Put $x_-:=\max(-x,0)$ and
+\begin{equation}\label{eq:cluster-r}
+ r:=0.0158-2.533769\,V .
+\end{equation}
+The numbers
+\begin{equation}\label{eq:cluster-n}
+\begin{aligned}
+ n_\ell&:=13.629989\,V^{1/2}+0.239747\,V^{1/4},&\qquad n_{\mathcal D}&:=22.746924,\\
+ n_A&:=125.303391\,V^{1/2}+48.789102\,V^{1/4},
+\end{aligned}
+\end{equation}
+bound the terms that are linear in $\fL$: $n_\ell$ those without $\alpha'$, $n_A$ those with the factor $\alpha'$, and $n_{\mathcal D}$ those with the factor $\alpha'^2$ (Proposition~\ref{prop:cluster-couplings}). They enter through
+\begin{equation}\label{eq:cluster-x}
+\begin{aligned}
+ d_1&:=\frac{\Meff^2}{2r}\,n_\ell n_A,& d_2&:=\frac{\Meff^2}{4r}\bigl(Vn_A^2+2V^{1/2}n_\ell n_{\mathcal D}\bigr),\\
+ d_3&:=\frac{\Meff^2}{2r}\,V^{1/2}n_An_{\mathcal D},& d_4&:=\frac{\Meff^2}{4r}\,n_{\mathcal D}^2 .
+\end{aligned}
+\end{equation}
+The upper sign in the following formulas belongs to $\alpha'\ge0$, the lower to $\alpha'<0$:
+\begin{equation}\label{eq:cluster-c}
+\begin{aligned}
+ c_1^+&:=-25.663279-2.283874\,t_2-0.024668\,t_3-2.337008\,s_3-6.398829\,s_4-2.342193\,\tailK-d_1,\\
+ c_1^-&:=10.353323+0.741141\,t_2-0.661556\,t_3-3.681019\,s_2-0.161071\,s_3-0.441020\,s_4\\
+ &\qquad-2.342193\,\tailK-6.200548\,\tailE-d_1,\\
+ c_3^+&:=-12.750071+23.978665\,t_2V-12.853570\,s_2V-d_3,\\
+ c_3^-&:=12.750070-15.573540\,(t_2V)^{1/2}-91.196635\,t_2V-29.017704\,s_2V-d_3,\\
+ c_2^+&:=2.301765+0.824952\,t_2V-58.839909\,s_2V-1.646292\,s_3V-d_2\\
+ &\qquad+0.006212\min(0,c_3^+)-0.006212^2d_4,\\
+ c_2^-&:=2.301765+0.824952\,t_2V-58.839909\,s_2V-d_2+0.004679\min(0,c_3^-)-0.004679^2d_4 .
+\end{aligned}
+\end{equation}
+With these abbreviations let
+\begin{equation}\label{eq:cluster-beta}
+\begin{aligned}
+ \bcl(V):={}&2.1528-22.6\Bigl(s_2V+\frac{\cutp^2}6\Bigr)-0.155368001\,(s_2+2.7\,s_4)\\
+ &-0.035017\,t_3-0.095877\,t_4-0.112552\,\tailK-0.556406\,\frac{\Leak}V\\
+ &-\frac{\Meff^2n_\ell^2}{4r}-V\max\biggl(\frac{(c_1^+)_-^2}{4c_2^+},\ \frac{(c_1^-)_-^2}{4c_2^-}\biggr).
+\end{aligned}
+\end{equation}
+The first line is the main term. The second line contains the losses of the groups \grp{KK} and \grp{LS} and the leakage of the kernel. The last line contains the price of the terms linear in $\fL$ and of the terms with $\alpha'$.
+
+\begin{thm}[Cluster budget]\label{thm:cluster}
+Let $(a_1,\alpha')$ be in the box \eqref{eq:cluster-box}, let $u$ be admissible, and let $\varrho_0=0.041$, $\varrho_1=1$, $\varrho_2=0.25$, $\omega_1$, $\omega_2$ be as in Theorem~\ref{thm:coercivity}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $0<V\le\Vo$, let $\eta$ be a probability measure on $[0,\cutp)$ with variance $V$, and take a kernel for $V$ that satisfies \textup{(K1)} and for which $c_2^+>0$ and $c_2^->0$. Then
+\begin{equation}\label{eq:cluster-budget}
+ \Ecl\ \ge\ V\,\bcl(V)+(\varrho_0-0.0158)\,\norm{\fL}^2+\varrho_1\ip{\omega_1}{\fL}^2+\varrho_2\ip{\omega_2}{\fL}^2 .
+\end{equation}
+\item For the kernels of Table~\ref{tab:kernels} one has $c_2^+\ge1.594$, $c_2^-\ge1.885$ and
+\begin{equation}\label{eq:cluster-values}
+ \bcl(V)\ \ge\ \begin{cases}
+ 0.3042 & \text{for }\Vs\le V\le\Vo\ \text{\textup{(Legendre kernels)}},\\
+ 0.2086 & \text{for }\Vm\le V\le\Vs\ \text{\textup{(two-component kernels)}},\\
+ 0.250501 & \text{for }0<V\le7.184375\cdot10^{-12}\ \text{\textup{(uniform family)}}.
+ \end{cases}
+\end{equation}
+\item Let $V=0$, that is, let $\eta$ be a unit point mass, and take $M=\delta_0$. Then
+\begin{equation}\label{eq:cluster-zero}
+ \Ecl\ \ge\ 1.906\,\alpha'^2+(\varrho_0-0.0158)\,\norm{\fL}^2+\varrho_1\ip{\omega_1}{\fL}^2+\varrho_2\ip{\omega_2}{\fL}^2 .
+\end{equation}
+\end{enumerate}\status{paper + Certificates~\ref{cert:cluster-onevariable}--\ref{cert:cluster-evaluation}}
+\end{thm}
+
+Since $\Vm<7.184375\cdot10^{-12}$, the three ranges in (b) cover $(0,\Vo]$ without a gap, and $\bcl\ge0.2086$ everywhere. The bound holds for \emph{every} law $\eta$ with the given variance; only $V$ and the support $[0,\cutp)$ enter. From the coercivity inequality the cluster takes the share $0.0158$ of $\varrho_0$, which already includes the floor loss $2.533769\,V\norm{\fL}^2\le4.1301\cdot10^{-5}\norm{\fL}^2$, and nothing of $\varrho_1$ and $\varrho_2$. The rest is left for the gap and the excess (Table~\ref{tab:allocation}).
+
+Table~\ref{tab:cluster-values} gives lower bounds using only the rounded
+coefficients displayed here. The proof in
+Lemma~\ref{lem:cluster-endpoints} reduces the continuous ranges to $37$
+evaluations. Appendix~\ref{app:cluster-affine} gives a separate
+seven-row argument for the payment, directly from the individual
+estimates. We keep the slightly weaker round numbers
+\eqref{eq:cluster-values} in the assembly and its Lean counterpart.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+kernel & endpoint & main & \grp{KK}, \grp{LS} & leakage & \grp{ell} & $\alpha'$-terms & $\bcl\ge$\\
+\midrule
+A & upper & $0.48604$ & $-0.02314$ & $-0.06445$ & $-0.08199$ & $-0.01036$ & $0.306118$\\
+B & upper & $0.45346$ & $-0.01596$ & $-0.04164$ & $-0.06041$ & $-0.00651$ & $0.328972$\\
+C & lower & $0.44056$ & $-0.00859$ & $-0.09745$ & $-0.01090$ & $-0.00067$ & $0.322969$\\
+G43 & lower & $0.38138$ & $-0.00664$ & $-0.02512$ & $-0.00414$ & $-0.00020$ & $0.345297$\\
+G80c & lower & $0.43645$ & $-0.00454$ & $-0.01288$ & $-0.00044$ & $-0.00001$ & $0.418607$\\
+358 & $V_{1}$ & $0.26410$ & $-0.00545$ & $-0.04438$ & $-0.00046$ & $-0.00002$ & $0.213828$\\
+430--620 & $V_{2}$ & $0.25982$ & $-0.00533$ & $-0.02249$ & $-0.00036$ & $-0.00001$ & $0.231657$\\
+744--34168 & $V_{5}$ & $0.25320$ & $-0.00507$ & $-0.00291$ & $-0.00017$ & $-0.00001$ & $0.245066$\\
+uniform & upper & $0.25525$ & $-0.00474$ & $-0.00001$ & $-0.00001$ & $-0.00001$ & $0.250501$\\
+\bottomrule
+\end{tabular}
+\caption{Endpoint proof of the cluster budget. The main term is the first
+line of \eqref{eq:cluster-beta}. The next four columns give the remaining
+contributions at the endpoint giving the smaller guarantee, or at the
+least favourable of the listed upper endpoints for a group of mixtures.
+Ranges are those of Tables~\ref{tab:kernels} and~\ref{tab:kernels-two},
+with $V_i=\theta(0.055/\Delta_i)^2$. The last row uses the extended
+range through $7.184375\cdot10^{-12}$. Columns are rounded down
+independently. The last column applies on the whole indicated range.}
+\label{tab:cluster-values}
+\end{table}
+
+\subsection{Where the positive term comes from}\label{sec:cluster-main}
+
+The main term is the group \grp{TW} together with the part of \grp{P1} that contains $h$. Both are known functions of the cluster law and of the kernel; $u$ does not enter. Put
+\begin{equation}\label{eq:cluster-Psi}
+ \Psi(z):=\int W(s)\,\phi(s+z)\dd s,\qquad q_e(z):=\tfrac12\bigl(\Psi(z)-\Psi(0)\bigr),
+\end{equation}
+and for $x\ge0$, with $w=W|_{[\bref,\infty)}$,
+\begin{equation}\label{eq:cluster-theta}
+ \vartheta(x):=\int_{\bref-x}^{\bref}w(t+x)\,\sigma_a(t)\dd t+\int_0^x\bigl(1-\U(\bref+s-x)\bigr)h(\bref+s)\dd s,\qquad\vartheta(-x):=\vartheta(x).
+\end{equation}
+Finally let $Q_1:=q_e-\frac12\vartheta$.
+
+\begin{prop}[Main term]\label{prop:cluster-main}
+One has the exact identity
+\begin{equation}\label{eq:cluster-mainidentity}
+ \grp{TW}-\ip{K_2\conv(1-\U)}{h}=E\bigl[Q_1(T)-Q_1(S)\bigr]-\tfrac12\,E\,\vartheta(S),
+\end{equation}
+and the right side is at least $V$ times the first line of \eqref{eq:cluster-beta}. \status{paper + Certificate in Appendix~\ref{app:auxiliary}}
+\end{prop}
+
+The proof is in Section~\ref{app:cluster-main}. The identity separates two effects. The first bracket compares $T=S+Z$ with $S$. It sees only the additional spread $Z$ caused by the cluster, whose variance is $2V$, and the curvature of $Q_1$ at $0$ is positive: $Q_1''(0)>2.152834$. The certified inequality
+\begin{equation}\label{eq:cluster-H1}
+ Q_1''(z)\ \ge\ 2.1528-22.6\,z^2\qquad(\abs z\le0.16)
+\end{equation}
+turns the bracket into $V\bigl(2.1528-22.6(E S^2+\cutp^2/6)\bigr)$. This is the gain. The second term is the cost of having smoothed the multiplier with $K$, which would be present for a point cluster as well. It is of second order in $S$ because
+\begin{equation}\label{eq:cluster-H2}
+ \vartheta(x)\ \le\ w(\bref)\,\beta\,x^2\,(1+2.7\,x^2)\qquad(\abs x\le0.11),\qquad \beta:=\aref h'(\bref+),
+\end{equation}
+and $\frac12w(\bref)\beta<0.155369$. Hence it costs at most $0.155369\,p_2/\theta$ per unit of $V$: about $1.65$ for the kernel A with $p_2=10.09$, and about $1.89$ for the two-component kernels with $p_2\le11.57$. The balance would be negative for $p_2\ge13.2$, even without any other loss. This is why the second moment is the decisive number in Section~\ref{sec:kernels}, and why the main term in Table~\ref{tab:cluster-values} is so much smaller than $2.15$. Inequalities \eqref{eq:cluster-H1} and \eqref{eq:cluster-H2} concern two functions of one variable built from the reference; they are certified in Appendix~\ref{app:auxiliary}. Both are nearly sharp: the first holds with the margin $3.42\cdot10^{-5}$, and in the second $2.7$ cannot be replaced by $2.67$.
+
+\subsection{How the losses are paid}\label{sec:cluster-losses}
+
+All remaining terms are errors. They fall into three classes: terms of a fixed sign type that are of order $V$, terms linear in $\fL$, and terms with a power of $\alpha'$. Table~\ref{tab:cluster-losses} lists them; the letters refer to Proposition~\ref{prop:cluster-regrouping}, where the thirteen terms of $\Ecl$ are regrouped exactly.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{33mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{39mm}l@{}}
+\toprule
+Term & Why it is small & Paid by & Proof\\
+\midrule
+\grp{KK} & $KW$ meets $k\conv k$ only through the tail of $K$ beyond $\bref-2\cutp$ & main term & Prop.~\ref{prop:cluster-KKLS}\\
+\grp{LS} & $\Dt\ge-\hap$, and $\sigma_a$ and $h$ vanish linearly at $\bref$, on opposite sides & main term & Prop.~\ref{prop:cluster-KKLS}\\
+leakage and floor in $\grp{Q}+\frac{1}{2\mref}(\int\Dt)^2$ & $\widehat k\ge\cos^2\!\sqrt\theta$ up to the frequency $\Omega$; beyond it condition (K4) & main term; floor: share $0.0158\,\norm{\fL}^2$ & Prop.~\ref{prop:cluster-form}\\
+\grp{ell} & $\ell$ contains only differences $G-k\conv G$ & share $0.0158\,\norm{\fL}^2$, then main term & Prop.~\ref{prop:cluster-couplings}\\
+\midrule
+$\alpha'\mathcal A$, $\alpha'\Psi_B$ & after the choice of $\beta_0$ all coefficients linear in $\alpha'$ are $O(V)$ & $\Vtwo\alpha'^2$ & Props.~\ref{prop:cluster-A}, \ref{prop:cluster-PsiB}\\
+$\alpha'\ip{\gD}{\omega}$ & absorbed by the positive part $\mathrm{Pos}$ of \grp{P1}$\,+\,$\grp{b0}; for $\alpha'<0$ an $O(V)\abs{\alpha'}$ remains & $\mathrm{Pos}\ge0$, and $\Vtwo\alpha'^2$ & Prop.~\ref{prop:cluster-Pos}\\
+$\alpha'\Psi_A$, $\alpha'\ip{\gD}{\rho_r}$, $\alpha'^2\mathcal D$ & differences $G-k\conv G$; bounded norms & share $0.0158\,\norm{\fL}^2$, then $\Vtwo\alpha'^2$ & Prop.~\ref{prop:cluster-couplings}\\
+$\alpha'^2(\mathcal B-\Vtwo)$, $\alpha'^3\mathcal C$ & $O(V)$ and $\abs{\alpha'}\le0.006212$ & $\Vtwo\alpha'^2$ & Props.~\ref{prop:cluster-B}, \ref{prop:cluster-C}\\
+\bottomrule
+\end{tabularx}
+\caption{The losses of the cluster budget and the terms that pay for them.}
+\label{tab:cluster-losses}
+\end{table}
+
+\emph{Terms linear in $\fL$.} The function $\ell$ in the group \grp{ell} is built from $\Uh-k\conv\Uh$ and $\phi-k\conv\phi$. For a function $G$ with bounded second derivative, $G-k\conv G$ is of order $V$, because $Z$ has mean $0$ and variance $2V$. At an isolated point where $G'$ jumps, $G-k\conv G$ is of order $V^{1/2}$ on an interval of length at most $2\cutp$, and its $L^2$ norm is at most a constant times $V^{3/4}$. This is the content of Lemma~\ref{lem:cluster-smoothing}. It gives $\abs{\grp{ell}}\le\Meff V^{1/2}n_\ell\norm{\fL}$. We complete the square with the share $r\norm{\fL}^2$ and lose $V\Meff^2n_\ell^2/(4r)$. This is the largest single loss at $V=\Vo$, where it equals $0.082\,V$.
+
+\emph{What is used up.} The estimate of $\alpha'\ip{\gD}{\omega}$ uses the whole positive part $\mathrm{Pos}$ of $\grp{P1}+\grp{b0}$, and the estimate of \grp{LS} uses the group entirely. Neither is available for the gap or the excess, and Sections~\ref{sec:gapexcess} and~\ref{sec:assembly} do not use them.
+
+\subsection{The terms with \texorpdfstring{$\alpha'$}{alpha'}}\label{sec:cluster-alpha}
+
+The parameter $\alpha'$ moves the measure along the reference family. For $V=0$ and $\Dt=0$ the cluster part is $\alpha'^2(\Vtwo+\alpha'\ip Y{p+p\ac p})$, with
+\[
+ \Vtwo=-\ip{W\one_{[\bref,1]}}{p+p\ac p}=2.301765\ldots,\qquad \ip{Y}{p+p\ac p}=-12.750070\ldots .
+\]
+Since $\abs{\alpha'}\le0.006212$, the cubic term is less than four per cent of the quadratic one. So $\alpha'$ has its own source of positivity, and the danger is only in terms linear in $\alpha'$. A linear term $\alpha'\,c\,V$ costs $c^2V^2/(4\Vtwo)$, which is harmless. A linear term $\alpha'\,c\,V^{1/2}$ would cost $c^2V/(4\Vtwo)$, a fixed fraction of the gain. Terms of size $\alpha'V^{1/2}$ do occur in single groups, because the functions $W$, $p$, $Y$ have jumps at $\bref$. They disappear for two reasons.
+
+First, the constant $\beta_0$ is free: \grp{b0} and \grp{psi} depend on it, their sum does not. With $\beta_0=-\zeta(\bref)=w(\bref)-\aref Y(\bref+)$ the function $(\zeta+\beta_0)\one_{[\bref,\infty)}$ is continuous at $\bref$, and the coefficient of $\alpha'^2E T_+$ is
+\[
+ w(\bref)p(\bref+)-\aref p(\bref+)Y(\bref+)-\beta_0\,p(\bref+)=0 .
+\]
+Secondly, the function $\rho_p$ in \grp{Lrho} has a boundary layer of height $-\aref p(\bref+)=-3.3102\ldots$ near $\bref$, which has no small factor. Its pairing with $\gD$ is compared with the positive quantity $\ip{K_2\conv(1-\U)+\alpha'\beta_0\taub}{u}$, the part $\mathrm{Pos}$ of $\grp{P1}+\grp{b0}$. The layer is at most $0.428\,\taub$ in the relevant sense, and $0.428<3.85<\beta_0$. So for $\alpha'\ge0$ it costs nothing, and for $\alpha'<0$ it costs only $O(V)\abs{\alpha'}$ (Proposition~\ref{prop:cluster-Pos}).
+
+After this, $\Ecl$ is bounded below by a polynomial $V\,(c_1^\pm\abs{\alpha'}+\dots)+c_2\alpha'^2+\dots$ of degree four in $\abs{\alpha'}$ on each side of $0$. The cubic and quartic terms are absorbed in the quadratic one by $\abs{\alpha'}\le0.006212$ or $0.004679$. The remaining quadratic polynomial has the minimum $-V^2(c_1^\pm)_-^2/(4c_2^\pm)$. This is the last term of \eqref{eq:cluster-beta}. It is at most $0.0104\,V$.
+
+\subsection{A cluster without width}\label{sec:cluster-zero}
+
+For $V=0$ no estimate in $V$ is needed. One takes $M=\delta_0$; then $S=T=R=0$, and all groups that measure the width of the cluster vanish, as explained in Remark~\ref{rem:identity-V0}. What remains is
+\[
+ \Ecl=\Bigl[\grp Q+\frac1{2\mref}\Bigl(\int\Dt\Bigr)^2\Bigr]+\alpha'^2\bigl(\Vtwo+\alpha'\ip Y{p+p\ac p}\bigr)+\alpha'^2\,\mathcal D,\qquad \abs{\mathcal D}\le n_{\mathcal D}\norm{\fL}.
+\]
+There is neither floor nor leakage, so the coercivity inequality gives $\varrho_0\norm{\fL}^2+\varrho_1\ip{\omega_1}{\fL}^2+\varrho_2\ip{\omega_2}{\fL}^2$ for the first bracket. We spend $0.0158\norm{\fL}^2$ on $\alpha'^2\mathcal D$ and obtain \eqref{eq:cluster-zero} from
+\begin{equation}\label{eq:cluster-zerobracket}
+ \Vtwo+\alpha'\ip Y{p+p\ac p}-\frac{\alpha'^2n_{\mathcal D}^2}{4\cdot0.0158}\ \ge\ \begin{cases}1.90663&(0\le\alpha'\le0.006212),\\2.12252&(-0.004679\le\alpha'<0).\end{cases}
+\end{equation}
+
+\subsection{How the certificate covers all parameters}\label{sec:cluster-cover}
+
+Four parameters are continuous, and none of them is sampled.
+\begin{itemize}
+\item \emph{The law $\eta$ and the function $u$.} They are eliminated by the proof: \eqref{eq:cluster-budget} contains only $V$.
+\item \emph{The numbers $a_1$ and $\alpha'$.} The bounds are monotone in $a_1$, or $a_1$ is replaced by the worse end point; the constant $I_2$ behind the coefficient $0.556406$ is a supremum over the box that is attained at a corner, by convexity (Lemma~\ref{lem:cluster-I2}). The minimum over $\alpha'$ is the explicit quadratic minimum described above.
+\item \emph{The variance $V$.} We replace the functionals by proved
+upper bounds (Lemma~\ref{lem:cluster-monotone}). The resulting
+guarantee is concave in $\log V$ on each profile interval. For the
+mixtures and the uniform family it is also nonincreasing.
+Thus the $37$ evaluations of Certificate~\ref{cert:cluster-evaluation}
+cover every $V$ in the theorem.
+\item \emph{The shifts in the $L^2$ norms} behind \eqref{eq:cluster-n} run over an interval. The suprema over all shifts are bounded, not maxima over sampled shifts (Lemma~\ref{lem:cluster-supnorm}).
+\end{itemize}
+All input constants refer to the exact reference functions. They were computed with approximating piecewise polynomials and widened by proved bounds for the difference (Section~\ref{app:cluster-transfer}).

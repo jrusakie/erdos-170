@@ -1,0 +1,69 @@
+  stage1_K12: hypotheses [] nodes {'split': 1124, 'inf': 1843, 'left': 29, 'right': 31} smallest margins {'inf': 1.4e-05, 'left': 5.3e-05, 'right': 0.0006}
+  STEP 0: mu[0,0.1]>=0.500000 or mu(0.9,1]>=0.500000 ; reflect: mu[0,0.1]>=0.500000
+  p_test1: hypotheses [('low', 0.1, 0.5)] nodes {'split': 163, 'inf': 306, 'ok': 26} smallest margins {'inf': 0.00015, 'ok': 0.0015}
+      =>  ('low', 0.1, 0.55)
+  p_test4: hypotheses [('low', 0.1, 0.55)] nodes {'split': 292, 'inf': 473, 'ok': 56} smallest margins {'inf': 5.3e-05, 'ok': 0.00019}
+      =>  ('low', 0.1, 0.58)
+  q1: hypotheses [('low', 0.1, 0.58)] nodes {'split': 391, 'inf': 560, 'ok': 66} smallest margins {'inf': 3.3e-05, 'ok': 5.8e-05}
+      =>  ('low', 0.08, 0.55)
+  q2: hypotheses [('low', 0.1, 0.58)] nodes {'split': 70, 'ok': 45, 'inf': 112} smallest margins {'ok': 8.8e-06, 'inf': 0.00012}
+      =>  ('up', 0.0, 0.1, 0.655)
+  q3: hypotheses [('low', 0.1, 0.58), ('up', 0.0, 0.1, 0.655)] nodes {'split': 179, 'inf': 299, 'ok': 35} smallest margins {'inf': 6.4e-06, 'ok': 0.00027}
+      =>  ('up', 0.1, 0.16, 0.06)
+  run1: nodes 2897 {'inf': 1576, 'claim': 1586, 'split': 1196} alive 125 smallest margins {'inf': 1.1e-05, 'claim': 6.8e-06}
+  chain_root: ('survives', 523, np.float64(6.349843092393753e-08)) mean width 1.5003922195363875
+  piece 0: survives | certificates 1677 | worst (here-generator) -5.4e-07 | K 40 | 2.7s
+  piece 1: survives | certificates 1721 | worst (here-generator) -1.3e-07 | K 40 | 2.1s
+  piece 2: survives | certificates 1799 | worst (here-generator) -1.4e-06 | K 40 | 2.1s
+  piece 3: survives | certificates 1742 | worst (here-generator) 1.1e-07 | K 40 | 1.9s
+  piece 4: survives | certificates 1830 | worst (here-generator) 1.1e-07 | K 40 | 2.2s
+  piece 5: survives | certificates 1980 | worst (here-generator) 1.2e-07 | K 40 | 2.6s
+  piece 6: empty box, depth 3.0e-03 | certificates 1085 | worst (here-generator) 1.1e-07 | K None | 1.5s
+  piece 7: empty box, a mass would be <= -1.6e-03 | certificates 972 | worst (here-generator) 1.1e-07 | K None | 1.3s
+  piece 8: empty box, depth 1.9e-02 | certificates 992 | worst (here-generator) 6.9e-08 | K None | 1.1s
+  piece 9: empty box, a mass would be <= -8.8e-04 | certificates 406 | worst (here-generator) 1.2e-07 | K None | 0.4s
+  piece 10: dead, margin 1.78e-04 | certificates 316 | worst (here-generator) 1.3e-07 | K None | 0.4s
+  piece 11: empty box, a mass would be <= -2.0e-04 | certificates 350 | worst (here-generator) 2.9e-08 | K None | 0.4s
+  piece 12: empty box, depth 2.7e-03 | certificates 126 | worst (here-generator) 2.9e-07 | K None | 0.1s
+  piece 13: empty box, depth 2.5e-01 | certificates 72 | worst (here-generator) 3.3e-06 | K None | 0.1s
+  piece 14: empty box, depth 6.4e-02 | certificates 55 | worst (here-generator) 4.2e-07 | K None | 0.1s
+  piece 15: empty box, depth 3.9e-02 | certificates 46 | worst (here-generator) 3.5e-07 | K None | 0.0s
+  descendants of piece 0
+    a0_0.npz: survives | certificates 1402 | worst (here-generator) 1.0e-06 | K 56 | 2.1s
+    b0_0_0.npz: survives | certificates 1365 | worst (here-generator) 1.4e-06 | K 80 | 2.6s
+    b0_0_1.npz: survives | certificates 1303 | worst (here-generator) 3.7e-06 | K 80 | 2.1s
+    a0_1.npz: survives | certificates 1409 | worst (here-generator) 8.4e-07 | K 56 | 2.4s
+    b0_1_0.npz: survives | certificates 1330 | worst (here-generator) 2.6e-06 | K 80 | 1.9s
+    b0_1_1.npz: survives | certificates 1488 | worst (here-generator) 3.2e-06 | K 80 | 2.7s
+  descendants of piece 1
+    a1_0.npz: survives | certificates 1138 | worst (here-generator) 4.5e-07 | K 56 | 1.7s
+    b1_0_0.npz: survives | certificates 1482 | worst (here-generator) 2.0e-06 | K 80 | 2.5s
+    b1_0_1.npz: survives | certificates 1469 | worst (here-generator) 1.9e-06 | K 80 | 2.1s
+    a1_1.npz: survives | certificates 1134 | worst (here-generator) 4.9e-07 | K 56 | 1.3s
+    b1_1_0.npz: survives | certificates 1450 | worst (here-generator) 2.2e-06 | K 80 | 2.1s
+    b1_1_1.npz: survives | certificates 1490 | worst (here-generator) 2.5e-06 | K 80 | 2.3s
+  descendants of piece 2
+    a2_0.npz: survives | certificates 1673 | worst (here-generator) 4.4e-07 | K 56 | 3.0s
+    b2_0_0.npz: survives | certificates 1519 | worst (here-generator) 3.0e-06 | K 80 | 2.4s
+    b2_0_1.npz: survives | certificates 1534 | worst (here-generator) 2.8e-06 | K 80 | 2.9s
+    a2_1.npz: survives | certificates 1766 | worst (here-generator) -4.2e-06 | K 56 | 3.5s
+    b2_1_0.npz: survives | certificates 1517 | worst (here-generator) 3.5e-06 | K 80 | 3.1s
+    b2_1_1.npz: survives | certificates 1516 | worst (here-generator) 3.3e-06 | K 80 | 2.8s
+  descendants of piece 3
+    a3_0.npz: survives | certificates 1404 | worst (here-generator) 1.2e-07 | K 56 | 2.4s
+    b3_0_0.npz: empty box, a mass would be <= -1.3e-02 | certificates 1037 | worst (here-generator) 3.2e-06 | K None | 1.7s
+    b3_0_1.npz: empty box, depth 4.6e-03 | certificates 678 | worst (here-generator) 5.2e-06 | K None | 1.3s
+    a3_1.npz: survives | certificates 1506 | worst (here-generator) 1.1e-07 | K 56 | 2.5s
+    b3_1_0.npz: dead, margin 1.24e-02 | certificates 187 | worst (here-generator) 4.8e-03 | K None | 0.3s
+    b3_1_1.npz: empty box, depth 6.1e-03 | certificates 97 | worst (here-generator) 5.5e-03 | K None | 0.2s
+  descendants of piece 4
+    a4_0.npz: dead, margin 1.44e-02 | certificates 781 | worst (here-generator) 2.0e-07 | K None | 1.4s
+    a4_1.npz: empty box, depth 2.2e-02 | certificates 313 | worst (here-generator) 1.3e-06 | K None | 0.5s
+  descendants of piece 5
+    a5_0.npz: dead, margin 2.41e-02 | certificates 117 | worst (here-generator) 1.7e-06 | K None | 0.2s
+    a5_1.npz: dead, margin 3.07e-02 | certificates 68 | worst (here-generator) 1.9e-06 | K None | 0.1s
+surviving leaves 12 ['b0_0_0.npz', 'b0_0_1.npz', 'b0_1_0.npz', 'b0_1_1.npz', 'b1_0_0.npz', 'b1_0_1.npz', 'b1_1_0.npz', 'b1_1_1.npz', 'b2_0_0.npz', 'b2_0_1.npz', 'b2_1_0.npz', 'b2_1_1.npz']
+  final claims: 401 functionals, 2832 certificates, worst (here-generator) 3.0e-09
+table error of the trigonometric functions (ball arithmetic) <= 2.7e-14 for 110 frequencies | certificates 57745 | largest sum of |coefficients| 6.5e+07 | time 113s
+files read (sha256): bak_K40/chain_16_0:c5050a66e665 bak_K40/chain_16_1:aa9b94083787 bak_K40/chain_16_10:ec032aed082d bak_K40/chain_16_11:74f0bf6f032b bak_K40/chain_16_12:45e0090e747d bak_K40/chain_16_13:11dcfc0e78cd bak_K40/chain_16_14:e4add0ddf9b3 bak_K40/chain_16_15:341e4127fad6 bak_K40/chain_16_2:f842ee07fbd6 bak_K40/chain_16_3:8ee2b5edf0c9 bak_K40/chain_16_4:25229fa49af7 bak_K40/chain_16_5:876e17ce7bc2 bak_K40/chain_16_6:1e9f78332d83 bak_K40/chain_16_7:1a5c9b9f2a89 bak_K40/chain_16_8:ba162666f133 bak_K40/chain_16_9:9af7c2e7cb50 bak_K40/chain_root:9fcaff9c0f52 bak_K40/p_test1:b79f69b2cf01 bak_K40/p_test4:dd26ba42f9fc bak_K40/q1:7fd0de0278ad bak_K40/q2:0821460775bc bak_K40/q3:361b1c763faf bak_K40/run1:5d160130aa51 bak_K40/stage1_K12:547e9b5368bc deep80/a0_0:ef5039d3323b deep80/a0_1:d72305f6497c deep80/a1_0:4268582d740b deep80/a1_1:06a7490ffa95 deep80/a2_0:e84fa4f96667 deep80/a2_1:46e726d3e032 deep80/a3_0:95432a311e41 deep80/a3_1:6ce7cdb99436 deep80/a4_0:4d49ecf00722 deep80/a4_1:50f395b60527 deep80/a5_0:f7ba846bb141 deep80/a5_1:d5c992f7c2a8 deep80/b0_0_0:4a60142f84b5 deep80/b0_0_1:2609eebb443e deep80/b0_1_0:2dfc0bb22687 deep80/b0_1_1:8141b82c5b5b deep80/b1_0_0:f650a09ab73d deep80/b1_0_1:ab815ba51cb6 deep80/b1_1_0:e75e43154520 deep80/b1_1_1:bf243368d104 deep80/b2_0_0:c9ee09e8d0db deep80/b2_0_1:6a3ff7d09f74 deep80/b2_1_0:e5b7f989a993 deep80/b2_1_1:6c9de2fcfb59 deep80/b3_0_0:9db7358a01f5 deep80/b3_0_1:63845024dd48 deep80/b3_1_0:0ef2717ab1f4 deep80/b3_1_1:39985e4cb818 fin/b0_0_0:c8742c0d6656 fin/b0_0_1:60cb872e77a4 fin/b0_1_0:4f7213ffff19 fin/b0_1_1:e904108562e8 fin/b1_0_0:f6e0b53f71d5 fin/b1_0_1:9ee8a5052072 fin/b1_1_0:10efef03826a fin/b1_1_1:439c6a7c2944 fin/b2_0_0:5c10b9fa10f4 fin/b2_0_1:500639381b49 fin/b2_1_0:3e3c9be20a39 fin/b2_1_1:d1c417bf63d7
+ALL CHECKS PASSED

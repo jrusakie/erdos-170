@@ -1,0 +1,248 @@
+% This appendix is independent of the proof of the main result.
+\section{The comparison with Yang and Liao}\label{app:circle}
+
+Here $D(n)$ is the least size of a finite subset of $\Z$ realizing all
+distances $1,\ldots,n$, with no condition on its diameter. Clearly
+$D(n)\le F(n)$. The bound for $d^*=\lim D(n)^2/n$ in
+\cite[Theorem~1.3, pp.~1237--1239]{yl} would give $c^2>2.4421$.
+We first give a short check of the conflict. We then examine the step
+from (4.3) to (4.4) on p.~1243 of that paper. These are separate questions.
+The discussion in \cite[Section~7.5]{anon} drew attention to this step.
+We use six frequencies to test it throughout the range of (3.2) of~\cite{yl}.
+
+\subsection{An independent bound}\label{app:circle-step}
+
+\begin{prop}\label{prop:circle-bound}
+For all sufficiently large $n$, $D(n)^2/n\le F(n)^2/n<2.4421$.
+\status{Lean}
+\end{prop}
+\begin{proof}
+A check involving just $256$ nonnegative integers $v_i$ is useful here.
+Take digit $i$ of \id{Ruler170.Example.X} in base $2^{64}$,
+least significant first, $0\le i<256$. Put $A=16040960$,
+$L=100000$ and $r_k=\sum_{0\le j<256-k} v_jv_{j+k}$. Then
+\[
+ \sum_i v_i=23964404,\qquad
+ \min_{\substack{0\le i<256\\e=0,1}}
+       (r_{i+e}+A v_i-256L^2)=1585624>0 .
+\]
+The cross-check \file{checks/circle.py} uses $257$ ordinary dot products.
+Lean proves the needed non-strict inequalities by integer packing
+adapted from~\cite{mart}. The positive measure with atom $A/(256L)$ at
+$0$ and density $v_i/L$ on the $i$th cell of width $1/256$ is feasible.
+Indeed the autocorrelation density at an interior point of lag cell $i$
+is the linear interpolation of $(r_{i+e}+A v_i)/(256L^2)$, $e=0,1$.
+The values on the finitely many boundaries do not matter and the atom
+of the autocorrelation is positive. Proposition~\ref{prop:reduction} gives
+\[
+ c^2\le\left(\frac{16040960+23964404}{25600000}\right)^2
+    =\frac{100026821798281}{40960000000000}<2.4421 .
+\]
+Use convergence and $D(n)\le F(n)$. In Lean,
+\id{Erdos170.erdos170.squared_upper} gives the bound.
+The unrestricted conclusions are \id{Ruler170.Unrestricted.eventual}
+and \id{Ruler170.Unrestricted.exclusion}. Neither needs optimality of $\muref$.
+\end{proof}
+
+\subsection{A check from the first page of the short note}\label{app:circle-quintic}
+
+The rough polynomial in the window also disproves the proposed bound.
+This gives a short check with no array of marks or numerical data file.
+Write $l=0.1602$, $r=1-l$, $a=0.6266$, $w=1.5959$ and take $g=f^0$
+from \eqref{eq:reference-h0} on $[0,1]$, zero elsewhere.
+
+\begin{prop}\label{prop:circle-quintic}
+The measure $a\delta_0+g(t)\dd t$ divided by $\sqrt{0.999899}$ is
+feasible. In particular
+\[
+ c^2\le\frac{1}{0.999899}
+ \left(\frac{243921007760329788419}{156250000000000000000}\right)^2
+ <2.4373.
+\]
+\end{prop}
+\begin{proof}
+Let $p$ be the polynomial in $t$ in \eqref{eq:reference-h0}. In
+the Bernstein basis of degree five on $[l,r]$ its six coefficients
+lie in $[0,2]$. Thus $g\ge0$. Direct integration gives
+$a+\int g=243921007760329788419/156250000000000000000$.
+Take primitives $P'=p$ and $H_t'(x)=p(x)p(x+t)$ in $x$ and write
+$[F]_u^v=F(v)-F(u)$. For $0<t<1$, split the integral defining
+$\Phi(g)(t)$ at $r-t$ and $r$ when these points belong to $[l,1-t]$.
+This gives the following table. Its last column is a lower bound for
+\emph{every} Bernstein coefficient of $a g(t)+\Phi(g)(t)$ in degree
+eleven on that row, multiplied by $10^6$ and rounded down.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+$t$ & $\Phi(g)(t)$ & floor\\
+\midrule
+$(0,l)$ & $[H_t]_l^{r-t}+w[P]_{r-t}^{r}+(1-t-r)w^2$ & $1000104$\\
+$(l,r-l)$ & $[H_t]_l^{r-t}+w[P]_{r-t}^{1-t}$ & $999899$\\
+$(r-l,r)$ & $w[P]_{l}^{1-t}$ & $999942$\\
+$(r,1)$ & $0$ & $999990$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For an explicit way to reproduce the table, substitute
+$t=u+(v-u)z$ on a row $(u,v)$ and expand the total in powers
+$\sum d_i z^i$. The coefficient of index $j$ in degree $n$ is
+$\sum_{i=0}^j d_i\binom ji/\binom ni$. This follows on multiplying
+$z^i$ by $(z+(1-z))^{n-i}$. The Bernstein basis is nonnegative
+and sums to one. The autocorrelation density is therefore at least
+$0.999899$ almost everywhere on the required lags, by reflection.
+Division by the indicated square root and Proposition~\ref{prop:reduction}
+give the result.
+\end{proof}
+
+The independent file \file{checks/quintic.py} uses only the Python
+standard library. It evaluates a polynomial of degree at most $n$
+at the $n+1$ interior fractions $(i+1)/(n+2)$ and solves for its
+Bernstein coefficients over the rationals. The integral is the
+length times the mean of those coefficients. For fixed lag the
+integrand has degree at most ten, and integrating up to an affine
+endpoint gives degree at most eleven in the lag. Interpolation is
+therefore exact. Taking interior points keeps the one-sided limits
+at the jumps separate. The independent proof in Lean uses primitives
+and polynomial identities in $t-u$ and $v-t$. It treats every
+positive lag, including the breakpoints, in \id{Ruler170.Quintic.coverage}.
+The final estimate is \id{Erdos170.erdos170.quintic}.
+
+\subsection{What follows from the difference condition}\label{app:circle-data}
+
+Let $\theta$ minimize $\sin x/x$ on $x>0$. We have $\pi<\theta<3\pi/2$.
+Indeed $\sin x/x\ge-1/x$ beyond $3\pi/2$ and the derivative is positive
+at $3\pi/2$. In this interval $x\cos x-\sin x$ increases from a negative
+to a positive value. Put
+\[
+ \epsilon=0.0077,\qquad u=-2\sin\theta/\theta=-2\cos\theta
+       =2/\sqrt{1+\theta^2}.
+\]
+We need only $0.4344<u<0.435$. For the lower bound evaluate the negative
+of twice the sinc function at $9/2$, using
+$\cos y\ge1-y^2/2$ for $y=3\pi/2-9/2$. For the upper bound, $\theta>4.49$
+since for $d=3\pi/2-4.49>0.22$ we have
+$\cos d-4.49\sin d\le\cos(0.22)-4.49\sin(0.22)<0$.
+The Taylor polynomials of degrees four and three, respectively, and
+$3.14<\pi<3.1416$ suffice.
+
+In (3.2) of~\cite{yl}, take sets of marks with
+$\abs{A_n}^2/n\le2+u+\epsilon+o(1)$ along a sequence tending to infinity.
+Such sets exist by Proposition~\ref{prop:circle-bound}. On a subsequence
+let $\abs{A_n}^2/n\to M^2$, $M>0$. Project the uniform law of $A_n$ onto
+the unit circle by $j\mapsto\exp(\ii\theta j/n)$ and take a weak limit $\mu$.
+In the ordered differences, set aside one pair for each nonzero lag of
+absolute value at most $n$. After normalization their law tends to
+$\nu$, the image of the uniform law of $[-1,1]$ under $x\mapsto\ee^{\ii\theta x}$.
+The remaining law is positive. Compactness, continuity of convolution
+on the compact circle and Riemann summation give
+\begin{equation}\label{eq:circle}
+  M^2\mu*\widetilde\mu=2\nu+S\zeta,\qquad
+  S=M^2-2\le u+\epsilon,
+\end{equation}
+where $\widetilde\mu$ is the image under inversion and $\zeta$ is a probability
+measure. For $S=0$ we could take any $\zeta$, but the first Fourier coefficient
+immediately rules out this case. With $\widehat\gamma(k)=\int z^k\dd\gamma(z)$ put
+\[
+ h_0=2,\qquad h_k=2\widehat\nu(k)=\frac{2\sin(k\theta)}{k\theta}
+ \quad(k\ge1),\qquad
+ \sigma_k=S\widehat\zeta(k)=M^2\abs{\widehat\mu(k)}^2-h_k.
+\]
+Thus $\sigma_1\ge u$, all $\sigma_k$ are real and $S\ge u$.
+This is the content of (4.3), with $\beta=\sqrt S/M$. These conclusions
+also hold with angles tending to $\theta$ in the finite maps whenever the
+weak limits are taken for those maps.
+
+\subsection{A six-frequency obstruction}\label{app:circle-six}
+
+\begin{prop}\label{prop:circle-six}
+For any probabilities satisfying \eqref{eq:circle} with the above $\nu$,
+all $\sigma_k$ for $1\le k\le6$ are positive. There is no probability
+measure $\eta$ on the circle such that
+\begin{equation}\label{eq:circle-principal}
+ M\widehat\mu(k)=(M-\sqrt S)\widehat\eta(k)+\sqrt{\sigma_k}
+ \qquad(1\le k\le6).
+\end{equation}
+Here the roots are the nonnegative real ones. Even the real-part
+equalities alone are impossible, for any phases of $\widehat\mu(k)$
+compatible with \eqref{eq:circle}.
+\status{paper}
+\end{prop}
+\begin{proof}
+Integrate $1-\cos(kx)\le k^2(1-\cos x)$ against $\zeta$.
+This gives $S-\sigma_k\le k^2(S-\sigma_1)$ and hence
+\[
+ 0<0.4344-(k^2-1)\epsilon<\sigma_k\le S<0.4427
+       \qquad(1\le k\le6).
+\]
+Set $W=M-\sqrt S$ and $t_k=W\operatorname{Re}\widehat\eta(k)$.
+Taking real parts in \eqref{eq:circle-principal} gives
+$t_k\le\sqrt{\sigma_k+h_k}-\sqrt{\sigma_k}$.
+Since $\sigma_1\le u+\epsilon$,
+$t_1\le\sqrt\epsilon-\sqrt{u+\epsilon}<-0.577$. Also
+$W=\sqrt{2+S}-\sqrt S<0.902$. For the other modes the following
+outward bounds suffice.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$k$ & 2 & 3 & 4 & 5 & 6\\
+\midrule
+upper bound on $h_k$ & $0.09462$ & $0.11768$ & $-0.08541$ & $-0.04059$ & $0.07197$\\
+value of $\sigma_k$ used & $0.4113$ & $0.3728$ & $0.4427$ & $0.4427$ & $0.1649$\\
+upper bound on $t_k$ & $0.071$ & $0.091$ & $-0.067$ & $-0.031$ & $0.090$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first row use $h_1=-u$ and
+$(j+1)h_{j+1}=-ju h_j-(j-1)h_{j-1}$, the sine recurrence.
+At each step bound the right side at the endpoints of the three intervals,
+starting with $0.4344\le u\le0.435$. For fixed $h$ the difference
+$\sqrt{s+h}-\sqrt s$ decreases with $s$ when $h>0$ and increases
+when $h<0$. Thus the second row uses the lower bound for $s$ in
+columns $2,3,6$ and the upper bound in columns $4,5$. Squaring proves
+the third row. The rational comparisons are included in \file{checks/circle.py}.
+
+Now put $P(z)=1+2z+3z^2+3z^3+3z^4+2z^5+z^6$. Then
+\[
+ 0\le W\int\abs{P}^2\dd\eta
+  =37W+68t_1+54t_2+36t_3+20t_4+8t_5+2t_6<-0.160 ,
+\]
+a contradiction.
+\end{proof}
+
+\subsection{If the factor is a positive measure}\label{app:circle-positive}
+
+Equation (4.4) of~\cite{yl} writes a mixture with a probability $\eta$
+and a square root of the residual. Section~4.2 uses a scalar square root
+at the first mode. Proposition~\ref{prop:circle-six} tests the interpretation
+by principal scalar roots at the first six modes. We also test a different
+interpretation, allowing an arbitrary positive factor with arbitrary phases.
+
+Take $P=\muref$ and $M=\mref$. Write $P_p$ for its projection modulo
+$p=2\pi/\theta$, identifying this circle with the unit circle as above.
+Then $\mu=P_p/M$ satisfies \eqref{eq:circle} by feasibility. In fact it
+arises from optimal restricted rulers up to reflection. Apply the compactness
+argument of Section~\ref{sec:reduction-outline} to the feasible
+embeddings \eqref{eq:reduction-muA} of optimal rulers. Moving the mass
+of each cell to its mark divided by $n$ changes a continuous test by at
+most the mass times its modulus of continuity at $1/(n+1)$.
+The two extra terms have total mass $2/\sqrt{n+1}$. Hence the limiting
+measure on $[0,1]$ is also the limit of the empirical measures
+scaled by $1/\sqrt n$, and it is feasible of mass $c$. By
+Corollary~\ref{cor:rigidity}, after reflection if necessary, it is $P$.
+
+Suppose $\mu=(1-\beta)\eta+\beta\kappa$ with $\eta,\kappa$ probabilities
+and $\kappa*\widetilde\kappa=\zeta$. Then $\rho=\sqrt S\,\kappa\le P_p$
+and $\rho*\widetilde\rho=S\zeta$. The only atom of $P_p$ is $\aref\delta_0$.
+The mass at zero of the autocorrelation of a positive measure is the
+sum of squares of its atoms, by Fubini. Since $\nu$ has no atoms,
+$\rho(\{0\})=\aref$. Moreover $S\ge u>0.4344>\aref^2$ by
+\eqref{eq:reference-window}, so $\rho-\aref\delta_0$ has positive mass.
+It is carried by the projection of $(b,1]$. This set misses the projected
+$[-b,b]$ since $p>4/3>1+b$. But by \eqref{eq:reference-E1} the residual
+$S\zeta$ is carried by the projected $[-b,b]$. The cross term between the
+atom and $\rho-\aref\delta_0$ is positive outside this arc, a contradiction.
+
+Thus neither of these interpretations justifies the passage to (4.4).
+We make no general assertion about signed factors with arbitrary complex
+phases. The numerical conflict itself was settled above without any
+interpretation of the square-root notation or any use of the main theorem.

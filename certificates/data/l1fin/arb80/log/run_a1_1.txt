@@ -1,0 +1,3 @@
+a1_1 cut of coordinate 14 part 1 of 2  parent arc sticks out of the edges by 0.0
+a1_1 SURVIVES {'tight': 0.0, 'union_phase': 0.0, 'union_N': 0.0, 'certs': 1134, 'empties': []}
+a1_1 {'mu': (107, 'min slack 2.57e-05', 'below -1e-9: 0'), 'sb': (40, 'min slack 2.61e-06', 'below -1e-9: 0'), 'N': (342, 'min slack 6.6e-07', 'below -1e-9: 0'), 'tr': (645, 'min slack 2.19e-05', 'below -1e-9: 0')} time 57

@@ -1,0 +1,215 @@
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<12\baselineskip\newpage\fi
+\section{An affine estimate for the cluster}\label{app:cluster-affine}
+
+We give a second way to pass from the estimates on the individual
+terms in Appendix~\ref{app:cluster} to the required cluster payment.
+It avoids a minimum over the two signs, and also the evaluation of
+the function $\bcl$ on a continuum. The last two square completions
+and the treatment of every variance, including zero, are formalized in
+Lean. This is the route used in Appendix~\ref{app:blocks}.
+
+\subsection{The four quantities}\label{app:four}
+
+Write $a=\abs{\alpha'}$, $q=\norm{\fL}^2$, $X,Y_2$ as in
+Appendix~\ref{app:block-data}, and $u=\sqrt V$ in this appendix
+only. We have $a\le 0.006212$ and $0\le V\le0.0000163$ by
+\textup{(D1), (D2), (D7)}. In the notation of
+\eqref{eq:cluster-regrouped} put
+\begin{align*}
+ B_*={}&\mathrm{Main}+\grp{KK}+\grp{LS}
+      +\mathrm{Pos}+\alpha'\ip{\gD}{\omega}
+      +\alpha'(\mathcal A+\Psi_B)\\
+     &+\alpha'(\Psi_A+\ip{\gD}{\rho_r})
+       +\alpha'^2\mathcal B+\alpha'^3\mathcal C,\\
+ Q_*={}&\grp Q+\frac1{2\mref}\biggl(\int\Dt\biggr)^2 .
+\end{align*}
+Thus $\Ecl=B_*+\grp{ell}+\alpha'^2\mathcal D+Q_*$. In
+\file{ClusterSplit.lean}, \id{Smoothed.core} is $B_*$ before
+the substitutions in Proposition~\ref{prop:cluster-regrouping}.
+It contains all of the response and the first-order term of
+\grp{Lrho}. The second-order term of \grp{Lrho} and \grp{KYD}
+give $\alpha'^2\mathcal D$ without dividing by $\alpha'^2$.
+The formal sum uses the original measures.
+
+The first three estimates in \id{Smoothed.Direct} are inputs.
+The fourth follows in Lean from the spectral tests in
+Appendix~\ref{app:spectrum}. For $V>0$ the four inequalities
+used in the intermediate statement \id{Cluster.Inputs} are
+\begin{equation}\label{eq:cluster-four}
+\begin{aligned}
+ B_* &\ge m(V)V-59aV+2.21a^2-3.7au\sqrt q,\\
+ \abs{\grp{ell}} &\le \sqrt{0.063032\,j(V)}\,u\sqrt q,\qquad
+ \abs{\mathcal D} \le 24.5\sqrt q,\\
+ Q_* &\ge 0.040958q+X+0.25Y_2-h(V).
+\end{aligned}
+\end{equation}
+Use $m(V)=m_0-m_1V$, $j(V)=j_0+j_1V$, $h(V)=h_0+h_1V$
+with the local notation of Table~\ref{tab:cluster-affine}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+row & $m_0$ & $m_1$ & $j_0$ & $j_1$ & $h_0$ & $h_1$\\
+\midrule
+1 & $0.47561$ & $780$ & $0.00889$ & $4485$ & $0.000001051$ & $0$\\
+2 & $0.4482$ & $958$ & $0.00705$ & $4761$ & $0.000000468$ & $0$\\
+3 & $0.4327$ & $1224$ & $0.00493$ & $5107$ & $0.000000147$ & $0$\\
+4 & $0.3714$ & $0$ & $0.0112$ & $0$ & $0$ & $0.02512$\\
+5 & $0.2586$ & $0$ & $0.00046$ & $0$ & $0$ & $0.04438$\\
+6 & $0.2466$ & $0$ & $0.00036$ & $0$ & $0$ & $0.02249$\\
+7 & $0.2505123$ & $0$ & $0.00000326$ & $0$ & $0$ & $0.00000746$\\
+\bottomrule
+\end{tabular}
+\caption{Seven bounds for the four parts. Rows 1--3 correspond to
+A, B and C, row 4 to both G profiles, row 5 to the mixture with
+$\Delta=358$, row 6 to the other fixed mixtures, row 7 to the
+uniform family.}\label{tab:cluster-affine}
+\end{table}
+
+The successive lower endpoints, in descending order, are
+\[
+ 1.122\cdot10^{-5},\quad 6.51\cdot10^{-6},\quad
+ 1.5\cdot10^{-6},\quad v_{358},\quad v_{430},\quad v_{20000},\quad 0 ,
+ \qquad v_d=0.95(0.055/d)^2 .
+\]
+At a shared endpoint use the earlier row, except that $v_{20000}$
+uses row 7. Inside a row with several kernels use the subdivision of
+Table~\ref{tab:kernels} and Table~\ref{tab:kernels-two}. The bounds
+in the following proof hold on the closed interval of each kernel.
+The uniform bounds are asserted only at positive variance.
+
+\begin{prop}\label{prop:cluster-affine}
+The four estimates \eqref{eq:cluster-four} hold. At zero variance the
+corresponding estimates are
+\[
+ B_*\ge2.22255a^2,\quad \grp{ell}=0,\quad
+ \abs{\mathcal D}\le22.747\sqrt q,\quad Q_*\ge0.041q+X+0.25Y_2.
+\]
+\status{paper + Certificate~\ref{cert:cluster-affine}}
+\end{prop}
+\begin{proof}
+At zero use Section~\ref{app:cluster-zero}, observing that
+$2.301765-0.006212\cdot12.750071>2.22255$. Assume $V>0$. Use the
+bounds on the functionals specified after
+Lemma~\ref{lem:cluster-monotone}, with $V$ replaced by the upper end
+$T$ of the kernel interval when a uniform upper bound is needed.
+All moments used this way have upper bounds that are constant or
+nondecreasing in $V$. Treat leakage separately. By
+Proposition~\ref{prop:cluster-form}, $2.533769V\le0.000042$ and
+$0.556406\,\Leak\le h(V)$ suffice for the last estimate. For rows
+1--3 use the absolute caps on $\Leak$, for row 4 divide each cap
+by the lower endpoint of its own interval, and for rows 5--7 use the
+bounds for $\Leak/V$.
+
+By the individual estimates in the proof of
+Proposition~\ref{prop:cluster-couplings} and Cauchy--Schwarz over the
+mixture, it suffices to check
+\begin{equation}\label{eq:cluster-three}
+ \Meff n_A\le3.7,\qquad \Meff n_{\mathcal D}\le24.5,\qquad
+ (\Meff n_\ell)^2\le0.063032\,j(V).
+\end{equation}
+The first estimate pays for $\alpha'(\Psi_A+\ip{\gD}{\rho_r})$ in
+$B_*$. The other two give the two absolute bounds.
+
+For the remaining terms of $B_*$ use
+Propositions~\ref{prop:cluster-main}, \ref{prop:cluster-KKLS},
+\ref{prop:cluster-A}--\ref{prop:cluster-C},
+\ref{prop:cluster-PsiB} and \ref{prop:cluster-Pos}. Collect as in
+Table~\ref{tab:cluster-coefficients}, \emph{before} charging the
+three couplings. Thus no $d_i$ is used. The required upper bounds
+for the coefficient of $-aV$ for the two signs are respectively
+\begin{align*}
+ &25.663279+2.283874t_2+0.024668t_3+2.337008s_3+6.398829s_4
+      +2.342193\tailK,\\
+ &-10.353323+0.661556t_3+3.681019s_2+0.161071s_3+0.441020s_4\\
+ &\hspace{12em}{}+2.342193\tailK+6.200548\tailE .
+\end{align*}
+In the second line we have dropped $-0.741141t_2$. Both bounds are
+at most $59$. The upper bound for $\mathcal C$ in
+Proposition~\ref{prop:cluster-C} is negative, so for a negative shift
+the cubic is favourable. In both signs the remaining coefficient of
+$a^2$ is at least
+\[
+ 2.301765-(58.839909s_2+1.646292s_3)V
+        -0.006212(12.750071+12.853570s_2V)\ge2.21 .
+\]
+It remains to bound below, by $m(V)$, the part independent of $a$
+after division by $V$. This is
+\begin{align*}
+ &2.1528-22.6(s_2V+0.05^2/6)-0.155368001(s_2+2.7s_4)\\
+ &\hspace{5em}{}-0.035017t_3-0.095877t_4-0.112552\tailK .
+\end{align*}
+
+For rows 4--7 use the endpoint bounds directly. For rows 1--3 write
+$t=V/T$ and use $\sqrt t\le(1+t)/2$ on the terms involving $s_1,s_3$
+in this last expression. This gives an affine lower bound by
+\eqref{eq:cluster-legendre}. In the last inequality of
+\eqref{eq:cluster-three}, write the upper bound on $\Meff n_\ell$
+as $x\sqrt t+y\,t^{1/4}$, taking $x,y$ from the two summands at $T$.
+Then
+\[
+ (x\sqrt t+y\,t^{1/4})^2\le
+ x^2t+2xy(1+3t)/4+y^2(1+t)/2 .
+\]
+Both power bounds follow from the arithmetic-geometric mean inequality.
+These comparisons are now coefficientwise rational inequalities with
+upper bounds for square roots obtained by integer squaring. They give
+the first three rows as recorded below.
+\end{proof}
+
+\begin{certificate}{checks/cluster\_split.py}{Seven rows for the four estimates}
+\label{cert:cluster-affine}
+\certfield{Command} {\footnotesize\texttt{\detokenize{python3 checks/cluster_split.py }-{}-\detokenize{controls}}}.
+\certfield{Inputs} Tables~\ref{tab:cluster-legendre},
+\ref{tab:kernels-two}, \ref{tab:cluster-two}, the five caps of
+Certificate~\ref{cert:kernels-legendre-leakage} as checked in
+\file{cluster.py}, and the uniform bounds in Appendix~\ref{app:kernels}.
+\certfield{Arithmetic} Integer quotients, square roots bounded above by
+multiples of $2^{-80}$, and rational comparisons. The input bounds
+are applied to all $32$ profiles or families.
+\certfield{Success} All seven rows in \file{ClusterRows.lean} work and
+agree with Table~\ref{tab:cluster-affine}. Six negative controls are
+rejected for the stated reasons.
+\end{certificate}
+
+\subsection{The cost of the couplings}
+
+\begin{prop}\label{prop:cluster-squares}
+The four estimates imply the cluster payment of
+Appendix~\ref{app:block-data} for all the stated variances.
+\status{Lean}
+\end{prop}
+\begin{proof}
+First suppose $V>0$. Put $r=0.015758$ so $4r=0.063032$, and
+$L=\sqrt{4rj(V)}$. In each row $L\le0.072$ and
+\begin{equation}\label{eq:strip-check}
+       (m(V)-j(V)-740V-d)V-h(V)\ge0,
+\end{equation}
+where $d=0.3042$ in rows 1--4, $0.2086$ in rows 5--6 and $0.250501$
+in row 7. Indeed $j$ is nonnegative and nondecreasing there, and
+the polynomial on the left of \eqref{eq:strip-check} is concave.
+The rational endpoint tests and the passage to the intervals are
+proved in \id{Ruler170.Cluster.checked}.
+
+Set $R=Lu+3.7au+24.5a^2$. Since $u\le0.004038$, we have
+\[
+ (3.7u+24.5a)^2+49Lu\le4r(2.21-1.54),\qquad
+ 7.4L\le4r(67.5-59).
+\]
+Using $R\sqrt q-rq\le R^2/(4r)$ gives
+\[
+ 59aV-2.21a^2+R\sqrt q-rq
+ \le j(V)V+67.5aV-1.54a^2\le j(V)V+740V^2 .
+\]
+This and \eqref{eq:strip-check} suffice, since
+$0.040958-r=0.041-0.0158$. For $V=0$ the only completion needed is
+\[
+ 2.22255a^2+0.0158q-22.747a^2\sqrt q\ge1.906a^2,
+\]
+by $a\le0.006212$. The proofs are \id{Cluster.square},
+\id{Cluster.zero_square} and \id{Cluster.payout}. In
+\id{Borel.Smoothed.cluster_bound} the upper bound on the shift is
+derived from $a_1+\gamma\le0.63281246$ and the reference interval.
+\end{proof}
+

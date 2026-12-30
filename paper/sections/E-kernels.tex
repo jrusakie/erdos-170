@@ -1,0 +1,962 @@
+% Appendix E: smoothing kernels.  Local macros (the first ones are also declared in 06-kernels.tex).
+\providecommand{\uM}{\mathsf M}            % kernel in unit coordinates
+\providecommand{\uK}{\mathsf K}            % M*M in unit coordinates
+\providecommand{\uKt}{\widetilde{\mathsf K}}% exponentially tilted K in unit coordinates
+\providecommand{\Leak}{\mathrm L}           % leakage functional
+\providecommand{\lamO}{\lambda_\Omega}     % lambda/Omega
+\providecommand{\prof}{\mathsf q}          % band profile of the two-component kernels
+\providecommand{\Ku}{K^{\natural}}         % K in units of delta (Legendre kernels)
+\providecommand{\Kut}{\widetilde K^{\natural}}
+\providecommand{\mm}{\mathsf m}            % band-limited function with transform q(|xi|)
+\providecommand{\jj}{\mathsf j}            % Fejer kernel
+\providecommand{\wt}{\mathsf w_3}\providecommand{\ww}{\mathsf w_2} % windows
+\section{Smoothing kernels: proofs and certificates}\label{app:kernels}
+
+This appendix proves Theorem~\ref{thm:kernels}. Definitions are those of Section~\ref{sec:kernels}. Throughout $\theta=0.95$, $\kappa=1.3$, $\lambda=4$, $\lamO=\lambda/\Omega$, $\Omega=\sqrt{\theta/V}$, and $\Delta=\Omega\delta$, so that
+\begin{equation}\label{eq:kernels-lamD}
+ \lamO\Delta=4\delta\le0.22 .
+\end{equation}
+
+\subsection{Unit coordinates and elementary facts}\label{sec:kernels-unit}
+
+For a kernel $(\eta_i,M_i)$ let $\uM_i$ be as in \eqref{eq:kernels-unit}, and for $v\in\R$ let
+\[
+ \uK(v)=\sum_i\eta_i\int\uM_i(v-x)\uM_i(x)\dd x,\qquad
+ \uKt(v)=\sum_i\eta_i\int\uM_i(v-x)\uM_i(x)\,\ee^{\lamO x}\dd x .
+\]
+
+\begin{lem}\label{lem:kernels-elementary}
+Let $(\eta_i,M_i)$ be a kernel for $V>0$ in the sense of Definition~\ref{defn:kernels-admissible}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $K(u)=\Omega\,\uK(\Omega u)$ and $\ee^{\lambda u/2}\Kl(u)=\Omega\,\uKt(\Omega u)$ for all $u\in\R$. Hence \textup{(K1)} is equivalent to
+\begin{equation}\label{eq:kernels-K1unit}
+ \uK(v)\ge0,\qquad 0\le\uKt(v)\le\kappa\,\uK(v)\qquad\text{for }0\le v<2\Delta .
+\end{equation}
+\item Put $m_{2k}(\uM_i):=\int x^{2k}\uM_i(x)\dd x$. Then $\int\uK=1$ and
+\[
+ \int v^2\uK=\sum_i2\eta_i\,m_2(\uM_i),\qquad \int v^4\uK=\sum_i\eta_i\bigl(2m_4(\uM_i)+6m_2(\uM_i)^2\bigr).
+\]
+\item The formulas \eqref{eq:kernels-unitmoments} hold.
+\status{paper}
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(i) The first formula is the change of variables $x\mapsto\Omega x$. For the second put $x=\frac u2+s$ in $\int M_i(u-x)M_i(x)\ee^{\lambda x}\dd x=\ee^{\lambda u/2}\int M_i(\frac u2-s)M_i(\frac u2+s)\ee^{\lambda s}\dd s$. The product of the two values of $M_i$ is an even function of $s$, so $\ee^{\lambda s}$ may be replaced by $\cosh(\lambda s)$. The functions $K$ and $\Kl$ are even and vanish for $\abs u\ge2\delta$; this gives \eqref{eq:kernels-K1unit}.
+(ii) Expand $(x+x')^{2k}$ in $\iint(x+x')^{2k}\uM_i(x)\uM_i(x')\dd x\dd x'$; the odd moments vanish and $\int\uM_i=1$. No sign of $\uM_i$ is used.
+(iii) Change of variables; $\widehat{M_i}(\xi)=\widehat{\uM_i}(\xi/\Omega)$.
+\end{proof}
+
+The last inequality of \eqref{eq:kernels-K1unit} says $(\ee^{\lamO\,\cdot}\uM)\conv\uM\le\kappa\,\uM\conv\uM$ on $[0,\infty)$ for a single kernel.
+
+\paragraph{Arithmetic.}\label{par:kernels-arithmetic}
+Three kinds of arithmetic are used in the certificates of this appendix.
+\begin{enumerate}
+\item \emph{Exact rational arithmetic.} Binary64 input numbers are read as the dyadic rationals which they are.
+\item \emph{Ball arithmetic} (Arb through \file{python-flint} 0.9.0). A ball is a midpoint with a radius, and every operation returns a ball that contains all exact results.
+\item The supplied cross-checks also use binary64 summation. The sign
+argument for every two-component kernel below uses rational inequalities.
+\end{enumerate}
+
+\subsection{Legendre kernels}\label{sec:kernels-legendre}
+
+\paragraph{Definition.} Let $m_0,\dots,m_{N-1}$ be the numbers of one column of Table~\ref{tab:kernels-coef1} or~\ref{tab:kernels-coef2}. Each decimal stands for the binary64 number nearest to it, read as an exact rational. Put
+\begin{equation}\label{eq:kernels-legendre}
+ \mathsf p(x):=\frac1{2m_0}\sum_{j=0}^{N-1}m_jP_{2j}(x)\quad(\abs x\le1),\qquad \mathsf p(x):=0\quad(\abs x>1),\qquad
+ \uM(x):=\frac1\Delta\,\mathsf p\Bigl(\frac x\Delta\Bigr),
+\end{equation}
+with the Legendre polynomials $P_{2j}$. So $\mathsf p$ is even with rational coefficients, and $\int\mathsf p=1$ because $\int_{-1}^1P_{2j}=0$ for $j\ge1$. (For A, B, C and G80c $m_0=\frac12$.) In units of $\delta$ put, for $0\le v\le2$ and $\beta\ge0$,
+\[
+ \Ku(v):=\int_{v-1}^1\mathsf p(x)\mathsf p(v-x)\dd x,\qquad \Kut_\beta(v):=\int_{v-1}^1\ee^{\beta x}\,\mathsf p(x)\mathsf p(v-x)\dd x .
+\]
+Then $\uK(\Delta v)=\Delta^{-1}\Ku(v)$ and $\uKt(\Delta v)=\Delta^{-1}\Kut_\beta(v)$ with $\beta=\lamO\Delta=4\Delta\sqrt{V/\theta}=\lambda\delta\in(0,0.22]$. So the kernel $\uM$ satisfies (K1) for $V$ if and only if
+\begin{equation}\label{eq:kernels-K1legendre}
+ \Ku(v)\ge0,\qquad0\le\Kut_\beta(v)\le1.3\,\Ku(v)\qquad(0\le v<2),\qquad \beta=4\Delta\sqrt{V/\theta}.
+\end{equation}
+
+\paragraph{Positivity for a whole interval of \texorpdfstring{$\beta$}{beta}.} Let $R_n(v):=\int_{v-1}^1x^n\,\mathsf p(x)\mathsf p(v-x)\dd x$ and $B(v):=\int_{v-1}^1\mathsf p(x)^2\dd x$. These are polynomials in $v$ with rational coefficients, $R_0=\Ku$, and all of them vanish at $v=2$, where the interval of integration shrinks to a point.
+
+\begin{lem}\label{lem:kernels-bernstein}
+Let $0\le\beta_a<\beta_b\le\ln2$, $Q\ge1$, $\varepsilon:=2\beta_b^{Q+1}/(Q+1)!$. Define the polynomials $\mathsf P_q$ and $g_l$ in $v$ by
+\[
+ \sum_{n=0}^Q\frac{(\beta_a+\tau(\beta_b-\beta_a))^n}{n!}R_n(v)=\sum_{q=0}^Q\mathsf P_q(v)\,\tau^q,\qquad
+ g_l:=\sum_{q=0}^l\binom lq\binom Qq^{-1}\mathsf P_q\quad(0\le l\le Q).
+\]
+If on $[0,2)$
+\begin{equation}\label{eq:kernels-bernstein}
+ \Ku>0,\qquad g_l-\varepsilon B>0,\qquad 1.3\,\Ku-g_l-\varepsilon B>0\qquad\text{for }l=0,\dots,Q,
+\end{equation}
+then \eqref{eq:kernels-K1legendre} holds for every $\beta\in[\beta_a,\beta_b]$.
+\status{paper}
+\end{lem}
+\begin{proof}
+Expanding the exponential, $\Kut_\beta=\sum_{n\ge0}\beta^nR_n/n!$. On $[v-1,1]\subset[-1,1]$ we have $\abs{x^n}\le1$, and the map $x\mapsto v-x$ sends this interval onto itself; hence $\abs{R_n(v)}\le\int_{v-1}^1\abs{\mathsf p(x)\mathsf p(v-x)}\dd x\le B(v)$ by the Cauchy--Schwarz inequality. For $\beta\le\ln2$, $\sum_{n>Q}\beta^n/n!\le2\beta^{Q+1}/(Q+1)!\le\varepsilon$. So $\Kut_\beta$ differs from the partial sum by at most $\varepsilon B$. With $\beta=\beta_a+\tau(\beta_b-\beta_a)$, $0\le\tau\le1$, the partial sum is $\sum_lg_l\binom Ql\tau^l(1-\tau)^{Q-l}$, because $\tau^q=\sum_{l\ge q}\binom lq\binom Qq^{-1}\binom Ql\tau^l(1-\tau)^{Q-l}$. The Bernstein weights are nonnegative and have sum $1$. So $\min_lg_l-\varepsilon B\le\Kut_\beta\le\max_lg_l+\varepsilon B$, and \eqref{eq:kernels-bernstein} gives the claim.
+\end{proof}
+
+Every polynomial in \eqref{eq:kernels-bernstein} is $(2-v)$ times a polynomial $\mathsf h$ with rational coefficients. To prove $\mathsf h>0$ on an interval $[a,a']$, let $D=\deg\mathsf h$ and expand $(1+s)^D\mathsf h\bigl(a+\frac{a'-a}{1+s}\bigr)$ in powers of $s$. If all coefficients are positive, then $\mathsf h>0$ on $[a,a']$: the points of $(a,a']$ correspond to $s\in[0,\infty)$ and the leading coefficient is $\mathsf h(a)$. Otherwise the interval is halved. All this is done in exact arithmetic, starting from $[0,2]$.
+
+\begin{certificate}{kernels-legendre}{Positivity and moments of the Legendre kernels}\label{cert:kernels-legendre}
+\certfield{Statement} For each of the five kernels and every $V$ in its certified range of Table~\ref{tab:kernels-legendre}:
+\eqref{eq:kernels-K1legendre} holds; $\delta=\Delta\sqrt{V/\theta}\le0.055$, which is checked as $\Delta^2V/\theta\le0.055^2$ at the upper end; and
+\begin{gather*}
+ p_2=2\Delta^2\!\int_{-1}^1x^2\mathsf p,\qquad E S^4=C_4V^2,\quad C_4=\frac{\Delta^4}{\theta^2}\Bigl(2\!\int_{-1}^1x^4\mathsf p+6\Bigl(\int_{-1}^1x^2\mathsf p\Bigr)^2\Bigr),\\
+ P(\abs S\ge0.0602)\le2\int_{0.0602/0.055}^2\Ku(v)\dd v
+\end{gather*}
+have the values in Tables~\ref{tab:kernels} and~\ref{tab:kernels-legendre}. The exact values of $p_2$ are
+\[\begin{gathered}
+\text{A: }\tfrac{2219462144796073769}{219902325555200000},\quad \text{B: }\tfrac{169884339792269}{16492674416640},\quad \text{C: }\tfrac{2929276676732343}{281474976710656},\\
+\text{G43: }\tfrac{48508588669867005}{4503599627586494},\quad \text{G80c: }\tfrac{68852694087695}{6597069766656}.
+\end{gathered}\]
+\certfield{Arithmetic} Exact rational arithmetic, no rounding. The range of $\beta$ is enlarged to rational end points and divided into two intervals of equal length; on each one Lemma~\ref{lem:kernels-bernstein} is applied with $Q=13$, for which $\varepsilon\le1.43\cdot10^{-20}$. The inequality for the tail uses $\Ku\ge0$ and $\delta\le0.055$.
+\certfield{Success} All $29$ polynomial inequalities \eqref{eq:kernels-bernstein} are proved on both intervals. The number of intervals of $v$ visited in all is $743$, $801$, $891$, $1909$, $3697$ (A, B, C, G43, G80c).
+\certfield{Used in} Theorem~\ref{thm:kernels}, (K1)--(K3).
+\end{certificate}
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrllllrr@{}}
+\toprule
+ & $\Delta$ & $\deg\mathsf p$ & certified range of $V$ & range of $\beta=\lambda\delta$ & $C_4\le$ & $\sup\Leak_V\le$ & sub. & cells\\
+\midrule
+A & $13.27$ & $28$ & $[1.122\cdot10^{-5},\,1.63\cdot10^{-5}]$ & $[0.1824,\,0.2199]$ & $405.68$ & $1.90\cdot10^{-6}$ & $2$ & $1857$\\
+B & $16$ & $30$ & $[6.51\cdot10^{-6},\,1.1225\cdot10^{-5}]$ & $[0.1675,\,0.22]$ & $542.39$ & $8.45\cdot10^{-7}$ & $3$ & $784$\\
+C & $21$ & $38$ & $[1.5\cdot10^{-6},\,6.5164\cdot10^{-6}]$ & $[0.1055,\,0.22]$ & $716.06$ & $2.67\cdot10^{-7}$ & $7$ & $4745$\\
+G43 & $43.5$ & $66$ & $[1.15\cdot10^{-7},\,1.5186\cdot10^{-6}]$ & $[0.0605,\,0.22]$ & $1712.87$ & $2.05\cdot10^{-8}$ & $12$ & $7276$\\
+G80c & $80$ & $110$ & $[2.9\cdot10^{-9},\,4.49\cdot10^{-7}]$ & $[0.0176,\,0.22]$ & $2174.50$ & $5.25\cdot10^{-10}$ & $23$ & $16680$\\
+\bottomrule
+\end{tabular}
+\caption{The Legendre kernels on their certified ranges. ``Sub.'' counts subranges of $V$ in the earlier leakage calculation, ``cells'' the total number of rectangles visited in that calculation, and $\sup\Leak_V$ is taken over the certified range. The range of $\beta$ contains $4\Delta\sqrt{V/\theta}$ for all $V$ of the certified range.}\label{tab:kernels-legendre}
+\end{table}
+
+\paragraph{A second convolution and sign test.}
+For a proof from the printed columns alone take $y=1-v/2$ and let
+$u_j(t)=(1-2t)^j\mathsf p(1-2t)=\sum_k u_{jk}t^k$. Substitute
+$x=1-2yt$ in the definition of $R_j$. The beta integral gives
+\[
+ \frac{R_j(v)}{2y}=
+ \sum_{k,l} u_{jk}u_{0l}\frac{k!\,l!}{(k+l+1)!}\,y^{k+l},
+ \qquad
+ \frac{B(v)}{2y}=\int_0^1 u_0(yt)^2\dd t .
+\]
+These expressions include the limiting values at $y=0$. Applied once with
+$[\beta_a,\beta_b]=[0,0.22]$ and $Q=13$, the tests of
+Lemma~\ref{lem:kernels-bernstein} on the quotients have respectively
+$214,256,250,499,964$ terminal intervals over all $29$ tests.
+Here and below the order is A, B, C, G43, G80c.
+For an upper bound on $\int\abs M$, subdivide $[0,1]$ in halves until
+the Bernstein coefficients of $\mathsf p$ have a common weak sign
+or depth $20$ is reached. On a cell of width $l$ and degree $n$
+use $l\sum_{j=0}^n\abs{b_j}/(n+1)$ for the integral of the absolute
+value, where $b_j$ are the Bernstein coefficients. This follows by the
+triangle inequality and integrates exactly on sign-definite cells.
+Double the sum by symmetry. The test in \file{checks/legendre.py}
+starts at the decimals and verifies both nearest rounding and the
+two exact sums of Table~\ref{tab:kernels-checksums}.
+
+\paragraph{Leakage.} Here $\widehat{\uM}(\zeta)=\widehat{\mathsf p}(\Delta\zeta)$, so that by \eqref{eq:kernels-unitmoments}
+\begin{equation}\label{eq:kernels-leaklegendre}
+ \Leak_V(M)=\sup_{x\ge\Delta}\,d(x/\Delta)\,\bigl\lvert\widehat{\mathsf p}\bigl(x+\tfrac{\ii\beta}2\bigr)\bigr\rvert^2,\qquad \beta=4\Delta\sqrt{V/\theta}.
+\end{equation}
+
+\begin{lem}\label{lem:kernels-disc}
+Let $\norm{\mathsf p}_1=\int_{-1}^1\abs{\mathsf p}$ and let $\mathsf p^{(k)}(\pm1)$ be the one-sided derivatives of the polynomial.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $\zeta\ne0$: $\displaystyle\widehat{\mathsf p}(\zeta)=\sum_{k=0}^{\deg\mathsf p}\frac{(-1)^k}{(\ii\zeta)^{k+1}}\bigl[\mathsf p^{(k)}(1)\ee^{\ii\zeta}-\mathsf p^{(k)}(-1)\ee^{-\ii\zeta}\bigr]$, and the derivatives $\widehat{\mathsf p}^{(j)}$ are given by the same formula with $(\ii x)^j\mathsf p(x)$ in place of $\mathsf p$.
+\item For $\zeta_0\in\mathbb C$, $\rho>0$, $J\ge1$ and $\abs{\zeta-\zeta_0}\le\rho$:
+\[
+ \abs{\widehat{\mathsf p}(\zeta)}\le\sum_{j<J}\frac{\rho^j}{j!}\bigl\lvert\widehat{\mathsf p}^{(j)}(\zeta_0)\bigr\rvert+\frac{\rho^J\ee^\rho}{J!}\,\ee^{\abs{\operatorname{Im}\zeta_0}}\norm{\mathsf p}_1,\qquad \norm{\mathsf p}_1\le\Bigl(2\int_{-1}^1\mathsf p^2\Bigr)^{1/2}.
+\]
+\item For $\operatorname{Re}\zeta\ge Z>0$ and $0\le\operatorname{Im}\zeta\le y$: $\displaystyle\abs{\widehat{\mathsf p}(\zeta)}\le2\ee^y\sum_k\abs{\mathsf p^{(k)}(1)}\,Z^{-k-1}$.
+\status{paper}
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(i) Integrate by parts until the polynomial is exhausted; since $\mathsf p$ is even the sign of the exponent is immaterial. (ii) $\abs{\widehat{\mathsf p}^{(j)}(\zeta)}\le\ee^{\abs{\operatorname{Im}\zeta}}\norm{\mathsf p}_1$ for all $j$, since $\abs x\le1$. Use Taylor's formula at $\zeta_0$ with remainder of order $J$ and $\abs{\operatorname{Im}\zeta}\le\abs{\operatorname{Im}\zeta_0}+\rho$ on the disc. (iii) follows from (i), $\abs{\ee^{\pm\ii\zeta}}\le\ee^y$ and $\abs{\mathsf p^{(k)}(-1)}=\abs{\mathsf p^{(k)}(1)}$.
+\end{proof}
+
+\paragraph{One strip per column.}\label{app:legendre-strip}
+We can dispense with the subdivisions in $V$ altogether. Write
+$F(z)=\int_{-1}^1\mathsf p(t)\ee^{\ii zt}\dd t$ and $Y_0=0.11$.
+The interval $0\le\beta\le0.22$ is covered if we work on
+$0\le\operatorname{Im} z\le Y_0$. To avoid cancellation in the
+endpoint formula at moderate frequencies, put
+\[
+ j_0(x)=\frac{\sin x}x,\qquad
+ j_1(x)=\frac{j_0(x)-\cos x}x,\qquad
+ j_{k+1}(x)=\frac{2k+1}x j_k(x)-j_{k-1}(x)\quad(k\ge1).
+\]
+Then $\int_{-1}^1 P_k(t)\ee^{\ii xt}\dd t=2\ii^k j_k(x)$.
+For $k=0,1$ integrate directly. For $k\ge1$ integrate the identity
+$(2k+1)P_k=P'_{k+1}-P'_{k-1}$ by parts, using
+$P_{k+1}(\pm1)=P_{k-1}(\pm1)$. Write
+$t^s\mathsf p(t)=\sum_k c_{sk}P_k(t)$, obtained recursively from
+$(2k+1)tP_k=(k+1)P_{k+1}+kP_{k-1}$. Terms with odd $k+s$ vanish, so
+\[
+ a_s(x):=\frac{F^{(s)}(x)}{s!}=
+ \frac2{s!}\sum_{k+s\ {\rm even}}(-1)^{(k+s)/2} c_{sk}j_k(x)
+ \quad\text{is real.}
+\]
+
+On a real interval $[x-h,x+h]$ let $G(u)=\sum_{s<24}\abs{a_s(x)}u^s$
+and $r=h+Y_0$. For $\abs t\le h$ and $0\le y\le Y_0$,
+\begin{equation}\label{eq:kernels-strip}
+ \abs{F(x+t+\ii y)}
+ \le \sqrt{\frac{G(r)^2+G(h-Y_0)^2}{2}}
+ +\Bigl(2\int_{-1}^1\mathsf p^2\Bigr)^{1/2}
+     \frac{\ee^{Y_0}r^{24}}{24!}.
+\end{equation}
+Indeed, expand each $(t+\ii y)^s$. The majorants for the real and
+imaginary parts of the polynomial are the sums over even and odd powers
+of $y$, respectively, hence $(G(r)\pm G(h-Y_0))/2$. Square and add.
+For the remainder integrate along the segment from $x$ to $x+t+\ii y$,
+where $\abs{F^{(24)}}\le\ee^{Y_0}\norm{\mathsf p}_1$.
+
+\begin{certificate}{kernels-legendre}{Leakage on the full strips}\label{cert:kernels-legendre-leakage}
+\certfield{Statement} For the five columns, on the whole respective
+half-strip $x\ge\Delta$, $0\le y\le0.11$, the bounds on
+$d(x/\Delta)\abs{F(x+\ii y)}^2$ are
+\[
+ 1.888\cdot10^{-6},\quad 8.395\cdot10^{-7},\quad
+ 2.627\cdot10^{-7},\quad 2.027\cdot10^{-8},\quad 5.187\cdot10^{-10}.
+\]
+\certfield{Arithmetic} In \file{checks/legendre.py} use $320$-bit
+balls. At infinity use Lemma~\ref{lem:kernels-disc}(iii), with the
+first $Z=128\cdot2^k$, $k\ge0$, that gives the claimed strict bound
+after squaring and multiplying by $\cos^2\!\sqrt\theta$. Bisect
+$[\Delta,Z]$, accepting a cell of half-width at most $2$ when the
+right-hand side of \eqref{eq:kernels-strip}, squared, times
+$d((x+h)/\Delta)$ is strictly below the target. Bound $d$ by
+$\cos^2\!\sqrt\theta$ whenever the argument of the cosine may reach
+$\pi/2$. This works by monotonicity on $[1,\infty)$.
+\certfield{Success} $Z=256,256,256,1024,2048$, with respectively
+$130,106,121,310,590$ accepted cells. The bounds are below \emph{every}
+one of the $47$ corresponding stored upper estimates. Thus the original
+rectangle tests (\id{filtA}) are a cross-check. Their binary endpoints
+and rounding of their output play no part in this proof.
+Multiplication by $0.6303\cdot0.8833/V$ at the lower endpoints
+gives the bounds in Table~\ref{tab:kernels} and at most
+$0.0938,0.0718,0.0976,0.0982,0.0996$ on the larger ranges of
+Table~\ref{tab:kernels-legendre}.
+\certfield{Used in} Theorem~\ref{thm:kernels}, (K4), and Appendix~\ref{app:cluster}.
+\end{certificate}
+
+\subsection{The band-limited function \texorpdfstring{$\mathsf m$}{m}}\label{sec:kernels-profile}
+
+Let $\prof$, $\mm$, $\jj$, $\wt$, $\ww$ be as in \eqref{eq:kernels-r}--\eqref{eq:kernels-two}. Exact differentiation of the polynomial $\prof$ of degree $10$ gives
+\begin{equation}\label{eq:kernels-qderiv}
+\begin{aligned}
+ \bigl(\prof^{(k)}(0)\bigr)_{k=0}^{10}:\quad&1,\ 0,\ -\tfrac{144}{25},\ \tfrac{162}{25},\ \tfrac{46914}{125},\ -\tfrac{232293}{25},\ \tfrac{3062538}{25},\ -\tfrac{21975282}{25},\\
+ &2220624,\ \tfrac{284080608}{25},\ -70870464;\\
+ \bigl(\prof^{(k)}(1)\bigr)_{k=0}^{10}:\quad&0,\ 0,\ 0,\ -\tfrac{123381}{500},\ -\tfrac{672399}{125},\ -\tfrac{1832784}{25},\ -\tfrac{17631576}{25},\ -\tfrac{119712978}{25},\\
+ &-\tfrac{546284592}{25},\ -\tfrac{1487680992}{25},\ -70870464 .
+\end{aligned}
+\end{equation}
+
+\begin{lem}\label{lem:kernels-profile}\leavevmode
+\begin{enumerate}[beginpenalty=10000,label=\textup{(\roman*)}]
+\item $\widehat{\mm}(\xi)=\prof(\abs\xi)$ for $\abs\xi\le1$ and $0$ otherwise; $\int\mm=1$, $\int x^2\mm=-\prof''(0)=5.76$, and $\abs{\mm}\le\mm(0)\le0.16323103$.
+\item For $x>0$, $\ \pi\,\mm(x)=a(x)+\operatorname{Re}\bigl(\ee^{\ii x}b(x)\bigr)$ with
+\[
+ a(x)=\frac{6.48}{x^4}+\frac{9291.72}{x^6}-\frac{879011.28}{x^8}-\frac{11363224.32}{x^{10}},\qquad
+ b(x)=\sum_{k=3}^{10}\frac{(-1)^k\,\prof^{(k)}(1)}{(\ii x)^{k+1}} .
+\]
+\item For $j=0,1,2$, $\ \int_\R\mm(x)\,x^j\,\ee^{-\ii x}\dd x=0$.
+\status{paper + Certificate~\ref{cert:kernels-profile}}
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(i) is Fourier inversion: the function $\prof(\abs\xi)\one_{[-1,1]}$ is continuous, and by (ii) $\mm(x)=O(x^{-4})$. The transform is twice continuously differentiable, since $\prof'(0)=0$ and $\prof(1)=\prof'(1)=\prof''(1)=0$. The bound for $\abs{\mm}$ uses $\prof\ge0$ on $[0,1]$ (Certificate~\ref{cert:kernels-profile}). (ii) Integrate $\int_0^1\prof(s)\ee^{\ii sx}\dd s$ by parts eleven times: it is equal to $\sum_{k\le10}(-1)^k\bigl[\prof^{(k)}(1)\ee^{\ii x}-\prof^{(k)}(0)\bigr](\ii x)^{-k-1}$. Take real parts. For even $k$ the term with $\prof^{(k)}(0)$ is imaginary; for odd $k$ it is $(-1)^{(k+1)/2}\prof^{(k)}(0)x^{-k-1}$, and $\prof'(0)=0$. (iii) The integral is $\ii^j\,\widehat{\mm}^{(j)}(1)$. The $j$-th derivative exists for $j\le2$ because $x^2\mm$ is integrable, and it vanishes because $\prof$ has a zero of order three at $1$.
+\end{proof}
+
+Part (iii) is the cancellation on which the uniform theorem rests. By (ii) the oscillating part of $\mm$ has amplitude $\abs{\prof'''(1)}/(\pi x^4)\approx79/x^4$, and the other part is $6.48/(\pi x^4)\approx2.1/x^4$, both up to terms of higher order in $1/x$.
+
+For $X>0$ let $E_X:=\sup_{\abs x\ge X}x^4\abs{\mm(x)}$, and for $j=0,\dots,4$ let $\bar{\mathsf m}_j:=\int_{-100}^{100}\abs x^j\abs{\mm(x)}\dd x$. For $i=0,\dots,3$ let $\mathsf a_i,\mathsf b_i$ be upper bounds for $y^{4+i}\abs{a^{(i)}(y)}$ and $y^{4+i}\abs{b^{(i)}(y)}$ on $[300,\infty)$, and $\mathsf b_i^*$ upper bounds for $y^{4+i}\abs{b^{(i)}(y)}$ on $[100,\infty)$.
+
+\begin{certificate}{kernels-uniform}{Constants of the profile}\label{cert:kernels-profile}
+\certfield{Statement} $\mathsf r\ge0.9999999$ on $[0,1]$, so $\prof\ge0$; $\ \max_{[0,1]}\mathsf r\le41.1271$; $\ \int_0^1\prof=\frac{2842993}{5544000}\le0.51280538$. Furthermore
+\begin{center}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+ & $i=0$ & $i=1$ & $i=2$ & $i=3$ & $i=4$\\
+\midrule
+$\mathsf a_i$ & $6.58335$ & $26.54032$ & $133.94396$ & $812.36725$ & \\
+$\mathsf b_i$ & $248.22751$ & $995.99990$ & $4998.68081$ & $30123.49028$ & \\
+$\mathsf b_i^*$ & $259.919$ & $1067.172$ & & & \\
+$\bar{\mathsf m}_i\le$ & $1.05625435$ & $2.41301492$ & $13.5988483$ & $230.513169$ & $8724.14893$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$y^4a(y)\ge6.37665$ for $y\ge300$ and $y^4a(y)\ge5.5420$ for $y\ge100$; $E_{100}\le85.095992$, $E_{400}\le80.890367$, $E_{800}\le80.679674$.
+\certfield{Arithmetic} For the uniform family the short independent check is \texttt{checks/band.py}. All
+comparisons use integers and fractions. The degree-seven Bernstein
+coefficients of $\mathsf r$ lie in $[1,41.127]$. For $a,b$ use
+Lemma~\ref{lem:kernels-profile}(ii). After multiplying the $i$th derivative
+by $y^{4+i}$, bound each term separately at the left endpoint. For $b$,
+combine the sums for the real and imaginary parts by the Euclidean norm.
+To bound $y^4a$ below one can subtract from $6.48$ the sum of the absolute
+values of all the remaining terms.
+
+For the absolute moments write $x=100u$, $0\le u\le1$. Replace
+$\pi\mm(100u)$ by the degree-$300$ polynomial obtained by integrating the
+Taylor polynomial of $\cos(100us)$ through order $301$ against $\prof(s)$.
+The error is at most $100^{302}\int_0^1s^{302}\prof(s)\dd s/302!$.
+On a cell $u=(i+w)2^{-l}$, $0\le w\le1$, write the polynomial in the
+Bernstein basis of degree $n=300$ in $w$. Bisect if the coefficients
+have both signs and $l<6$. On each final cell replace the Bernstein
+coefficients by their absolute values. This majorizes the absolute
+value even on a cell containing a zero. Integrate with the factor
+$u^j$ using
+\[
+ \int_0^1 w^r\binom nk w^k(1-w)^{n-k}\dd w
+ =\frac{(k+1)\cdots(k+r)}{(n+1)\cdots(n+r+1)} .
+\]
+Add the integrated error and multiply by $2\cdot100^{j+1}/\pi$.
+\certfield{Success} There are $62$ final cells. Rounding the five upper
+bounds outwards gives $1.050500$, $2.373305$, $13.345226$, $226.527362$,
+$8579.818223$, all below the stated bounds.
+\certfield{Used in} Sections~\ref{sec:kernels-two}--\ref{sec:kernels-proof}.
+\end{certificate}
+
+By the definition of $E_X$, for $j\le2$ and $X=100$,
+\begin{equation}\label{eq:kernels-Cj}
+\begin{gathered}
+ \int_\R\abs x^j\abs{\mm}\dd x\le\mathsf C_j:=\bar{\mathsf m}_j+\frac{2E_{100}}{(3-j)100^{3-j}},\\
+ \mathsf C_0\le1.0563111,\qquad\mathsf C_1\le2.4215246,\qquad\mathsf C_2\le15.3007682 .
+\end{gathered}
+\end{equation}
+
+\subsection{The second component}\label{sec:kernels-second}
+
+From here to Section~\ref{sec:kernels-uniform} let $\Delta>0$, let $\uM_1,\uM_2,Z_1,Z_2$ be as in \eqref{eq:kernels-two}, $\uK_i:=\uM_i\conv\uM_i$ and $\uKt_i(v):=\int\uM_i(v-x)\uM_i(x)\ee^{\lamO x}\dd x$. Let $\lamO\Delta\le0.22$ and, for $0\le v\le2\Delta$,
+\[
+ \gamma(v):=\ee^{\lamO v/2}\cosh\bigl(\lamO(\Delta-\tfrac v2)\bigr)=\tfrac12\bigl(\ee^{\lamO\Delta}+\ee^{\lamO(v-\Delta)}\bigr).
+\]
+
+\begin{lem}\label{lem:kernels-fejer}\leavevmode
+\begin{enumerate}[beginpenalty=10000,label=\textup{(\roman*)}]
+\item $0\le\uK_2(v)\le\uKt_2(v)\le\gamma(v)\,\uK_2(v)$ for $0\le v\le2\Delta$.
+\item If $0\le\eta\le1$ and $\uK=(1-\eta)\uK_1+\eta\uK_2$, then \eqref{eq:kernels-K1unit} holds for all $v\in[\Delta,2\Delta]$.
+\item $1-\frac{12}{\pi\Delta}\le Z_2\le1$.
+\item $\displaystyle\uK_2(v)\ge\frac{2}{\pi v^2}\Bigl(1-\frac1v\Bigr)-\frac4{\pi\Delta^2}$ for $v>0$.
+\item $\displaystyle\uK_2(v)\ge\frac{16}{\pi^2v^4}\Bigl(1-\frac{9v^2}{16\Delta^2}\Bigr)^4\Bigl(\frac v4-\frac92\Bigr)$ for $18\le v\le\Delta$.
+\status{paper}
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(i) $\uM_2\ge0$. As in Lemma~\ref{lem:kernels-elementary}, $\uKt_2(v)=\ee^{\lamO v/2}\int\uM_2(\frac v2-s)\uM_2(\frac v2+s)\cosh(\lamO s)\dd s$. The integrand vanishes unless $\abs s\le\Delta-\frac v2$, and $1\le\cosh(\lamO s)\le\cosh(\lamO(\Delta-\frac v2))$ there.
+
+(ii) $\uM_1$ is supported in $[-\Delta/2,\Delta/2]$, so $\uK_1(v)=\uKt_1(v)=0$ for $v\ge\Delta$. By (i), $\uK=\eta\uK_2\ge0$ and $0\le\uKt=\eta\uKt_2\le\gamma(v)\uK$, and $\gamma(v)\le\gamma(2\Delta)=\ee^{\lamO\Delta}\le\ee^{0.22}<1.2461<1.3$.
+
+(iii) $\ww\le1$ and $\int\jj=1$ give $Z_2\le1$. For $\abs x\le\Delta$ we have $1-\ww(x/\Delta)\le2x^2/\Delta^2$ and $x^2\jj(x)=(1-\cos x)/\pi\le2/\pi$; for $\abs x>\Delta$, $\jj(x)\le2/(\pi x^2)$. So $1-Z_2\le\frac{8}{\pi\Delta}+\frac4{\pi\Delta}$.
+
+(iv) By (iii) $\uK_2(v)\ge\int\jj(x)\jj(v-x)\ww(\frac x\Delta)\ww(\frac{v-x}\Delta)\dd x$. Without the windows the integral is $(\jj\conv\jj)(v)=\frac1\pi\int_0^1(1-s)^2\cos(sv)\dd s=\frac2{\pi v^2}(1-\frac{\sin v}v)$. For all real $x,x'$, $1-\ww(\frac x\Delta)\ww(\frac{x'}\Delta)\le2(x^2+x'^2)/\Delta^2$. By symmetry the windows remove at most
+\[
+ \frac4{\Delta^2}\int x^2\jj(x)\jj(v-x)\dd x=\frac4{\pi\Delta^2}\int(1-\cos x)\,\jj(v-x)\dd x=\frac4{\pi\Delta^2},
+\]
+because $\int\jj=1$ and $\int\jj(v-x)\cos x\dd x=\cos(v)\,\widehat{\jj}(1)=0$.
+
+(v) Restrict the integral in (iv) to $x\in[\frac v4,\frac{3v}4]$. There $x$ and $v-x$ are at most $\frac34v\le\frac34\Delta$, so each window is at least $(1-\frac{9v^2}{16\Delta^2})^2$, and $x^2(v-x)^2\le v^4/16$. Finally
+\[
+ \int_{v/4}^{3v/4}(1-\cos x)(1-\cos(v-x))\dd x\ge\frac v2-2-2+\Bigl(\frac v4\cos v-\frac12\Bigr)\ge\frac v4-\frac92 ,
+\]
+where $\cos x\cos(v-x)=\frac12\cos v+\frac12\cos(2x-v)$ was used.
+\end{proof}
+
+\subsection{A common sign theorem for all two-component profiles}\label{sec:kernels-sign}
+
+The choice of variable in this proof is the product of the two arguments
+of the convolution. It handles the moving support and the exponential
+weight at the same time. Only one polynomial test on a compact interval
+is needed for the entire range of widths.
+
+\begin{thm}\label{thm:kernels-sign}
+Let $\Delta=2R$, $R\ge179$, $0\le\lamO\Delta\le0.22$ and
+$(7/4)R^{-3/2}\le\eta\le1$. Then \eqref{eq:kernels-two} satisfies
+\eqref{eq:kernels-K1unit}.
+\status{paper + Certificates~\ref{cert:kernels-profile}, \ref{cert:kernels-uniform-near}, \ref{cert:kernels-uniform}}
+\end{thm}
+
+First $Z_2>0$ by Lemma~\ref{lem:kernels-fejer}. Because
+$0\le1-\wt(x/R)\le3x^2/R^2$, \eqref{eq:kernels-Cj} gives
+\begin{equation}\label{eq:kernels-mass}
+ |1-Z_1|\le 3\mathsf C_2/R^2\le12\cdot15.3007682/\Delta^2,\qquad
+ Z_1>0.998 .
+\end{equation}
+
+\paragraph{The four integrals.}
+For $j=0,1,2$ put
+\[
+ C_j(v)=\int_\R x^j(v-x)^j\mm(x)\mm(v-x)\dd x
+       =\frac{(-1)^j}\pi\int_0^1\prof^{(j)}(u)^2\cos(uv)\dd u .
+\]
+Indeed the Fourier transform of $x^j\mm(x)$ is $\ii^j$ times the
+$j$th derivative of the even profile extended by zero. The squared
+derivative is even. The extension is $C^2$ with third weak derivative
+in $L^2$, so that Plancherel and Cauchy--Schwarz give, uniformly in $v$,
+\begin{equation}\label{eq:kernels-third}
+ \int_\R |x(v-x)|^3|\mm(x)\mm(v-x)|\dd x
+ \le\int_\R x^6\mm(x)^2\dd x=\frac1\pi\int_0^1(\prof'''(u))^2\dd u<462 .
+\end{equation}
+
+\begin{certificate}{kernels-uniform}{The unwindowed integrals}\label{cert:kernels-uniform-near}
+\certfield{Statement} Put $r=179$, $c_*=1-v^2/r^2$. For $0\le v\le80$,
+\begin{equation}\label{eq:kernels-compact}
+ c_*^3 C_0(v)>
+ \frac{6.1c_*^2}{r^2}|C_1(v)|+\frac{16c_*}{r^4}|C_2(v)|+
+ \frac{35\cdot462}{r^6}.
+\end{equation}
+For $v\ge80$,
+\begin{equation}\label{eq:kernels-jet}
+ \pi v^4 C_0(v)>8,\qquad v^2|C_1(v)|<0.45,\qquad v^2|C_2(v)|<883 .
+\end{equation}
+\certfield{Arithmetic} For $j=0,1,2$ put $P_j=(\prof^{(j)})^2$.
+On $[0,80]$ take $w=(v/80)^2$ and form
+\[
+ T_j(w)=\sum_{k=0}^{132}\frac{(-1)^k80^{2k}}{(2k)!}
+          \left(\int_0^1u^{2k}P_j(u)\dd u\right) w^k .
+\]
+Taylor's formula through order $265$ gives
+$|\pi C_j-(-1)^j T_j|\le e_j=80^{266}\int_0^1u^{266}P_j(u)\dd u/266!
+<10^{-26}$. For both signs independently, test the polynomial
+\[
+ c_*^3T_0\ \pm\frac{6.1c_*^2}{r^2}T_1
+ \ \pm\frac{16c_*}{r^4}T_2
+ -\frac{35\cdot462\cdot3.14159265358980}{r^6}
+ -e_0-\frac{6.1}{r^2}e_1-\frac{16}{r^4}e_2 .
+\]
+Use the six intervals with successive endpoints
+$0,1/32,1/16,1/8,1/4,1/2,1$ in $w$. For coefficients $d_k$ in powers
+of the rescaled coordinate on each interval, the degree-$135$
+Bernstein coefficient at $i$ is $\sum_{k\le i}\binom ik d_k/\binom{135}k$.
+
+For the other range integrate by parts as in Lemma~\ref{lem:kernels-profile}.
+Use $P=P_j$, $p=4$ for $j=0$ and $p=2$ otherwise. Separating the two
+phases at $1$ gives
+\[
+ \left|\pi(-1)^j v^p C_j-
+ \sum_{k\ {\rm odd}}(-1)^{(k+1)/2}P^{(k)}(0)v^{p-1-k}\right|
+ \le\sqrt{B_0^2+B_1^2},\qquad
+ B_l=\sum_{k\equiv l\bmod 2}|P^{(k)}(1)|80^{p-1-k}.
+\]
+The sums end at the degree of $P$. Coefficients of positive powers vanish.
+For $j=0$ retain $P'''(0)=12.96$, discard positive terms of higher
+derivative order and bound negative terms at $80$. For $j=1,2$ sum
+absolute values at $80$.
+\certfield{Success} All $4\cdot6\cdot136$ Bernstein coefficients are
+strictly positive. The three endpoint comparisons hold after squaring
+the positive margins. See \texttt{compact\_band} and \texttt{jet\_band}
+in \texttt{checks/band.py}.
+\certfield{Used in} Theorem~\ref{thm:kernels-sign}.
+\end{certificate}
+
+\paragraph{The product variable.}
+For $0\le v\le\Delta$ put $t=v/(2R)$, $z=v-x$, $s=xz/R^2\le t^2$ and
+$\alpha=\lamO R\le0.11$. Both $|x|,|z|\le R$ if and only if
+$s\ge2t-1$. Indeed, $(R-x)(R-z)=R^2(1-2t+s)$ and $x+z\le2R$.
+If both arguments are at most $R$, they are also at least $-R$ since
+their sum is nonnegative. Thus
+\begin{equation}\label{eq:kernels-product}
+ \wt(x/R)\wt(z/R)=P(s):=
+ \begin{cases}
+ (1-4t^2+2s+s^2)^3,&2t-1\le s\le t^2,\\
+ 0,&s<2t-1.
+ \end{cases}
+\end{equation}
+The zero of order at least three makes $P$ twice continuously
+differentiable at the join.
+
+By symmetry the tilt is $T(s)=\ee^{\alpha t}\cosh(\alpha\sqrt{t^2-s})$.
+For the three target quantities $\uK,\uKt,1.3\uK-\uKt$ respectively
+take $\chi=1,T,1.3-T$ and put $H(s)=\chi(s)/\chi(0)$. We have
+$T(0)=(1+\ee^{2\alpha t})/2$ and $\chi(0)>0.1768$.
+For $j=1,2,3$ on $2t-1\le s\le t^2$ the power series gives
+\[
+ \frac{|T^{(j)}(s)|}{j!}
+ \le\ee^\alpha\frac{\alpha^{2j}}{(2j)!}\cosh\alpha .
+\]
+Indeed $t^2-s\le(1-t)^2\le1$ and $\binom{k}{j}\le\binom{2k}{2j}$.
+The same estimates hold up to $s=0$ when $2t-1>0$. Hence
+\[
+ |H'|\le0.04,\qquad |H''|/2\le0.001,\qquad |H'''|/6\le0.001,
+ \qquad |H|\le1.04 .
+\]
+For the last inequality use $H(0)=1$ and $|s|\le1$ on the support.
+
+The second component has the larger support $|x|,|z|\le2R$.
+There $0\le t^2-s\le(2-t)^2$. For $\chi=T$ we have
+$H\ge1/\cosh\alpha>3/4$. For $\chi=1.3-T$ use
+\[
+ T(s)-T(0)\le2\alpha^2\ee^\alpha\cosh(2\alpha)
+ <0.1768/4
+\]
+by the same first-derivative estimate with $t^2-s\le4$ and $|s|\le4$.
+Consequently $H\ge3/4$ on the second support in all three cases.
+This is where nonnegativity of $\uM_2$ is essential. After multiplication
+by $Z_1^2/\chi(0)$ the three targets are bounded below by
+\begin{equation}\label{eq:kernels-common}
+ (1-\eta)\int\mm(x)\mm(z)P(s)H(s)\dd x+A R^{-3/2}\uK_2(v),
+ \qquad A=0.98\cdot(3/4)\cdot(7/4).
+\end{equation}
+
+\paragraph{Taylor's formula for the first component.}
+Let $0\le v\le R$ and $c=1-v^2/R^2\ge0$. At zero the coefficients of
+$P$ through degree two are $c^3,6c^2,3c^2+12c$. On the active interval
+$0\le c+2s+s^2\le(1-t^2)^2\le1$ and $0\le1+s\le5/4$.
+Differentiating \eqref{eq:kernels-product} gives
+\[
+ |P|\le1,\quad |P'|\le7.5,\quad |P''|/2\le21.75,\quad
+ |P'''|/6\le 8(5/4)^3+12(5/4).
+\]
+The third-derivative bound holds almost everywhere. The product rule
+gives $|(PH)'''|/6<35$ there and the product is zero to the left of the
+join. Taylor's integral remainder applies across it since $(PH)''$ is
+locally absolutely continuous. Thus for \emph{all} $s\le t^2$,
+\[
+ PH=c^3+b_1s+b_2s^2+\rho,\qquad
+ |b_1|\le6.1c^2,\quad |b_2|\le16c,\quad |\rho|\le35|s|^3 .
+\]
+This includes $v=R$, where $c=b_1=b_2=0$. By \eqref{eq:kernels-third},
+the integral in \eqref{eq:kernels-common} is at least
+\begin{equation}\label{eq:kernels-lower}
+ c^3 C_0(v)-\frac{6.1c^2}{R^2}|C_1(v)|
+           -\frac{16c}{R^4}|C_2(v)|-\frac{35\cdot462}{R^6}.
+\end{equation}
+
+For $R\le v\le2R$ the first support requires $0\le2t-1\le s\le t^2$.
+For positive $s$ the function $(1-4t^2)/s+2+s$ is increasing, so that
+\[
+ 0\le P(s)\le s^3\,\frac{(1-t^2)^6}{t^6}.
+\]
+This holds at $s=0$ and, with $|s|^3$, off the support. Hence the
+absolute value of the integral in \eqref{eq:kernels-common} is at most
+\begin{equation}\label{eq:kernels-upper}
+ \frac{1.04\cdot462}{R^6}\,\frac{(1-t^2)^6}{t^6}.
+\end{equation}
+
+\begin{certificate}{kernels-uniform}{Comparison with the second component}\label{cert:kernels-uniform}
+\certfield{Statement} The lower bound \eqref{eq:kernels-common} is
+nonnegative for all three choices of $\chi$.
+\certfield{Arithmetic} For $v\le80$, divide \eqref{eq:kernels-lower}
+by $c^3>0$. Each subtracted term is largest at $R=179$ because
+$cR^2=R^2-v^2$. Apply \eqref{eq:kernels-compact}.
+
+For $80\le v\le R$ drop the first term of \eqref{eq:kernels-lower}
+and multiply by $R^{3/2}v^2$. By \eqref{eq:kernels-jet} the cost is at most
+\[
+ \frac{6.1\cdot0.45}{\sqrt R}+
+ \frac{16\cdot883+35\cdot462}{R^{5/2}}<0.28 .
+\]
+Here and below $1-\eta\le1$ is used only on the cost. By
+Lemma~\ref{lem:kernels-fejer}(iv) the second component contributes at least
+$2A(1-1/80-1/2)/\pi>0.39$ in these units.
+
+For $R\le v\le2R$ multiply by $R^6$ instead. For $1/2\le t\le0.69$
+the cost from \eqref{eq:kernels-upper} is at most
+$1.04\cdot462\cdot(3/2)^6<5500$, while by part (iv) the gain is at least
+\[
+ \frac{2A R^{5/2}}{\pi(2t)^2}\bigl(1-1/R-2t^2\bigr)>7500.
+\]
+For $0.69\le t\le1$ use part (v). The comparison to prove is
+\[
+ 1.04\cdot462\,\frac{(1-t^2)^6}{t^6}
+ <
+ \frac{16 A R^{3/2}}{\pi^2(2t)^3}
+ \left(\frac14-\frac9{4Rt}\right)\left(1-\frac{9t^2}{16}\right)^4.
+\]
+The ratio of left to right decreases in $R$ and in $t$, since
+$(1-t^2)/(1-9t^2/16)$ decreases. At $R=179$, $t=0.69$ the two sides
+are below $93$ and above $120$, respectively.
+\certfield{Success} All comparisons are strict on the indicated closed
+intervals. It suffices to use $\pi<3.15$ and $\sqrt{179}>13.37$ in the
+last three ranges. See \texttt{tilted\_band} in \texttt{checks/band.py}.
+\certfield{Used in} Theorem~\ref{thm:kernels-sign}.
+\end{certificate}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:kernels-sign}]
+The last certificate and \eqref{eq:kernels-common} give all three signs
+for $0\le v\le\Delta$. Lemma~\ref{lem:kernels-fejer}(ii) covers the rest.
+\end{proof}
+
+\subsection{The \texorpdfstring{$26$}{26} two-component kernels}\label{sec:kernels-two}
+
+\paragraph{Definition.} The profiles are \eqref{eq:kernels-two} with $\Delta=\Delta_i$, $i=1,\dots,26$, from Table~\ref{tab:kernels-two}. The weight $\eta_i$ is a fixed binary64 number, equal to $5\Delta_i^{-3/2}$ up to a relative error below $10^{-15}$; the kernel is defined with this number. Put $\Delta_{27}:=41002$ and
+\[
+ V_i:=\theta\Bigl(\frac{0.055}{\Delta_i}\Bigr)^2 .
+\]
+The $i$-th kernel is used for $V\in[V_{i+1},V_i]$. Then $\delta=\Delta_i\sqrt{V/\theta}\le0.055$ and $\lamO=4\sqrt{V/\theta}$ runs over $[0.22/\Delta_{i+1},\,0.22/\Delta_i]$.
+
+\begin{certificate}{kernels-mixture}{The fixed two-component profiles}\label{cert:kernels-mixture}
+\certfield{Statement} Each of the $26$ profiles satisfies
+\eqref{eq:kernels-K1unit} for every $V$ in its stated closed interval.
+\certfield{Arithmetic} For the exact dyadic weights represented by the
+\texttt{eta} fields of \texttt{data/asym/shapes.json} in the certificate
+archive, compare $\eta_i^2\Delta_i^3$ with
+$25(1\pm10^{-15})^2$. No approximate value of $\lamO$ is needed.
+\certfield{Success} All $26$ comparisons hold, hence
+$\eta_i^2(\Delta_i/2)^3\ge49/16$. Now apply Theorem~\ref{thm:kernels-sign}.
+The separate lag calculations of \texttt{filtB} remain as a cross-check.
+\certfield{Used in} Theorem~\ref{thm:kernels}, (K1).
+\end{certificate}
+
+\paragraph{Leakage of truncated band-limited functions.} The next lemma holds for all $\Delta>0$ and is also used for the uniform family. For $z\ge1$ put
+\begin{equation}\label{eq:kernels-I12}
+\begin{aligned}
+ I_1(z)&:=\int_{-1}^1\prof(\abs s)\,\min\Bigl\{\frac{16\Delta}{35},\ \frac{2224}{\Delta^3(z-s)^4}\Bigr\}\dd s,\\
+ I_2(z)&:=\int_{-1}^1(1-\abs s)\,\min\Bigl\{\frac{16\Delta}{15},\ \frac{40}{\Delta^2(z-s)^3}\Bigr\}\dd s .
+\end{aligned}
+\end{equation}
+
+\begin{lem}\label{lem:kernels-majorant}\leavevmode
+\begin{enumerate}[beginpenalty=10000,label=\textup{(\roman*)}]
+\item For real $\sigma,\tau$: $\ \abs{\widehat{\wt}(\sigma+\ii\tau)}\le\ee^{\abs\tau}\min\{\frac{32}{35},\frac{278}{\sigma^4}\}$ and $\abs{\widehat{\ww}(\sigma+\ii\tau)}\le\ee^{\abs\tau}\min\{\frac{16}{15},\frac{40}{\abs\sigma^3}\}$.
+\item For $z\ge1$ and $y\ge0$: $\displaystyle\ \abs{\widehat{\uM_1}(z+\ii y)}\le\frac{\ee^{\Delta y/2}}{2\pi Z_1}I_1(z),\quad\abs{\widehat{\uM_2}(z+\ii y)}\le\frac{\ee^{\Delta y}}{2\pi Z_2}I_2(z)$.
+\status{paper}
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(i) $\int\wt=\frac{32}{35}$ and $\int\ww=\frac{16}{15}$ give the first bounds. The function $\wt=(1-t^2)^3$ vanishes at $\pm1$ with its first two derivatives; $\wt'''=72t-120t^3$ has the values $\mp48$ at $\pm1$, and $\wt''''=72-360t^2$ satisfies $\int_{-1}^1\abs{\wt''''}<181.9$. Four integrations by parts give $\abs{\widehat{\wt}}\le\ee^{\abs\tau}(96+181.9)/\abs{\sigma+\ii\tau}^4$. In the same way $\ww=\ww'=0$, $\ww''=8$ at $\pm1$ and $\ww'''=24t$, so three integrations give $16+24=40$.
+
+(ii) For real $\zeta$ the transform of the product $\mm(x)\wt(2x/\Delta)$ is the convolution
+\[
+ \frac1{2\pi}\int_{-1}^1\prof(\abs s)\,\frac\Delta2\,\widehat{\wt}\Bigl(\frac\Delta2(\zeta-s)\Bigr)\dd s,
+\]
+and by analytic continuation this holds for all $\zeta\in\mathbb C$. Insert (i) with $\sigma=\frac\Delta2(z-s)$, $\tau=\frac\Delta2y$; note $\frac\Delta2\cdot\frac{32}{35}=\frac{16\Delta}{35}$ and $278\cdot8=2224$. For $\uM_2$ use $\widehat{\jj}(s)=1-\abs s$ on $[-1,1]$.
+\end{proof}
+
+With $y=\lamO/2$ and \eqref{eq:kernels-lamD} the exponentials are at most $\ee^{0.055}$ and $\ee^{0.11}$. Let
+\begin{equation}\label{eq:kernels-U}
+ U_1(z):=\frac{\ee^{0.055}}{2\pi Z_1}I_1(z),\qquad U_2(z):=\frac{\ee^{0.11}}{2\pi Z_2}I_2(z).
+\end{equation}
+Both are nonincreasing on $[1,\infty)$, while $d$ is nondecreasing. So for any partition $1=z_0<z_1<\dots<z_n$
+\begin{equation}\label{eq:kernels-supgrid}
+ \sup_{z\ge1}d(z)\bigl\lvert\widehat{\uM_i}(z+\tfrac{\ii\lamO}2)\bigr\rvert^2\le\max\Bigl\{\max_{0\le l<n}d(z_{l+1})U_i(z_l)^2,\ \cos^2\!\sqrt\theta\;U_i(z_n)^2\Bigr\}.
+\end{equation}
+
+\begin{certificate}{kernels-mixture}{Moments, leakage and norms, two components}\label{cert:kernels-mixture-leakage}
+\certfield{Statement} For $i=1,\dots,26$ and all $V\in[V_{i+1},V_i]$ the kernel satisfies the bounds in row $i$ of Table~\ref{tab:kernels-two}. In particular $p_2\le11.568050$, $E S^4\le1.20\cdot10^{-4}\,V$, $P(\abs S\ge0.0602)\le1.18\cdot10^{-6}$ and $0.6303\times0.8833\,\Leak\le0.0444\,V$. Moreover, in physical coordinates and for both components,
+\[
+ \int\abs{M}\le1.0568760,\qquad\int\abs x\abs{M}\dd x\le5.61\cdot10^{-4},\qquad\int x^2\abs{M}\dd x\le2.89\cdot10^{-6}.
+\]
+\certfield{Arithmetic} In addition to the data of \texttt{asym}, the
+following verification uses \texttt{checks/mixtures.py} with $256$-bit
+ball arithmetic. Read the weights as dyadic rationals and take the
+extreme tilt $\lamO\Delta=0.22$ exactly.
+
+\emph{Moments.} Write $A_j^\circ=Z_j\uM_j$. For $k=0,1,2$ integrate
+$x^{2k}A_j^\circ$ on the positive half of the support and double.
+Do the same for $xA_2^\circ$ to obtain the absolute first moment.
+On $[0,1]$ use the first $39$ terms of each of the series for
+$\pi\mm(x)$ and $\pi\jj(x)$. Their coefficients of $x^{2l}$ are,
+respectively, $(-1)^l\int_0^1u^{2l}\prof(u)\dd u/(2l)!$ and
+$(-1)^l/(2l+2)!$. The absolute error in either series is at most
+$1/78!$. On $[1,r]$ for $r=\Delta_i/2$ or $\Delta_i$ use
+Lemma~\ref{lem:kernels-profile}(ii) and
+$\pi x^2\jj(x)=1-\cos x$. Besides integrals of powers we need
+$J_n=\int_1^r x^n\ee^{\ii x}\dd x$. Compute $J_{-1}$ by differences
+of the cosine and sine integrals. Compute the others in both directions
+from $nJ_{n-1}+\ii J_n=r^n\ee^{\ii r}-\ee^{\ii}$.
+Apply Lemma~\ref{lem:kernels-elementary}(ii) for $p_2$ and $C_4$.
+Since $\uK_1$ has no contribution for physical lags above $0.055$,
+the tail is bounded by
+$\eta_i\,2m_2(\uM_2)\,(0.055/\Delta_i)^2/0.0602^2$ by Chebyshev's
+inequality for $\uK_2$. For the remaining norms use
+$\int |x|^j|\uM_1|\le\mathsf C_j/Z_1$, $\uM_2\ge0$ and
+$\sqrt{V/\theta}\le0.055/\Delta_i$.
+
+\emph{Leakage.} Use \eqref{eq:kernels-supgrid} on $[1,2]$, bisecting
+a closed interval until its upper bound is below the proposed component
+bound (\texttt{L1} or \texttt{L2} in \texttt{data/asym/shapes.json}).
+The last interval extends to infinity since $d(2)=\cos^2\sqrt\theta$.
+For $I_j(z)$ substitute $y=z-s$ separately on each side of zero in $s$.
+In the minimum use the constant bound up to
+$y=8.35/\Delta_i$ for $j=1$, $y=3.34716475/\Delta_i$ for $j=2$,
+and the inverse power thereafter. Either bound is valid on both sides
+of the switch. Expansion in $y$ leaves only integrals of powers and a
+logarithm. Combine the two verified upper bounds with weights
+$1-\eta_i,\eta_i$ and divide by $V_{i+1}$.
+
+\emph{Verification from the printed tables alone.}
+The option {\footnotesize\texttt{-{}-\detokenize{paper}}} uses none of the saved component bounds or
+weights. Enclose $5\Delta_i^{-3/2}[1-10^{-15},1+10^{-15}]$ by a ball
+for the entire calculation. This proves the moment estimates for any
+weight in the prescribed interval. For leakage maintain two separate
+partitions, starting each at $[1,2]$ with the last bound extended to
+infinity as above. Include the weights and $0.6303\cdot0.8833$ in the
+two interval bounds. While the \emph{sum of their separate maxima} is
+at least the printed bound times $V_{i+1}$, bisect a cell with the
+largest upper bound, alternating between components. The use of two
+maxima matters, since the two suprema need not occur at the same frequency.
+With this procedure $3966$ final cells suffice for all $26$ rows.
+
+\certfield{Success} All $52$ component bounds hold on a total of $4751$
+final intervals. The program also checks the upper bounds in both
+Tables~\ref{tab:kernels-two} and~\ref{tab:cluster-two}, the two-sided
+bounds on the second moment in the cluster computation and the uses of
+the leakage estimate on all $104$ subintervals for the fixed mixtures.
+\certfield{Used in} Theorem~\ref{thm:kernels}, (K2)--(K4) and \eqref{eq:kernels-H}.
+\end{certificate}
+
+\begin{table}[ht]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}rrllllll@{}}
+\toprule
+$i$ & $\Delta_i$ & $V_i$ (rounded) & $\eta_i$ (rounded) & $p_2\le$ & $C_4\le$ & $P(\abs S\ge0.0602)\le$ & leakage $\le$\\
+\midrule
+1 & 358 & $2.24224\cdot10^{-8}$ & $7.3815\cdot10^{-4}$ & 11.490525 & $5.314\cdot10^{3}$ & $1.18\cdot10^{-6}$ & $4.44\cdot10^{-2}$\\
+2 & 430 & $1.55422\cdot10^{-8}$ & $5.6075\cdot10^{-4}$ & 11.516729 & $6.658\cdot10^{3}$ & $7.43\cdot10^{-7}$ & $2.25\cdot10^{-2}$\\
+3 & 516 & $1.07932\cdot10^{-8}$ & $4.2658\cdot10^{-4}$ & 11.535393 & $8.383\cdot10^{3}$ & $4.71\cdot10^{-7}$ & $1.15\cdot10^{-2}$\\
+4 & 620 & $7.47594\cdot10^{-9}$ & $3.2388\cdot10^{-4}$ & 11.548519 & $1.064\cdot10^{4}$ & $2.97\cdot10^{-7}$ & $5.74\cdot10^{-3}$\\
+5 & 744 & $5.19162\cdot10^{-9}$ & $2.4638\cdot10^{-4}$ & 11.557310 & $1.354\cdot10^{4}$ & $1.89\cdot10^{-7}$ & $2.91\cdot10^{-3}$\\
+6 & 892 & $3.61176\cdot10^{-9}$ & $1.8768\cdot10^{-4}$ & 11.562918 & $1.729\cdot10^{4}$ & $1.20\cdot10^{-7}$ & $1.50\cdot10^{-3}$\\
+7 & 1070 & $2.51004\cdot10^{-9}$ & $1.4285\cdot10^{-4}$ & 11.566202 & $2.218\cdot10^{4}$ & $7.58\cdot10^{-8}$ & $7.70\cdot10^{-4}$\\
+8 & 1284 & $1.74309\cdot10^{-9}$ & $1.0867\cdot10^{-4}$ & 11.567759 & $2.857\cdot10^{4}$ & $4.81\cdot10^{-8}$ & $4.01\cdot10^{-4}$\\
+9 & 1540 & $1.21173\cdot10^{-9}$ & $8.2735\cdot10^{-5}$ & 11.568050 & $3.689\cdot10^{4}$ & $3.05\cdot10^{-8}$ & $2.14\cdot10^{-4}$\\
+10 & 1848 & $8.41482\cdot10^{-10}$ & $6.2939\cdot10^{-5}$ & 11.567432 & $4.777\cdot10^{4}$ & $1.94\cdot10^{-8}$ & $1.15\cdot10^{-4}$\\
+11 & 2218 & $5.84152\cdot10^{-10}$ & $4.7866\cdot10^{-5}$ & 11.566169 & $6.202\cdot10^{4}$ & $1.23\cdot10^{-8}$ & $6.31\cdot10^{-5}$\\
+12 & 2662 & $4.05539\cdot10^{-10}$ & $3.6405\cdot10^{-5}$ & 11.564463 & $8.065\cdot10^{4}$ & $7.76\cdot10^{-9}$ & $3.53\cdot10^{-5}$\\
+13 & 3194 & $2.81695\cdot10^{-10}$ & $2.7699\cdot10^{-5}$ & 11.562469 & $1.050\cdot10^{5}$ & $4.92\cdot10^{-9}$ & $2.01\cdot10^{-5}$\\
+14 & 3832 & $1.95703\cdot10^{-10}$ & $2.1078\cdot10^{-5}$ & 11.560301 & $1.369\cdot10^{5}$ & $3.12\cdot10^{-9}$ & $1.17\cdot10^{-5}$\\
+15 & 4598 & $1.35929\cdot10^{-10}$ & $1.6037\cdot10^{-5}$ & 11.558039 & $1.786\cdot10^{5}$ & $1.98\cdot10^{-9}$ & $6.87\cdot10^{-6}$\\
+16 & 5518 & $9.43812\cdot10^{-11}$ & $1.2198\cdot10^{-5}$ & 11.555746 & $2.333\cdot10^{5}$ & $1.26\cdot10^{-9}$ & $4.10\cdot10^{-6}$\\
+17 & 6622 & $6.55346\cdot10^{-11}$ & $9.2787\cdot10^{-6}$ & 11.553469 & $3.049\cdot10^{5}$ & $7.95\cdot10^{-10}$ & $2.48\cdot10^{-6}$\\
+18 & 7946 & $4.55147\cdot10^{-11}$ & $7.0591\cdot10^{-6}$ & 11.551242 & $3.988\cdot10^{5}$ & $5.04\cdot10^{-10}$ & $1.51\cdot10^{-6}$\\
+19 & 9536 & $3.16021\cdot10^{-11}$ & $5.3693\cdot10^{-6}$ & 11.549087 & $5.220\cdot10^{5}$ & $3.20\cdot10^{-10}$ & $9.29\cdot10^{-7}$\\
+20 & 11444 & $2.19429\cdot10^{-11}$ & $4.0842\cdot10^{-6}$ & 11.547020 & $6.835\cdot10^{5}$ & $2.03\cdot10^{-10}$ & $5.75\cdot10^{-7}$\\
+21 & 13732 & $1.52399\cdot10^{-11}$ & $3.1072\cdot10^{-6}$ & 11.545054 & $8.952\cdot10^{5}$ & $1.29\cdot10^{-10}$ & $3.58\cdot10^{-7}$\\
+22 & 16478 & $1.05838\cdot10^{-11}$ & $2.3638\cdot10^{-6}$ & 11.543191 & $1.173\cdot10^{6}$ & $8.14\cdot10^{-11}$ & $2.24\cdot10^{-7}$\\
+23 & 19774 & $7.34954\cdot10^{-12}$ & $1.7982\cdot10^{-6}$ & 11.541436 & $1.538\cdot10^{6}$ & $5.16\cdot10^{-11}$ & $1.41\cdot10^{-7}$\\
+24 & 23728 & $5.10419\cdot10^{-12}$ & $1.3680\cdot10^{-6}$ & 11.539788 & $2.016\cdot10^{6}$ & $3.27\cdot10^{-11}$ & $8.82\cdot10^{-8}$\\
+25 & 28474 & $3.54448\cdot10^{-12}$ & $1.0406\cdot10^{-6}$ & 11.538246 & $2.644\cdot10^{6}$ & $2.08\cdot10^{-11}$ & $5.56\cdot10^{-8}$\\
+26 & 34168 & $2.46156\cdot10^{-12}$ & $7.9166\cdot10^{-7}$ & 11.536808 & $3.468\cdot10^{6}$ & $1.32\cdot10^{-11}$ & $3.51\cdot10^{-8}$\\
+\bottomrule
+\end{tabular}
+\caption{The two-component kernels. Kernel $i$ is used for $V_{i+1}\le V\le V_i$, where $V_i=\theta(0.055/\Delta_i)^2$ and $V_{27}=\Vm=\theta(0.055/41002)^2$. $E S^4\le C_4V^2$; the last column bounds $0.6303\times0.8833\,\Leak/V$ on this interval.}\label{tab:kernels-two}
+\end{table}
+
+\subsection{The uniform family: every \texorpdfstring{$\Delta\ge20000$}{Delta >= 20000}}\label{sec:kernels-uniform}
+
+Let $\Delta_0:=20000$. For real $\Delta\ge\Delta_0$ consider the kernel \eqref{eq:kernels-two} with
+\begin{equation}\label{eq:kernels-par2}
+ \delta=0.055,\qquad V=\theta\Bigl(\frac{0.055}\Delta\Bigr)^2,\qquad\lamO=\frac{0.22}\Delta,\qquad\eta=5\Delta^{-3/2}.
+\end{equation}
+
+\begin{thm}[Uniform kernel theorem]\label{thm:kernels-uniform}
+For every real $\Delta\ge20000$ this kernel is admissible for $V=\theta(0.055/\Delta)^2$, and
+\begin{gather*}
+ p_2\le11.544913,\qquad E S^4\le3.79\cdot10^{-5}\,V,\qquad P(\abs S\ge0.0602)\le5.02\cdot10^{-11},\\
+ 0.6303\times0.8833\;\Leak\le7.46\cdot10^{-6}\,V .
+\end{gather*}
+Moreover $\int\abs{M_1}\le1.0563116$, $\int\abs{M_2}=1$, and for $i=1,2$ $\ \int\abs x\abs{M_i}\dd x\le1.84\cdot10^{-5}$, $\int x^2\abs{M_i}\dd x\le5.14\cdot10^{-8}$.
+\status{paper + Certificates~\ref{cert:kernels-profile}, \ref{cert:kernels-uniform-near}--\ref{cert:kernels-uniform-moments}}
+\end{thm}
+
+By Theorem~\ref{thm:kernels-sign}, (K1) holds since
+$\eta^2(\Delta/2)^3=25/8>49/16$.
+
+For the remaining estimates set
+$\mathsf W(x)=\wt(2x/\Delta)$, $Z_-=1-12\cdot15.3007682/\Delta^2$
+and use \eqref{eq:kernels-mass}. The only use of this lower bound on
+$Z_1$ is through the decreasing majorant $1/Z_-$.
+
+Let $\underline Z_2:=1-\frac{12}{\pi\Delta}$, $m_{2k,i}:=\int x^{2k}\uM_i$, $p_{2,i}:=2m_{2,i}$.
+
+\begin{lem}\label{lem:kernels-moments}
+For $\Delta\ge\Delta_0$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\displaystyle0<p_{2,1}\le\bar p_{2,1}:=\frac2{Z_-}\Bigl(5.76+\frac{12\bar{\mathsf m}_4}{\Delta^2}+\mathsf D\Bigr)$ with
+\[
+ \mathsf D:=\frac2{\pi\Delta^2}\Bigl[16\,\mathsf b_0^*+2\,\mathsf b_1^*+12\,(4\,\mathsf b_0^*+\mathsf b_1^*)\ln\frac\Delta{200}\Bigr];
+\]
+\item $\displaystyle0\le p_{2,2}\le\bar p_{2,2}:=\frac2{\pi\underline Z_2}\Bigl(\frac{16\Delta}{15}+\frac{40}{\Delta^2}\Bigr)$;
+\item $\displaystyle\abs{m_{4,1}}\le\frac{\bar{\mathsf m}_4+E_{100}(\Delta-200)}{Z_-}$, $\displaystyle\quad0\le m_{4,2}\le\frac1{\pi\underline Z_2}\Bigl(\frac{16\Delta^3}{105}+47.2\Bigr)$;
+\item $\displaystyle\sup_{z\ge1}d(z)\bigl\lvert\widehat{\uM_1}(z+\tfrac{\ii\lamO}2)\bigr\rvert^2\le\cos^2\!\sqrt\theta\;\bar U^2$, where, with $t_0^4=278\cdot\frac{35}{32}$,
+\[
+ \bar U:=\frac{8\,\ee^{0.055}}{2\pi Z_-\Delta^3}\Bigl[41.1271\Bigl(\frac8{35}t_0^4+278\ln\frac\Delta{t_0}\Bigr)+278\int_0^1\prof\Bigr];
+\]
+\item $\displaystyle\sup_{z\ge1}d(z)\bigl\lvert\widehat{\uM_2}(z+\tfrac{\ii\lamO}2)\bigr\rvert^2\le\Bigl(\frac{\ee^{0.11}}{2\pi\underline Z_2}\Bigr)^2\max\Bigl\{\frac{\sqrt\theta\,t_1(I_0+\frac{10}\Delta)^2}{\Delta^3},\ \frac{\sqrt\theta(\frac{1600}{t_1}+\frac{900}\Delta)}{\Delta^3},\ \frac{2500\cos^2\!\sqrt\theta}{\Delta^4}\Bigr\}$ with $t_1^3=37.5$ and $I_0=\frac8{15}t_1^2+\frac{40}{t_1}$.
+\status{paper}
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(i) $Z_1m_{2,1}=\int x^2\mm-\int x^2\mm(1-\mathsf W)$, and $\int x^2\mm=5.76$. The part $\abs x\le100$ of the second integral is at most $12\bar{\mathsf m}_4/\Delta^2$ in absolute value. For $x>100$ insert $\pi\mm=a+\operatorname{Re}(\ee^{\ii x}b)$. Since $a>0$ there (Certificate~\ref{cert:kernels-profile}), the part with $a$ is nonnegative and may be dropped in an upper bound for $m_{2,1}$. Put $G(x):=x^2(1-\mathsf W(x))b(x)$; then $\bigl\lvert\int_{100}^\infty\ee^{\ii x}G\bigr\rvert\le\abs{G(100)}+\int_{100}^\infty\abs{G'}$. For $100\le x\le\frac\Delta2$ we have $1-\mathsf W\le12x^2/\Delta^2$, $\abs{\mathsf W'}\le24x/\Delta^2$, so $\abs{G(100)}\le12\mathsf b_0^*/\Delta^2$ and $\abs{G'}\le(48\mathsf b_0^*+12\mathsf b_1^*)/(\Delta^2x)$. For $x\ge\frac\Delta2$, $\mathsf W=0$ and $\abs{G'}\le(2\mathsf b_0^*+\mathsf b_1^*)/x^3$, with integral $2(2\mathsf b_0^*+\mathsf b_1^*)/\Delta^2$. Adding, and multiplying by $\frac2\pi$ for the two half lines, gives $\mathsf D$. For the lower bound $Z_1m_{2,1}\ge5.76-12\bar{\mathsf m}_4/\Delta^2-2E_{100}/100>4>0$.
+
+(ii) $Z_2m_{2,2}=\frac1\pi\int(1-\cos x)\ww(\frac x\Delta)\dd x=\frac1\pi\bigl(\frac{16\Delta}{15}-\Delta\,\widehat{\ww}(\Delta)\bigr)$; use Lemma~\ref{lem:kernels-majorant}(i) and Lemma~\ref{lem:kernels-fejer}(iii).
+
+(iii) $x^4\abs\mm\le E_{100}$ for $100\le\abs x\le\frac\Delta2$. For the second, $Z_2m_{4,2}=\frac{\Delta^3}\pi\int_{-1}^1t^2(1-t^2)^2(1-\cos\Delta t)\dd t$. Here $\int_{-1}^1t^2(1-t^2)^2=\frac{16}{105}$, and three integrations by parts bound the integral with the cosine by $(2\cdot8+31.2)/\Delta^3$.
+
+(iv) By Lemma~\ref{lem:kernels-majorant} we need $I_1(z)$ for $z\ge1$. Put $\Delta_1=\frac\Delta2$. For $s\in[0,1]$ use $\prof(s)\le41.1271(1-s)^3$ and $z-s\ge1-s=:\rho$; the substitution $x=\Delta_1\rho$ gives
+\[
+ \int_0^1\rho^3\min\Bigl\{\frac{32}{35}\Delta_1,\frac{278}{\Delta_1^3\rho^4}\Bigr\}\dd\rho=\Delta_1^{-3}\Bigl(\frac{32}{35}\cdot\frac{t_0^4}4+278\ln\frac{\Delta_1}{t_0}\Bigr),
+\]
+and $\Delta_1<\Delta$. For $s\in[-1,0]$, $z-s\ge1$. Finally $d\le\cos^2\!\sqrt\theta$.
+
+(v) Put $T:=\Delta(z-1)$. For $s\in[0,1]$ substitute $x=\Delta(1-s)$; for $s\in[-1,0]$ use $\int_0^1(1-s)(1+s)^{-3}\dd s=\frac14$. This gives $I_2(z)\le\Delta^{-1}\bigl(J(T)+\frac{10}\Delta\bigr)$ with $J(T)=\int_0^\infty x\min\{\frac{16}{15},\frac{40}{(T+x)^3}\}\dd x$. Splitting at $t_1$, $J(T)\le J(0)\le I_0$; and $J(T)\le\int_0^\infty\frac{40x\dd x}{(T+x)^3}=\frac{20}T<\frac{40}T$. Moreover $d(z)\le\min\{\sqrt\theta\,(z-1),\cos^2\!\sqrt\theta\}$, because $\cos^2$ is Lipschitz with constant $1$. The three entries of the maximum bound $d\,I_2^2$ for $T\le t_1$, for $t_1\le T\le\Delta$ and for $T\ge\Delta$: in the second case $\frac{\sqrt\theta T}{\Delta^3}\bigl(\frac{40}T+\frac{10}\Delta\bigr)^2=\frac{\sqrt\theta}{\Delta^3}\bigl(\frac{1600}T+\frac{800}\Delta+\frac{100T}{\Delta^2}\bigr)$.
+\end{proof}
+
+\begin{certificate}{kernels-uniform}{Constants of the uniform family}\label{cert:kernels-uniform-moments}
+\certfield{Statement} At $\Delta=\Delta_0=20000$: $\bar p_{2,1}\le11.520920$, $\eta\,\bar p_{2,2}\le0.0240131$, $(1-\eta)\bar p_{2,1}+\eta\bar p_{2,2}\le11.544913$; the bound for $\int v^4\uK$ that follows from Lemmas~\ref{lem:kernels-elementary}(ii) and~\ref{lem:kernels-moments} is at most $4.7602\cdot10^6$; $\eta\,\bar p_{2,2}(0.055/\Delta_0)^2/0.0602^2\le5.02\cdot10^{-11}$; the right sides in Lemma~\ref{lem:kernels-moments}(iv), (v) are at most $8.893\cdot10^{-17}$ and $4.138\cdot10^{-12}$; and with $V_{\mathrm u}=7.184375\cdot10^{-12}$
+\[
+ 0.6303\times0.8833\times\bigl(8.893\cdot10^{-17}+5\Delta_0^{-3/2}\cdot4.138\cdot10^{-12}\bigr)\le7.46\cdot10^{-6}\,V_{\mathrm u} .
+\]
+\certfield{Arithmetic} In \texttt{checks/band.py} use the displayed bounds
+of Certificate~\ref{cert:kernels-profile} and outward rational bounds for
+the elementary functions. In detail, use Machin's identity
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ through power $25$ with the
+alternating remainder, bisection for positive roots, Taylor's formula
+for $\exp$ through degree $12$ with the first omitted term doubled
+for $0\le x\le1$, and the even sum through degree $16$ for
+$\cos\sqrt\theta$. For the logarithm remove powers of two to reduce
+the argument to $1\le x\le2$. Put $u=(x-1)/(x+1)$ and use
+$2\sum_{j=0}^{21}u^{2j+1}/(2j+1)$ with error at most
+$2u^{45}/(45(1-u^2))$.
+\certfield{Success} All displayed bounds hold. For the fourth moment of
+the first component one may even omit the factor $1-\eta$ in the upper
+bound for its contribution.
+\certfield{Used in} Theorem~\ref{thm:kernels-uniform}, (K2)--(K4).
+\end{certificate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:kernels-uniform}]
+$M_1$, $M_2$ are bounded, even, supported in $[-\delta,\delta]$ with $\delta=0.055$, and have integral $1$; $Z_1>0$ by \eqref{eq:kernels-mass}. Condition (K1) follows from Theorem~\ref{thm:kernels-sign}. It remains to see that the bounds of Certificate~\ref{cert:kernels-uniform-moments}, valid at $\Delta_0$, hold for all $\Delta\ge\Delta_0$.
+
+\emph{Second moment.} $\bar p_{2,1}$ is decreasing in $\Delta$, since $\Delta^{-2}\ln(\Delta/200)$ is decreasing for $\Delta>200\sqrt{\ee}$; and $\bar p_{2,1}>11.52$. For the sum $(1-\eta)\bar p_{2,1}+\eta\bar p_{2,2}$, the derivative of $-\eta$ contributes at most $\frac{3\eta}{2\Delta}\bar p_{2,1}\le\frac32\cdot5\cdot11.53\,\Delta^{-5/2}<87\,\Delta^{-5/2}$, and the derivative of $\eta\bar p_{2,2}$ is at most $-\frac12\cdot5\cdot\frac{32}{15\pi}\Delta^{-3/2}<-1.69\,\Delta^{-3/2}$. So the sum is decreasing.
+
+\emph{Fourth moment.} $E S^4/V=\frac V{\theta^2}\int v^4\uK=\frac{0.055^2}{\theta\Delta^2}\int v^4\uK$. Replace $1-\eta$ by $1$ in the upper bound for the first contribution. After division by $\Delta^2$ the bound for $|m_{4,1}|$ decreases since $(\Delta-200)/\Delta^2$ decreases for $\Delta>400$. The other three bounds, for $m_{2,1}^2$, $\eta m_{4,2}$ and $\eta m_{2,2}^2$, decrease after this division as well, by (i)--(iii). At $\Delta_0$ the value is at most $7.5625\cdot10^{-12}\cdot4.7602\cdot10^6/0.95\le3.79\cdot10^{-5}$.
+
+\emph{Tail.} $M_1\conv M_1$ vanishes where $\abs u\ge\delta=0.055$, since $\uM_1$ is supported in $[-\frac\Delta2,\frac\Delta2]$. Chebyshev's inequality for $M_2\conv M_2\ge0$ gives $P(\abs S\ge0.0602)\le\eta \bar p_{2,2}(0.055/\Delta)^2/0.0602^2$, which is decreasing.
+
+\emph{Leakage.} $\Leak/V$ is at most $\frac{\Delta^2}{\theta\,0.055^2}$ times the sum of the bound in (iv) and $\eta$ times the bound in (v). Apart from the decreasing factor $Z_-^{-2}$ the first is proportional to $\Delta^{-6}(\text{const}+\text{const}\ln(\Delta/t_0))^2$ with positive constants, and the second decreases at least like $\Delta^{-9/2}$; both remain decreasing after multiplication by $\Delta^2$.
+
+\emph{Norms.} $\int\abs{M_1}\le\mathsf C_0/Z_-$. In physical coordinates $\int\abs x^j\abs{M_1}\le(0.055/\Delta)^j\mathsf C_j/Z_-$, which is at most $6.7\cdot10^{-6}$ and $1.2\cdot10^{-10}$ for $j=1,2$. For the second component $\int x^2M_2\le(0.055/\Delta)^2\frac12\bar p_{2,2}\le5.14\cdot10^{-8}$, and
+\[
+ \int\abs xM_2\le\frac{0.055}\Delta\cdot\frac2{\pi\underline Z_2}\int_0^\Delta\frac{1-\cos x}x\dd x\le\frac{0.055}\Delta\cdot\frac2{\pi\underline Z_2}\Bigl(\ln\Delta+0.59+\frac1\Delta\Bigr)\le1.84\cdot10^{-5}.
+\]
+Indeed, integrate the cosine term from $20$ to $\Delta$ twice by parts.
+The integral of $(1-\cos x)/x$ from $0$ to $\Delta$ is at most
+$\ln\Delta+1/\Delta$ plus
+\[
+ \int_0^{20}\frac{1-\cos x}{x}\dd x-\ln20+
+       \frac{\sin20}{20}+\frac2{20^2}<0.59.
+\]
+For the last inequality truncate the integrated series at the term with
+$20^{122}$ and $\sin20/20$ at the term with $20^{120}$. Both are upper
+sums by the alternating remainder. All these bounds decrease in $\Delta$
+after including the physical scale.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:kernels}}\label{sec:kernels-proof}
+
+(a) \emph{The five Legendre rows.} The kernels are bounded, even, have integral $1$ and support $[-\delta,\delta]$ with $\delta=\Delta\sqrt{V/\theta}$. At the upper ends of the ranges of Table~\ref{tab:kernels} one has $\delta\le0.054968$, $0.054987$, $0.054973$, $0.054661$, $0.054999$ (A, B, C, G43, G80c), so $\delta<0.055$. The ranges are contained in the certified ranges of Table~\ref{tab:kernels-legendre}; for G80c this uses $\Vs=2.24224\ldots\cdot10^{-8}>2.9\cdot10^{-9}$. By Certificate~\ref{cert:kernels-legendre} and Lemmas~\ref{lem:kernels-elementary},~\ref{lem:kernels-bernstein}, conditions (K1), (K2), (K3) hold with the constants of the tables; $E S^4/V=C_4V$ is largest at the upper end of the range. (K4) is Certificate~\ref{cert:kernels-legendre-leakage}.
+
+\emph{The two-component row.} The intervals $[V_{i+1},V_i]$, $1\le i\le26$, are closed, have common end points, and cover $[\Vm,\Vs]$ because $V_1=\Vs$ and $V_{27}=\Vm$ by definition \eqref{eq:kernels-VsVb}. Theorem~\ref{thm:kernels-sign} with Certificate~\ref{cert:kernels-mixture} gives (K1), and Certificate~\ref{cert:kernels-mixture-leakage} gives (K2)--(K4).
+
+\emph{The uniform row.} The map $\Delta\mapsto\theta(0.055/\Delta)^2$ is a bijection of $[20000,\infty)$ onto $(0,V_{\mathrm u}]$, and $\Vm<V_{\mathrm u}$. Theorem~\ref{thm:kernels-uniform} applies to every $V\in(0,V_{\mathrm u}]$.
+
+The seven ranges are $[1.122\cdot10^{-5},\Vo]$, $[6.51\cdot10^{-6},1.122\cdot10^{-5}]$, $[1.5\cdot10^{-6},6.51\cdot10^{-6}]$, $[4.49\cdot10^{-7},1.5\cdot10^{-6}]$, $[\Vs,4.49\cdot10^{-7}]$, $[\Vm,\Vs]$, $(0,\Vm]$. Their union is $(0,\Vo]$.
+
+(b) For $V\in[\Vm,\Vs]$ use Certificate~\ref{cert:kernels-mixture-leakage}, for $V\in(0,V_{\mathrm u}]$ Theorem~\ref{thm:kernels-uniform}. Since $\int\abs{M_2}=1$, $\sum_i\eta_i\bigl(\int\abs{M_i}\bigr)^2\le\max\{1,(\int\abs{M_1})^2\}$, which is at most $1.0568760^2<1.1170$ and $1.0563116^2<1.1158$ in the two cases.
+
+(c) is immediate from the definitions, with $\Leak_0(\delta_0)=0$ as in Section~\ref{sec:coercivity}.\qed
+
+\subsection{Coefficients of the Legendre kernels}\label{sec:kernels-coefficients}
+
+Tables~\ref{tab:kernels-coef1} and~\ref{tab:kernels-coef2} determine the polynomials \eqref{eq:kernels-legendre} completely. The printed decimals are the shortest ones that identify the binary64 numbers. The tables were checked by a program of the package that reads the decimals from the source file of this appendix.
+\begin{enumerate}
+\item Each of the $141$ decimals, rounded to binary64, is equal to the number used in the programs.
+\item The exact computation of Certificate~\ref{cert:kernels-legendre}, started from the printed decimals, proves all inequalities \eqref{eq:kernels-bernstein} again. It gives the same five fractions $p_2$ and the same numbers of visited intervals $743$, $801$, $891$, $1909$, $3697$.
+\end{enumerate}
+The fractions $p_2$ alone would not be a control of the tables: since $x^2=\frac13(P_0+2P_2)$ and the $P_{2j}$ are orthogonal, $p_2=2\Delta^2\bigl(\frac13+\frac{2m_1}{15m_0}\bigr)$ depends on $m_0$ and $m_1$ only. For a reader who copies the tables, Table~\ref{tab:kernels-checksums} gives two check sums that involve all coefficients. A single wrong entry changes the first sum, and an interchange of two different entries of one kernel changes the second.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}lrll@{}}
+\toprule
+kernel & $N$ & $\sum_jm_j$ & $\sum_jj\,m_j$\\
+\midrule
+A & $15$ & \texttt{0.0580163246906581372} & \texttt{0.2666707622532178767}\\
+B & $16$ & \texttt{0.01337702852410588314} & \texttt{-0.0708743464157648345}\\
+C & $20$ & \texttt{0.0241243458994343345} & \texttt{0.0350896017653320068}\\
+G43 & $34$ & \texttt{0.0046745472499886819} & \texttt{-0.0882875945547857074}\\
+G80c & $56$ & \texttt{0.00095896984404513201} & \texttt{-0.1598711617196026133}\\
+\bottomrule
+\end{tabular}
+\caption{Check sums of the printed decimals of Tables~\ref{tab:kernels-coef1} and~\ref{tab:kernels-coef2}, $0\le j<N$. The sums are exact: the decimals are added as they are printed, without rounding.}\label{tab:kernels-checksums}
+\end{table}
+
+\begin{table}[ht]
+\centering\scriptsize
+\begin{tabular}{@{}rlll@{}}
+\toprule
+$j$ & A & B & C\\
+\midrule
+0 & \texttt{0.5} & \texttt{0.5} & \texttt{0.5}\\
+1 & \texttt{-1.1425324504772618} & \texttt{-1.1745561977757517} & \texttt{-1.20575305561897}\\
+2 & \texttt{1.2716159471765338} & \texttt{1.3976230057602157} & \texttt{1.5128757129040709}\\
+3 & \texttt{-1.0961410995367844} & \texttt{-1.3819220800870262} & \texttt{-1.6242027950247953}\\
+4 & \texttt{0.7383128503012566} & \texttt{1.1653598488002583} & \texttt{1.589440823486149}\\
+5 & \texttt{-0.34567070331265376} & \texttt{-0.7973773820642472} & \texttt{-1.4333363535406058}\\
+6 & \texttt{0.12190741389296815} & \texttt{0.4141488383105195} & \texttt{1.1773506688629785}\\
+7 & \texttt{-0.02879005318377302} & \texttt{-0.15463018540178958} & \texttt{-0.8209442469707979}\\
+8 & \texttt{0.013153292499912601} & \texttt{0.05040167167729608} & \texttt{0.4663728676520345}\\
+9 & \texttt{0.008130569778618138} & \texttt{-0.012496686470389137} & \texttt{-0.20365899900676257}\\
+10 & \texttt{0.0040472066572663536} & \texttt{-0.0001408659253672147} & \texttt{0.07268486435342235}\\
+11 & \texttt{0.0032100124657793738} & \texttt{0.002520981984284172} & \texttt{-0.01774103875634215}\\
+12 & \texttt{0.0041819362146772055} & \texttt{0.0019221064189207059} & \texttt{0.009291448466893022}\\
+13 & \texttt{-0.0029360839977182187} & \texttt{-0.001439112590723159} & \texttt{-0.0036091404708403917}\\
+14 & \texttt{0.009527486211837114} & \texttt{0.0037005762543048694} & \texttt{-0.0008732426838772835}\\
+15 &  & \texttt{0.00026250963360074654} & \texttt{0.005718864159317105}\\
+16 &  &  & \texttt{0.0008377090827660146}\\
+17 &  &  & \texttt{-0.0017786228835919165}\\
+18 &  &  & \texttt{-0.0005430061770224184}\\
+19 &  &  & \texttt{0.001991888065408673}\\
+\bottomrule
+\end{tabular}
+\caption{Coefficients $m_j$ of the kernels A, B, C in \eqref{eq:kernels-legendre}.}\label{tab:kernels-coef1}
+\end{table}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rl@{\hspace{5mm}}rl@{\hspace{5mm}}rl@{}}
+\toprule
+$j$ & G43 & $j$ & G80c ($0$--$27$) & $j$ & G80c ($28$--$55$)\\
+\midrule
+0 & \texttt{0.5000000000239806} & 0 & \texttt{0.5} & 28 & \texttt{1.513603750138917}\\
+1 & \texttt{-1.2393271201484657} & 1 & \texttt{-1.2469423261486547} & 29 & \texttt{-1.336978843642585}\\
+2 & \texttt{1.6432434801544886} & 2 & \texttt{1.6741728359465315} & 30 & \texttt{1.1623364562331564}\\
+3 & \texttt{-1.9241951815557} & 3 & \texttt{-1.9981880620533534} & 31 & \texttt{-0.9908620290221796}\\
+4 & \texttt{2.1225362495663913} & 4 & \texttt{2.2606553729718306} & 32 & \texttt{0.8207497046261939}\\
+5 & \texttt{-2.254820955375868} & 5 & \texttt{-2.4779338716138635} & 33 & \texttt{-0.6503516417300113}\\
+6 & \texttt{2.3287325505175924} & 6 & \texttt{2.658543966255855} & 34 & \texttt{0.48436043719547184}\\
+7 & \texttt{-2.3502880907291246} & 7 & \texttt{-2.8075939247090402} & 35 & \texttt{-0.3335123880891602}\\
+8 & \texttt{2.325336207145161} & 8 & \texttt{2.928374533778577} & 36 & \texttt{0.21034806376235615}\\
+9 & \texttt{-2.2559658129269953} & 9 & \texttt{-3.0231932890161093} & 37 & \texttt{-0.12125660824983801}\\
+10 & \texttt{2.148149620434515} & 10 & \texttt{3.0939650735836324} & 38 & \texttt{0.06421280042953803}\\
+11 & \texttt{-2.0050963411905363} & 11 & \texttt{-3.1418900201990327} & 39 & \texttt{-0.03121809290178542}\\
+12 & \texttt{1.8315236459537234} & 12 & \texttt{3.1685803072945817} & 40 & \texttt{0.013690460328759419}\\
+13 & \texttt{-1.6325252262280332} & 13 & \texttt{-3.174698187887093} & 41 & \texttt{-0.005237730405006931}\\
+14 & \texttt{1.4146981754445027} & 14 & \texttt{3.161576410230475} & 42 & \texttt{0.001909703223360755}\\
+15 & \texttt{-1.1785696409624946} & 15 & \texttt{-3.1299201522892215} & 43 & \texttt{-0.0009149275021953804}\\
+16 & \texttt{0.927485113384009} & 16 & \texttt{3.081032789834897} & 44 & \texttt{0.0005276918663993054}\\
+17 & \texttt{-0.6694765682454791} & 17 & \texttt{-3.015567193819712} & 45 & \texttt{-0.0001030045302017504}\\
+18 & \texttt{0.43108852287721217} & 18 & \texttt{2.9347504004213945} & 46 & \texttt{-0.0002710411829871692}\\
+19 & \texttt{-0.24185478493393253} & 19 & \texttt{-2.8392873174054776} & 47 & \texttt{0.000204709513349512}\\
+20 & \texttt{0.11751037208753949} & 20 & \texttt{2.730502788001499} & 48 & \texttt{0.00012039026915642461}\\
+21 & \texttt{-0.04937679976254847} & 21 & \texttt{-2.609455626046672} & 49 & \texttt{-0.0002796173296282483}\\
+22 & \texttt{0.019518556699745084} & 22 & \texttt{2.4772681519697257} & 50 & \texttt{0.00011112535054367585}\\
+23 & \texttt{-0.007354896508584058} & 23 & \texttt{-2.334534783439951} & 51 & \texttt{0.00019109404845775883}\\
+24 & \texttt{0.002332266144764242} & 24 & \texttt{2.183037291762218} & 52 & \texttt{-0.00021461806571383978}\\
+25 & \texttt{0.0005327552551337038} & 25 & \texttt{-2.024077898073938} & 53 & \texttt{3.950462082125805e-5}\\
+26 & \texttt{-0.000703406135349931} & 26 & \texttt{1.8592625860931422} & 54 & \texttt{0.00011000838308345025}\\
+27 & \texttt{0.0012991411463949283} & 27 & \texttt{-1.6886435525757948} & 55 & \texttt{-0.0001526903606727979}\\
+28 & \texttt{-0.0006034101296175513} & & & &\\
+29 & \texttt{-0.0008333882572572428} & & & &\\
+30 & \texttt{0.002334140886650876} & & & &\\
+31 & \texttt{-0.001258530934177487} & & & &\\
+32 & \texttt{-0.0010904877161011814} & & & &\\
+33 & \texttt{0.0016943912684494393} & & & &\\
+\bottomrule
+\end{tabular}
+\caption{Coefficients $m_j$ of the kernels G43 ($0\le j\le33$) and G80c ($0\le j\le55$).}\label{tab:kernels-coef2}
+\end{table}
+\FloatBarrier

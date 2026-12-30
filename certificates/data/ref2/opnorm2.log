@@ -1,0 +1,1 @@
+A^-T n=600: |M(a+M)^-1| <= 1.64230, k_n = 4.21688, tau = 0.00832, defect 8.2e-15  =>  norm of the inverse <= 4.37029   (refaudit: [4.44928 +/- 5.42e-7])  time 7.8

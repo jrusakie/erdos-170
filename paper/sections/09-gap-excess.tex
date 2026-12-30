@@ -1,0 +1,289 @@
+% Section 9. Local macros (harmless if defined elsewhere with the same meaning).
+\providecommand{\grp}[1]{\textsf{#1}}   % names of the groups of the identity
+\providecommand{\gD}{g_{D}}             % sum_i eta_i M_i*(Lambda f_i)
+\providecommand{\Uh}{U_h}               % W*h
+\providecommand{\Qst}{Q^{*}}            % cost of a linear coupling
+\providecommand{\Qg}{\Qst_{\mathrm g}}  % cost at the gap share (0.010, 0.5, 0.20)
+\providecommand{\Qe}{\Qst_{\mathrm e}}  % cost at the excess share (0.00894, 0.3, 0.05)
+\providecommand{\Wa}{W_{\alpha'}}       % W - alpha' Y
+\providecommand{\nk}{n_k}               % gap integrand
+\providecommand{\Ce}{C_{\mathrm e}}     % excess integrand
+
+\section{The gap budget and the excess budget}\label{sec:gapexcess}
+
+Two parts of the lower bound \eqref{eq:identity-goal} are still open: the gap part $\Egap$, which collects the terms with the gap measure $G$ on $(0,\bref)$, and the part $\Eexc+a_1\int k\conv y\dd e$, which collects the terms with the excess measure $e$ on $[\bref,1]$. Both measures are positive and small, but nothing is known about their shape; each may be a point mass anywhere in its interval. The method is therefore to write a lower bound for each part as an integral against the measure and to show that the integrand is nonnegative, point by point. Only for the gap measure near $0$ a small negative value has to be accepted (Section~\ref{sec:gap-small}).
+
+This works as follows. A unit mass of $G$ at $x$ contributes an explicit number $\nk(x)$ and a linear coupling $\ip{L_x}{\fL}$ with the unknown function $\fL$. The coupling is paid from the share of the coercivity inequality that Table~\ref{tab:allocation} reserves for the gap; by Lemma~\ref{lem:coercivity-shares}(ii) the price per unit mass is at most $\gamma\,\Qst(L_x)$, where $\gamma=\mass G$. So, for $x\ge0.02$, everything reduces to the inequality
+\[
+ \gamma\,\Qst(L_x)\le\nk(x)
+\]
+between functions of one variable $x$ that depend on a few bounded parameters. The excess is treated in the same way. This section contains the statements, the integrands and the decisive numbers; the complete proofs are in Appendix~\ref{app:gapexcess}.
+
+\subsection{Setting and results}\label{sec:gap-results}
+
+The measure $\mu$, the numbers $a_1$, $\gamma$, $\alpha=a_1-\aref$, $\alpha'=\alpha+\gamma$, the cluster law $k=\eta\ac\eta$ of variance $2V$ and the function $\hap=h+\alpha'p$ are those of Section~\ref{sec:identity}. By (D7), $(a_1,\gamma)$ lies in the budget box
+\[
+ \mathcal B=\{(a_1,\gamma):\ 0.621922\le a_1\le0.630288,\ 0\le\gamma\le0.004416,\ a_1+\gamma\le\tfrac{81}{128}\},
+\]
+so that $-0.004679\le\alpha'\le0.006212$.
+The kernel is a mixture $K=\sum_i\eta_iM_i\conv M_i$ (one component for the Legendre kernels), $f_i=M_i\conv\Dt$, and we write
+\begin{equation}\label{eq:gap-Fi}
+ F_i:=\sqrt\Lambda\,f_i,\qquad \norm{\fL}^2:=\sum_i\eta_i\norm{F_i}^2 .
+\end{equation}
+Let $\Qg$ and $\Qe$ be the cost \eqref{eq:coercivity-Qstar} for the shares
+\begin{equation}\label{eq:gap-shares}
+ \Qg:\ (r,r_1,r_2)=(0.010,\,0.5,\,0.20),\qquad\qquad \Qe:\ (r,r_1,r_2)=(0.00894,\,0.3,\,0.05).
+\end{equation}
+
+We use the following kernels. For $V\in[\Vs,\Vo]$ the kernel is the Legendre kernel of Table~\ref{tab:kernels} for this $V$. For $V\in(0,\Vs]$ it is any kernel for $V$ that satisfies (K1), (K2) and the three moment bounds \eqref{eq:kernels-H}; by Theorem~\ref{thm:kernels} the two-component kernels and the uniform family have these properties. For $V=0$ it is $M=\delta_0$. The constants of the two regimes are
+
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+regime & $\varrho_{\mathrm{gap}}$ & $n_{\min}$ & $C_0$ & $\varrho_{\mathrm{exc}}$ & $C_{\min}$\\
+\midrule
+$V\in[\Vs,\Vo]$ & $0.58779$ & $8.5318\cdot10^{-4}$ & $4.4696\cdot10^{-4}$ & $0.14622$ & $0.081493$\\
+$V\in[0,\Vs]$ & $0.32720$ & $8.5889\cdot10^{-4}$ & $2.1847\cdot10^{-4}$ & $0.21558$ & $0.081938$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $V=\Vs$ both rows apply, each with its own kernel.
+
+\paragraph{A shorter route to the main theorem.}
+The assembly uses only \eqref{eq:gap-final} and \eqref{eq:gap-excfinal}.
+After the two integrand identities, the reader may go directly to
+Theorem~\ref{thm:translation} in Section~\ref{app:translation}.
+There a single correlation absorbs the jump at $\bref$, and translating
+the unsmoothed excess coupling controls every width. This gives both
+integrated inequalities without the two grids of laws and couplings.
+The sharper ratios below have a separate calculation.
+
+\begin{thm}[Gap budget]\label{thm:gap}
+Let $V=\Var(\eta)\in[0,\Vo]$, let the kernel be as above and let $\nk$ and $L^{(i)}_x$ be the functions \eqref{eq:gap-n}, \eqref{eq:gap-L} below. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\displaystyle\Egap\ \ge\ \int_{(0,\bref)}\Bigl[\nk(x)+\sum_i\eta_i\ip{L^{(i)}_x}{F_i}\Bigr]\dd G(x)-\gamma\norm{\fL}^2$.
+\item For all $x\in[0.02,\bref)$ and all $i$: $\ \nk(x)\ge n_{\min}>0$ and $\gamma\,\Qg(L^{(i)}_x)\le\varrho_{\mathrm{gap}}\,\nk(x)$.
+\item For all $x\in(0,0.02)$ and all $i$: $\ \gamma\,\Qg(L^{(i)}_x)-\nk(x)\le C_0$.\\
+The inequalities in \textup{(ii)} and \textup{(iii)} hold for every pair $(a_1,\gamma)\in\mathcal B$ and for every even probability measure $k$ on $(-\cutp,\cutp)$ with $\int z^2\dd k=2V$.
+\item Consequently
+\begin{equation}\label{eq:gap-final}
+\begin{aligned}
+ &\Egap+\sum_i\eta_i\Bigl[0.010\,\norm{F_i}^2+0.5\,\ip{\omega_1}{F_i}^2+0.20\,\ip{\omega_2}{F_i}^2\Bigr]+\gamma\norm{\fL}^2\\
+ &\qquad\ge\ -C_0\,G((0,0.02))\ \ge\ -5.70\,C_0\,V .
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\status{paper + Certificates~\ref{cert:gapexcess-large}, \ref{cert:gapexcess-small}}
+\end{thm}
+
+\begin{thm}[Excess budget]\label{thm:excess}
+Let the kernel be as in Theorem~\ref{thm:gap}, and let $\Ce$ and $E^{(i)}_t$ be the functions \eqref{eq:gap-Ce}, \eqref{eq:gap-Et} below, with $e_0=5.9053\cdot10^{-4}$ and $e_2=2.4125\cdot10^{-4}$ from \textup{(D8)} and \textup{(D9)}. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\displaystyle\Eexc+a_1\int k\conv y\dd e\ \ge\ \int_{[\bref,1]}\Bigl[\Ce(t)+\sum_i\eta_i\ip{E^{(i)}_t}{F_i}\Bigr]\dd e(t)-0.00107\,\norm{\fL}^2$.
+\item For all $t\in[\bref,1]$, all $i$ and all $(a_1,\gamma)\in\mathcal B$: $\ \Ce(t)\ge C_{\min}>0$ and $e_0\,\Qe(E^{(i)}_t)\le\varrho_{\mathrm{exc}}\,\Ce(t)$.
+\item Consequently
+\begin{equation}\label{eq:gap-excfinal}
+\begin{aligned}
+ &\Eexc+a_1\int k\conv y\dd e+\sum_i\eta_i\Bigl[0.00894\,\norm{F_i}^2+0.3\,\ip{\omega_1}{F_i}^2+0.05\,\ip{\omega_2}{F_i}^2\Bigr]\\
+ &\qquad+0.00107\,\norm{\fL}^2\ \ge\ 0 .
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\status{paper + Certificates~\ref{cert:gapexcess-large}, \ref{cert:gapexcess-small}}
+\end{thm}
+
+In both theorems the last item follows from the others in a few lines, and we give this argument now.
+
+\begin{proof}[Proof of \textup{(iv)} of Theorem~\ref{thm:gap} and of \textup{(iii)} of Theorem~\ref{thm:excess}]
+Add the share to the inequality in (i) of Theorem~\ref{thm:gap}. Lemma~\ref{lem:coercivity-shares}(iii), applied with $\nu=G$ and $\nu_0=\gamma$, bounds the couplings and the share together from below by $-\gamma\int\sum_i\eta_i\Qg(L^{(i)}_x)\dd G(x)$. Since $\sum_i\eta_i=1$, the left side of \eqref{eq:gap-final} is at least
+\[
+ \int_{(0,\bref)}\sum_i\eta_i\bigl[\nk(x)-\gamma\,\Qg(L^{(i)}_x)\bigr]\dd G(x).
+\]
+On $[0.02,\bref)$ the integrand is at least $(1-\varrho_{\mathrm{gap}})\nk(x)\ge0$ by (ii), and on $(0,0.02)$ it is at least $-C_0$ by (iii). Finally $G((0,0.02))\le5.70\,V$ by (D10).
+
+For the excess take $\nu=e$ and $\nu_0=e_0$. The left side of \eqref{eq:gap-excfinal} is at least $\int\sum_i\eta_i[\Ce(t)-e_0\Qe(E^{(i)}_t)]\dd e(t)\ge\int(1-\varrho_{\mathrm{exc}})\Ce(t)\dd e(t)\ge0$.
+\end{proof}
+
+The measurability and integrability needed in Lemma~\ref{lem:coercivity-shares}(ii) hold because $x\mapsto L_x^{(i)}$ and $t\mapsto E_t^{(i)}$ are continuous and bounded in $L^2$ (Appendix~\ref{app:gapexcess}). It remains to define the integrands, to prove (i), and to verify the pointwise inequalities.
+
+\subsection{The gap integrand}\label{sec:gap-integrand}
+
+\paragraph{The model case $V=0$.}
+Suppose first that the cluster is a point and $M=k=\delta_0$. Put
+\begin{equation}\label{eq:gap-notation}
+ \Wa:=W-\alpha'Y\ \text{ on }[\bref,1.2],\qquad d_1:=\frac1{a_1}-\hap(1)=\frac\gamma{\aref^2}+\frac{\alpha^2}{\aref^2a_1}\in[0,\,0.011338],
+\end{equation}
+where $\hap(1)=1/\aref-\alpha'/\aref^2$. Then the integrand is
+\begin{equation}\label{eq:gap-n0}
+\begin{aligned}
+ n^0(x)={}&\Uh(0)-\Uh(x)-\alpha'\osc(W\conv p)(x)+\alpha'\osc(Y\ac\hap)(x)\\
+ &-\Wa(\bref)\int_{\bref}^{\bref+x}\hap-\hap(1)\,d_1\int_{1-x}^1\Lambda ,\qquad 0<x<\bref .
+\end{aligned}
+\end{equation}
+The first term is the main one. A unit mass at $x$ instead of at $0$ loses the difference of the dual potential $\U=W\conv\muref$, and $\U=\Uh$ on $(-\bref,\bref)$ because $W$ vanishes there; $\U(0)=1$ and $\U<1$ inside the gap. The next term belongs to the motion along the reference family. The two terms of the second line are the price for eliminating the unknown $\Dt$: a mass at $x$ is coupled to $\Dt$ through the jump of $W$ at $\bref$ and through the jump of $h$ at $1$, and such a coupling with a jump cannot be paid by the quadratic form at a small cost. Instead one uses the pointwise bounds
+\begin{equation}\label{eq:gap-pointwise}
+ -\hap\ \le\ \Dt\ \le\ \frac1{a_1}-\hap\qquad\text{on }[\bref,1]
+\end{equation}
+of Lemma~\ref{lem:split}. What remains of the coupling is continuous in $x$ and vanishes at $x=0$:
+\begin{equation}\label{eq:gap-L0}
+ L^0_x(s)=\frac{w_c(s)-w_c(s-x)-\alpha'\bigl[y_c(s)-y_c(s-x)\bigr]}{\sqrt{\Lambda(s)}}+\sqrt{\Lambda(s)}\,\bigl[h^c_{\alpha'}(s+x)-h^c_{\alpha'}(s)\bigr] .
+\end{equation}
+Here $w_c$ and $y_c$ are $W$ and $Y$ without their jump at $\bref$, and $h^c_{\alpha'}$ is $\hap$ without its jump at $1$:
+\begin{equation}\label{eq:gap-cont}
+\begin{gathered}
+ w_c:=(W-W(\bref))\one_{[\bref,\infty)},\qquad y_c:=(Y-Y(\bref))\one_{[\bref,\infty)}\quad\text{on }(-\infty,1.2],\\
+ h^c_{\alpha'}:=\hap+\hap(1)\one_{(1,\infty)}=h_c+\alpha'p_c .
+\end{gathered}
+\end{equation}
+Thus $h_c$ is the function of Section~\ref{sec:coercivity}, and $p_c=p$ on $[\bref,1]$, $p_c=-1/\aref^2$ on $(1,\infty)$, $p_c=0$ on $(-\infty,\bref)$.
+
+\paragraph{The general case.}
+Let $S$ be a random variable with law $K$; $K\ge0$ by (K1). For $0<x<\bref$ put
+\begin{equation}\label{eq:gap-Phi}
+\begin{gathered}
+ \beta_x(r):=P(r-\bref-x<S\le r-\bref),\\
+ \Phi_+(z):=\int_{\bref}^1\Lambda\bigl(\tfrac{z+r}2\bigr)\Kl(z-r)\Bigl(\frac1{a_1}-\hap(r)\Bigr)\dd r,\\
+ \Phi_-(z):=\int_{\bref}^1\Lambda\bigl(\tfrac{z+r}2\bigr)\Kl(z-r)\,\hap(r)\dd r,\\
+ m_x:=\sup_{0<z\le x}\bigl[\Phi_-(z)-\alpha'KY(z)\bigr]_+ .
+\end{gathered}
+\end{equation}
+The integrand of the gap is
+\begin{equation}\label{eq:gap-n}
+\begin{aligned}
+ \nk(x):={}&\osc(K\conv(1-\U))(x)-\alpha KW(x)+a_1q(x)-\alpha'\osc(KW\conv p)(x)-\ip q{\hap}\\
+ &+\alpha'\bigl[(KY\ac\hap)(x)-(k\conv(KY\ac\hap))(0)\bigr]+a_1\alpha'(k\conv KY)(x)\\
+ &-\Wa(\bref)\int\beta_x\hap-\hap(1)\int_{1-x}^1\Phi_+-a_1(k\conv\Phi_-)(x)-\gamma KW(x)-\gamma m_x .
+\end{aligned}
+\end{equation}
+The coupling of component $i$ is the following function on $I_\delta=[\bref-\delta,1+\delta]$:
+\begin{equation}\label{eq:gap-L}
+\begin{aligned}
+ L^{(i)}_x:={}&\frac{(M_i\conv w_{\alpha'}^c)-(M_i\conv w_{\alpha'}^c)(\cdot-x)}{\sqrt\Lambda}+\sqrt\Lambda\,\bigl[(M_i\conv h^c_{\alpha'})(\cdot+x)-(M_i\conv h^c_{\alpha'})\bigr]+\Xi_i,\\
+ \Xi_i:={}&-\frac{M_i\conv(\Wa-k\conv\Wa)}{\sqrt\Lambda}+\sqrt\Lambda\,M_i\conv(\hap-k\conv\hap),
+\end{aligned}
+\end{equation}
+with $w_{\alpha'}^c:=w_c-\alpha'y_c$, and with $\Wa:=0$ on $(-\bref,\bref)$. The term $\Xi_i$ does not depend on $x$. It measures the effect of the
+width of the cluster on the original functions, including their jumps.
+There can still be a jump of $h^c_{\alpha'}$ at $\bref$ in the other
+terms. Continuity in $x$ here and in \eqref{eq:gap-L0} is in $L^2$.
+
+The formula \eqref{eq:gap-n} reads as follows. The first two lines are the exact terms without $\Dt$ in Lemma~\ref{lem:identity-forms}(i). The last line consists of five costs; a sixth one is the term $-\gamma\norm{\fL}^2$ in Theorem~\ref{thm:gap}(i). Each one replaces a term that contains the unknown functions or measures $\Dt$, $f_i$, $G$ by a bound that is linear in $G$:
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+step & term & bound and facts used\\
+\midrule
+1 & $\Wa(\bref)\int\beta_x\Dt$, from the jump of $\Wa$ at $\bref$ & $\ge-\Wa(\bref)\int\beta_x\hap$: $\Wa(\bref)>0$, $\beta_x\ge0$, $\Dt\ge-\hap$\\
+2 & $-\hap(1)\int_{1-x}^1\gD$, from the jump of $\hap$ at $1$ & $\ge-\hap(1)\int_{1-x}^1\Phi_+$: $\hap(1)>0$, $\Kl\ge0$, $\Dt\le1/a_1-\hap$\\
+3 & $a_1(k\conv\gD)(x)$ & $\ge-a_1(k\conv\Phi_-)(x)$: $k,\Kl\ge0$, $\Dt\ge-\hap$\\
+4 & $\sum\eta_i\int\Lambda f_i(s)f_i(s+x)\dd s$ & $\ge-\norm{\fL}^2$: $\Lambda$ is exponential; this gives $-\gamma\norm{\fL}^2$ in (i)\\
+5 & $-\frac12N_{KW}(G,G)$ & $\ge-\gamma\int KW\dd G$: $KW$ is even, $\ge0$ and nondecreasing on $[0,\bref)$\\
+6 & $\ip g{G\ac G}$ & $\ge-\gamma\int m_x\dd G$: $g=0$ on $(-\infty,\cutp]$, step 3 for $\gD$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+All steps except step 4 use the positivity of $K$ or $\Kl$ from (K1); the positivity of the kernel is also used in Lemma~\ref{lem:positivity} and in the cluster budget (Lemma~\ref{lem:cluster-kernel}). The monotonicity in step 5 follows from $W'\ge1.9436$ on $[\bref,\bref+0.11]$ and $K\ge0$. The proof of (i) is Proposition~\ref{prop:gap-expansion} in the appendix.
+
+\subsection{The law of the cluster}\label{sec:gap-law}
+
+We enlarge the class of possible $k$ to all even probability
+measures on $(-\cutp,\cutp)$ of second moment $2V$.
+An element of this class need not itself be the autocorrelation of a
+cluster. It enters \eqref{eq:gap-n} and \eqref{eq:gap-L} linearly. For $V>0$ let $\nu$ be the image of the probability measure $z^2\dd k(z)/(2V)$ under $z\mapsto\abs z$. The map $k\mapsto\nu$ is a bijection from the admissible laws onto
+\begin{equation}\label{eq:gap-NV}
+ \mathcal N_V:=\Bigl\{\nu\ \text{probability measure on }(0,\cutp):\ \int z^{-2}\dd\nu(z)\le\frac1{2V}\Bigr\};
+\end{equation}
+the missing mass $1-2V\int z^{-2}\dd\nu$ is $k(\{0\})$. For every bounded Borel function $\Phi$ and every $y$,
+\begin{equation}\label{eq:gap-Q}
+ (k\conv\Phi)(y)-\Phi(y)=2V\int \mathsf D^\Phi_y(z)\dd\nu(z),\qquad \mathsf D^\Phi_y(z):=\frac{\Phi(y+z)+\Phi(y-z)-2\Phi(y)}{2z^2}.
+\end{equation}
+So $\nk(x)$ and $L^{(i)}_x$ are affine functions of $\nu\in\mathcal N_V$, and $\nk(x)-\gamma\,\Qg(L_x^{(i)})$ is a concave function of $\nu$. This determines the worst laws.
+
+\begin{lem}[Worst cluster laws]\label{lem:gap-law}
+Let $0<V<\cutp^2/2$ and let $\Psi:\mathcal N_V\to\R$ be of the form $\Psi(\nu)=\int A\dd\nu-q\bigl(\int B\dd\nu\bigr)$, where $A$ is Borel on $(0,\cutp)$, $B$ is Borel into a separable
+Hilbert space, and $\abs{A(z)}+\norm{B(z)}\le D(1+z^{-2})$ for some
+constant $D$. Suppose $q$ is finite, continuous and convex on the
+whole Hilbert space. Then $\inf_{\mathcal N_V}\Psi$ is equal to the infimum of $\Psi$ over the point masses $\delta_z$ with $\sqrt{2V}\le z<\cutp$ and the measures $s\delta_{z_1}+(1-s)\delta_{z_2}$, $z_1<\sqrt{2V}<z_2<\cutp$, with $s\in(0,1)$ determined by $sz_1^{-2}+(1-s)z_2^{-2}=1/(2V)$. \status{paper, Appendix~\ref{app:gap-law}}
+\end{lem}
+
+A point mass $\delta_z$ in $\mathcal N_V$ corresponds in the enlarged
+class to $k$ concentrated on $\{0,\pm z\}$. The lemma explains why the problem is a finite-dimensional one. The certificates do not use it: they use less information about $\nu$ and are therefore valid for all laws at once. For $V\ge\Vs$ only $\int\dd\nu=1$ and $\int z^{-2}\dd\nu\le1/(2V)$ are used, for $V\le\Vs$ only $\int z^2\dd k=2V$, the symmetry of $k$ and its support.
+
+\subsection{Why \texorpdfstring{$x<0.02$}{x<0.02} is treated separately}\label{sec:gap-small}
+
+As $x\downarrow0$ the oscillation term in \eqref{eq:gap-n} tends
+to zero and $L_x^{(i)}$ tends to $\Xi_i$. At positive $V$ the terms
+due to the width of the cluster, including $\Xi_i$, need not vanish. They are small with $V$, but they need not be positive. So the inequality $\gamma\Qg(L_x)\le\nk(x)$ cannot be expected near $x=0$, and it is not needed there. A gap mass at $x<0.02$ comes from a pair $y\in\supp\eta$, $t\ge\cutp$ with $t-y=x$, hence $y>0.03$, while the mean of $\eta$ is at most $0.007382$. By Chebyshev's inequality the mass of such $y$ is at most a constant times $V$. This is (D10):
+\[
+ G((0,0.02))\le5.70\,V .
+\]
+Therefore it is enough to know that the integrand is not less than $-C_0$ with a small absolute constant $C_0$. The loss $5.70\,C_0V\le0.0026\,V$ is of the same order in $V$ as the cluster budget $\bcl V\ge0.2086\,V$ and more than eighty times smaller.
+
+The cut at $0.02$ separates the range of the uniform ratio estimate
+from the short interval controlled by (D10).
+
+\subsection{The excess integrand}\label{sec:gap-excess}
+
+For the excess, Lemma~\ref{lem:identity-forms}(ii) has already removed the cluster law: the coefficient of $e$ contains $K$ but not $k$. Let $\zeta=W\conv p-S_h^TY$ as in \eqref{eq:identity-zeta}. For $t\in[\bref,1]$ put
+\begin{equation}\label{eq:gap-C}
+ C(t):=1-(K\conv\Uh)(t)-\alpha'(K\conv\zeta)(t)+\alpha'^2(K\conv S_p^TY)(t),
+\end{equation}
+\begin{equation}\label{eq:gap-Ce}
+\begin{aligned}
+ \Ce(t):={}&C(t)-\gamma\sup_{(t-\bref,\,t)}KW-\gamma\sup_{(t-\bref,\,t)}\bigl[\Phi_--\alpha'KY\bigr]_+\\
+ &-\frac{e_0}2\sup_{[0,1]}KW-e_2\sup_{[\bref-2\delta,\,1]}\bigl[\Phi_--\alpha'KY\bigr]_+ ,
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq:gap-Et}
+\begin{aligned}
+ E^{(i)}_t(s):={}&\frac1{\sqrt{\Lambda(s)}}\Bigl[\frac1{\mref}-(M_i\conv W)(t-s)+\alpha'(M_i\conv Y)(t-s)+\alpha'(M_i\conv Y)(s-t)\Bigr]\\
+ &+\sqrt{\Lambda(s)}\,\bigl[(M_i\conv\hap)(t-s)+(M_i\conv\hap)(t+s)\bigr],\qquad s\in I_\delta .
+\end{aligned}
+\end{equation}
+The function $C$ is the one of Lemma~\ref{lem:identity-forms}. For $V=0$ and $\alpha'=0$ one has $C(t)=1-\Uh(t)=\aref W(t)$ on $[\bref,1]$, because $\U=1$ there. So a unit of excess mass at $t$ costs $\aref W(t)\ge\aref W(\bref)=0.10146\ldots$ This is a cost of order one, and it is what makes the excess harmless. The four subtracted terms of \eqref{eq:gap-Ce} bound the interaction of $e$ with $G$ and with itself; $e_2$ appears because $g$ vanishes on $(-\infty,\bref-2\delta)$, so that in $\ip g{e\ac e}$ one of the two points is at least $2\bref-2\delta>0.21$. Near $t=\bref$ they amount to only about two per cent of $C(t)$. The certified lower bounds of $\Ce$ near $0.0815$ in Table~\ref{tab:gap-results} are smaller than $0.10146$ mainly because of the term $-\alpha'(K\conv\zeta)(t)$: here $\zeta(\bref)=\aref Y(\bref)-W(\bref)=-3.856\ldots$, and for the smallest value $\alpha'\approx-0.00468$ the term is about $-0.018$.
+
+Two terms are quadratic in $\Dt$. For $t\in[\bref,1]$ they are bounded by
+\begin{equation}\label{eq:gap-cubic}
+ \ee^{-2\bref}\norm{\fL}^2\quad\text{for all }t,\qquad \cosh\bigl(\lambda(\tfrac t2-\bref+\delta)\bigr)\norm{\fL}^2\quad\text{for }t\ge2\bref-2\delta,
+\end{equation}
+and the second one vanishes for $t<2\bref-2\delta$. Integration against $e$ gives the coefficient
+\begin{equation}\label{eq:gap-cubicnum}
+ \ee^{-2\bref}e_0+\cosh\bigl(4(\tfrac12-\bref+0.055)\bigr)\,e_2\ \le\ 1.03868\cdot10^{-3}\ <\ 0.00107 .
+\end{equation}
+
+\subsection{Verification of the pointwise inequalities}\label{sec:gap-verification}
+
+Statements (ii) and (iii) of Theorem~\ref{thm:gap} and (ii) of Theorem~\ref{thm:excess} are inequalities for explicit functions. Their parameters are $x$ or $t$, the pair $(a_1,\gamma)\in\mathcal B$, the variance $V$, the law $k$ and, for $V\le\Vs$, the kernel. They are verified in rigorous arithmetic in two different ways.
+
+\emph{Regime $[\Vs,\Vo]$.} There are five Legendre kernels, given by explicit polynomials. For fixed $\delta$ all functions in $\nk$ and $L_x$ are piecewise polynomials times exponentials. The interval of $\delta$ of each kernel is covered by cells with quotient of the end points at most $1.05$. At the end points the integrands are enclosed on small cells of $x$ and of $(a_1,\gamma)$. Between them we use, for the integrands, an interpolation inequality with a certified bound for the second derivative in $\delta$, and for the couplings a certified Lipschitz constant. The law part is bounded with the help of
+$\mathsf D^\Phi_y(z)=\frac12\int_{-1}^1(1-\abs s)\Phi''(y+sz)\dd s$, and the norm of $\Xi_i$ by an a priori estimate. See Section~\ref{app:gap-large} and Certificate~\ref{cert:gapexcess-large}.
+
+\emph{Regime $[0,\Vs]$.} Here infinitely many kernels occur. We compare with $V=0$. The random displacements $S$ (law $K$) and $Z$ (law $k$) have standard deviations below $5.3\cdot10^{-4}$ and $2.2\cdot10^{-4}$. All functions are evaluated once, at $V=0$, on a grid; the difference is bounded by a perturbation lemma that uses only the moments of $S$, $Z$ and $M_i$. The only large contributions come from the jump of $\Wa$ at $\bref$ when $x$ is within about $10^{-3}$ of $\bref$. All perturbation bounds are nondecreasing in $V$ and $\delta$, so that they need to be computed at $V=\Vs$, $\delta=0.055$ only. See Section~\ref{app:gap-smallV} and Certificate~\ref{cert:gapexcess-small}.
+
+Table~\ref{tab:gap-results} contains the results. The binding place for the gap is always the first cell above $x=0.02$, with $a_1$ in the middle of its range and $\gamma$ close to its maximum. There, for the kernels A and B, the bound for $\norm{\Xi_i}$ is the largest of the four contributions to the certified upper bound of $\sqrt{\Qg}$. For the excess the binding place is $t$ near $\bref$ with the smallest $\alpha'$.
+
+\begin{table}[htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+kernel & range of $10^6V$ & $\gamma\Qg/\nk\le$ & $\nk\ge$ & $\gamma\Qg/\nk\le$ & $C_0\le$ & $e_0\Qe/\Ce\le$ & $\Ce\ge$\\
+ & & on $[0.02,\bref)$ & on $[0.02,\bref)$ & on $[0.16,\bref)$ & & on $[\bref,1]$ & on $[\bref,1]$\\
+\midrule
+A & $[11.220,\ 16.300]$ & $0.587789$ & $8.5318\cdot10^{-4}$ & $0.325183$ & $4.4696\cdot10^{-4}$ & $0.139515$ & $0.081922$\\
+B & $[6.5100,\ 11.220]$ & $0.511396$ & $8.7499\cdot10^{-4}$ & $0.271356$ & $3.6739\cdot10^{-4}$ & $0.139635$ & $0.081794$\\
+C & $[1.5000,\ 6.5100]$ & $0.448915$ & $8.8865\cdot10^{-4}$ & $0.232419$ & $2.9771\cdot10^{-4}$ & $0.141467$ & $0.081675$\\
+G43 & $[0.44900,\ 1.5000]$ & $0.318663$ & $8.8775\cdot10^{-4}$ & $0.170511$ & $1.8401\cdot10^{-4}$ & $0.142380$ & $0.081530$\\
+G80c & $[10^6\Vs,\ 0.44900]$ & $0.261049$ & $8.7971\cdot10^{-4}$ & $0.148356$ & $1.5265\cdot10^{-4}$ & $0.146216$ & $0.081493$\\
+\midrule
+all kernels & $[0,\ 10^6\Vs]$ & $0.327200$ & $8.5889\cdot10^{-4}$ & $0.144044$ & $2.1847\cdot10^{-4}$ & $0.215573$ & $0.081938$\\
+\bottomrule
+\end{tabular}
+\caption{Certified bounds for the gap and excess integrands, uniform in $(a_1,\gamma)\in\mathcal B$ and in the law $k$. Upper bounds are rounded up, lower bounds down. In the last row the fifth column refers to $[0.159,\bref)$.}
+\label{tab:gap-results}
+\end{table}
+
+The bounds are conservative. We evaluated $\gamma\Qg/\nk$ directly, without error control, at many points and for laws $k$ with at most five atoms. The values are below $0.1$ for $0.02\le x\le0.158$ and below $0.16$ on all of $[0.02,\bref)$; the largest one, $0.151$, was found for kernel A, $V=\Vo$ and $x\to\bref$. The difference to the table is due to the crude treatment of the unknown law and to the size of the cells. These observations are not used in the proof. No further precision is needed, since the theorems only require that the ratios be less than $1$ and that $C_0$ be small compared with $\bcl/5.70\ge0.036$.

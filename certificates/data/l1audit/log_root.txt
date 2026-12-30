@@ -1,0 +1,3 @@
+root: largest protrusion of an alive box out of the root box 1.7763568394002505e-15 N ranges 0.0 2.220446049250313e-16 full arcs [0, 1, 2, 3, 5, 8, 10, 12, 13, 14, 15, 16, 17]
+root SURVIVES {'tight': 0.0, 'union_phase': 1.7763568394002505e-15, 'union_N': 2.220446049250313e-16, 'certs': 523, 'empties': []}
+root {'N': (16, 'min slack 3.13e-07', 'below -1e-9: 0'), 'tr': (395, 'min slack 6.32e-07', 'below -1e-9: 0'), 'mu': (88, 'min slack 4.15e-07', 'below -1e-9: 0'), 'sb': (24, 'min slack 7.84e-08', 'below -1e-9: 0')} time 23

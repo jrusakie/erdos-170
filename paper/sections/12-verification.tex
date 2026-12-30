@@ -1,0 +1,204 @@
+\section{Verification}\label{sec:verification}
+
+This section says what is checked by which means, what has to be trusted, and what has not been done. The files are
+in the package that accompanies the paper. \file{REPRODUCIBILITY.md} gives the commands, times and memory, and records
+every run with its date and machine.
+
+\subsection{Three kinds of evidence}\label{sec:verification-kinds}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{33mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{46mm}@{}}
+\toprule
+part of the proof & evidence & checked by\\
+\midrule
+$c$ exists and is the least mass of a feasible measure (Proposition~\ref{prop:reduction}) & formal proof in Lean~4 & Lean kernel, replay from an empty environment, Nanoda\\
+$\muref$ exists, is feasible and has mass $\mref$ (Theorem~\ref{thm:reference}, Proposition~\ref{prop:feasible}) & on paper and in Lean given fixed tests & \id{checks/reference.py}, Appendix~\ref{app:evaluation}, groups \id{reference}, \id{auxiliary}\\
+every feasible measure has mass at least $\mref$ (Theorems~\ref{thm:localization} and \ref{thm:local}) & paper and Lean from the list and block tests & \id{checks/fast.py}, Appendix~\ref{app:blocks}, remaining groups\\
+decimals of $\mref$ (Section~\ref{sec:digits}) & ball arithmetic and a separate rational test & \id{constant.py} and \id{checks/precision.py}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+A successful run of the verifiers establishes the certified inequalities. To see why those inequalities imply the
+theorem, read Sections~\ref{sec:reference}--\ref{sec:assembly}.
+The detailed arguments are in Appendices~\ref{app:reference}--\ref{app:transfer}.
+Appendices~\ref{app:evaluation}--\ref{app:spectrum} identify the
+hypotheses of the formal implications and show how they are met.
+
+\subsection{The formal part}\label{sec:verification-lean}
+
+The Lean project uses Lean 4.36.0 with pinned imports and the import-only root \id{Erdos170}. The build compiles every project module from source. An independent comparison uses
+the original question at the pinned revision of Formal Conjectures. The declaration audit rejects missing
+theorems and all axioms outside \id{propext}, \id{Classical.choice} and \id{Quot.sound}.
+Each module is replayed with \id{leanchecker}. Separate invocations of {\footnotesize\texttt{\detokenize{leanchecker }-{}-\detokenize{fresh}}}
+on \id{Ruler170.Limit} and \id{Ruler170.Attainment} also revisit their imports, including Mathlib.
+We check the transitive closure of all local declarations at trust level zero and again with
+Nanoda~\cite{nanoda}, a separate implementation of the kernel. The controls include altered statements and proofs.
+Besides the pinned Lean toolchain we use prebuilt dependencies from
+the official Mathlib cache. The project and the additional Formal
+Conjectures modules are compiled locally. The comparator runs with
+its process sandbox disabled on the two local exports. This is a
+check of the statement and the exports, with no process isolation
+guarantee. Section~\ref{sec:verification-runs} gives the counts.
+
+What must be trusted is that the definitions printed in Section~\ref{sec:reduction} say what the text says, the
+three axioms, and the kernel or Nanoda. The additional formal results are the monotonicity and
+feasibility implications of Section~\ref{sec:reference}, the endpoint test,
+the initial Fourier, cone and arch inequalities, exact quadrature
+for the discontinuous tests, the Bernstein residual bound
+including rounded subdivision (Section~\ref{app:loc-bernstein}),
+the dual bound and the lifting of the finite-list implications
+to arbitrary measures (Appendix~\ref{app:finite-loc}),
+the implications of the rows, the condensation, clipping and
+bilinear identity for the actual measures (Section~\ref{app:identity-lean}),
+the mass, symmetry, support and second moment of $k$, the measure
+comparisons in Lemmas~\ref{lem:split} and~\ref{lem:consequence},
+the sign from two corner tests and domination, the reduction of two
+blocks to pointwise estimates (Appendix~\ref{app:blocks}), the
+cluster payment (Appendix~\ref{app:cluster-affine}), the Fourier
+representation and the implication of the integer matrix and
+projection tests (Appendix~\ref{app:spectrum}), the five
+polynomial comparisons and the integration step in Section~\ref{app:translation},
+the deduction of stability, rigidity and the limit from local estimates
+(Remark~\ref{rem:asm-status}), and the implications of the fixed tests in
+Theorem~\ref{thm:fixed-evaluation}. These last proofs construct the solution of the
+equations and the evaluator, with its error bound, from the stated tests.
+The signed expansion and its error bound follow in
+\id{Erdos170.erdos170.series_by_equations}
+(Theorem~\ref{thm:equation-series}).
+The proofs of the analytic inputs for general competitors, the bit-size
+analysis and the verification of the numerical input inequalities remain
+outside Lean.
+
+\subsection{The certificates}\label{sec:verification-certificates}
+
+Every certificate box states an inequality with its quantifiers. The programs use four kinds of arithmetic.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Exact rational arithmetic}: Certificates \ref{cert:data}, \ref{cert:identity-lattice},
+the independent reference check of Section~\ref{app:reference-exact}, the sign tests for all kernels, the end points of all ranges, and the final sums of Section~\ref{sec:assembly}.
+\item \emph{Ball arithmetic} (Arb~\cite{flint}, through \id{python-flint}): every number carries a rigorous error bound. Most certificates are of this kind.
+\item \emph{Binary64 arithmetic with an a priori error bound}: the first verifier of the localization
+(Section~\ref{app:loc-float}), the optional lag computations, and the two earlier matrix tests of the coercivity inequality
+(Section~\ref{app:coercivity}). These bounds assume IEEE~754 arithmetic with rounding to nearest and no value-changing
+compiler optimization. They hold for every order of summation.
+The second localization verifier uses ball arithmetic. A third
+(Section~\ref{app:loc-bernstein}) uses integer Bernstein coefficients and balls.
+The coercivity inequality has a separate check by integer matrix multiplication.
+\item \emph{Floating-point arithmetic without error control} is used only to \emph{find} candidates: multipliers, kernel
+coefficients, approximate solutions. The verifiers do not trust these candidates. No statement of the proof depends on how they were found.
+\end{enumerate}
+Table~\ref{tab:verification-groups} says which of the first three kinds each group of certificates rests on.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{47mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+group & arithmetic & what a second program in the package repeats\\
+\midrule
+\id{reference} & (b), 500 bits & the criterion of Theorem~\ref{thm:reference-criterion}, with the formulas as printed; the bound for the inverse of $\aref+S_h^T$\\
+\id{auxiliary} & (b), 500 bits, also (a) & independent polynomial checks of the response, smoothing and pointwise bounds\\
+\id{localization} & (c), (b), and (a) with (b) & all implications, including coverage of the phase intervals, from the same multipliers\\
+\id{data} & (a) & the bounds for $\gamma$ and $a_1+\gamma$\\
+\id{identity} & (a) & control only: the identity is proved in Appendix~\ref{app:identity}\\
+\id{kernels-legendre} & (a) for (K1)--(K3), (b) for (K4) & signs and moments by beta integrals, leakage on full strips\\
+\id{kernels-mixture} & (a) for (K1), (b) for moments and leakage & the sign by the product formula, the moments by primitives and the leakage by bisection\\
+\id{kernels-uniform} & (a) & the sign, the profile, the moments and the leakage by rational comparisons\\
+\id{coercivity} & (a), (b) for the integer proof, also (c) for comparisons & two further matrix checks and an independent computation of $I_2$\\
+\id{cluster} & (a) at the endpoints, (b) for analytic inputs & the final formula by concavity, the regrouping on finite lattices\\
+\id{gap-excess-large} & (b), coverage of the parameters (a) & integrated bounds by translation\\
+\id{gap-excess-small} & (b), coverage of the parameters (a) & integrated bounds by translation\\
+\id{assembly} & (a), integrals of the kernels (b) & the subtractions, once from the computed outputs and once from the rounded constants of the theorems\\
+\id{transfer} & (b) & nothing\\
+\bottomrule
+\end{tabularx}
+\caption{The fourteen groups. (a), (b), (c) refer to the list above.}
+\label{tab:verification-groups}
+\end{table}
+
+\emph{What the programs share.} The groups \id{reference}, \id{auxiliary}, \id{coercivity}, \id{cluster}, \id{gap-excess-large}, \id{gap-excess-small} and \id{transfer} use one library for
+piecewise polynomials in ball arithmetic and one file with the approximate reference functions. An error in that library could therefore affect several certificates at once, both
+discretizations of the coercivity inequality included. The program \id{constant.py} has its own library and finds its own approximation; it confirms $\aref$, $\bref$ and $\mref$ without the
+files of the package. It does not repeat the other certificates.
+
+The additional programs in \file{checks/} provide a second route for
+many inequalities. In particular \file{cluster_inputs.py} and
+\file{gap_inputs.py} work in physical coordinates using derivative
+jumps and rational partitions. The translation proof uses those same
+operations and the same approximation data. It shares neither the
+grid outputs nor the interpolation in the displacement law of the
+two original gap certificates. The 24 direct products in its control
+mode test the transformed formulas at selected shifts. The bounds on
+all shifts come from polynomial enclosures.
+
+The numerical evidence relies on Python, the pinned libraries
+(including \id{python-flint}, NumPy, SciPy and Numba), the C compiler
+and integer operations, the assumptions in (c) where used, and the
+programs themselves. We recompute the hashes of altered candidates and require each
+mathematical check to reject them for the expected reason.
+
+Numerical experiments, such as searches for a counterexample to Theorem~\ref{thm:local} among measures near $\muref$, found
+none. They are not part of the proof and nothing refers to them.
+
+\subsection{How to repeat the checks}\label{sec:verification-commands}
+Run these commands from a clean copy of the full archive.
+Use the separate environments in \file{REPRODUCIBILITY.md}. A zero exit
+code records success for the stated check. In particular, a successful
+calculation on one profile does not compare that profile with all measures.
+
+\paragraph{A first test.}
+Two short scripts need only the Python standard library.
+Run \id{python3 -IB checks/quintic.py} to integrate the polynomial in
+\eqref{eq:reference-h0} and check the four lower bounds in
+Proposition~\ref{prop:circle-quintic}. Then run
+\id{python3 -IB checks/regroup.py} to see how much of the earlier
+series can be read from each of three intervals. The first interval
+follows from the elementary bounds. For the other two the script
+takes as input the intervals proved using the lower bound against all
+competitors. The option {\footnotesize\texttt{-{}-\detokenize{check lean/checks/ReadPairs.expected}}}
+compares each reported block and individual reading with the rational
+calculation in Lean.
+
+\paragraph{Testing the proof.}
+The 18 stages of \id{checks/fast.py} test the numerical inequalities from trial
+data and multipliers. Use \id{verify.py} for the separate archive of
+calculations. Start each route in a new work directory. To obtain the
+complete formal report, including both fresh replays and the digest
+of the source tree, run \id{ci/review.sh} in its three phases as described
+in \file{REPRODUCIBILITY.md}. The last command in the table gives the
+underlying Lean checks alone.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{72mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+command in the full archive & what success means\\
+\midrule
+\id{python3 checks/fast.py} & the shorter numerical route, including the integer localization proof, succeeds without the stored results of the archived calculations\\
+\id{python3 verify.py integrity} & the archived files match their inventory\\
+{\footnotesize\texttt{\detokenize{python3 verify.py validate }-{}-\detokenize{full }-{}-\detokenize{clean}}} & all validation steps rerun in a new directory. The checks include exact rational comparisons with the thresholds listed in the certificate index\\
+{\footnotesize\texttt{\detokenize{python3 verify.py validate }-{}-\detokenize{only GROUP}}} & the selected group (Table~\ref{tab:correspondence}) passes. Long steps flag reuse of stored results in the default mode\\
+\id{python3 verify.py controls} & each altered input fails the intended check\\
+{\footnotesize\texttt{\detokenize{python3 checks/reference.py }-{}-\detokenize{controls}}} & the reference data, both windows and the inverse estimates pass a second check in rational arithmetic\\
+{\footnotesize\texttt{\detokenize{python3 checks/precision.py }-{}-\detokenize{controls}}} & the rational checks give the bounds of Section~\ref{app:fixed-hundred} and verify the signed digits in Section~\ref{app:signed}\\
+{\footnotesize\texttt{\detokenize{python3 checks/translate.py }-{}-\detokenize{controls}}} & the translated potentials, quadratic costs, filter estimates and all five interval comparisons pass\\
+{\footnotesize\texttt{\detokenize{python3 constant.py }-{}-\detokenize{digits 40}}} & an interval of length at most $10^{-40}$ for $\mref$ has been proved (Section~\ref{sec:digits})\\
+\id{bash lean/verify.sh all} & all checks of Section~\ref{sec:verification-lean} have passed\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Where the checks were run}\label{sec:verification-runs}
+\input{sections/12-runs}
+
+\subsection{Author contributions and use of AI}\label{sec:verification-credit}
+Juan Rusakiewicz Serna directed the research, selected the problem and sources,
+and set the mathematical objectives. He submitted both earlier versions for
+assessment and examined the resulting report (Section~\ref{sec:changed}).
+He oversaw the verification strategy,
+requested adversarial checks of the argument and retains responsibility for publication.
+
+Anthropic Claude developed the analytic construction, localization argument and
+local comparison, produced the original certificates and numerical programs,
+and drafted the manuscript. OpenAI Codex contributed further proofs, Lean
+formalizations, numerical checks and revisions to the text. The accompanying
+\file{NOTICE} identifies the contributions to individual results.
+Section~\ref{sec:intro-prior} credits prior work. Independent human review
+of the proof is pending.

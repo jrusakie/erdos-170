@@ -1,0 +1,11 @@
+B: data/main/f9_t0.95_c16_e0.0016.npy  c=16  N=16  deg M=30  build 0.0s
+  delta(Vhi)=0.054999 <= .055: True
+  K>0 on [0,2): nodes 17
+  beta in [67/400, 31/160] (0.16750,0.19375): K_beta>0 nodes 182, ratio<kappa nodes 210, eps 2.4e-21
+  beta in [31/160, 11/50] (0.19375,0.22000): K_beta>0 nodes 182, ratio<kappa nodes 210, eps 1.4e-20
+  (F1) CERTIFIED  [beta in [0.1675,0.2200]]  0.1s
+  (F2) p2 = 2c^2 int x^2 M = 10.300594 (exact rational)   (F3) E S^4/V^2 = 542.39 <= 750: True ; P(S>=.0602) <= 6.768e-05, P(S>=.06019) <= 6.779e-05 (<=3e-4: True)
+  (F4) V in [6.5100e-06,7.8064e-06]: beta/2 in [0.08377,0.09173]  certified sup D|M^|^2 <= 8.3952e-07 (numerical 8.1689e-07, 264 cells, ZT 800)  ->  a1 I2 sup / V <= 0.0718  (<= .1: True)
+  (F4) V in [7.8064e-06,9.3609e-06]: beta/2 in [0.09173,0.10045]  certified sup D|M^|^2 <= 8.4326e-07 (numerical 8.1878e-07, 260 cells, ZT 800)  ->  a1 I2 sup / V <= 0.0601  (<= .1: True)
+  (F4) V in [9.3609e-06,1.1225e-05]: beta/2 in [0.10045,0.11000]  certified sup D|M^|^2 <= 8.4499e-07 (numerical 8.2105e-07, 260 cells, ZT 800)  ->  a1 I2 sup / V <= 0.0502  (<= .1: True)
+  (F4) CERTIFIED  1.0s

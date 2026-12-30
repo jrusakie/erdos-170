@@ -1,0 +1,14 @@
+N 480 t 0.00174959 k1 32 nc 544 I'=[0.104210, 1.055987]
+  V      544 shifts  max|E| 1.796e-03  max rad 1.73e-33  (0.1 s)
+  Y      544 shifts  max|E| 1.024e-02  max rad 1.00e-32  (0.1 s)
+  B      544 shifts  max|E| 6.318e-04  max rad 7.32e-86  (0.0 s)
+  K      544 shifts  max|E| 5.673e-02  max rad 9.92e-39  (0.1 s)
+  K3     544 shifts  max|E| 2.165e+02  max rad 3.69e-34  (0.1 s)
+  V1    1087 shifts  max|E| 8.754e-03  max rad 8.43e-33  (0.2 s)
+  Y1    1087 shifts  max|E| 5.779e-02  max rad 5.56e-32  (0.2 s)
+  B1     544 shifts  max|E| 1.264e-03  max rad 1.46e-85  (0.0 s)
+  Hh    1087 shifts  max|E| 2.792e-03  max rad 2.69e-33  (0.1 s)
+  Hp    1087 shifts  max|E| 7.441e-03  max rad 7.23e-33  (0.1 s)
+  Hh1   1087 shifts  max|E| 6.044e-03  max rad 5.82e-33  (0.1 s)
+  Hp1   1087 shifts  max|E| 4.250e-02  max rad 4.09e-32  (0.1 s)
+done 1.4 s

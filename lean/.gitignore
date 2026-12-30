@@ -1,0 +1,7 @@
+.lake/
+recovered/
+reports/
+scratch/
+*.olean
+*.ilean
+__pycache__/

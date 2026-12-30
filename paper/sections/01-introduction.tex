@@ -1,0 +1,331 @@
+% Section 1: problem, result, what changed, map of the proof, short route for the referee, prior work.
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}\label{sec:intro-problem}
+
+The four marks $0,1,4,6$ measure every distance from $1$ to $6$. For an integer $N\ge0$, a \emph{ruler of span $N$} is a non-empty set of marks in
+$\{0,1,\dots,N\}$ that measures every distance $1,\dots,N$ as a difference of two marks, and $F(N)$ is the least number of marks of
+such a ruler (Definition~\ref{defn:F}). For example, $F(6)=4$. A set with $n$ marks has only $n(n-1)/2$ pairs, so $F(N)>\sqrt{2N}$ for $N\ge1$. For $N\ge1$, put $r=\lceil\sqrt{N}\rceil$. Take $0,\dots,r-1$, the multiples of $r$ up to $N$, and $N$ itself.
+For each $1\le d\le N$, the smallest $z\ge d$ among the multiples and $N$ satisfies $0\le z-d<r$.
+The two marks $z$ and $z-d$ realize $d$, giving $F(N)=O(\sqrt N)$. R\'edei asked whether $F(N)/\sqrt N$ converges, and Erd\H os and G\'al
+proved in 1948 that it does~\cite{eg}. Erd\H os problem~170 asks for the value of the limit
+\[
+ c=\lim_{N\to\infty}\frac{F(N)}{\sqrt N}.
+\]
+The Fourier argument of R\'edei and R\'enyi~\cite{redeirenyi}, optimized by
+Leech~\cite{leech}, gives $c^2\ge 2-2\min_{x>0}\sin(x)/x=2.4344672\ldots$
+(see also~\cite[Thm.~1.2]{bt}). Wichmann's construction~\cite{wichmann}
+gives $c^2\le3$. Section~\ref{sec:intro-prior} discusses recent bounds
+and the incompatible claim in~\cite{yl}.
+
+\subsection{The result}\label{sec:intro-result}
+
+For a function $h$ on $[b,1]$, extended by $0$ to the rest of $\R$, and $t\ge0$ we have
+$(h\ac h)(t)=\int_b^{1-t}h(x)\,h(x+t)\dd x$, which is $0$ if $1-t<b$. Consider the following conditions on two numbers $a>0$,
+$0<b<\frac12$ and a continuous function $h:[b,1]\to[0,\infty)$:
+\begin{align}
+ &a\,h(t)+\int_b^{1-t}h(x)\,h(x+t)\dd x=1\quad\text{for }b\le t\le1,\qquad h(b)=0; \label{eq:intro-E1}\\
+ &\int_b^1w(t)\,h(t)\dd t=1,\ \text{ where }\
+  a\,w(x)+\int_b^1w(t)\,\bigl[h(x-t)+h(x+t)\bigr]\dd t=1\ \text{ for }b\le x\le1. \label{eq:intro-E2}
+\end{align}
+Here $w$ is a bounded Borel function on $[b,1]$. The linear equation in \eqref{eq:intro-E2} is the adjoint of the linearization of~\eqref{eq:intro-E1}.
+
+\begin{thm}[Main Theorem]\label{thm:main}
+In the explicit window \eqref{eq:intro-window} there is exactly one triple $(\aref,b,h_*)$ with
+\eqref{eq:intro-E1} and~\eqref{eq:intro-E2}. Let
+\[
+ \mref=\aref+\int_b^1h_*(x)\dd x .
+\]
+Then
+\begin{equation}\label{eq:intro-main}
+ \lim_{N\to\infty}\frac{F(N)}{\sqrt N}=\mref .
+\end{equation}
+\status{Lean for the reduction; paper + certificates for the rest}
+\end{thm}
+
+The window is the set of all triples $(a,b,h)$ with
+\begin{equation}\label{eq:intro-window}
+ \abs{a-0.6266}\le0.017,\qquad 0.160103\le b\le0.160297,\qquad \sup_{0\le t\le1}\abs{h(t)-f^0(t)}\le0.017,
+\end{equation}
+where $f^0$ is the explicit function \eqref{eq:reference-h0}: a polynomial of degree $5$ on $[0.1602,0.8398]$ and constant to the left and to the right of this interval. The window is
+needed because we do not exclude that \eqref{eq:intro-E1}--\eqref{eq:intro-E2} have other solutions far away.
+The theorem is an equality between two real numbers. It does not depend on any numerical value of $\mref$. Separately, rigorous
+computation gives (Section~\ref{sec:digits})
+\begin{equation}\label{eq:intro-digits}
+ \abs{\mref-1.5610178211032992034381358678503554035819193}<3.2\cdot10^{-43}.
+\end{equation}
+The same calculation gives
+\[
+ \mref^2=2.436776637802091\ldots,\qquad \aref=0.626600773610092\ldots,\qquad b=0.160197160517235\ldots\,.
+\]
+
+\medskip
+The conditions have a simple meaning. Let $\muref=\aref\delta_0+h_*(x)\dd x$, a measure on $[0,1]$ of mass $\mref$. By
+\eqref{eq:intro-E1} its autocorrelation has density exactly $1$ on $[b,1]$, and on $(0,b)$ the density is at least $1$. Such measures are called
+\emph{feasible}, and $c$ is the least mass of a feasible measure (Proposition~\ref{prop:reduction}). Equation
+\eqref{eq:intro-E1} alone has a one-parameter family of solutions $(a,b,h)$ near $(\aref,b,h_*)$. Differentiating it along the family and pairing
+with $w$ gives
+\begin{equation}\label{eq:intro-derivative}
+ \frac{\dd}{\dd a}\Bigl(a+\int_b^1h\Bigr)=1-\int_b^1w\,h .
+\end{equation}
+So \eqref{eq:intro-E2} says that the mass is stationary along the family. (With $p=\dd h/\dd a$ one has $a\,p+h\ac p+p\ac h=-h$ on $[b,1]$; there is no
+boundary term because $h(b)=0$. Pairing with $w$ gives $\int p=-\int wh$.) The content of the theorem is that this
+stationary point of one family is the global minimum over all feasible measures, with atoms and singular parts allowed and with no
+assumption on their shape.
+
+\subsection{From computability to an explicit characterization}\label{sec:changed}
+
+Our earlier Lean proof expresses $c$ as a signed binary series with a certified truncation bound.
+Evaluating even its first sign by direct enumeration was impracticable.
+Submission frwc5c superseded \href{https://erdosproblemaday.com/submission/5ufz4q}{5ufz4q}.
+Both received a \emph{partial} verdict on 25 December 2026.
+The automated review\footnote{\emph{Erd\H{o}s Problem a Day}.
+\href{https://erdosproblemaday.com/submission/frwc5c}{Automated review of submission frwc5c},
+25 December 2026 (Claude Opus 5.5).}
+confirmed the series and its truncation bound but observed the following.
+\begin{quote}\itshape
+But the digits are defined by a finite search that cannot be run, so in our view this does not determine the constant.
+\end{quote}
+Direct evaluation starts with a maximum over the ordered sums of
+$48^4$ into $48^3$ nonnegative integers. Section~\ref{sec:prefix} gives an elementary start.
+Appendix~\ref{app:rounding} proves the first seven signs in Lean without external certificates.
+Using the integral equations, Theorem~\ref{thm:regroup} computes exact sums of one or two consecutive
+terms in order at polynomial bit cost. We check the first $327$ terms in $220$ blocks and
+determine $275$ of the first $321$ signs individually. A block sum need not determine both signs.
+The $331$ signed digits below belong to a different expansion.
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{41mm}X>{\raggedright\arraybackslash}p{38mm}@{}}
+\toprule
+& What is new & Where\\\midrule
+The constant is the mass of one explicit measure & $c=\mref$, where $\mref$ is defined by the two integral equations and a scalar condition
+ with exactly one solution in an explicit window. No ruler, limit, optimization or search enters the definition.
+ & Theorem~\ref{thm:main}, p.~\pageref{thm:main}; Theorem~\ref{thm:reference}, p.~\pageref{thm:reference}\\
+That measure is optimal & Every feasible measure has mass at least $\mref$. This is the main new theorem and the bulk of the paper.
+ & Theorem~\ref{thm:localization}, p.~\pageref{thm:localization}; Theorem~\ref{thm:local}, p.~\pageref{thm:local}\\
+The digits can be computed & One Python file proves \eqref{eq:intro-digits} in seconds. A new signed expansion has polynomial bit cost per term, and we check its first $331$ digits. & Section~\ref{sec:digits}, p.~\pageref{sec:digits} and Theorem~\ref{thm:equation-series}, p.~\pageref{thm:equation-series}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The earlier Lean theorem that $c$ is the least mass of a feasible measure
+(Proposition~\ref{prop:reduction}) is essential here. The review of frwc5c listed this supplementary
+result as unchecked. The earlier series connects the named Lean answer to that minimum.
+Neither the construction of the profile nor its optimality proof uses any term of the series.
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<6\baselineskip\newpage\fi
+\medskip\noindent\textbf{Scope of the result.}
+\begin{itemize}[beginpenalty=10000]
+\item The integral equations and the window~\eqref{eq:intro-window} determine $\mref$ exactly.
+Theorem~\ref{thm:reference} singles out the solution within that window. No assertion about
+solutions outside it is needed. We know no closed form in familiar constants.
+\item Lean proves $c=\mref$ from explicit hypotheses.
+Appendices~\ref{app:evaluation}--\ref{app:spectrum} justify these by analysis
+and numerical certificates. A complete formalization remains open.
+\item Corollary~\ref{cor:rigidity} gives uniqueness up to reflection for
+the limiting measure. We make no such claim for finite optimal rulers.
+\item For finite rulers the conclusion is asymptotic, namely $F(N)=c\sqrt{N}+o(\sqrt{N})$.
+\end{itemize}
+
+\subsection{Why the proof has this shape}\label{sec:intro-idea}
+
+Let $\mu$ be feasible, $\sigma=\mu\ac\mu-\Leb|_{[-1,1]}\ge0$, $\nu=\mu-\muref$ and $J=\mass\mu-\mref$. We must show $J\ge0$. Let $W$ be an even
+function with $W=w$ on $[b,1]$ and $W=0$ on $(-b,b)$; only its values on $[-1,1]$ matter here. Let $U=W\conv\muref$. The two conditions on $w$
+in~\eqref{eq:intro-E2} say precisely that $U=1$ on $\{0\}\cup[b,1]$. Integrate $W$ over $[-1,1]$ against
+$\mu\ac\mu$ and against $\muref\ac\muref$ and subtract. Since $\muref\ac\muref=\Leb$ on $b\le\abs t\le1$, and $W=0$ on the rest of $[-1,1]$, the result is
+\begin{equation}\label{eq:intro-first}
+ J=\int_{(0,b)}(1-U)\dd\mu+\frac12\int W\dd\sigma-\frac12\iint W(x-y)\dd\nu(x)\dd\nu(y).
+\end{equation}
+The first two terms are non-negative, because $U<1$ on $(0,b)$ and $W\ge0$. The last term has no sign: $W$ vanishes near $0$, so its Fourier
+transform takes both signs. So testing the domination condition against the one function $W$ does not prove optimality, and the set of feasible
+measures is not convex. This is why the minimality of $\muref$ is harder than its construction. The proof has two parts.
+
+\emph{Localization.} A feasible measure with $\mass\mu^2\le\Mbound:=2.43677664$, a number slightly larger than $\mref^2$, must be close to
+$\muref$ or to its mirror image under $x\mapsto1-x$. Here ``close'' is quantitative: a cluster near $0$ of mass about $\aref$ and of very small variance,
+almost no mass between the cluster and $b$, and almost no wasted autocorrelation. This is a finite computation in rigorous
+arithmetic (Theorem~\ref{thm:localization}).
+
+\emph{Local minimality.} For a measure close to $\muref$ the fixed multiplier $W$ is replaced by one that depends on $\mu$: it is smoothed at the
+scale of the cluster and corrected to first order in $\nu$. This gives an exact identity in place of \eqref{eq:intro-first}
+(Proposition~\ref{prop:identity}), in which the quadratic part is positive
+definite after the correction (Theorem~\ref{thm:coercivity}). The remaining terms are of three kinds, produced by the shape of the cluster, by the mass
+in the gap $(0,b)$ and by the wasted autocorrelation on $[b,1]$. Each kind is absorbed by its own positive term and by a fixed share of the
+quadratic form (Theorems \ref{thm:cluster}, \ref{thm:gap} and~\ref{thm:excess}).
+
+\subsection{Map of the proof}\label{sec:map}
+
+Table~\ref{tab:intro-map} lists the implications in logical order. ``Certificate'' means a numerical inequality verified by a program in
+exact, ball or explicitly bounded floating-point arithmetic; each one is stated in full where it is used. In short,
+\[
+ \underbrace{\ c=\min\{\mass\mu:\mu\text{ feasible}\}\ }_{\text{step 1, Lean}}\quad
+ \underbrace{\ \muref\text{ feasible, so }c\le\mref\ }_{\text{steps 2, 3}}\quad
+ \underbrace{\ \mass\mu\ge\mref\text{ for all feasible }\mu\text{, so }c\ge\mref\ }_{\text{steps 4 to 11}}
+\]
+
+Some symbols in the table are defined later. $V$ is the variance of the cluster, that is, of the restriction of $\mu$ to $[0,\frac1{20})$ divided by its mass $a_1$. By (D2) it is at
+most $\Vo=1.63\cdot10^{-5}$. The kernels change at $\Vs=2.24224\ldots\cdot10^{-8}$ and at $\Vm=1.70938\ldots\cdot10^{-12}$; the exact values are in \eqref{eq:kernels-VsVb}. The inequalities (D1)--(D10)
+are listed in Proposition~\ref{prop:data}. The function $\bcl$ of $V$ is defined in \eqref{eq:cluster-beta}, and $\bcl\ge0.2086$. The constant $C_0\le4.4696\cdot10^{-4}$ belongs to Theorem~\ref{thm:gap}(iii).
+The numbers $\varrho_0,\varrho_1,\varrho_2$ are those of Theorem~\ref{thm:coercivity}.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}r>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{29mm}>{\raggedright\arraybackslash}p{43mm}@{}}
+\toprule
+& Statement & Layer & Where\\\midrule
+1 & $c$ exists and is the least mass of a feasible measure. & Lean & Prop.~\ref{prop:reduction}\\
+\midrule
+2 & The equations select a unique solution in the window and give enclosures of $\aref$, $b$, $\mref$. &
+ Lean given fixed tests & Thm.~\ref{thm:reference}, App.~\ref{app:reference} and~\ref{app:evaluation}\\
+3 & Given step 2, $\muref$ is feasible, hence $c\le\mref$. & Lean & Prop.~\ref{prop:feasible}, Cor.~\ref{cor:upper}\\
+\midrule
+4 & If $\mass\mu^2>\Mbound$, then $\mass\mu>\mref$, because $\Mbound>\mref^2$. Otherwise $\mu$ or its mirror image lies in one of 12 boxes. &
+ paper + certificate & Thm.~\ref{thm:localization}, App.~\ref{app:localization}\\
+5 & In each box the data (D1)--(D10) hold. They bound the position and the variance $V$ of the cluster, the gap mass and the excess mass. &
+ Lean from rows & Prop.~\ref{prop:data}\\
+6 & Decomposition of $\mu$ and exact identity for $J+J^2/(2\mref)$ with 17 groups of terms. & Lean and paper & Lem.~\ref{lem:split},
+ Prop.~\ref{prop:identity}, App.~\ref{app:identity}\\
+7 & The multiplier is nonnegative, so the slack pays for the excess term. & Lean given (P1), (K1) &
+ Lem.~\ref{lem:consequence}, Lem.~\ref{lem:positivity}\\
+8 & For every $V\in(0,\Vo]$ there is a smoothing kernel with the required properties. & paper + certificate & Thm.~\ref{thm:kernels},
+ App.~\ref{app:kernels}\\
+9 & The quadratic form stays positive after subtracting $\varrho_0=0.041$, $\varrho_1=1$, $\varrho_2=0.25$. & paper + certificate &
+ Thm.~\ref{thm:coercivity}, App.~\ref{app:coercivity}\\
+10 & With fixed shares of these three amounts, the cluster terms are at least $V\bcl$ with $\bcl>0$, the gap terms at least $-5.70\,V\,C_0$ with a small
+ $C_0$, and the excess terms at least $0$. & paper + certificate & Thm.~\ref{thm:cluster}, \ref{thm:gap}, \ref{thm:excess};
+ App.~\ref{app:cluster}, \ref{app:gapexcess}\\
+11 & The shares add up, $\bcl>5.70\,C_0$ for all $V\in(0,\Vo]$, and  $V=0$ is treated apart. So $J\ge0$. & Lean given the estimates &
+ Thm.~\ref{thm:local}, Sec.~\ref{sec:assembly}\\
+\midrule
+12 & Steps 1--5 and 11 give $c=\mref$ and determine all minimizers. & Lean given the inputs & Sec.~\ref{sec:assembly}\\
+\bottomrule
+\end{tabularx}
+\caption{The implications of the proof, with the layer that carries each of them.}\label{tab:intro-map}
+\end{table}
+
+In \verb|python3 verify.py validate --only GROUP|, replace \id{GROUP} by a name from
+Table~\ref{tab:correspondence}. Its fourteen groups cover 35 certificates.
+Appendix~\ref{app:correspondence} gives separate commands for C2, C14, C25, C37 and C40.
+Section~\ref{sec:verification} describes the arithmetic and assumptions.
+
+\subsection{A short route for the referee}\label{sec:route}
+
+A complete reading follows Table~\ref{tab:intro-map}. The following list identifies steps where an error would be
+particularly consequential, in the order in which we suggest checking them. Names in brackets refer to groups
+of archived calculations.
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.1em]
+\item \emph{Do the statements match?} Compare Definition~\ref{defn:feasible} with the Lean listing in Section~\ref{sec:reduction-lean}, and the
+ definition of $F$ with~\cite{fc}. Domination is required on all Borel sets, atoms are allowed, and the same class is used in every
+ later section. If the class were smaller in the later sections, the lower bound would be incomplete.
+\item \emph{Is $\mref$ well defined?} Theorem~\ref{thm:reference} claims existence and uniqueness in a window that does not depend on the
+ result of the computation. The approximate solution found by the program carries no authority; only the residual bounds do. [\texttt{reference}]
+\item \emph{Is the localization complete?} The 12 boxes must cover every feasible measure with $\mass\mu^2\le\Mbound$, up to the
+ reflection $x\mapsto1-x$, and the pruning tests must be valid for measures with atoms. Theorem~\ref{thm:localization} and
+ Appendix~\ref{app:localization} describe the cover. [\texttt{localization}]
+\item \emph{The exact identity.} Proposition~\ref{prop:identity} is algebra with 17 groups (Table~\ref{tab:identity}), long but elementary.
+ It has an exact analogue on finite lattices, where both sides are rational numbers. The program compares them, with residual $0$. The lattice check can catch transcription errors. Lemma~\ref{lem:split} and the measure identity still require proof. [\texttt{identity}]
+\item \emph{The two signs.} The split of $\mu$ is chosen so that $a_1e\le\sigma$ on $(0,1]$ for the excess measure $e$ (Lemma~\ref{lem:split}), and the multiplier
+ satisfies $k\conv y\ge0$ on $[-1,1]$ (Lemma~\ref{lem:positivity}). Lemma~\ref{lem:consequence} combines the two. They are used with every feasible $\mu$, including those with a singular part.
+ [\texttt{auxiliary}]
+\item \emph{The kernels.} Pointwise positivity is needed for $K$ and for its weighted version (condition (K1) in Section~\ref{sec:kernels}), and the normalization $\int M_i=1$ for every component of a
+ mixture. For small $V$ a whole family of kernels is certified at once (Theorem~\ref{thm:kernels}). [\texttt{kernels-legendre},
+ \texttt{kernels-mixture}, \texttt{kernels-uniform}]
+\item \emph{Coercivity.} After the shares in Theorem~\ref{thm:coercivity} are subtracted, the certified smallest eigenvalue is at least
+ $0.00593$ by one verifier and at least $0.00626$ by a second one that uses another discretization. The margin is small, so the treatment
+ of the complement of the finite-dimensional space deserves attention. [\texttt{coercivity}]
+\item \emph{The gap near $x=0.02$.} The certified bound for the ratio of a cost to the term that pays for it is largest, $0.58779$, for gap mass near
+ $x=0.02$ and the largest variances (Theorem~\ref{thm:gap}). Below $x=0.02$ the gap term is not shown to be positive. There the mass is at most $5.70\,V$, and the
+ cluster term $V\bcl$ pays for it (Theorem~\ref{thm:cluster}). [\texttt{gap-excess-large}, \texttt{gap-excess-small}, \texttt{cluster}]
+\item \emph{The sum of the shares.} Table~\ref{tab:allocation} must use no more than $\varrho_0=0.041$ in total. The sum is
+ \begin{equation}\label{eq:intro-shares}
+  0.0158+0.010+0.004416+0.00894+0.00107=0.040226,
+ \end{equation}
+ which leaves $0.000774$. For $\varrho_1$ and $\varrho_2$ the shares add up to $0.8\le1$ and to exactly $0.25$, so nothing is left of $\varrho_2$.
+ [\texttt{assembly}]
+\item \emph{The boundaries between regimes.} The variance runs through $[\Vs,\Vo]$, $[\Vm,\Vs]$ and $(0,\Vm]$, and $V=0$ is treated
+ separately (the numbers are given before Table~\ref{tab:intro-map}, the definitions in Section~\ref{sec:kernels-theorem}). The ranges must overlap or share their end points, and all pieces must use the same constraints on the pair
+ $(a_1,\gamma)$ of cluster mass and gap mass, in particular $a_1+\gamma\le81/128$ (Section~\ref{sec:assembly}). [\texttt{assembly}]
+\item \emph{Exact functions and stored approximations.} The programs work with polynomial approximations of $h_*$, $w$ and related functions.
+ Appendix~\ref{app:transfer} bounds the effect on every inequality. [\texttt{transfer}]
+\end{enumerate}
+
+\subsection{Prior work and credits}\label{sec:intro-prior}
+
+We compare statements in the same normalization. The accompanying
+\file{PRIOR-WORK.md} gives versions, pages, exact fractions and the checks
+made here. The comparison makes no claim to priority.
+
+\medskip\noindent\textbf{The reduction to measures.} Chen and
+Gu~\cite[(5.4) and Prop.~5.2]{chengu} stated the continuous problem and
+proved one direction. For the identity $c=\min\mass\mu$ see the anonymous
+paper~\cite[Thms.~1.1 and~5.1]{anon} and Eriksson~\cite[Cor.~1.3]{erik}.
+Section~\ref{sec:reduction} describes the argument used here.
+
+\medskip\noindent\textbf{The measure.} The shape of $\muref$ and its mass were known before this paper as numerical and certified \emph{upper} bounds.
+They come from the study of the same functional without the condition on the support, where a function $f\ge0$ on the line competes for the
+Barnard--Steinerberger constant $C_{1c}=\sup_f\min_{0\le t\le1}(f\ac f)(t)/(\int f)^2$~\cite{bs}. A feasible measure of mass $m$ gives $C_{1c}\ge1/m^2$.
+Indeed, convolve it with the uniform probability density on $[0,\epsilon]$.
+Its autocorrelation then dominates $1$ on $[0,1-\epsilon]$, because the
+smoothing autocorrelation is a probability density on $[-\epsilon,\epsilon]$.
+Rescale that interval to $[0,1]$ to get $(1-\epsilon)/m^2$, and let $\epsilon$ decrease to zero. Chen and
+Gu~\cite{chengu} found a measure with an atom $0.626600210\ldots$ at the origin and a gap up to $0.160189995\ldots$, and squared mass below
+$2.436778$. SeanSagait~\cite{sagait} stated the integral equation~\eqref{eq:intro-E1}, up to normalization, and solved it numerically to about 40 digits.
+(Setting $b=0$ and dropping $h(b)=0$ yields the equation studied by
+Nussbaum~\cite[(0.1)]{nussbaum}, with $f=1/a$ and $\lambda=-1/a$.)
+Berg~\cite{berg} and Garman~\cite{garman} gave further constructions of the
+same type. Seelman~\cite{seelman} and Du~\cite{du} gave certified lower
+bounds for $C_{1c}$ to about $40$ places. The statement of Du's Lean theorem
+\id{C1cLB.c1c_lower_bound} gives
+\[
+ C_{1c}\ \ge\ 0.410378195722515456620959705443425185743805 .
+\]
+These $42$ digits agree with the first $42$ digits of $1/\mref^2$.
+The bound is one-sided and concerns a different optimization. It does
+not imply optimality under the support restriction or outside it.
+
+\medskip\noindent\textbf{Bounds for $c^2$.} Table~\ref{tab:intro-bounds} lists selected
+bounds. Bernshteyn and Tait~\cite[Thm.~1.3]{bt} proved that Leech's bound
+is not sharp, without specifying the improvement. The note by
+\file{jartox11}~\cite[Prop.~1 and Thm.~2]{jartox} concerns the problem in which
+each distance must occur at least once \emph{in expectation}. It gives an upper
+bound $2.434929$ for the asymptotic squared ratio in that relaxation.
+The same number limits the linear method specified there. One cannot infer
+$c^2\le 2.434929$.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Lower bound & Source & Upper bound & Source\\\midrule
+$2.4344672\ldots$ & Leech, 1956~\cite{leech} & $3$ & Wichmann, 1963~\cite{wichmann}\\
+$2.4345172\ldots$ & anonymous, Thm.~7.1~\cite{anon} & $2.648747012$ & schulzee, Thm.~1.1~\cite{schulzee}\\
+$2.43470$ & Uyar, Thm.~1.1(3)~\cite{uyar} & $2.4374156320573504$ & Eriksson, Thm.~1.4~\cite{erik}\\
+$2.43471$ & Patel, Thm.~1~\cite{patel} & $2.4367769565624161$ & Garman, Thm.~1~\cite{garman}\\
+$2.4361$ & Castro Puertas, v1~\cite{castro} & $2.436776639415567$ & anonymous, Thm.~7.1~\cite{anon}\\
+$2.4362$ & Iansen, Thm.~1~\cite{iansen2} & $2.436776638248336$ & Martini, \id{Packed.numerical}~\cite{mart}\\
+$2.43625$ & Castro Puertas, v2~\cite{castro} & $2.436776637849819$ & Iansen, p.~4~\cite{iansen}\\
+&& $2.436776637802093$ & Castro Puertas, v2, (1)~\cite{castro}\\
+\midrule
+\multicolumn{4}{@{}l}{Present result\qquad $c^2=\mref^2=2.4367766378020918359\ldots$}\\
+\bottomrule
+\end{tabular}
+\caption{Selected bounds for $c^2$. Where we shorten upper bounds to finite decimals we round up.
+The bounds on the least squared mass use Proposition~\ref{prop:reduction} to pass to $c^2$.
+The table reports the statements, independently of our proof.}
+\label{tab:intro-bounds}
+\end{table}
+
+\medskip\noindent\textbf{Other exact expressions.} The series in \cite{anon}, in \cite{jgabel} and in our earlier work express $c$ through finite optimization problems.
+The anonymous series and our earlier one have explicit error bounds. The searches are large even at low precision. Here Theorem~\ref{thm:digits-computable} gives a polynomial bit bound from fixed rational data. The separate program \file{constant.py} encloses the same value to $100$ decimal places in seconds.
+
+\medskip\noindent\textbf{A conflict in the literature.} Yang and Liao~\cite{yl} state that $\lim D(N)^2/N>2.4421$ for the unrestricted problem. Since
+$D(N)\le F(N)$, this is incompatible with Corollary~\ref{cor:upper} and with every upper bound below $2.4421$ in Table~\ref{tab:intro-bounds}. The conflict was
+pointed out in~\cite[Section~7.5]{anon}. Appendix~\ref{app:circle} gives a short, separately formalized bound for both problems
+and tests the inference from (4.3) to (4.4) on p.~1243 of~\cite{yl}. Under the interpretation by principal scalar roots, the first six Fourier modes alone imply a contradiction throughout the proposed range.
+
+\medskip\noindent\textbf{What is new here.} The new results are the lower bound $\mass\mu\ge\mref$ for all feasible measures, that is, the optimality of
+$\muref$ in the restricted problem; the proof that $(\aref,b,h_*)$ exists and is the only solution in a window fixed in advance, and the resulting determination of $c$. Proposition~\ref{prop:stability} gives a quantitative bound for the initial variance and, when it vanishes, for discrepancies on the terminal interval. Corollary~\ref{cor:rigidity} identifies all minimizers up to reflection.
+Appendix~\ref{app:rulers} gives a finite estimate for near-minimal rulers.
+In particular, for a sequence with $\abs{A_N}/\sqrt N\to c$ all but $o(N)$
+of the integers in $[\bref N,N]$ are realized by just one pair.
+In the unrestricted problem the optimality of any such measure remains open as far as we know, and nothing here
+decides it.

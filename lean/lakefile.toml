@@ -1,0 +1,35 @@
+name = "erdos170"
+version = "3.1.0"
+defaultTargets = ["Erdos170", "Ruler170", "Recovered"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures"
+rev = "5f2098d5aa4410777edbbc2d49b5b8671eec7835"
+
+# The root module, which only imports the others.
+[[lean_lib]]
+name = "Erdos170"
+
+# The answer to the question, the attained minimum and their direct lemmas.
+[[lean_lib]]
+name = "Ruler170"
+globs = ["Ruler170.+"]
+
+# The transfer theorem and the convergence of F(N)/sqrt N. tools/recover.py
+# writes these modules from the listings printed in the CC0 manuscript.
+[[lean_lib]]
+name = "Recovered"
+srcDir = "recovered"
+roots = ["AllSpans", "Bridge", "DensePeriods", "FromMatchings", "Histogram",
+  "IntegerSeries", "MatchingSample", "MeasureGrid", "ProjectedCylinder",
+  "Projection", "ProjectionCount", "RulerMinimum", "SparseRulers", "Transfer",
+  "Variational", "VertexSpaces"]
+globs = ["AllSpans", "Bridge", "DensePeriods", "FromMatchings", "Histogram",
+  "IntegerSeries", "MatchingSample", "MeasureGrid", "ProjectedCylinder",
+  "Projection", "ProjectionCount", "RulerMinimum", "SparseRulers.+", "Transfer",
+  "Variational", "VertexSpaces"]

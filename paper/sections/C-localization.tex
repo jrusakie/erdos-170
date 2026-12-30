@@ -1,0 +1,874 @@
+% Appendix C: proofs and certificates for Section 4.
+\providecommand{\fmu}{\widehat{\mu}}   % centred Fourier transform of mu
+\providecommand{\waste}{\bar\sigma}    % two-sided (folded) waste on [0,1]
+\providecommand{\mur}{\mu^{\mathrm r}} % reflection of mu
+\providecommand{\sci}[2]{\ensuremath{#1\cdot10^{-#2}}} % small margins in tables
+\section{Proof of the Localization Theorem and of the numerical data}\label{app:localization}
+
+This appendix proves Theorem~\ref{thm:localization} and Proposition~\ref{prop:data}. The setting is that of
+Section~\ref{sec:localization}: $\mu$ is a \emph{competitor}, that is, a feasible measure with
+$\mass{\mu}^2\le\Mbound=2.43677664$; $\sigma$ is its waste~\eqref{eq:loc-waste}, $\waste$ the folded waste,
+$S=\waste([0,1])$, and $\fmu$, $s$, $\xi_0$ are as in Section~\ref{sec:loc-theorem}. We write $m:=\mass{\mu}$. The letters
+$A$, $B$, $a$, $c$, $d$, $f$, $g$, $h$, $l$, $n$, $p$, $q$, $r$, $t$, $u$, $v$, $w$, $z$, $\omega$, $\chi$, $\varsigma$, $\vartheta$, $\lambda$, $\Lambda$ are local to this appendix. The appendix has three parts:
+the inequalities (Sections~\ref{app:loc-lemmas}--\ref{app:loc-certificates}), the finite computation
+(Sections~\ref{app:loc-chain}--\ref{app:loc-ball}), and the data (Section~\ref{app:loc-data}).
+
+\subsection{Analytic lemmas}\label{app:loc-lemmas}
+
+\paragraph{Constants.} The number $\xi_0=5059129290065581/2^{50}$ is rational. The following was verified in ball arithmetic:
+\begin{equation}\label{eq:loc-constants}
+\begin{gathered}
+ K_0=2-s(\xi_0)=2.434467256422\ldots,\qquad 1-\cos\xi_0=1.217233628\ldots,\\
+ \varepsilon_0=\Mbound-K_0\in(0.00230938357,\,0.00230938358),\\
+ m_0:=1.56027794204<\sqrt{K_0},\qquad m_1:=1.5610178219>\sqrt{\Mbound}.
+\end{gathered}
+\end{equation}
+Moreover $\pi<\xi_0<2\pi$, $2\pi/\xi_0>1.398$ and $\sin(\xi_0/2)>0.780$.
+
+\begin{lem}[First consequences]\label{lem:loc-first}
+For every competitor and every real $\xi$, \eqref{eq:loc-F} and~\eqref{eq:loc-L} hold. Moreover
+\[
+ m_0\le m\le m_1,\qquad K_0-2\le S\le\Mbound-2,\qquad
+ \abs{\fmu(\xi_0)}^2+\int_{[0,1]}(1-\cos\xi_0t)\dd\waste(t)=m^2-K_0\in[0,\varepsilon_0],
+\]
+and $\waste([t,1])\le\varepsilon_0/\min\{1-\cos\xi_0t,\,1-\cos\xi_0\}$ for $0<t\le1$. \status{paper}
+\end{lem}
+\begin{proof}
+By Fubini's theorem $\int\cos(\xi t)\dd(\mu\ac\mu)(t)=\operatorname{Re}\iint\ee^{\ii\xi(y-x)}\dd\mu(x)\dd\mu(y)
+=\abs{\fmu(\xi)}^2$; the centre $\frac12$ cancels. Also $\int_{-1}^1\cos(\xi t)\dd t=s(\xi)$, and
+$\int\cos(\xi t)\dd\sigma=\int_{[0,1]}\cos(\xi t)\dd\waste$ because $\sigma$ is even. This is~\eqref{eq:loc-F}, and
+\eqref{eq:loc-L} is the difference of~\eqref{eq:loc-F} at $0$ and at $\xi_0$. The right side of~\eqref{eq:loc-L} is
+nonnegative, so $K_0\le m^2\le\Mbound$, and $S=m^2-2$. Finally, $1-\cos\xi_0t$ increases on $[0,\pi/\xi_0]$ and decreases
+on $[\pi/\xi_0,1]$, since $\pi<\xi_0<2\pi$. Its minimum on $[t,1]$ is therefore attained at an end point.
+\end{proof}
+At $t=0.2$ the last bound is less than $0.00612$.
+
+\begin{lem}\label{lem:loc-ratio}
+For $\xi>0$ put $r(\xi)=(1-\cos\xi)/(1-\cos\xi_0)$ if $\xi\le\xi_0$ and $r(\xi)=(\xi/\xi_0)^2$ if $\xi\ge\xi_0$. Then
+$1-\cos\xi t\le r(\xi)\,(1-\cos\xi_0t)$ for all $t\in[0,1]$. \status{Lean}
+\end{lem}
+\begin{proof}
+The case $t=0$ is immediate. Write $q=\xi/\xi_0$, $y=\xi_0/2$ and
+$x=ty$. We use $1-\cos\theta=2\sin^2(\theta/2)$.
+
+\emph{Case $0<q\le1$.} The numerator of the derivative of
+$\sin(qx)/\sin x$ is $q\cos(qx)\sin x-\sin(qx)\cos x$. It vanishes
+at zero and has derivative $(1-q^2)\sin(qx)\sin x\ge0$ on $[0,y]$.
+Thus the quotient is nondecreasing up to $y$ and its square is
+bounded by $r(\xi)$.
+
+\emph{Case $q\ge1$.} Concavity of sine on $[0,\pi]$ gives
+$x\sin z\le z\sin x$ for $x\le z\le\pi$. For $qx\le\pi$ this gives
+$\abs{\sin(qx)}\le q\sin x$. If $qx>\pi$, then
+\[
+ y\le \pi\sin y\le qx\sin y\le qy\sin x,
+\]
+where the first inequality follows from the numerical bounds after
+\eqref{eq:loc-constants}. Hence $q\sin x\ge1$. This argument is
+formalized in \file{SineRatio.lean} and \file{RootIntervals.lean}.
+\end{proof}
+
+\begin{lem}\label{lem:loc-size}
+For every competitor and every $\xi>0$ the inequalities~\eqref{eq:loc-size} hold. \status{Lean}
+\end{lem}
+\begin{proof}
+By~\eqref{eq:loc-F}, $\abs{\fmu(\xi)}^2=s(\xi)+S-\int(1-\cos\xi t)\dd\waste$. This is at most $s(\xi)+\Mbound-2$. Put
+$I=\int(1-\cos\xi_0t)\dd\waste$ and $\varepsilon=m^2-K_0$. By Lemma~\ref{lem:loc-first}, $0\le I\le\varepsilon\le\varepsilon_0$
+and $S=K_0-2+\varepsilon$. By Lemma~\ref{lem:loc-ratio},
+\[
+ \abs{\fmu(\xi)}^2\ge s(\xi)+K_0-2+\varepsilon-r(\xi)I\ge s(\xi)+K_0-2-(r(\xi)-1)_+\varepsilon_0 .\qedhere
+\]
+\end{proof}
+
+\begin{lem}[The two ends]\label{lem:loc-ends}
+For a feasible $\mu$ and $0<t\le1$: $\mu([0,t))\,\mu((1-t,1])\ge t$. \status{Lean}
+\end{lem}
+\begin{proof}
+If $x,y\in[0,1]$ and $y-x>1-t$, then $x<t$ and $y>1-t$. So the product is at least $(\mu\ac\mu)((1-t,1])\ge t$.
+\end{proof}
+
+\begin{lem}[Cones]\label{lem:loc-cones}
+Let $\mu$ be feasible, $0<t\le1$, $0\le u<v$, $t+v\le1$, and suppose $\waste([1-t-v,1])\le B$. Put
+$\chi=t/(t+v-u+\frac12B)$. Then
+\[
+ \mu([0,t))\ge\chi\,\mu([u,v])\qquad\text{and}\qquad \mu((1-t,1])\ge\chi\,\mu([1-v,1-u]).
+\]
+\status{Lean}
+\end{lem}
+\begin{proof}
+If $x\in[u,v]$ and $y\in(1-t,1]$, then $y-x\in(1-t-v,1-u]\subset(0,1]$. On $(0,1]$ the waste $\sigma$ is $\frac12\waste$. Hence
+\[
+ \mu([u,v])\,\mu((1-t,1])\le(\mu\ac\mu)((1-t-v,1-u])\le t+v-u+\tfrac12B .
+\]
+By Lemma~\ref{lem:loc-ends}, $\mu((1-t,1])>0$ and $\mu([0,t))\ge t/\mu((1-t,1])\ge\chi\,\mu([u,v])$. The second inequality is
+the first one for the reflected measure, which has the same waste.
+\end{proof}
+
+The next lemma uses a cluster of known mass at the left end. If $\mu$ has mass at least $A$ in $[0,d]$, then much mass
+of $\mu$ near a point $z$ creates many pairs with lags near $z$; the total amount of such pairs is limited by Lebesgue
+measure plus waste.
+
+\begin{lem}[Cosine arches]\label{lem:loc-lobe}
+Let $\mu$ be a competitor, $0<d<2g$, $d+g\le z\le1$, $\omega=\pi/(2g)$, and $\mu([0,d])\ge A>0$. Suppose that
+\[
+ A_\omega^2:=A^2-r(\omega)\Bigl(\varepsilon_0+2\Bigl(d-\frac{\sin\xi_0d}{\xi_0}\Bigr)\Bigr)>0,\qquad A_\omega>0 .
+\]
+Let $L(x)=\cos(\omega x)$ for $\abs x<g$ and $L(x)=0$ otherwise, and for $t\in[0,1]$ let
+$L^\sharp(t)=\max_{0\le x\le d}L(t-z+x)$, that is,
+\[
+ L^\sharp(t)=\begin{cases}
+ 1,& z-d\le t\le z,\\ \cos\omega(t-z),& z<t<z+g,\\ \cos\omega(t-z+d),& z-d-g<t<z-d,\\ 0,&\text{otherwise.}\end{cases}
+\]
+Then
+\begin{equation}\label{eq:loc-arch}
+ A_\omega\int L(y-z)\dd\mu(y)\ \le\ \frac{1+\sin(\omega\min\{g,1-z+d\})}{\omega}+\frac12\int_{[0,1]}L^\sharp\dd\waste .
+\end{equation}
+\status{Lean}
+\end{lem}
+\begin{proof}
+Let $\nu=\mu|_{[0,d]}$ and $\widehat\nu=\int\ee^{\ii\omega x}\dd\nu(x)$.
+
+\emph{Step 1: $\abs{\widehat\nu}\ge A_\omega$.} Since $\nu\le\mu$, since differences of points of $[0,d]$ lie in $[-d,d]$,
+and by Lemma~\ref{lem:loc-ratio},
+\begin{align*}
+ \mass\nu^2-\abs{\widehat\nu}^2&=\iint\bigl(1-\cos\omega(x-y)\bigr)\dd\nu\dd\nu
+ \le\int_{[-d,d]}(1-\cos\omega t)\dd(\mu\ac\mu)(t)\\
+ &\le r(\omega)\Bigl[\int_{-d}^d(1-\cos\xi_0t)\dd t+\int_{[0,d]}(1-\cos\xi_0t)\dd\waste(t)\Bigr]
+ \le r(\omega)\Bigl[2\Bigl(d-\frac{\sin\xi_0d}{\xi_0}\Bigr)+\varepsilon_0\Bigr].
+\end{align*}
+The last step is Lemma~\ref{lem:loc-first}. Now use $\mass\nu\ge A$.
+
+\emph{Step 2.} The numbers $\ee^{\ii\omega x}$, $0\le x\le d$, lie on an arc of length $\omega d<\pi$. Hence
+$\widehat\nu=\abs{\widehat\nu}\,\ee^{\ii\omega x_1}$ for some $x_1\in[0,d]$.
+
+\emph{Step 3.} Put $z'=z-x_1$, so $z-d\le z'\le z$ and $z'\ge g$. We claim that for every $y\in[0,1]$
+\[
+ \abs{\widehat\nu}\,L(y-z)\le\int L(y-x-z')\dd\nu(x).
+\]
+The right side is nonnegative, so we may assume $\abs{y-z}<g$. For $x\in[0,d]$ we have
+$\abs{y-x-z'}=\abs{(y-z)+(x_1-x)}<g+d<3g$. On $(-3g,3g)$ we have $L(x)\ge\cos\omega x$: equality holds for $\abs x<g$, and
+$\cos\omega x\le0$ for $g\le\abs x\le3g$. Therefore the right side is at least
+$\int\cos\omega(y-x-z')\dd\nu(x)=\operatorname{Re}\bigl(\ee^{-\ii\omega(y-z')}\widehat\nu\bigr)
+=\abs{\widehat\nu}\cos\omega(y-z'-x_1)=\abs{\widehat\nu}\,L(y-z)$.
+
+\emph{Step 4.} Integrate over $\mu(\mathrm dy)$ and use $\nu\le\mu$ and $L\ge0$. The support of $t\mapsto L(t-z')$ lies in
+$t\ge z'-g\ge0$, and this function vanishes at $t=0$. So
+\[
+ \abs{\widehat\nu}\int L(y-z)\dd\mu(y)\le\int_{(0,1]}L(t-z')\dd(\mu\ac\mu)(t)
+ =\int_0^1L(t-z')\dd t+\frac12\int_{(0,1]}L(t-z')\dd\waste(t).
+\]
+The first integral is $\omega^{-1}\bigl(1+\sin(\omega\min\{g,1-z'\})\bigr)$, and $1-z'\le1-z+d$, while $\sin\omega x$ increases on
+$[0,g]$. In the second integral $L(t-z')=L(t-z+x_1)\le L^\sharp(t)$. Since $\abs{\widehat\nu}\ge A_\omega$ and the integral on the left is
+nonnegative, \eqref{eq:loc-arch} follows. The explicit form of $L^\sharp$ follows from the fact that $t-z+x$ runs through
+$[t-z,t-z+d]$; note $d<2g$ and that $L^\sharp$ is continuous.
+\end{proof}
+
+\subsection{The linear inequalities}\label{app:loc-inequalities}
+
+\begin{defn}\label{defn:loc-description}
+A \emph{description} consists of frequencies $\xi_1,\dots,\xi_K>0$; for each $j$ either a closed arc
+$[\vartheta_j-D_j,\vartheta_j+D_j]$ or the entry ``free''; for each $j$ an interval $[n_j^-,n_j^+]$ with $0\le n_j^-\le n_j^+$ and
+$n_j^+>0$; and a finite list of \emph{window statements}, each of one of the forms
+\begin{equation}\label{eq:loc-windows}
+ \mu([0,d))\ge A,\qquad \mu([u,v])\le B,\qquad \waste([u,v])\le B .
+\end{equation}
+A competitor \emph{belongs} to the description if $\abs{\fmu(\xi_j)}^2\in[n_j^-,n_j^+]$ for all $j$, if for every $j$ that is not
+free some argument of $\fmu(\xi_j)$ lies in the arc, and if all window statements hold.
+\end{defn}
+Every real number is an argument of $0$. The form of~\eqref{eq:loc-windows} matters: lower bounds are for half-open windows,
+upper bounds for closed windows. These are the stronger forms.
+
+Let $\mu$ belong to a description. Write $c_j=\fmu(\xi_j)$. All the following inequalities hold for $\mu$; all are linear
+in $(\mu,\waste)$. In~\eqref{eq:loc-I1}--\eqref{eq:loc-I3}, $m$ stands for $\int1\dd\mu$ and $S$ for $\int1\dd\waste$.
+\begin{align}
+ &(m_0+m_1)\,m-S\ge2+m_0m_1. \label{eq:loc-I1}\\
+ &-S\ge-(\Mbound-2). \label{eq:loc-I2}\\
+ &2qm+S\ge-2-q^2 && (q\in\R). \label{eq:loc-I3}\\
+ &\int\cos(\xi_jt)\dd\waste+2\operatorname{Re}(\bar zc_j)\ge-s(\xi_j)-\abs z^2 && (z\in\mathbb C). \label{eq:loc-I4}\\
+ &\operatorname{Re}(\ee^{-\ii\vartheta_j}c_j)-\varsigma_j\cos D_j\!\int\!\cos(\xi_jt)\dd\waste
+ \ge\cos D_j\bigl(l_j+\varsigma_js(\xi_j)\bigr) && (D_j\le\tfrac\pi2). \label{eq:loc-I5}\\
+ &\sin D_j\operatorname{Re}(\ee^{-\ii\vartheta_j}c_j)\pm\cos D_j\operatorname{Im}(\ee^{-\ii\vartheta_j}c_j)\ge0
+ && (D_j\le\tfrac\pi2). \label{eq:loc-I6}\\
+ &u\,\mu([0,t))+v\,\mu((1-t,1])\ge2\sqrt{uvt} && (u,v\ge0). \label{eq:loc-I7}\\
+ &\mu([0,t))-\chi\mu([u,v])\ge0,\quad \mu((1-t,1])-\chi\mu([1-v,1-u])\ge0 &&\text{(cones)}. \label{eq:loc-I8}\\
+ &-A_\omega\int L(y-z)\dd\mu(y)+\tfrac12\int L^\sharp\dd\waste\ge-\frac{1+\sin(\omega\min\{g,1-z+d\})}\omega
+ &&\text{(arches)}. \label{eq:loc-I9}\\
+ &\mu([0,d))\ge A,\quad -\mu([u,v])\ge-B,\quad -\waste([u,v])\ge-B &&\text{(windows)}. \label{eq:loc-I10}
+\end{align}
+Here $\varsigma_j:=1/\bigl(\sqrt{n_j^-}+\sqrt{n_j^+}\bigr)$ and $l_j:=\varsigma_j\sqrt{n_j^-n_j^+}$, and $0<t\le1$ in~\eqref{eq:loc-I7}. In~\eqref{eq:loc-I8} the
+numbers $t,u,v$ satisfy the hypotheses of Lemma~\ref{lem:loc-cones}, a statement $\waste([1-t-v,1])\le B$ is in the list, and
+$0\le\chi\le t/(t+v-u+B/2)$. In~\eqref{eq:loc-I9} the numbers $d,g,z,A$ satisfy the hypotheses of
+Lemma~\ref{lem:loc-lobe}, and $\mu([0,d))\ge A$ is in the list. In~\eqref{eq:loc-I10} the statement is in the list.
+
+\begin{proof}[Proof of \eqref{eq:loc-I1}--\eqref{eq:loc-I10}]
+\eqref{eq:loc-I1} is $(m-m_0)(m_1-m)\ge0$ with $m^2=2+S$; \eqref{eq:loc-I2} is Lemma~\ref{lem:loc-first};
+\eqref{eq:loc-I3} is $(m+q)^2\ge0$; \eqref{eq:loc-I4} is $\abs{c_j+z}^2\ge0$ with~\eqref{eq:loc-F}.
+For~\eqref{eq:loc-I5} and~\eqref{eq:loc-I6} let $c_j=\abs{c_j}\ee^{\ii(\vartheta_j+\delta)}$ with $\abs\delta\le D_j\le\pi/2$. Then
+$\operatorname{Re}(\ee^{-\ii\vartheta_j}c_j)=\abs{c_j}\cos\delta\ge\abs{c_j}\cos D_j$. The function $\sqrt n$ is concave, and
+$l_j+\varsigma_jn$ is its chord on $[n_j^-,n_j^+]$; so $\abs{c_j}\ge l_j+\varsigma_j\abs{c_j}^2$, and~\eqref{eq:loc-F} gives the
+claim. The left side of~\eqref{eq:loc-I6} is $\abs{c_j}\sin(D_j\pm\delta)$ with $0\le D_j\pm\delta\le2D_j\le\pi$.
+\eqref{eq:loc-I7} is the inequality between arithmetic and geometric mean with Lemma~\ref{lem:loc-ends}.
+\eqref{eq:loc-I8} is Lemma~\ref{lem:loc-cones}, \eqref{eq:loc-I9} is Lemma~\ref{lem:loc-lobe}.
+\end{proof}
+The real linear forms are explicit: $\operatorname{Re}(\bar zc_j)=\int\bigl(\operatorname{Re}z\cos\xi_j(x-\tfrac12)
++\operatorname{Im}z\sin\xi_j(x-\tfrac12)\bigr)\dd\mu(x)$. So each of~\eqref{eq:loc-I1}--\eqref{eq:loc-I10} has the form
+$\int f_i\dd\mu+\int g_i\dd\waste\ge b_i$, where $f_i$ and $g_i$ are trigonometric polynomials, step functions, or the arches
+$L(\cdot-z)$ and $L^\sharp$.
+
+\subsection{Certificates and break points}\label{app:loc-certificates}
+
+Feasible measures may have atoms, and an atom may sit at a break point of a step function. So one has to say what the
+infimum in~\eqref{eq:loc-C} means and which windows are closed. The following example shows that this is not a formality.
+Take the ``hypothesis'' $\mu([0,d])\ge A$ with a \emph{closed} window. Away from the point $d$ we have $\one_{[0,d]}+\one_{[d,1]}=1$, and a
+certificate that ignores the point $d$ would ``prove'' $\mu([d,1])\le m_1-A$. An atom of mass $m_1$ at $d$ satisfies the
+hypothesis and violates the conclusion.
+
+Let $\mathcal P\subset[0,1]$ be the finite set of all break points, with $0,1\in\mathcal P$. The \emph{cells} are the open
+intervals between neighbouring break points. Let $\mathcal F$ be the space of functions defined on the union of the cells
+that extend continuously to the closure of each cell. A \emph{side selection} $\epsilon$ assigns to every
+$p\in\mathcal P\cap(0,1)$ one of the two signs $\pm$. For $\varphi\in\mathcal F$ let $\varphi^\epsilon$ be the function on
+$[0,1]$ that equals $\varphi$ on the cells, the one-sided limit $\varphi(p\pm)$ at $p$ according to $\epsilon$, and
+$\varphi(0+)$, $\varphi(1-)$ at $0$ and $1$. The map $\varphi\mapsto\varphi^\epsilon$ is linear, and $\varphi^\epsilon\ge\inf\varphi$, the
+infimum being taken over the cells.
+
+\begin{lem}[Certificates]\label{lem:loc-dual}
+Let $\mu$ belong to a description. Let $(f_i,g_i,b_i)$ be finitely many of the
+inequalities~\eqref{eq:loc-I1}--\eqref{eq:loc-I10} for this description, with $f_i,g_i$ read as elements of $\mathcal F$, let
+$y_i\ge0$ and $f,g\in\mathcal F$. Define $R_\mu=f-\sum y_if_i$, $R_{\waste}=g-\sum y_ig_i$ on the cells and
+\begin{equation}\label{eq:loc-beta}
+ \beta:=\sum_iy_ib_i+m_1\min\bigl(0,\inf R_\mu\bigr)+(\Mbound-2)\min\bigl(0,\inf R_{\waste}\bigr).
+\end{equation}
+Then $\int f^\epsilon\dd\mu+\int g^{\epsilon'}\dd\waste\ge\beta$ for every choice of side selections $\epsilon,\epsilon'$. \status{paper}
+\end{lem}
+\begin{proof}
+First, $\int f_i^\epsilon\dd\mu+\int g_i^{\epsilon'}\dd\waste\ge b_i$ for all $i$ and all $\epsilon,\epsilon'$. The functions
+in~\eqref{eq:loc-I1}--\eqref{eq:loc-I6} and~\eqref{eq:loc-I9} are continuous, so nothing changes. For half-open windows with a
+positive sign, $(\one_{[0,t)})^\epsilon$ is $\one_{[0,t)}$ or $\one_{[0,t]}$, hence at least $\one_{[0,t)}$; similarly
+$(\one_{(1-t,1]})^\epsilon\ge\one_{(1-t,1]}$. For closed windows with a negative sign, $(-\one_{[u,v]})^\epsilon\ge-\one_{[u,v]}$. By linearity this
+covers~\eqref{eq:loc-I7}, \eqref{eq:loc-I8} and~\eqref{eq:loc-I10}, also when break points of the two windows of a cone coincide.
+Second, $f^\epsilon=R_\mu^\epsilon+\sum y_if_i^\epsilon$ and $g^{\epsilon'}=R_{\waste}^{\epsilon'}+\sum y_ig_i^{\epsilon'}$ hold at every
+point of $[0,1]$. Integrate and use $\int R_\mu^\epsilon\dd\mu\ge m\min(0,\inf R_\mu)\ge m_1\min(0,\inf R_\mu)$ and
+$S\le\Mbound-2$.
+\end{proof}
+
+The conclusion holds for \emph{every} side selection. When $0<d<1$,
+the right limit of $f=\one_{[0,d]}$ at $d$ gives $\mu([0,d))\ge\beta$.
+When $0<t<1$, the left limit of $f=\one_{[1-t,1]}$ at $1-t$ gives
+$\mu((1-t,1])\ge\beta$. At width $1$ either test bounds only the
+total mass. For $f=-\one_{[u,v]}$ with $u<v$, the right limit at $u$
+and the left limit at $v$ give $\mu([u,v])\le-\beta$, also for $\waste$.
+These choices give the strong window statements of~\eqref{eq:loc-windows}
+needed in later certificates. For $f=\pm(\one_{[0,x]}-c\one_{[0,D]})$ or $f=p\,\one_{[0,d]}$ with a polynomial $p$ we take the closed
+windows.
+
+\begin{lem}[Deductions]\label{lem:loc-deductions}
+Let $\mathfrak B$ be a description and $\beta$ a number~\eqref{eq:loc-beta} computed for it.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $f=0$, $g=1$ and $\beta>\Mbound-2$, then no competitor belongs to $\mathfrak B$.
+\item If $f$ is $\one_{[0,d]}$, $\one_{[1-t,1]}$ or $-\one_{[u,v]}$ and $g=0$, or if $f=0$ and $g=-\one_{[u,v]}$, then the corresponding strong window
+ statement holds for all competitors in $\mathfrak B$. If $\beta>0$ in the case $-\one_{[u,v]}$, no competitor belongs to $\mathfrak B$.
+\item Let $f(x)=\cos(\xi_j(x-\frac12)-\vartheta)$, $g=0$. Put $w=\beta/\sqrt{n_j^+}$ if $\beta>0$, and $w=\beta/\sqrt{n_j^-}$ if
+ $\beta\le0<n_j^-$. If $w>1$, no competitor belongs to $\mathfrak B$. Otherwise every argument of $\fmu(\xi_j)$ has distance at most
+ $\arccos\max(w,-1)$ from $\vartheta$, modulo $2\pi$. If $\beta\le0=n_j^-$ nothing is deduced.
+\item If $f=0$ and $g(t)=\cos\xi_jt$, then $\abs{\fmu(\xi_j)}^2\ge s(\xi_j)+\beta$. If $g(t)=-\cos\xi_jt$, then
+ $\abs{\fmu(\xi_j)}^2\le s(\xi_j)-\beta$.
+\end{enumerate}
+\status{paper}
+\end{lem}
+\begin{proof}
+(a) $S\ge\beta>\Mbound-2$ contradicts Lemma~\ref{lem:loc-first}. (b) was shown above, and masses are nonnegative. (c) With
+$c_j=\abs{c_j}\ee^{\ii\varphi}$ the certificate says $\abs{c_j}\cos(\varphi-\vartheta)\ge\beta$. If $\beta>0$, then $c_j\ne0$ and
+$\cos(\varphi-\vartheta)\ge\beta/\abs{c_j}\ge\beta/\sqrt{n_j^+}$. If $\beta\le0<n_j^-$, then
+$\cos(\varphi-\vartheta)\ge\beta/\abs{c_j}\ge\beta/\sqrt{n_j^-}$. (d) is~\eqref{eq:loc-F}.
+\end{proof}
+In (a) all multipliers may be multiplied by a common factor in $(0,1]$; they stay nonnegative. The first program uses this
+freedom: for an infeasible problem the solver returns a direction of unboundedness, and the program evaluates it with the
+factors $1$, $0.1$, $0.01$ and $0.001$. The second program uses the factor $1$ only.
+
+\subsection{The chain of statements}\label{app:loc-chain}
+
+\paragraph{Frequencies.} The frequencies are $\xi_j=j\xi_0/2$ for $1\le j\le18$ and $\xi_{18+i}=9\xi_0+3.1\,i$ for
+$1\le i\le62$, rounded to binary64 numbers; the largest is $232.64068\ldots$. In all formulas a frequency is the stored binary64
+number itself, so this rounding is not an error. The files contain $110$ different numbers: for $51\le j\le80$ the number $\xi_j$ was rounded in two ways in
+different files of stage~9, with a difference of at most $5.7\cdot10^{-14}$. The two versions count as two frequencies. They never occur in the same description, and nothing is
+transferred from one to the other (see the proof of Proposition~\ref{prop:loc-coverage}). Stage~0 uses $\xi_1,\dots,\xi_{12}$, stages 1--7 use
+$\xi_1,\dots,\xi_{18}$, stage~8 up to $40$, stages~9 and~10 up to $80$ frequencies. All break points are multiples of
+$1/4000$. A certificate uses~\eqref{eq:loc-I7} for at most $24$ values of $t$, all in $[0.001,0.5]$.
+
+\paragraph{Stages 0--6: trees.} The \emph{root interval} of a frequency $\xi_j$ is the interval $[n_j^-,n_j^+]$ with
+\begin{equation}\label{eq:loc-root}
+ n_j^-=\max\bigl\{0,\ s(\xi_j)+K_0-2-(r(\xi_j)-1)_+\,\varepsilon_0\bigr\},\qquad n_j^+=s(\xi_j)+\Mbound-2 .
+\end{equation}
+By Lemma~\ref{lem:loc-size} it contains $\abs{\fmu(\xi_j)}^2$ for every competitor. The maximum is needed: the second number in the braces is $0$ for $j=2$ and
+negative for $j\ge25$. Each of the stages 0--5 is a branching tree. Its root has free arguments
+and the root intervals; only in stage~0 the argument of $\fmu(\xi_1)$ is restricted at the root, by the reflection (see the proof of Proposition~\ref{prop:loc-coverage}). An inner node cuts one arc into two or more. A leaf is either empty (Lemma~\ref{lem:loc-deductions}(a)) or
+carries a certificate of the conclusion of the stage. Stage~6 is one tree in which the list of window statements grows: at
+sixteen moments a statement is certified simultaneously in \emph{all} nodes that are alive at that moment; from then on it is
+available in all of them. In the stages 0--6 only arguments are cut; the intervals $[n_j^-,n_j^+]$ remain the root intervals in all nodes.
+Tables~\ref{tab:loc-trees} and~\ref{tab:loc-claims} give the details.
+
+\begin{table}[htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cllrrrcc@{}}
+\toprule
+ & & & & \multicolumn{2}{c}{certificates} & \multicolumn{2}{c}{smallest margins (empty; claim)}\\
+\cmidrule(lr){5-6}\cmidrule(l){7-8}
+stage & hypotheses & conclusion & splits & empty & claim & first verifier & second verifier\\
+\midrule
+0 & none & \begin{tabular}[t]{@{}l@{}}$\mu([0,0.1))\ge0.5$ or\\ $\mu((0.9,1])\ge0.5$\end{tabular} & 1\,124 & 1\,843 & 60 & \sci{1.4}{5}, \sci{5.3}{5} & \sci{1.5}{5}, \sci{5.6}{5}\\
+1 & $\mu([0,0.1))\ge0.5$ & $\mu([0,0.1))\ge0.55$ & 163 & 306 & 26 & \sci{1.5}{4}, \sci{1.5}{3} & \sci{1.5}{4}, \sci{1.5}{3}\\
+2 & $\mu([0,0.1))\ge0.55$ & $\mu([0,0.1))\ge0.58$ & 292 & 473 & 56 & \sci{5.3}{5}, \sci{1.9}{4} & \sci{6.3}{5}, \sci{1.9}{4}\\
+3 & $\mu([0,0.1))\ge0.58$ & $\mu([0,0.08))\ge0.55$ & 391 & 560 & 66 & \sci{3.3}{5}, \sci{5.8}{5} & \sci{3.5}{5}, \sci{6.2}{5}\\
+4 & $\mu([0,0.1))\ge0.58$ & $\mu([0,0.1])\le0.655$ & 70 & 112 & 45 & \sci{1.2}{4}, \sci{8.8}{6} & \sci{1.2}{4}, \sci{9.4}{6}\\
+5 & \begin{tabular}[t]{@{}l@{}}$\mu([0,0.1))\ge0.58$,\\ $\mu([0,0.1])\le0.655$\end{tabular} & $\mu([0.1,0.16])\le0.06$ & 179 & 299 & 35 & \sci{6.4}{6}, \sci{2.7}{4} & \sci{7.4}{6}, \sci{2.8}{4}\\
+6 & \begin{tabular}[t]{@{}l@{}}conclusions of\\ stages 2--5\end{tabular} & Table~\ref{tab:loc-claims} & 1\,196 & 1\,576 & 1\,586 & \sci{1.1}{5}, \sci{6.8}{6} & \sci{1.3}{5}, \sci{8.8}{6}\\
+\bottomrule
+\end{tabular}
+\caption{The branching trees. For an empty leaf the margin is $\beta-(\Mbound-2)$; for a claim it is the certified value minus
+the bound needed for the conclusion. In stage~0 the 60 claim leaves are 29 for the left and 31 for the right end. Margins are
+rounded to two digits. In stage~6 the $1\,586$ certificates for claims belong to the 16 statements of Table~\ref{tab:loc-claims}, and 125 nodes remain alive.}\label{tab:loc-trees}
+\end{table}
+
+\begin{table}[htb]
+\centering\footnotesize
+\begin{tabular}{@{}rlr@{\qquad}rlr@{}}
+\toprule
+no. & statement & nodes & no. & statement & nodes\\
+\midrule
+1 & $\mu([0.08,0.16])\le0.08703$ & 57 & 9 & $\mu([0.08,0.16])\le0.05552$ & 103\\
+2 & $\mu([0,0.1])\le0.64604$ & 77 & 10 & $\mu([0,0.1])\le0.64455$ & 114\\
+3 & $\mu([0,0.06))\ge0.41367$ & 68 & 11 & $\mu([0,0.06))\ge0.49507$ & 115\\
+4 & $\mu([0,0.08))\ge0.55622$ & 74 & 12 & $\mu([0,0.08))\ge0.57621$ & 118\\
+5 & $\mu([0,0.1))\ge0.58861$ & 83 & 13 & $\mu([0,0.1))\ge0.59356$ & 124\\
+6 & $\mu([0.1,0.16])\le0.03739$ & 90 & 14 & $\mu([0.1,0.16])\le0.03189$ & 128\\
+7 & $\mu([0,0.05))\ge0.27558$ & 91 & 15 & $\mu([0,0.05))\ge0.29788$ & 129\\
+8 & $\mu([0.06,0.16])\le0.15076$ & 90 & 16 & $\mu([0.06,0.16])\le0.12339$ & 125\\
+\bottomrule
+\end{tabular}
+\caption{The window statements of stage~6, in the order in which they were certified. ``Nodes'' is the number of nodes alive
+at that moment, each with its own certificate; the sum is $1\,586$.}\label{tab:loc-claims}
+\end{table}
+
+\paragraph{Arches and cones.} Arches~\eqref{eq:loc-I9} are used in stages 1--8, with $g\in\{0.1,0.2\}$, with
+$d\in\{0.03,0.05,0.06,0.08,0.1\}$, and with $z=1,0.95,0.9,\dots$ as long as $z\ge d+g$. Cones~\eqref{eq:loc-I8} are used in
+stages 9 and~10, with $t\ge0.0005$.
+
+\paragraph{Stage 7: the hull.} The 125 surviving nodes are replaced by one description: for each $j$ an arc that contains the
+$j$th arcs of all of them modulo $2\pi$, or ``free'', and an interval that contains the root interval, which is the same for all nodes. It is then improved in 27 \emph{steps}. A step consists of finitely many
+certificates, all computed from the same description $\mathfrak B$, with the window statements known before the step. Their
+conclusions (Lemma~\ref{lem:loc-deductions}(b)--(d)) are then used together to form the next description. After the 27 steps the arc of
+$\fmu(\xi_{15})$, $\xi_{15}=\frac{15}2\xi_0$, is $[2.0227,3.5229]$.
+
+\paragraph{Stage 8: sixteen arcs.} This arc is cut into 16 arcs of equal length $0.0937576$, and each of the 16 resulting
+descriptions is improved by further steps. The number of frequencies grows to $K$. Six of the arcs survive; the other ten are
+proved empty (Table~\ref{tab:loc-sixteen}).
+
+\begin{table}[htb]
+\centering\footnotesize
+\begin{tabular}{@{}rcrrll@{}}
+\toprule
+ & left end & & & \multicolumn{2}{c}{outcome}\\
+\cmidrule(l){5-6}
+arc & of the arc & $K$ & certificates & first verifier & second verifier\\
+\midrule
+0 & 2.0227 & 40 & 1\,677 & survives & survives\\
+1 & 2.1165 & 40 & 1\,721 & survives & survives\\
+2 & 2.2102 & 40 & 1\,799 & survives & survives\\
+3 & 2.3040 & 40 & 1\,742 & survives & survives\\
+4 & 2.3978 & 40 & 1\,830 & survives & survives\\
+5 & 2.4915 & 40 & 1\,980 & survives & survives\\
+6 & 2.5853 & 40 & 1\,085 & empty interval, \sci{3.0}{3} & empty interval, \sci{1.6}{5}\\
+7 & 2.6790 & 32 & 972 & negative mass, \sci{1.6}{3} & (a), $>1$\\
+8 & 2.7728 & 32 & 992 & empty arc, \sci{1.9}{2} & empty arc, \sci{1.9}{2}\\
+9 & 2.8665 & 24 & 406 & negative mass, \sci{8.8}{4} & (a), $>1$\\
+10 & 2.9603 & 24 & 317 & (a), \sci{1.78}{4} & (a), \sci{1.79}{4}\\
+11 & 3.0541 & 18 & 350 & negative mass, \sci{2.0}{4} & (a), $>1$\\
+12 & 3.1478 & 18 & 126 & empty arc, \sci{2.7}{3} & empty arc, \sci{2.8}{3}\\
+13 & 3.2416 & 18 & 72 & empty arc, 0.25 & empty arc, 0.25\\
+14 & 3.3353 & 18 & 55 & empty arc, \sci{6.4}{2} & empty arc, \sci{6.4}{2}\\
+15 & 3.4291 & 18 & 46 & empty arc, \sci{3.9}{2} & empty arc, \sci{3.9}{2}\\
+\bottomrule
+\end{tabular}
+\caption{Stage 8. The reasons for emptiness: an arc or an interval for a modulus has negative length (the number is the
+amount); a window has a certified negative mass (Lemma~\ref{lem:loc-deductions}(b)); or Lemma~\ref{lem:loc-deductions}(a) applies, written
+``(a)'', with the margin shown. The amounts are rounded to the digits printed. The certificates are those of the first verifier; their sum is $15\,170$.}\label{tab:loc-sixteen}
+\end{table}
+
+\paragraph{Stage 9: halves and quarters.} Bisect each of the six arcs of $\fmu(\xi_{15})$ contracted in stage~8.
+With up to 56 frequencies, eight halves survive. Bisect these again and use up to 80 frequencies.
+The twelve surviving quarters (Table~\ref{tab:loc-refinement}) give the boxes of
+Theorem~\ref{thm:localization}. The initial cuts, rounded to six decimal places, are
+\begin{gather*}
+ 2.049024,\ 2.065785,\ 2.082546,\ 2.099516,\ 2.116486,\ 2.139925,\ 2.163365,\\
+ 2.186804,\ 2.210244,\ 2.233683,\ 2.257123,\ 2.280562,\ 2.304001
+\end{gather*}
+Stage~9 raises the first lower endpoint from $2.049024$ to $2.049246$ at this precision.
+The other endpoints remain unchanged.
+
+\begin{table}[htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcrrll@{}}
+\toprule
+ & & & & \multicolumn{2}{c}{outcome}\\
+\cmidrule(l){5-6}
+part & arc of $\arg\fmu(\xi_{15})$ & $K$ & certificates & first verifier & second verifier\\
+\midrule
+arc 0, halves & $2.0486\,|\,2.0825\,|\,2.1165$ & 56 & 2\,811 & survive & survive\\
+arc 1, halves & $2.1165\,|\,2.1634\,|\,2.2102$ & 56 & 2\,272 & survive & survive\\
+arc 2, halves & $2.2102\,|\,2.2571\,|\,2.3040$ & 56 & 3\,439 & survive & survive\\
+arc 3, halves & $2.3040\,|\,2.3509\,|\,2.3978$ & 56 & 2\,910 & survive & survive\\
+arc 4, half 1 & $[2.3978,2.4446]$ & 52 & 782 & (a), \sci{1.44}{2} & (a), \sci{1.75}{2}\\
+arc 4, half 2 & $[2.4446,2.4915]$ & 48 & 313 & empty arc, \sci{2.2}{2} & empty arc, \sci{2.65}{2}\\
+arc 5, half 1 & $[2.4915,2.5293]$ & 48 & 118 & (a), \sci{2.41}{2} & (a), \sci{2.58}{2}\\
+arc 5, half 2 & $[2.5293,2.5670]$ & 48 & 69 & (a), \sci{3.07}{2} & (a), \sci{3.25}{2}\\
+\midrule
+arc 0, quarters & boxes 1--4 & 80 & 5\,486 & survive & survive\\
+arc 1, quarters & boxes 5--8 & 80 & 5\,891 & survive & survive\\
+arc 2, quarters & boxes 9--12 & 80 & 6\,086 & survive & survive\\
+arc 3, quarter 1 & $[2.3040,2.3274]$ & 80 & 1\,037 & negative mass, \sci{1.3}{2} & empty arc\\
+arc 3, quarter 2 & $[2.3274,2.3509]$ & 80 & 678 & empty arc, \sci{4.6}{3} & empty arc, \sci{8.2}{4}\\
+arc 3, quarter 3 & $[2.3509,2.3646]$ & 64 & 188 & (a), \sci{1.24}{2} & (a), \sci{1.65}{2}\\
+arc 3, quarter 4 & $[2.3646,2.3782]$ & 64 & 97 & empty arc, \sci{6.1}{3} & empty arc\\
+\bottomrule
+\end{tabular}
+\caption{Stage 9. Notation as in Table~\ref{tab:loc-sixteen}. Where no amount is given, the deduced arc does not meet the known arc. The sum of the certificates is $32\,177$. End points are
+rounded to four decimals. Arc~5 had been contracted to $[2.4915,2.5670]$ in stage~8, and the second half of arc~3 to $[2.3509,2.3782]$ before it
+was cut into quarters.}\label{tab:loc-refinement}
+\end{table}
+
+\paragraph{Stage 10: final functionals.} In each of the twelve boxes 236 functionals are bounded below: $S$ itself; $71$
+windows of $\mu$; $19$ windows of $\waste$; $25$ first and second moments of $\mu|_{[0,d]}$; and $120$ combinations
+$\pm(\mu([0,x])-c\,\mu([0,D]))$. The proof uses only those in Tables~\ref{tab:loc-boxes}, \ref{tab:loc-inputs}
+and~\ref{tab:loc-closeness}.
+
+\subsection{Coverage}\label{app:loc-coverage}
+
+\begin{prop}\label{prop:loc-coverage}
+Let $\mu$ be a competitor. Assume that every certificate listed in Tables~\ref{tab:loc-trees}--\ref{tab:loc-refinement} is valid,
+that is, that $\beta$ in~\eqref{eq:loc-beta} is at least the value used. Then $\mu$ or $\mur$ belongs to one of the twelve
+final descriptions, up to an error of at most $10^{-13}$ in the ends of the arcs. \status{paper + Certificate~\ref{cert:localization-chain}}
+\end{prop}
+\begin{proof}
+\emph{Stage 0.} We have $\widehat{\mur}(\xi)=\overline{\fmu(\xi)}$. So for $\mu'=\mu$ or $\mu'=\mur$ some argument of $\widehat{\mu'}(\xi_1)$ lies in
+$[-\pi,0]$, and the root of the tree of stage~0 is the description with this arc for $\xi_1$ and with all other arguments free. By
+Lemma~\ref{lem:loc-size}, $\mu'$ belongs to the root. If $\mu'$ belongs to an inner node, it belongs to at least one child, because
+the closed child arcs cover the parent arc. The tree is finite. So $\mu'$ belongs to a leaf. The leaf is not empty; hence
+$\mu'([0,0.1))\ge0.5$ or $\mu'((0.9,1])\ge0.5$. Consequently $\mu$ or $\mur$, which we now call $\mu$, satisfies
+$\mu([0,0.1))\ge0.5$. There is no further reflection.
+
+\emph{Stages 1--5.} The same argument, with free arguments at the root, shows that this $\mu$ satisfies the conclusion of each stage;
+the hypotheses of each stage are conclusions of earlier ones.
+
+\emph{Stage 6.} The invariant is: $\mu$ belongs to some node that is alive, and $\mu$ satisfies all window statements known so far. A split
+preserves it. The removal of an empty node preserves it. A statement is added only after it has been certified in all nodes alive,
+so it holds for $\mu$ whichever node $\mu$ belongs to.
+
+\emph{Stages 7--9.} The hull contains each of the 125 nodes. In a step, all certificates are computed for a description to
+which $\mu$ belongs. By Lemma~\ref{lem:loc-deductions}, $\mu$ satisfies all conclusions, so it belongs to the intersection of
+$\mathfrak B$ with them. The program then takes as the next description any description that contains this intersection; it uses the
+union of what it has deduced and of what the search program had recorded. If a contraction leaves two separate arcs, the first program
+ignores the contraction, and the second takes an arc containing both. A new frequency enters as free, with its root
+interval~\eqref{eq:loc-root}. When an arc is cut into 16 or 2 parts, the first and last cut points are moved outwards, if necessary, to
+the ends of the parent arc, and the program checks that all parts are present. A part is dropped only if it is empty.
+
+\emph{Frequencies.} An arc or an interval that has been proved for $\fmu(\xi)$ says nothing about $\fmu(\xi')$ with $\xi'\ne\xi$, however close $\xi'$ is. The programs
+therefore identify a frequency by its binary64 value. When a description is passed from one certificate file to the next, both programs check that the list of frequencies of the
+file is the list of the description, or continues it, with equality of binary64 numbers. The numbers added at the end enter as new frequencies, with a free argument and
+the root interval, even if they differ only by rounding from a number used in another file.
+
+\emph{Rounded end points: moduli.} There is no tolerance for $\abs{\fmu(\xi_j)}^2$. Both programs round the intervals $[n_j^-,n_j^+]$ outward
+(Sections~\ref{app:loc-float} and~\ref{app:loc-ball}), so $\abs{\fmu(\xi_j)}^2\in[n_j^-,n_j^+]$ holds exactly for the stored binary64 numbers.
+
+\emph{Rounded end points: arcs.} It remains to say what ``some argument lies in the arc'' means for arcs with binary64 end points. We allow the
+distance $10^{-13}$, modulo $2\pi$, and check that the invariants survive in the first program; the second rounds all arcs outward (Section~\ref{app:loc-ball}).
+A free argument has a representative in $[-\pi,\pi]$, whose distance from the arc with ends $\pm\mathrm{fl}(\pi)$ is less than $10^{-15}$,
+where $\mathrm{fl}(\pi)$ is the binary64 number nearest to~$\pi$.
+Cutting an arc at a common binary64 point loses nothing. Whenever a certificate uses an arc, $D_j$ is enlarged by $10^{-11}$, so the
+certificate is valid for all arguments within the tolerance. In a contraction the program uses the half-length
+$\arccos w+10^{-12}$; rounding in its evaluation is below $10^{-14}$. So the argument $\varphi$ lies in one of the arcs $J+2\pi k$ of
+this half-length, at a distance of more than $9\cdot10^{-13}$ from its ends. As $\varphi$ has distance at most $10^{-13}$ from the known arc
+$[l,h]$, this arc meets that $J+2\pi k$. So a true component is never discarded, and $\varphi$ has distance at most $10^{-13}$ from the
+intersection. For the same reason an arc is declared empty only if its computed length is below $-10^{-12}$. The only operation that
+could increase the error is the shift of a stored arc by a multiple of $2\pi$ in floating point, which costs less than $10^{-14}$. This happens
+when the hull of stage~7 is formed, once for the arc of $\xi_8$ in each of the 125 nodes, and four times later, once for $\xi_{32}$ in stage~8 and three times
+for $\xi_{56}$ in stage~9. So no arc is shifted more than three times, and the error stays below $10^{-13}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:localization}]
+By Proposition~\ref{prop:loc-coverage}, $\mu$ (after at most one reflection) belongs to one of the twelve descriptions. The arcs
+$I_\ell$ in Table~\ref{tab:loc-boxes} are the final arcs of $\fmu(\xi_{15})$, rounded outward to four decimals. The rounding moves every end point by more
+than $4\cdot10^{-6}$. This covers the tolerance $10^{-13}$. It also covers the difference between the exact number $\xi=\frac{15}2\xi_0$ in the theorem and the binary64 number
+$\xi_{15}$, which is less than $1.4\cdot10^{-15}$: we have $\abs{\fmu(\xi)-\fmu(\xi_{15})}\le\frac12\abs{\xi-\xi_{15}}\,m<1.1\cdot10^{-15}$ because $\abs{x-\frac12}\le\frac12$ on $[0,1]$, and
+$\abs{\fmu(\xi_{15})}>0.59$ by~\eqref{eq:loc-size}, so the arguments differ by less than $2\cdot10^{-15}$ modulo $2\pi$. The final certificates and Lemma~\ref{lem:loc-dual} give the inequalities in Tables~\ref{tab:loc-inputs}
+and~\ref{tab:loc-closeness} and all entries in Table~\ref{tab:loc-boxes} except the two for $\eta$. For these, see (D2) and (D3) in
+Section~\ref{app:loc-data}. Certificates~\ref{cert:localization-chain} and~\ref{cert:localization-ball} verify these claims. Certificate~\ref{cert:loc-bernstein} checks the same conclusions by a third method.
+\end{proof}
+
+\subsection{First verifier: binary64 with an a-priori error bound}\label{app:loc-float}
+
+For each certificate the program must bound $\beta$ in~\eqref{eq:loc-beta} from below. Let $h=1/8000$. Since the break points are multiples of
+$1/4000$, the residuals $R_\mu$ and $R_{\waste}$ are smooth on each interval $[ih,(i+1)h]$, one-sided limits being taken at the ends.
+
+\paragraph{Discretization.} If $R$ is twice differentiable on an interval of length $h$ and $\abs{R''}\le M_2$, then $R$ is at least the minimum
+of its two end values minus $h^2M_2/8$. (This is the error bound of linear interpolation.) The program uses
+\begin{align*}
+ M_2&=\sum_j\xi_j^2\sqrt{P_j^2+Q_j^2}+\sum_iy_iA_{\omega_i}\omega_i^2+M_2(f)&&\text{for }R_\mu,\\
+ M_2&=\sum_j\xi_j^2\abs{T_j}+\tfrac12\sum_iy_i\omega_i^2+M_2(g)&&\text{for }R_{\waste},
+\end{align*}
+where $P_j,Q_j$ and $T_j$ are the coefficients of $\cos\xi_j(x-\frac12)$, $\sin\xi_j(x-\frac12)$ and $\cos\xi_jt$ in the residuals, the sums over $i$
+run over the arches, and $M_2(f)$, $M_2(g)$ bound the second derivatives of the objective. The product $h^2M_2/8$ is increased by the relative amount $10^{-9}$, which
+covers the rounding errors in its evaluation.
+
+\paragraph{Trigonometric tables.} The values of $\cos$ and $\sin$ at the grid points are computed in binary64. Before a frequency is used, the $3\cdot8001$
+values are compared with enclosures in 90-bit ball arithmetic. The program requires an error of at most $10^{-13}$; the largest error found is below
+$2.7\cdot10^{-14}$.
+
+\paragraph{Rounding.} Let $\mathsf u=2^{-53}$. If a sum of products is evaluated in binary64 with rounding to nearest, in any order,
+and every term takes part in at most $N$ operations, then the error is at most $\frac{N\mathsf u}{1-N\mathsf u}\sum\abs{\text{terms}}$; see~\cite{higham}. If nested sums
+are expanded, then no residual value and no constant $\sum y_ib_i$ in the computation has $800$ or more terms. For $N\le2000$ the bound is
+$2.3\cdot10^{-13}\sum\abs{\text{terms}}$. With the table error the
+total is less than $4\cdot10^{-13}\sum\abs{\text{terms}}$. The program accumulates upper bounds $\Sigma_\mu,\Sigma_{\waste},\Sigma_b$ of the three sums of absolute
+values and subtracts
+\[
+ 10^{-12}(1+\Sigma_\mu),\qquad10^{-12}(1+\Sigma_{\waste}),\qquad10^{-12}(1+\Sigma_b)
+\]
+from $\inf R_\mu$, from $\inf R_{\waste}$ and from $\sum y_ib_i$. The factors $m_1$ and $\Mbound-2$ in~\eqref{eq:loc-beta} are increased by a relative amount
+$10^{-14}$. The largest $\Sigma$ that occurs is $6.5\cdot10^7$, and the three allowances together never exceed $1.3\cdot10^{-4}$; for most certificates they are far smaller. All values
+and margins that we report are those after subtraction.
+
+\paragraph{Intervals for the moduli.} The estimate just given concerns sums with given terms. The numbers $n_j^\pm$ enter the terms through $\sqrt{n_j^\pm}$, and near $0$ the square root
+is not stable: an error of $10^{-16}$ in $n_j^-$ can change $\sqrt{n_j^-}$ by $10^{-8}$. Therefore errors in $n_j^\pm$ are not estimated but avoided. The program applies~\eqref{eq:loc-I5} and
+Lemma~\ref{lem:loc-deductions}(c) with the stored binary64 numbers $n_j^\pm$, regarded as exact, and it only has to make sure that $[n_j^-,n_j^+]$ contains
+$\abs{\fmu(\xi_j)}^2$. For this it rounds outward. In~\eqref{eq:loc-root} it first increases $\varepsilon_0$ by $10^{-12}$ and $r(\xi_j)$ by the relative amount $10^{-11}$. Then it adds
+$10^{-12}$ to the upper end and subtracts $10^{-11}$ from the lower end, before it takes the maximum with $0$. So $n_2^-=0$ holds exactly. A bound obtained from
+Lemma~\ref{lem:loc-deductions}(d) is moved outward by $10^{-13}$. Each of these amounts is more than $100$ times the rounding error that it has to cover.
+
+\paragraph{Other constants.} The cosines and sines of $\vartheta_j$ and $D_j$, the numbers $\varsigma_j$, $l_j$, $s(\xi_j)$, $2\sqrt{uvt}$, and the arches with their constants are computed in binary64. Here we use IEEE
+arithmetic and one more assumption: the library values of $\sin$, $\cos$, $\arccos$, $\arctan$ and $\sqrt{p^2+q^2}$ have errors below $5\cdot10^{-16}$ at the arguments that occur (the results are
+at most $\pi$ in absolute value). The numbers
+$\vartheta_j$ and $D_j$ may be regarded as exact, because the enlargement of $D_j$ by $10^{-11}$ covers their rounding. The relative error of $s(\xi_j)$ is below
+$10^{-13}$, since $\abs{\sin\xi_j}>0.018$ for all $110$ frequencies. In the cones $\chi$ is rounded down. In the arches $A_\omega$ is rounded down and the constant in~\eqref{eq:loc-I9} is
+rounded up, by factors that differ from $1$ by at least $10^{-12}$; the values of the arches on the grid have errors below $10^{-14}$. The inequality~\eqref{eq:loc-I5} with multiplier $y$ enters $\Sigma_\mu$ with
+$2y$, $\Sigma_{\waste}$ with $y\varsigma_j$ and $\Sigma_b$ with $y(\sqrt{n_j^+}+\varsigma_j+1)$; the other inequalities enter with upper bounds for the absolute values of their terms. Consequently the errors
+in the constants change the three sums by at most $10^{-13}$ times $\Sigma_\mu$, $\Sigma_{\waste}$ and $\Sigma_b$. Together with the $4\cdot10^{-13}$ above they stay below the allowance $10^{-12}$.
+In Lemma~\ref{lem:loc-deductions}(c) the computed number $w$ is lowered by $10^{-15}(1+\abs w)$, which covers its rounding, and the angle is increased by $10^{-12}$.
+
+\paragraph{Logic.} The program starts from no hypothesis and processes the stages in the order of Table~\ref{tab:loc-chain}. The certificate files contain
+multipliers, cuts, and the descriptions recorded by the search program. The program trusts none of them. It checks that every multiplier is nonnegative
+and finite; that every inner node of a tree is cut completely; that every window hypothesis is implied by a statement that it has itself
+proved before, whose constant it uses; that the hypotheses of Lemmas~\ref{lem:loc-cones} and~\ref{lem:loc-lobe} hold; and that a node is dropped only
+because of Lemma~\ref{lem:loc-deductions}. It keeps its own descriptions, as explained in the proof of Proposition~\ref{prop:loc-coverage}. A failed check stops
+the program.
+
+Three conditions on the input are not tested by this program: that the frequencies and the numbers $d,g$ of the arches are positive, and that a
+statement added in the stages 6--9 is about a window of $\mu$ or $\waste$. They are tested by a separate scan of all 64 certificate files, which finds no violation: all
+frequencies lie in $[2.2467,232.6407]$, all $g\in\{0.1,0.2\}$, all $d>0$. The second verifier excludes such inputs by its own checks.
+
+\subsection{Second verifier: ball arithmetic}\label{app:loc-ball}
+
+The second program was written from the mathematical statements alone. It shares with the first only the routine that reads the certificate files. It uses balls with an 80-bit midpoint throughout
+(Arb~\cite{flint}, through python-flint). Every binary64 number in a certificate is converted exactly. The differences from the first program are the
+following.
+\begin{itemize}
+\item \emph{Minima.} On each cell $[c-\rho,c+\rho]$, $\rho=1/16000$, a residual is bounded below by the minimum over $\abs x\le\rho$ of its second-order Taylor
+ polynomial at the midpoint, minus $\rho^3M_3/6$, where $M_3$ bounds the third derivative. No interpolation bound is used.
+\item \emph{Rounding.} There is no a-priori rounding bound; the radius of the ball contains the error. A value is used only through the lower end of its
+ ball.
+\item \emph{Constants.} The factor $\sqrt\Mbound$ replaces $m_1$ in~\eqref{eq:loc-beta}. The number $r(\omega)$ and the constants of the arches are recomputed in balls.
+\item \emph{Hypotheses.} Window statements are compared exactly, without tolerance: a hypothesis is accepted only if a proved statement implies it as
+ a statement about binary64 numbers. For the stages 0--5 the program prints the hypotheses and the conclusion of each tree, and it starts
+ stage~6 from a list of the conclusions of stages 2--5. The script
+ \file{checks/localization.py} checks that every hypothesis in this sequence
+ occurs among earlier conclusions, starting with either alternative after
+ the reflection in stage~0. The comparison uses the stored constants. Each
+ margin in the six trees is greater than $10^{-6}$, so converting these
+ constants to the decimals of Table~\ref{tab:loc-trees} is harmless.
+ The ball program checks the later hypotheses directly.
+\item \emph{Arcs and intervals.} All shifts, all contracted arcs and all intervals $[n_j^-,n_j^+]$ are rounded outward to binary64 numbers. The only tolerance is the enlargement of $D_j$ by $2^{-40}$, which covers the difference
+ between $\pi$ and $\mathrm{fl}(\pi)$.
+\end{itemize}
+The program keeps its own descriptions. The two programs do not always stop at the same certificate when a part turns out to be empty; in total the second evaluates $57\,562$
+certificates instead of $57\,745$. It accepts all of them, removes the same parts, and ends with the same twelve boxes. For each of the $2\,832$ final functionals
+its lower bound is at least the one used in the combined table.
+
+\paragraph{Why five translates suffice.}
+In the ball calculation keep the following invariant for a finite arc
+$[l,h]$. Some representative $u$ of the argument satisfies
+$l-\epsilon\le u\le h+\epsilon$ with $\epsilon=10^{-15}$. This covers
+the initial representation of $\pi$. Outward rounding of a translation,
+taking a hull and cutting at shared endpoints all preserve the invariant.
+The extra $2^{-40}$ in a certificate is larger than $\epsilon$.
+
+In an intersection with $\abs{u-t}\le A$ modulo $2\pi$, take a
+representative of $u$ in the expanded old interval closest to its centre
+$c=(l+h)/2$. Its distance to $c$ is at most $\pi$, even for arcs of length
+greater than $2\pi$. If $A<\pi$ and $\abs{u-t-2k\pi}\le A$, then
+$\abs{k-(c-t)/(2\pi)}\le1$. The program checks the nearest integer to
+the computed quotient and its two neighbours on either side. Each
+candidate interval is formed by outward rounding. The test for
+disjointness leaves a margin of $10^{-11}$. It therefore retains the
+candidate containing $u$, and taking the maximum of the lower ends and
+minimum of the upper ends preserves the same $\epsilon$. The use of a
+rounded threshold in this strict comparison is safe since the other
+endpoint is itself representable. Taking the hull of the retained
+intersections preserves the invariant as well.
+
+For completeness the error required of the quotient here is only
+$\frac12$. In the 45 files of stages 7--9 there are $16\,573$ contraction
+steps and $29\,801$ nonzero directions, and all input arc coordinates
+have absolute value below $100$ (checked by \file{checks/localization.py}).
+All intermediate endpoints have absolute value below $10^7$. Indeed,
+while this holds, rounding the centre, subtracting the angle in
+$[-\pi,\pi]$ and dividing by $2\pi$ cost less than $10^{-6}$ in the
+quotient by the binary64 unit roundoff bound. In one intersection the
+new endpoints are within $25$ of $c$ before clipping. Aligning an
+interval to an input arc moves its centre to within $11$ of the input
+centre and preserves its half-length to within $10^{-6}$, even for
+the neighbouring shifts tried when forming a hull. Thus the maximum
+absolute endpoint increases by at most $120$ per such operation on a
+given coordinate. There are fewer than $50\,000$ operations on any
+path, counting also the $125$ arcs at stage~7 and the subsequent
+cuts. This proves the claimed bound by induction and shows that the
+integer search includes the required $k$.
+
+\paragraph{Checking the coverage across files.}
+The same script compares the seventeen cut points in all sixteen files of
+stage~8, including every common endpoint. It checks which children survive
+and reconstructs all splits of stage~9 from their parent indices. There
+are exactly twelve live leaves. It matches each final objective by leaf,
+interval, sign and coefficients, and checks that the ball lower bound
+dominates the input used in the tables. The counts from the ball program
+are $22\,711+32\,019+2\,832=57\,562$. The command \verb|python3 checks/localization.py --controls|
+detects a missing child, a shift of one unit in the last binary place of a shared endpoint,
+or an interchange of two dependent trees.
+
+\begin{certificate}{localization}{Localization, binary64 verifier}\label{cert:localization-chain}
+\certfield{Statement} For each of the $57\,745$ certificates of Table~\ref{tab:loc-chain} the number $\beta$ in~\eqref{eq:loc-beta} is at least the value used
+in the chain: $\beta>\Mbound-2$ for an empty node; $\beta$ at least the stated bound for a claim; and for the final functionals, $\beta$ at least the value from which
+Tables~\ref{tab:loc-boxes}, \ref{tab:loc-inputs} and~\ref{tab:loc-closeness} are obtained by outward rounding. The structure of the tree is that of
+Section~\ref{app:loc-chain}, and every hypothesis used has been proved before it is used.
+\certfield{Arithmetic} IEEE binary64 with rounding to nearest and the a-priori error bound of Section~\ref{app:loc-float}; trigonometric tables validated in
+90-bit ball arithmetic; outward rounding of the intervals for the moduli; library functions with errors below $5\cdot10^{-16}$ for the other constants; a separate scan of the input conditions.
+\certfield{Success} The program ends without a failed check and reports 12 surviving boxes. Smallest margins, rounded to two digits: $6.4\cdot10^{-6}$ (empty node, stage~5) and
+$6.8\cdot10^{-6}$ (claim, stage~6). The scan reports 64 files and no violation. One run takes less than two minutes on one core and less than 1~GB.
+\certfield{Used in} Theorem~\ref{thm:localization}, Propositions~\ref{prop:loc-coverage} and~\ref{prop:data}.
+\end{certificate}
+
+\begin{certificate}{localization}{Localization, ball-arithmetic verifier}\label{cert:localization-ball}
+\certfield{Statement} The same chain, with the descriptions deduced by the second program: $57\,562$ certificates, of which $22\,711$ belong to stages 0--8,
+$32\,019$ to stage~9 and $2\,832$ to stage~10.
+\certfield{Arithmetic} 80-bit ball arithmetic throughout (Section~\ref{app:loc-ball}); no rounding analysis is needed.
+\certfield{Success} No certificate is rejected, and the surviving boxes are the twelve of Table~\ref{tab:loc-boxes}. Smallest margins, rounded down: $7.36\cdot10^{-6}$ (empty node), $8.8\cdot10^{-6}$
+(claim). In stage~10 each value exceeds that of the first program; the smallest difference is $3.8\cdot10^{-12}$.
+\certfield{Used in} Theorem~\ref{thm:localization}. It is independent of Certificate~\ref{cert:localization-chain}; either one suffices for the theorem. This one needs no assumption on
+library functions.
+\end{certificate}
+
+\input{sections/C-bernstein}
+
+\subsection{The certified numbers of the twelve boxes, and proof of Proposition~\ref{prop:data}}\label{app:loc-data}
+
+\begin{table}[htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}rccccccccccccccc@{}}
+\toprule
+ & $10^6\cdot$ & $10^3\cdot$ & \multicolumn{11}{c}{$10^3\mu([u,0.16])\le$, for $u=$} & $10^3\cdot$ & $10^5\cdot$\\
+\cmidrule(lr){4-14}
+$\ell$ & $m_{2}$ & $m_{1}'$ & 0.015 & 0.02 & 0.025 & 0.03 & 0.035 & 0.04 & 0.06 & 0.08 & 0.1 & 0.12 & 0.14 & $\mu([\frac1{20},\frac15])$ & $\waste([\frac25,1])$\\
+\midrule
+1 & 6.441 & 0.341 & 20.406 & 15.012 & 9.920 & 6.996 & 5.190 & 3.979 & 1.773 & 1.002 & 0.646 & 0.480 & 0.474 & 6.128 & 6.638\\
+2 & 8.256 & 0.657 & 35.232 & 20.514 & 13.334 & 9.259 & 6.760 & 5.122 & 2.230 & 1.247 & 0.800 & 0.592 & 0.578 & 6.830 & 8.162\\
+3 & 8.719 & 0.974 & 40.291 & 22.931 & 14.656 & 10.039 & 7.244 & 5.458 & 2.339 & 1.305 & 0.834 & 0.609 & 0.590 & 7.011 & 8.592\\
+4 & 8.821 & 1.288 & 43.899 & 24.292 & 15.272 & 10.356 & 7.400 & 5.521 & 2.354 & 1.305 & 0.831 & 0.596 & 0.573 & 7.072 & 8.307\\
+5 & 10.083 & 1.727 & 54.076 & 29.275 & 18.141 & 12.216 & 8.722 & 6.504 & 2.731 & 1.507 & 0.956 & 0.679 & 0.645 & 7.665 & 9.452\\
+6 & 10.032 & 2.158 & 58.519 & 30.463 & 18.524 & 12.398 & 8.783 & 6.505 & 2.691 & 1.475 & 0.933 & 0.653 & 0.610 & 7.575 & 9.104\\
+7 & 9.861 & 2.589 & 62.808 & 31.084 & 18.478 & 12.108 & 8.495 & 6.284 & 2.566 & 1.391 & 0.880 & 0.610 & 0.558 & 7.324 & 8.464\\
+8 & 9.586 & 3.017 & 67.964 & 31.281 & 17.889 & 11.485 & 7.957 & 5.810 & 2.336 & 1.264 & 0.794 & 0.548 & 0.490 & 6.953 & 7.522\\
+9 & 9.134 & 3.445 & 68.390 & 29.337 & 16.315 & 10.363 & 7.128 & 5.183 & 2.059 & 1.107 & 0.693 & 0.477 & 0.415 & 6.376 & 6.470\\
+10 & 8.725 & 3.872 & 67.727 & 28.000 & 14.673 & 8.949 & 6.010 & 4.303 & 1.666 & 0.896 & 0.559 & 0.385 & 0.327 & 5.691 & 5.315\\
+11 & 7.951 & 4.290 & 59.584 & 19.860 & 9.922 & 5.949 & 3.965 & 2.829 & 1.092 & 0.580 & 0.361 & 0.250 & 0.203 & 4.571 & 3.261\\
+12 & 7.157 & 4.616 & 37.380 & 10.781 & 4.928 & 2.798 & 1.806 & 1.266 & 0.474 & 0.250 & 0.155 & 0.106 & 0.082 & 3.464 & 1.382\\
+\bottomrule
+\end{tabular}
+\caption{Certified upper bounds, rounded up. Here and in Table~\ref{tab:loc-boxes} a bound certified for a larger window is also used for the windows inside it; the same holds for the two moments. The number $m_2$ bounds $\int_{[0,1/20]}(x-\bar x_\ell)^2\dd\mu$ with $\bar x_\ell$ from
+Table~\ref{tab:loc-boxes}, and $m_1'$ bounds $\int_{[0,1/20]}x\dd\mu$.}\label{tab:loc-inputs}
+\end{table}
+
+\begin{table}[htb]
+\centering\footnotesize
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{$10^3\bigl(\mu([0,x])-c(x)\,\mu([0,0.16])\bigr)$ lies in}\\
+\cmidrule(l){3-5}
+$\ell$ & $\mu([0,0.16])\le$ & $x=0.18$ & $x=0.2$ & $x=0.22$\\
+\midrule
+1 & 0.6296468 & $[-63.440,-61.384]$ & $[-121.296,-117.386]$ & $[-172.517,-166.659]$\\
+2 & 0.6299910 & $[-63.475,-61.294]$ & $[-121.620,-117.224]$ & $[-172.907,-166.515]$\\
+3 & 0.6300499 & $[-63.481,-61.331]$ & $[-121.825,-117.235]$ & $[-173.015,-166.546]$\\
+4 & 0.6300282 & $[-63.479,-61.401]$ & $[-121.857,-117.313]$ & $[-173.081,-166.649]$\\
+5 & 0.6302872 & $[-63.504,-61.364]$ & $[-122.214,-117.232]$ & $[-173.370,-166.574]$\\
+6 & 0.6302143 & $[-63.498,-61.474]$ & $[-122.243,-117.357]$ & $[-173.438,-166.746]$\\
+7 & 0.6301033 & $[-63.485,-61.606]$ & $[-122.241,-117.510]$ & $[-173.486,-166.946]$\\
+8 & 0.6299196 & $[-63.467,-61.764]$ & $[-122.217,-117.697]$ & $[-173.468,-167.180]$\\
+9 & 0.6296851 & $[-63.444,-61.932]$ & $[-122.163,-117.904]$ & $[-173.532,-167.441]$\\
+10 & 0.6293592 & $[-63.411,-62.133]$ & $[-122.104,-118.106]$ & $[-173.494,-167.711]$\\
+11 & 0.6288426 & $[-63.357,-62.427]$ & $[-121.921,-118.405]$ & $[-173.480,-168.060]$\\
+12 & 0.6281706 & $[-63.288,-62.777]$ & $[-121.909,-118.777]$ & $[-173.427,-168.400]$\\
+\bottomrule
+\end{tabular}
+\caption{Joint bounds, rounded outward. The factors are the binary64 numbers nearest to $c(0.18)=1.1007549319579923$,
+$c(0.2)=1.1944809842385218$ and $c(0.22)=1.2796089798632337$. The search program took for $c(x)$ a floating-point approximation of the
+derivative, with respect to the atom $a$ at $0$, of the mass of $[0,x]$ along the one-parameter family of solutions of~\eqref{eq:reference-E1}. The proof does not use this. Any real
+factors would be admissible; the proof of (D7) uses only that the three factors increase with $x$.}\label{tab:loc-closeness}
+\end{table}
+
+\begin{proof}[Proof of Proposition~\ref{prop:data}]
+Let $\mu$ satisfy row $\ell$ of the three tables. Let $a$ be the certified lower bound for $a_1$ in this row. We use the decomposition~\eqref{eq:loc-decomp}: $\eta$ is a probability
+measure on $[0,\cutp)$, $\tau=\mu|_{[\cutp,1]}$, and $\hb$ is the image of $\eta\otimes\tau$ under $(y,t)\mapsto t-y$. The number $\bref$ of Definition~\ref{defn:reference} satisfies $0.16<\bref<0.1601971606$.
+$P_\eta$ and $E_\eta$ denote probability and expectation for $y$ distributed according to~$\eta$.
+
+\emph{(D1), (D5), (D6)} The bounds for $a_1$, for $\mu([u,v])$ and for $\waste$ are entries of the tables. The bounds for $\alpha=a_1-\aref$ use the
+certified values of box~5 before rounding, $0.6219226812\le a_1\le0.6302871081$ (Table~\ref{tab:loc-deciding}); in every other box the entries of Table~\ref{tab:loc-boxes} suffice. With
+$\aref=0.62660077361\ldots$ we get $-0.0046780925\le\alpha\le0.0036863345$.
+
+\emph{(D2)} $\Var(\eta)\le\int(y-\bar x_\ell)^2\dd\eta\le m_2/a$. \emph{(D3)} $\operatorname{mean}(\eta)\le m_1'/a$.
+\emph{(D4)} $P_\eta(y\ge u)=\mu([u,\cutp))/a_1\le\mu([u,0.16])/a$.
+
+\emph{(D7)} For $y<\cutp\le t$ we have $t-y>0$. So
+\[
+ \gamma=\hb((0,b))=E_\eta\,\mu([\cutp,y+b)),\qquad a_1+\gamma=E_\eta\,\mu([0,y+b)),
+\]
+the second formula because $y+b>\cutp$. Put $s_1=0.18-b$ and $s_2=0.2-b$; then $s_1>0.0198028$ and $s_2>0.0398028$. If $y<s_1$, then $y+b<0.18$; if $y<s_2$, then
+$y+b<0.2$; and always $y+b<0.2102<0.22$. Hence, with $p_i:=P_\eta(y\ge s_i)$,
+\begin{equation}\label{eq:loc-gamma}
+\begin{aligned}
+ \gamma&\le\mu([0.05,0.18])+p_1\,\mu((0.18,0.2])+p_2\,\mu((0.2,0.22]),\\
+ a_1+\gamma&\le\mu([0,0.18])+p_1\,\mu((0.18,0.2])+p_2\,\mu((0.2,0.22]).
+\end{aligned}
+\end{equation}
+By (D4) and Chebyshev's inequality about $\bar x_\ell$,
+\[
+ p_1\le\min\Bigl\{\frac{\mu([0.015,0.16])}{a},\frac{m_2}{a(s_1-\bar x_\ell)^2}\Bigr\},\qquad
+ p_2\le\min\Bigl\{\frac{\mu([0.035,0.16])}{a},\frac{m_2}{a(s_2-\bar x_\ell)^2}\Bigr\}.
+\]
+Let $[\lambda(x),\Lambda(x)]$ be the interval for $\mu([0,x])-c(x)\mu([0,0.16])$ in Table~\ref{tab:loc-closeness}. Since $c(x)$ increases with $x$,
+\begin{align*}
+ \mu((0.18,0.2])&\le\bigl(c(0.2)-c(0.18)\bigr)\mu([0,0.16])+\Lambda(0.2)-\lambda(0.18),\\
+ \mu((0.2,0.22])&\le\bigl(c(0.22)-c(0.2)\bigr)\mu([0,0.16])+\Lambda(0.22)-\lambda(0.2),\\
+ \mu([0,0.18])&\le c(0.18)\,\mu([0,0.16])+\Lambda(0.18).
+\end{align*}
+Insert the upper bound for $\mu([0,0.16])$. Table~\ref{tab:loc-derived} contains the results. The largest values are $\gamma\le0.0044156486$ and $a_1+\gamma\le0.6328124467<\frac{81}{128}$,
+both in box~5. The range of $\alpha'$ on $\mathcal B$ is $[0.621922-\aref,\frac{81}{128}-\aref]\subset[-0.004679,0.006212]$.
+
+\emph{(D8), (D9)} By Lemma~\ref{lem:split}, $a_1e\le\sigma$ on $[b,1]$. On this interval $\sigma=\frac12\waste$, and $b>0.16$. Hence $\mass e\le\waste([0.16,1])/(2a)$ and
+$e([0.2,1])\le\waste([0.2,1])/(2a)$.
+
+\emph{(D10)} If $y<\cutp\le t$ and $t-y<0.02$, then $y>0.03$ and $t<0.07$. So
+\[
+ G((0,0.02))\le P_\eta(y\ge0.03)\,\mu([0.05,0.07))\le P_\eta(y\ge0.03)\,\mu([0.05,0.16]).
+\]
+The absolute bound follows from (D4). With Chebyshev's inequality about the mean, $P_\eta(y\ge0.03)\le V/(0.03-\operatorname{mean}\eta)^2$, and
+$\mu([0.05,0.16])/(0.03-\operatorname{mean}\eta)^2\le5.6981$ in every box.
+\end{proof}
+
+\begin{table}[htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}rcccccccccccc@{}}
+\toprule
+ & & $10^3\cdot$ & & $10^3\cdot$ & $10^3\cdot$ & & & $10^4\cdot$ & $10^4\cdot$ & & $10^5\cdot$\\
+$\ell$ & $p_1$ & $\Delta_1$ & $p_2$ & $\Delta_2$ & $\gamma$ & $\mu([0,0.18])$ & $a_1+\gamma$ & $\mass e$ & $e([0.2,1])$ & factor & $G((0,0.02))$\\
+\midrule
+1 & 0.02698 & 5.069 & 0.00660 & 8.237 & 3.2301 & 0.631703 & 0.6318937 & 4.1021 & 1.6911 & 2.939 & 2.862\\
+2 & 0.03589 & 5.297 & 0.00862 & 8.734 & 3.7879 & 0.632171 & 0.6324362 & 5.3735 & 2.0802 & 3.854 & 4.801\\
+3 & 0.03992 & 5.298 & 0.00934 & 8.913 & 3.8958 & 0.632199 & 0.6324933 & 5.1356 & 2.1375 & 4.211 & 5.491\\
+4 & 0.04263 & 5.215 & 0.00970 & 8.841 & 3.8866 & 0.632106 & 0.6324131 & 5.0792 & 2.1187 & 4.388 & 5.696\\
+5 & 0.05215 & 5.346 & 0.01145 & 9.295 & 4.4157 & 0.632428 & 0.6328125 & 5.7471 & 2.4125 & 5.408 & 7.872\\
+6 & 0.05619 & 5.207 & 0.01182 & 9.145 & 4.3697 & 0.632238 & 0.6326379 & 5.9053 & 2.3235 & 5.639 & 7.912\\
+7 & 0.06015 & 5.032 & 0.01208 & 8.933 & 4.2150 & 0.631983 & 0.6323933 & 5.2036 & 2.1611 & 5.699 & 7.404\\
+8 & 0.06374 & 4.809 & 0.01219 & 8.660 & 3.8983 & 0.631623 & 0.6320349 & 5.0426 & 1.9180 & 5.510 & 6.432\\
+9 & 0.06682 & 4.557 & 0.01145 & 8.325 & 3.4870 & 0.631197 & 0.6315958 & 4.4324 & 1.6488 & 5.156 & 5.136\\
+10 & 0.06986 & 4.292 & 0.00964 & 7.969 & 2.9137 & 0.630637 & 0.6310131 & 3.6656 & 1.3232 & 4.445 & 3.610\\
+11 & 0.07078 & 3.890 & 0.00635 & 7.392 & 1.9782 & 0.629775 & 0.6300967 & 2.1128 & 0.8321 & 3.095 & 1.578\\
+12 & 0.05978 & 3.386 & 0.00289 & 6.983 & 0.9481 & 0.628685 & 0.6289073 & 0.9604 & 0.3535 & 1.419 & 0.325\\
+\bottomrule
+\end{tabular}
+\caption{Derived upper bounds, rounded up; $\Delta_1=\mu((0.18,0.2])$, $\Delta_2=\mu((0.2,0.22])$. ``Factor'' is the bound for $\mu([0.05,0.16])/(0.03-\operatorname{mean}\eta)^2$. The entries were computed
+from the certified numbers before rounding; a recomputation from the rounded entries of Tables~\ref{tab:loc-boxes}, \ref{tab:loc-inputs} and~\ref{tab:loc-closeness} can give a slightly
+larger last digit. Table~\ref{tab:loc-deciding} lists the places where this matters.}\label{tab:loc-derived}
+\end{table}
+
+\paragraph{The critical box in full.} The bound $a_1+\gamma\le\frac{81}{128}$ has the smallest margin, about $5\cdot10^{-8}$, so we give the numbers of box~5 with more digits. The
+certified values are
+\begin{gather*}
+ a_1\ge0.6219226812,\qquad \int_{[0,1/20]}(x-0.00217)^2\dd\mu\le1.0082374\cdot10^{-5},\\
+ \mu([0,0.16])\le0.6302871139,\\
+ \mu([0,0.18])-c(0.18)\,\mu([0,0.16])\in[-0.0635039678,-0.0613643438],\\
+ \mu([0,0.2])-c(0.2)\,\mu([0,0.16])\in[-0.1222136298,-0.1172323362],\\
+ \mu([0,0.22])-c(0.22)\,\mu([0,0.16])\le-0.1665740288,\quad \mu([0.05,0.18])\le0.0040305072 .
+\end{gather*}
+With $s_1\ge0.0198028394$ and $s_2\ge0.0398028394$ they give $p_1\le0.05214131$, $\mu((0.18,0.2])\le0.0053459547$, $p_2\le0.01144702$,
+$\mu((0.2,0.22])\le0.0092946797$, $\mu([0,0.18])\le0.6324273055$, and therefore
+\[
+ \gamma\le0.0044156487,\qquad a_1+\gamma\le0.6328124470<0.6328125 .
+\]
+These two lines can be checked with a pocket calculator. The last digits are larger than in the proof because the numbers above are already rounded.
+
+\paragraph{The other places where rounding matters.} Take a box, a bound among (D1)--(D10), and the rounded entries of Tables~\ref{tab:loc-boxes}, \ref{tab:loc-inputs} and~\ref{tab:loc-closeness}. The formulas
+of the proof then give the printed bound, except for (D7) in box~5, which has just been treated, and for the cases of Table~\ref{tab:loc-deciding}. There the bounds are printed so close to the certified
+values that more digits of the inputs are needed.
+
+\begin{table}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{@{}lr>{\raggedright\arraybackslash}Xll@{}}
+\toprule
+bound & box & certified inputs, rounded outward & result & printed\\
+\midrule
+(D1), $\alpha\ge$ & 5 & $a_1\ge0.6219226812$ & $-0.0046780925$ & $-0.0046781$\\
+(D1), $\alpha\le$ & 5 & $a_1\le0.6302871081$ & $0.0036863345$ & $0.0036864$\\
+(D4), $u=0.015$ & 9 & $\mu([0.015,0.16])\le0.068389629$, $a_1\ge0.6229246793$ & $0.10978796$ & $0.109788$\\
+(D4), $u=0.02$ & 8 & $\mu([0.02,0.16])\le0.031280197$, $a_1\ge0.6225071845$ & $0.050248733$ & $0.050249$\\
+(D4), $u=0.025$ & 6 & $\mu([0.025,0.16])\le0.018523797$, $a_1\ge0.6219849863$ & $0.029781743$ & $0.029782$\\
+(D4), $u=0.04$ & 5 & $\mu([0.04,0.16])\le0.0065032380$, $a_1\ge0.6219226812$ & $0.010456667$ & $0.010457$\\
+(D4), $u=0.04$ & 6 & $\mu([0.04,0.16])\le0.0065040938$, $a_1\ge0.6219849863$ & $0.010456995$ & $0.010457$\\
+(D8) & 6 & $\waste([0.16,1])\le7.3460001\cdot10^{-4}$, $a_1\ge0.6219849863$ & $5.9052874\cdot10^{-4}$ & $5.9053\cdot10^{-4}$\\
+(D9) & 5 & $\waste([0.2,1])\le3.0006929\cdot10^{-4}$, $a_1\ge0.6219226812$ & $2.4124325\cdot10^{-4}$ & $2.4125\cdot10^{-4}$\\
+(D10), absolute & 6 & $\mu([0.03,0.16])\le0.012397584$, $\mu([0.05,0.16])\le0.0039690667$, $a_1\ge0.6219849863$ & $7.9112582\cdot10^{-5}$ & $7.912\cdot10^{-5}$\\
+(D10), factor & 7 & $\mu([0.05,0.16])\le0.0038045608$, $\int_{[0,1/20]}x\dd\mu\le0.0025883908$, $a_1\ge0.6221843763$ & $5.6980351$ & $5.6981$\\
+\bottomrule
+\end{tabularx}
+\caption{The cases in which (D1)--(D10) need more digits than Tables~\ref{tab:loc-boxes}, \ref{tab:loc-inputs} and~\ref{tab:loc-closeness} print. In (D4) the result is the quotient of the two inputs, in (D8) and
+(D9) half of it; for (D10) see the proof. The last column is the number printed in (D1)--(D10); for the factor in (D10) it is the number $5.6981$ of the proof, which (D10) rounds up to $5.70$.}\label{tab:loc-deciding}
+\end{table}
+
+\clearpage
+\begin{certificate}{data}{The data (D1)--(D10)}\label{cert:data}
+\certfield{Statement} For each of the twelve boxes, the inequalities (D1)--(D10) of Proposition~\ref{prop:data} follow from the certified values of the final
+functionals by the formulas in the proof above.
+\certfield{Arithmetic} Use \file{checks/localization.py} for the following
+exact rational calculation, including the comparison with the four tables
+as typeset. Each grid point is interpreted as $j/4000$ and each binary64
+coefficient as a rational. Use $b<0.1601971606$ and
+$0.62660077360<\aref<0.62660077362$ from Appendix~\ref{app:reference}.
+For a stored objective $c_0+c_1x-x^2$ on $[0,r]$ with $r\ge1/20$ and
+the \emph{printed} centre $u=\bar x_\ell$, add to the upper bound for
+the negative of its integral the quantity
+\[
+  1.5610178219\max\{0,c_0+u^2+r\max(0,c_1-2u)\}.
+\]
+This covers rounding in both coefficients because $\mass\mu\le1.5610178219$.
+The resulting bound on $\int_{[0,r]}(x-u)^2\dd\mu$ also holds on $[0,1/20]$.
+The check uses only the windows in the proof of (D7) and the base
+interval $[0,0.16]$. It does not depend on the extra choices of windows
+or moment centres in \file{data_exact.py}.
+\certfield{Success} Every bound computed is at most the number printed in (D1)--(D10). The largest values are
+$V\le1.62117\cdot10^{-5}$, $\operatorname{mean}\eta\le0.00738147$, $P_\eta(y\ge0.03)\le0.01993229$, $\gamma\le0.00441565$, $a_1+\gamma\le0.63281245$, $\mass e\le5.90529\cdot10^{-4}$,
+$e([0.2,1])\le2.41244\cdot10^{-4}$, $G((0,0.02))\le7.91126\cdot10^{-5}$.
+\certfield{Used in} Proposition~\ref{prop:data}, and through it in Sections~\ref{sec:cluster}--\ref{sec:assembly}.
+\end{certificate}
+
+\paragraph{What this appendix does not use.} The proof uses neither the optimality of $\muref$ nor any property of $\muref$ except, in the choice of $\Mbound$, the numerical
+upper bound for $\mref$, and in (D1) and (D7)--(D9) the numerical values of $\aref$ and $\bref$.

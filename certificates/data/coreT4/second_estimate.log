@@ -1,0 +1,12 @@
+1. a-priori sups of the exact functions: Ap0 5.2833, Ap1 45.882, Ap2 348.38, AY0 5.8965, AY1 62.949, AY2 559.65, Az2 337.73, Ah1 3.4543, Ah2 8.798, AW1 2.9211, AW2 12.946, pL1 2.2528, hddL1 3.8561, SJp0 7.8298, SJh1 3.0625, SJW1 5.5369
+2. sum of the terms = derivative on the approximants, m = 1, 2, 4 random t for each of 13 correlations: largest difference 8.8e-145
+3. Fp    max over m <= 2 of |D*^(m) - D~^(m)| <= [2.1077e-23 +/- 4.50e-28]
+3. Yphi  max over m <= 2 of |D*^(m) - D~^(m)| <= [6.7682e-23 +/- 9.10e-29]
+3. Ysig  max over m <= 2 of |D*^(m) - D~^(m)| <= [8.7998e-24 +/- 4.76e-29]
+3. Wp    max over m <= 2 of |D*^(m) - D~^(m)| <= [2.1481e-23 +/- 4.81e-28]
+3. AXY   max over m <= 2 of |D*^(m) - D~^(m)| <= [2.2812e-22 +/- 3.28e-27]
+3. Gs    max over m <= 2 of |D*^(m) - D~^(m)| <= [4.7134e-23 +/- 2.98e-28]
+3. PP    max over m <= 2 of |D*^(m) - D~^(m)| <= [1.0945e-22 +/- 8.34e-28]
+3. Yp    max over m <= 2 of |D*^(m) - D~^(m)| <= [3.2879e-22 +/- 1.05e-27]
+3. Ypop  max over m <= 2 of |D*^(m) - D~^(m)| <= [3.9171e-22 +/- 1.76e-27]
+largest: [3.9171e-22 +/- 1.76e-27] ; allowance 1e-12 ; quotient >= [2.553e+9 +/- 1.03e+5]

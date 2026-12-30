@@ -1,0 +1,26 @@
+An exact characterization of the restricted sparse-ruler constant (Erdős problem 170)
+Review edition 3.1.0, 27 December 2026
+
+New material
+
+All rights reserved to the extent applicable. No public licence for the
+new manuscript, code, data or other contributions is granted in this
+review edition. The author has not chosen a licence for public reuse.
+
+Material from earlier sources
+
+The original terms continue to apply to third-party material in this
+distribution, including material incorporated in modified files. This
+notice does not alter any rights under those terms. See NOTICE for the
+provenance and scope of each item.
+
+Apache License 2.0                     lean/licenses/FormalConjectures.txt
+Apache License 2.0                     lean/licenses/Lean.txt
+Apache License 2.0                     lean/licenses/Martini-LICENSE
+Original third-party notice            lean/licenses/Martini-NOTICE
+MIT licence                            lean/licenses/Martini-LICENSE.Eriksson
+CC0 1.0, as stated for the manuscript  https://creativecommons.org/publicdomain/zero/1.0/
+
+The unmodified anonymous manuscript includes printed Lean listings.
+The deposit does not specify a separate licence for extracted programs.
+No separate grant for those programs is asserted here.

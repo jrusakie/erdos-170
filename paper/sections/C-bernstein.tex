@@ -1,0 +1,201 @@
+% Third check of the localization step.
+\subsection{A shorter check using integer Bernstein coefficients}\label{app:loc-bernstein}
+
+There is an alternative to sampling a mesh of $8000$ cells for every
+dual functional. Use the same input multipliers and prove the two
+residual bounds in Lemma~\ref{lem:loc-dual} on $125$ intervals, cutting
+them further only at break points or where the lower bound is too
+crude. This check starts again at the six trees. It does not read the
+stored outcomes of either verifier, including the table of final
+functionals. We describe it separately since it reduces both the time and
+the assumptions needed for a review of this appendix.
+
+\paragraph{One table for each frequency.}
+Use the Bernstein basis $B_k(u)=\binom{19}{k}u^k(1-u)^{19-k}$ on $[0,1]$.
+In bin $i=0,\ldots,124$, write $x=(i+u)/125$. For a frequency $0<\xi<233$,
+including the arches, and a shift $a=0$ or $1/2$, put
+\[
+ P_i(u)=\exp\!\left(\ii\xi\left(\frac{2i+1}{250}-a\right)\right)
+     \sum_{r=0}^{19}\frac{(\ii\xi/250)^r}{r!}(2u-1)^r.
+\]
+The real and imaginary parts approximate $\cos(\xi(x-a))$ and
+$\sin(\xi(x-a))$ with uniform error at most
+$(233/250)^{20}/20!<1/U$, where $U=2^{60}$.
+Indeed each of the real sine and cosine derivatives has absolute value
+at most $1$. The coefficient of $B_k$ in $(2u-1)^r$ is
+\[
+ \binom{19}k^{-1}\sum_{s=0}^r(-1)^{r-s}
+ \binom rs\binom{19-r}{k-s}.
+\]
+This follows by expanding $(u-(1-u))^r(u+(1-u))^{19-r}$. A binomial
+coefficient outside its usual range is zero. For $1,x,x^2$ use coefficients
+$1$, $(i+k/19)/125$ and
+$(i^2+2ik/19+k(k-1)/(19\cdot18))/125^2$.
+
+Use Arb at $106$ bits to enclose these coefficients. For each coefficient
+$c$ find an integer $c'$ and check $\abs{Uc-c'}<1$. Since the $B_k$ are
+nonnegative and sum to $1$, the table divided by $U$ is accurate to
+$2/U$ in function value throughout the bin. Both an arch and its two
+shoulders use the same pair of trigonometric columns, with the phase
+absorbed in the weights. The program checks the ratio constants of
+Lemma~\ref{lem:loc-ratio} and the frequency range as it builds the tables.
+
+\begin{lem}[Integer residual bound]\label{lem:loc-bernstein}
+On the open cells let $R$ be a sum of $n$ terms $b_j f_j$, with $f_j$
+one of these basis functions restricted to a window or the full interval.
+Let $T>0$ and choose integers $w_j$ such that
+\[
+ \abs{U b_j/T-w_j}<1,\qquad \sum_j\abs{w_j}\le U .
+\]
+On each segment of a bin on which the active terms are fixed, use the
+degree-$19$ polynomial with integer Bernstein coefficients
+\[
+ d_k=\left\lfloor U^{-1}\sum_{\text{active }j}w_j c'_{jk}\right\rfloor .
+\]
+The basis on this line is that of the whole bin. If $b\le0$ bounds all
+these polynomials from below on their respective segments, then
+\[
+  \min(0,\inf R)\ \ge\ (b-n-2)T/U .
+\]
+\status{Lean + integer arithmetic}
+\end{lem}
+\begin{proof}
+Dividing $R$ by $T$, replacing $b_j/T$ by $w_j/U$ costs at most $n/U$,
+since $\abs{f_j}\le1$. Replacing the functions by their tables then
+costs at most $2/U$ by the bound on the weights. Rounding the resulting
+coefficients multiplied by $U$ down can only lower the polynomial.
+Taking the infimum over segments gives the claim, including the two
+one-sided traces at a break point.
+\end{proof}
+
+All break points have denominator dividing $4000=125\cdot32$. The kernel
+uses the coefficient minimum on a whole bin, or bisects at $u=1/2$
+by the de Casteljau algorithm, rounding each average down. The rounded
+averages give lower bounds for the exact averages at every level.
+Each of the two new coefficient lists therefore gives a lower
+polynomial on its half. Recursion visits only halves meeting the
+specified segment in positive length and keeps the lower of their
+bounds. A lower bound on a larger interval also works on a smaller
+one. Thus the stopping rules, including a depth limit, affect only
+the strength of the certificate. If a node has all coefficients at
+least the running minimum, it cannot invalidate that bound.
+
+The kernel checks $\abs{c'_{jk}}\le3U$ and the weight sum before the
+corresponding arithmetic. Every partial dot product has absolute value
+at most $3U^2$, which fits in a signed $128$-bit word. Each $d_k$ and
+each coefficient after bisection lies in $[-3U,3U]$, so that even a
+sum or difference of two fits in a signed $64$-bit word. Both integer
+divisions round towards $-\infty$, also on negative inputs. The choice
+of a scale $T$ uses a floating-point estimate. The two inequalities in
+the lemma are checked independently of that estimate.
+
+As in Lemma~\ref{lem:loc-dual}, an endpoint atom sees one of the
+two traces in each residual. At $0$ and $1$ only the inward trace is
+available. In particular we never infer a lower bound on $[0,1)$
+from a lower bound on total mass. We use $\sqrt{\Mbound}$ in place
+of $m_1$ multiplying the nonpositive minimum in \eqref{eq:loc-beta}.
+This is valid because $m\le\sqrt{\Mbound}$. The secant in
+\eqref{eq:loc-I1} still uses $m_0,m_1$.
+
+\paragraph{Replay at a fixed lower bound.}
+For each nonempty list of terms, a second program,
+\file{checks/bernstein_verify.c}, receives the same integer
+weights and columns and just the claimed lower bound $b$.
+It builds the single sorted partition given by all ends of bins
+and all ends of windows. It sends each term to its full range of
+segments before testing any segment. On each one it checks
+a finite tree of inequalities. A leaf has all coefficients
+at least $b$. At a branch it constructs the full triangle of
+rounded averages, takes the two outer diagonals and checks the
+children that intersect the segment in positive length.
+Reaching a depth limit without a proof causes rejection.
+This program uses shifts on nonnegative integers for division,
+including $-1-\lfloor(-1-a)/2^s\rfloor$ when $a<0$.
+It shares the inputs and the analytic estimates with the first
+calculation. It does not read the search tree or use its pruning
+decisions.
+
+\paragraph{Formal implication.}
+For a row $p$, let $A_xp$ have entries $(1-x)p_i+xp_{i+1}$.
+The value of the degree-$n$ polynomial is $(A_x^np)_0$.
+The two exact diagonals are $(A_{1/2}^ip)_0$ and
+$(A_{1/2}^{n-i}p)_i$, $0\le i\le n$. Their polynomial values at $x$
+are the original values at $x/2$ and $(1+x)/2$, respectively.
+The file \file{Casteljau.lean} proves these identities.
+The inductive predicate \id{Bernstein.Proof} checks just the leaves
+and branches above. \id{Proof.lower} proves its implication
+on a closed subinterval, including the case of a bisection point.
+For the linear and quadratic columns the moment identities are
+obtained by applying $A_x$ to the rows $i$ and $i(i-1)$.
+For the trigonometric columns \file{DegreeElevation.lean} proves the
+displayed binomial formula, and \file{BinTaylor.lean} proves the
+Taylor error bound. Given the lattice enclosures, \id{Bernstein.bound}
+then gives the stated allowance. On a segment use only its active
+terms. Their number is at most $n$, so the allowance with $n$ works
+on every segment. The zero residual is allowed separately.
+
+The theorem \id{Branches.Frame.bernstein} applies the two bounds,
+including the trace conditions at all break points, to
+Lemma~\ref{lem:loc-dual}. This proves the generic inference used
+by the calculation. The concrete multipliers, identities of each
+active sum, enclosures, subdivision trees and branch coverage are
+checked outside Lean.
+
+\paragraph{Angular coverage.}
+At stage 0 the argument of the first frequency may be taken nonpositive
+by reflection. If the large end mass obtained is the right one, reflect
+again before stage 1. In stages 0--5 we check every split and child.
+The $2^{-40}$ enlargement of the half-width covers the difference between
+$\pi$ and its binary64 representation here. In stage 6 we start with
+outward rounded $\pm\pi$ and extend the outer children of each cut
+to the parent ends when necessary. Each global window bound is used
+only after proving it on every live node.
+
+From stage 7 onwards the intervals for the arguments are real intervals
+whose endpoints are rounded outwards. For example, intersecting $[l,h]$
+with $\abs{u-\vartheta}\le D$ modulo $2\pi$ requires only translates
+by $2k\pi$ with
+\[
+ (l-\vartheta-D)/(2\pi)\le k\le(h-\vartheta+D)/(2\pi).
+\]
+The program rounds both bounds outwards, tries every integer in the
+enlarged interval and takes the hull of the nonempty intersections.
+When the lower bound for a projection is nonpositive and the squared
+modulus might vanish, no angle is excluded. A positive projection
+lower bound and zero modulus upper bound are incompatible.
+
+One subtlety is that a tighter arc changes the coefficients of the
+linear forms in \eqref{eq:loc-I5}--\eqref{eq:loc-I6}, sometimes weakening
+a bound obtained with fixed multipliers. After deriving an interval,
+we are free to take its hull with a suggested interval, first shifting
+by an integer number of turns for angles. The program uses the search
+data only for such enlargements, for the choice of representatives,
+and for the cuts and inequalities to try. All claimed objective values
+in contraction steps are ignored. In particular a proposed interval
+can never cut off a possible competitor. The common partition of
+stage 8 and all later cuts are checked for coverage, including both
+outside ends of each parent. A box can disappear only by a contradiction
+in its derived bounds.
+
+\begin{certificate}{checks/bernstein.py}{Localization from input multipliers}
+\label{cert:loc-bernstein}
+\certfield{Command} {\footnotesize\texttt{\detokenize{python3 checks/bernstein.py }-{}-\detokenize{controls}}}.
+A C compiler with signed $128$-bit integers is required.
+\certfield{Arithmetic} \file{checks/bernstein_dual.py} forms the
+two residuals by \eqref{eq:loc-I1}--\eqref{eq:loc-I10}.
+The integer calculation of Lemma~\ref{lem:loc-bernstein} is in
+\file{checks/bernstein_min.c}, with the separate replay just described.
+The option {\footnotesize\texttt{-{}-\detokenize{first}}} checks both programs on four residuals, including
+an interior minimum and both one-sided traces. It also checks rejection
+of four invalid bounds differing by one unit.
+The script \file{checks/bernstein.py}
+checks the implications and passes the new lower bounds, rounded
+down, to the rational comparisons in \file{checks/localization.py}.
+\certfield{Success} All six trees pass, and the $16$ common statements
+in stage 6 hold. The $125$ boxes at the end of stage 6 lead to $12$
+final boxes. The program checks $236$ functionals in each of these boxes,
+giving $57\,562$ certificates in all.
+The comparisons with the four tables give \textup{(D1)--(D10)}, including
+the reserve of $5.33\cdot10^{-8}$ below $81/128$.
+\certfield{Used in} Theorem~\ref{thm:localization} and Proposition~\ref{prop:data}.
+\end{certificate}

@@ -1,0 +1,106 @@
+name: Lean proof and statement
+'on':
+  workflow_dispatch:
+    inputs:
+      target_ref:
+        description: 'Full commit SHA to test. Leave blank for the current commit.'
+        type: string
+        required: false
+        default: ''
+permissions:
+  contents: read
+
+# Manual installation uses no build-cache action. Equivalent settings for lean-action
+# would be use-github-cache: "false" and use-mathlib-cache: "true".
+jobs:
+  verify:
+    name: Clean Lean build, replay and two kernels
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      GIT_TERMINAL_PROMPT: '0'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PIP_NO_CACHE_DIR: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      LEAN_NUM_THREADS: '1'
+      CARGO_BUILD_JOBS: '1'
+      WORKFLOW_SHA: ${{ github.workflow_sha }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Require immutable target and workflow revisions
+        env:
+          REQUEST: ${{ inputs.target_ref }}
+        run: |
+          set -euo pipefail
+          target=${REQUEST:-$GITHUB_SHA}
+          [[ "$target" =~ ^[0-9a-f]{40}$ && "$WORKFLOW_SHA" =~ ^[0-9a-f]{40}$ ]]
+          echo "TARGET_SHA=$target" >> "$GITHUB_ENV"
+          echo "Target $target, workflow $WORKFLOW_SHA"
+          echo "GitHub build-cache restores 0. No cache action or saved workloads."
+      - name: Read the verification kit at the workflow commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: kit
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            ci
+            lean/checks
+            lean/requirements.txt
+          sparse-checkout-cone-mode: false
+      - name: Read the exact edition to be tested
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TARGET_SHA }}
+          path: subject
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Inspect both clean checkouts and prepare the pinned Python environment
+        run: |
+          set -euo pipefail
+          test "$(git -C kit rev-parse HEAD)" = "$WORKFLOW_SHA"
+          test "$(git -C subject rev-parse HEAD)" = "$TARGET_SHA"
+          for dir in subject/lean subject/Short170; do test ! -e "$dir/.lake"; done
+          test -z "$(find subject -name .git -prune -o \( -name .lake -o -name '*.olean*' -o -name '*.ilean' \) -print -quit)"
+          python3.12 -m venv "$RUNNER_TEMP/py"
+          py=$RUNNER_TEMP/py/bin/python
+          "$py" -m pip install --no-cache-dir --require-hashes --only-binary=:all: -r kit/lean/requirements.txt
+          "$py" -m pip check
+          echo "PYTHON=$py" >> "$GITHUB_ENV"
+          echo "RUN=$RUNNER_TEMP/clean-review" >> "$GITHUB_ENV"
+          df -h .
+      - name: Source and manuscript digests, recovery and forbidden-feature tests
+        run: |
+          set -euo pipefail
+          bash kit/ci/review.sh --sources subject "$RUN"
+      - name: Check both installer digests and select the exact Lean binary
+        run: |
+          set -euo pipefail
+          bash kit/ci/toolchain.sh "$RUNNER_TEMP/pinned436" | tee -a "$RUN/reports/environment.txt"
+      - name: Fetch eleven pinned checkouts and the official Mathlib cache
+        run: |
+          set -euo pipefail
+          bash kit/ci/review.sh --cache subject "$RUN"
+          df -h .
+      - name: Build, compare to Formal Conjectures, replay, mutate and check each fresh root
+        run: |
+          set -euo pipefail
+          for dir in subject/lean subject/Short170; do test ! -e "$dir/.lake/build"; done
+          bash kit/ci/review.sh --full subject "$RUN"
+          "$PYTHON" -IB kit/ci/report_controls.py "$RUN/reports"
+          git -C subject diff --exit-code HEAD -- .
+          git -C kit diff --exit-code HEAD -- .
+          test -s "$RUN/reports/report.json"
+          test -s "$RUN/reports/REPORT.md"
+          cat "$RUN/reports/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve the report and raw evidence for 90 days
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lean-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/clean-review/reports
+          if-no-files-found: error
+          retention-days: 90

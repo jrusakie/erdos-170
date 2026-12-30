@@ -1,0 +1,12 @@
+piece 2 events 283 protrusion of the root state 0.0
+piece2 SURVIVES {'tight': 0.0, 'union_phase': 0.0, 'union_N': 2.220446049250313e-16, 'certs': 1799, 'empties': []}
+piece 2 {'N': (490, 'min slack 8.61e-08', 'below -1e-9: 0'), 'tr': (1071, 'min slack 3.86e-06', 'below -1e-9: 0'), 'mu': (187, 'min slack 3.9e-06', 'below -1e-9: 0'), 'sb': (51, 'min slack 4.08e-07', 'below -1e-9: 0')} time 54
+piece 3 events 253 protrusion of the root state 0.0
+piece3 SURVIVES {'tight': 0.0, 'union_phase': 0.0, 'union_N': 2.220446049250313e-16, 'certs': 1742, 'empties': []}
+piece 3 {'N': (463, 'min slack 1.43e-07', 'below -1e-9: 0'), 'tr': (1041, 'min slack 4.09e-06', 'below -1e-9: 0'), 'mu': (187, 'min slack 4.44e-06', 'below -1e-9: 0'), 'sb': (51, 'min slack 1.3e-06', 'below -1e-9: 0')} time 109
+piece 4 events 293 protrusion of the root state 0.0
+piece4 SURVIVES {'tight': 0.0, 'union_phase': 0.0, 'union_N': 2.220446049250313e-16, 'certs': 1830, 'empties': []}
+piece 4 {'N': (479, 'min slack 1.49e-07', 'below -1e-9: 0'), 'tr': (1099, 'min slack 3.65e-06', 'below -1e-9: 0'), 'mu': (198, 'min slack 4.17e-06', 'below -1e-9: 0'), 'sb': (54, 'min slack 6.62e-07', 'below -1e-9: 0')} time 165
+piece 6 events 341 protrusion of the root state 0.0
+piece6 EMPTY at step 326 of 340 ('N', 1, 1.6497697448587193e-05) next event ['step'] {'tight': 0.0, 'union_phase': 0.0, 'union_N': 2.220446049250313e-16, 'certs': 1045, 'empties': []}
+piece 6 {'N': (279, 'min slack 1.51e-07', 'below -1e-9: 0'), 'tr': (612, 'min slack 4.36e-06', 'below -1e-9: 0'), 'mu': (121, 'min slack 3.46e-06', 'below -1e-9: 0'), 'sb': (33, 'min slack 6.42e-07', 'below -1e-9: 0')} time 198

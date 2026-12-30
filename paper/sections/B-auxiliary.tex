@@ -1,0 +1,520 @@
+% Appendix B: the response function Y, the function zeta, the two one-variable inequalities for the cluster (Q_1'', vartheta), and (P1).
+\providecommand{\Rt}{\mathsf R'}              % bound for the inverse of A^T
+\providecommand{\ta}{\tilde a}\providecommand{\tb}{\tilde b}\providecommand{\tih}{\tilde h}
+\providecommand{\tw}{\tilde w}\providecommand{\tp}{\tilde p}
+\section{The response function and the one-variable inequalities}\label{app:auxiliary}
+
+The proof of the local minimality theorem uses a few functions of one variable that are built from the reference and do not depend on the competitor $\mu$. This appendix defines them, proves
+that they are well defined, and certifies the inequalities that later sections quote. Everything rests on Appendix~\ref{app:reference}: we use its notation, in particular the approximate functions $\tilde h,\tilde w,\widetilde W,\tilde p$,
+the errors $E_a,E_b,E_h$ of \eqref{eq:reference-errors}, the bound $\Rt=4.44929$ of Certificate~\ref{cert:reference-norms} and Table~\ref{tab:reference-transfer}. As in Section~\ref{sec:identity}, $S_f^Tv=f\conv(v+v^-)$ with $v^-(x)=v(-x)$; so
+$(S_h^Tv)(x)=\int v(t)[h(x-t)+h(x+t)]\dd t$ if $v$ vanishes on $(-\infty,0)$.
+
+\subsection{The response function \texorpdfstring{$Y$}{Y}}\label{app:auxiliary-Y}
+
+\begin{lem}[Existence and uniqueness]\label{lem:auxiliary-Y}
+There is exactly one bounded Borel function $Y$ on $\R$ with $Y=0$ outside $[\bref,\frac65]$ and
+\begin{equation}\label{eq:auxiliary-Y}
+ \aref Y+S_h^TY=\mathcal R:=W+W\conv p\qquad\text{on }[\bref,\tfrac65].
+\end{equation}
+It is continuous on $[\bref,\frac65]$. \status{paper}
+\end{lem}
+\begin{proof}
+Let $x\in[\bref,1]$ and $t\ge\bref$. If $h(x-t)\ne0$, then $t\le x-\bref\le1-\bref$; if $h(x+t)\ne0$, then $t\le1-x\le1-\bref$. So on $[\bref,1]$ equation \eqref{eq:auxiliary-Y} only contains the restriction of $Y$ to $[\bref,1]$, and it reads $(\aref+S_h^T)Y=\mathcal R$ in $B[\bref,1]$. By Lemma~\ref{lem:reference-inverse} it has exactly one
+solution. For $x>1$ the term with $h(x+t)$ vanishes, and
+\begin{equation}\label{eq:auxiliary-Volterra}
+ Y(x)=\frac1{\aref}\Bigl[\mathcal R(x)-\int_{\bref}^{x-\bref}Y(t)\,h(x-t)\dd t\Bigr]\qquad(1<x\le\tfrac65).
+\end{equation}
+The right side uses $Y$ only up to $x-\bref$. It determines $Y$ first on $(1,1+\bref]$ and then on $(1+\bref,\frac65]$, since $\frac65<1+2\bref$. The functions $W\conv p$ and $S_h^TY=h\conv(Y+Y^-)$ are convolutions of bounded functions with compact support (only a bounded part of $W$ matters), hence continuous; $W$ is continuous on $[\bref,\infty)$.
+So $Y$ is continuous on $[\bref,\frac65]$.
+\end{proof}
+
+The \emph{function $\zeta$} and the number $\beta_0$ are, as in \eqref{eq:identity-zeta},
+\begin{equation}\label{eq:auxiliary-zeta}
+ \zeta:=W\conv p-S_h^TY,\qquad \beta_0:=-\zeta(\bref);\qquad \zeta=\aref Y-W\ \text{ on }[\bref,\tfrac65].
+\end{equation}
+Thus $\zeta$ is continuous on $\R$, and $\beta_0=w(\bref)-\aref Y(\bref)$. The second formula is restricted to that interval. On $(0,\bref)$ both $Y$ and $W$ vanish, while $\zeta$ need not vanish.
+
+\begin{lem}[Derivatives and break points of $\zeta$]\label{lem:auxiliary-breaks}
+On $(0,\frac65)$, away from $2\bref$, $1-\bref$ and $1+\bref$,
+\begin{align}
+ (W\conv p)'(x)&=\int W'(x-y)p(y)\dd y+w(\bref)\,[p(x-\bref)-p(x+\bref)],\label{eq:auxiliary-dWp}\\
+ (S_h^TY)'(x)&=\int Y(t)\,[h'(x-t)+h'(x+t)]\dd t-\frac{Y(x-1)+Y(1-x)}{\aref}.\label{eq:auxiliary-dST}
+\end{align}
+$\zeta$ is $C^1$ on $(0,\frac65)$ except for the following jumps of $\zeta'$:
+\begin{equation}\label{eq:auxiliary-jumps}
+ [\zeta']_{2\bref}=w(\bref)p(\bref),\qquad[\zeta']_{1-\bref}=-\frac{w(\bref)}{\aref^2}-\frac{Y(\bref)}{\aref},\qquad[\zeta']_{1+\bref}=-[\zeta']_{1-\bref} .
+\end{equation}
+In particular $\zeta'$ is continuous at $\bref$. \status{paper}
+\end{lem}
+\begin{proof}
+\eqref{eq:auxiliary-dWp}: $W$ has the jumps $\pm w(\bref)$ at $\pm\bref$ and is otherwise continuous and piecewise $C^1$. \eqref{eq:auxiliary-dST}: $h$ has the jump $-1/\aref$ at $1$ and is otherwise continuous and piecewise $C^1$. The two integrals are continuous in $x$. In \eqref{eq:auxiliary-dWp}, $p(x-\bref)$ jumps by $p(\bref)$ at $2\bref$ and by $1/\aref^2$ at $1+\bref$, and $p(x+\bref)$ jumps
+by $1/\aref^2$ at $1-\bref$. In \eqref{eq:auxiliary-dST}, $Y(x-1)$ jumps by $Y(\bref)$ at $1+\bref$, and $Y(1-x)$ jumps by $-Y(\bref)$ at $1-\bref$. Inside $(\bref,1)$ the functions $p$ and $Y$ are continuous. This gives \eqref{eq:auxiliary-jumps}.
+\end{proof}
+
+\paragraph{The approximation and its error.}
+$\widetilde Y$ is given on $[\tilde b,1]$ by polynomials of degree at most $27$ with rational coefficients, on the same $13$ intervals as $\tilde h$. On $(1,\frac65]$ it is defined by \eqref{eq:auxiliary-Volterra} with $\ta,\tb,\tih,\widetilde W,\tp$ in place of the exact objects; the result is again a piecewise polynomial, computed exactly. Let
+$\varepsilon_Y$ bound the residual $\ta\widetilde Y+S_{\tih}^T\widetilde Y-\widetilde W-\widetilde W\conv\tp$ on $[\tb,1]$, and let $Y_\infty\ge\sup\abs{\widetilde Y}$, $Y_1\ge\int\abs{\widetilde Y}$. For $Y$ the comparison is made on common support. Extend $\widetilde Y$ by
+its right trace at $\tb$ when comparing on $[\bref,\tb)$, and by zero when
+integrating outside its support. We give bounds from a second calculation
+using \file{checks/response.py}. The original rounded bounds are used later
+only as allowances.
+
+Let $K=W\conv p$, $\mathcal Y(t)=Y(\abs t)$, $F=\mathcal Y\conv h=S_h^TY$.
+Thus $\zeta=K-F$. The rational calculation reads the Chebyshev coefficients
+in \file{Ytilde.json}. It converts them to polynomials, computes the two
+Volterra steps exactly and checks the following bounds on the approximation
+using \eqref{eq:rational-correlation}. In this paragraph $\varepsilon_Y$ and
+its primed versions denote norms of the residual and its ordinary derivatives.
+\[
+ \begin{aligned}
+ (\varepsilon_Y,\varepsilon_Y',\varepsilon_Y'')&\le
+ (2.58\cdot10^{-30},3.884\cdot10^{-27},1.70\cdot10^{-23}),\\
+ (\norm{\widetilde Y},\norm{\widetilde Y'},\norm{\widetilde Y''})&\le(6,40,160).
+ \end{aligned}
+\]
+The internal jumps of $\widetilde Y$ on the positive half-line total at
+most $7\cdot10^{-31}$, those of $\tp$ at most $10^{-42}$. The residual
+vanishes on the two open intervals of continuation.
+
+\emph{Values.} Use $B=1.463\cdot10^{-33}$, $A=8.474\cdot10^{-34}$,
+$a_-=\ta-A$, and $H=1.596$, $L=3.455$, $D=1.301$, $P=5.283$ as respective
+bounds for the endpoint errors and the sizes of $h,h',W,p$ and their
+approximations. For errors of order $i$ on common support use
+\[
+\begin{array}{c|ccc}
+ & i=0&i=1&i=2\\ \hline
+ h_i&4.479\cdot10^{-33}&5.031\cdot10^{-32}&8.307\cdot10^{-31}\\
+ p_i&6.016\cdot10^{-31}&5.631\cdot10^{-30}&\\
+ w_i&2.636\cdot10^{-29}&1.345\cdot10^{-28}&3.251\cdot10^{-26}.
+\end{array}
+\]
+Here $w_i$ covers $W$ through $5$. These are the bounds proved in
+Proposition~\ref{prop:reference-transfer}, before relaxing its table entries.
+In particular $\norm p_1<2.429$ where the subscript on the norm indicates
+integration. As shorthand put
+\[
+ l_0=p_0+PB,\qquad l_h=h_1+LB,\qquad
+ l_p=p_1+144B,\qquad l_w=w_1+60B .
+\]
+They bound, respectively, the integral errors of $p,h',p'$ and of $W'$ on
+any interval of length at most one. For $p'$ the displaced jumps at
+$\bref,1-\bref$ cost at most $2(47+25)B$, and for $W'$ use the six
+intervals in Appendix~\ref{app:reference}. The point $1$ is fixed.
+Then
+\begin{equation}\label{eq:auxiliary-errors}
+\begin{aligned}
+ k_0&=2.429w_0+D l_0+4BDP,\quad
+ q=w_0+k_0+6A+14h_0+200B,\\
+ y^{(0)}&=4.44929(\varepsilon_Y+q),\qquad
+ y^{(i)}=\max\{y^{(i-1)},(q+0.935y^{(i-1)})/a_-\}\quad(i=1,2).
+\end{aligned}
+\end{equation}
+Here $k_0$ bounds the error of $K$, using the common domain and both
+displaced jumps of $W$. On the common part of $[\bref,1]$ replace the
+coefficients of the equation for $\widetilde Y$. The term $6A$ pays for
+the scalar, $14h_0$ for the kernel, since $\int\abs{\widetilde Y}<7$
+on the positive side. Changing the integration domain costs at most
+$12HB$. If $\bref<\tb$, compare the residual on $[\bref,\tb)$ to its
+value at $\tb$ with the exact operator and exact right side, keeping the
+constant continuation of $\widetilde Y$. The first term is constant.
+The Lipschitz costs per unit length are at most $12H$ for the integral
+and $7+7P+2DP$ for $W+K$ by \eqref{eq:auxiliary-dWp}. Together with the
+domain charge these are covered by $200B$. Applying the adjoint inverse
+proves the bound $y^{(0)}$. The other two bounds follow from
+\eqref{eq:auxiliary-Volterra} using $\int h<0.935$ and intervals ending
+at $1+\bref$ and $6/5$. The approximation satisfies its Volterra equation
+throughout $1<x\le6/5$, regardless of the location of its internal node.
+The three bounds are below $4.20\cdot10^{-28}$, $7.72\cdot10^{-28}$ and
+$1.30\cdot10^{-27}$ respectively. Use $y=2\cdot10^{-27}$ on the union,
+so $\abs Y<7$. For $\zeta$ we obtain $k_0+0.935y+14h_0+14BH<2\cdot10^{-27}$.
+
+\emph{First derivatives.}
+Write $j_h=1.415\cdot10^{-43}$, $j_w=1.79\cdot10^{-33}$,
+$j_p=10^{-42}$ and $j_y=7\cdot10^{-31}$ for the rounding jumps on one
+side. Put $b_w=w_0+7B$, $b_p=p_0+47B$ for trace errors. The two formulas
+of Lemma~\ref{lem:auxiliary-breaks} imply $\abs{Y'}<140$, since
+$(7+7P+2DP+14H)/a_-<140$. They bound the derivative errors for $K,F$ by
+\begin{align*}
+ k_1&=P l_w+3l_0+2(b_wP+Db_p)+2j_wP,\\
+ f_1&=2Hy+14BL+6l_h+6h_0+6j_h .
+\end{align*}
+Indeed $\abs{\widetilde W'}<3$, the trace terms in $K'$ use the same
+side of the shifted jumps, and $\int\abs{h'}=1/\aref$. In $F'$ the
+two displaced ends of the even extension cost at most $14BL$.
+Thus $k_1+f_1<7.38\cdot10^{-27}$. Subtracting the differentiated
+equations gives
+\begin{equation}\label{eq:response-first}
+ \abs{Y'-\widetilde Y'}\le(w_1+k_1+f_1+\varepsilon_Y'+40A)/a_-<
+ y_1:=3\cdot10^{-26}.
+\end{equation}
+For this first derivative only, the exclusion on common support need cover
+just the intervals from the exact to the approximate locations of
+$2\bref,1-\bref,1+\bref$, since the trace arguments remain on the same
+side elsewhere.
+
+\emph{Second derivatives.}
+For $0<x<6/5$, away from break points, differentiate on different factors:
+\begin{equation}\label{eq:response-mixed}
+\begin{aligned}
+ K''(x)&=(W'\conv p')(x)+w(\bref)[p'(x-\bref)-p'(x+\bref)]\\
+       &\qquad{}+p(\bref)W'(x-\bref)+W'(x-1)/\aref^2,\\
+ F''(x)&=(\mathcal Y'\conv h')(x)+Y(\bref)[h'(x-\bref)-h'(x+\bref)]
+                    -\mathcal Y'(x-1)/\aref .
+\end{aligned}
+\end{equation}
+The traces from $\pm6/5$ vanish since $h'$ is zero off $[\bref,1]$.
+For products involving a moving argument, the errors of $p'$ and $W'$
+at $x\mp\bref$ compared to $x\mp\tb$ are at most $p_1+4000B$ and
+$w_1+1000B$ on corresponding sides. To check this, compare first at
+the same argument if it is outside the actual displacement interval.
+Otherwise move to its nearer edge on the required side, moving each
+argument at most $3B$. Use the Lipschitz bounds $400$ and $51$ from
+Appendix~\ref{app:reference} and the bounds $100,13$ on the approximations.
+At the fixed point $x=1$ the two shifted arguments meet their respective
+jumps simultaneously, so one-sided comparison applies. The two sides of
+zero are also compared separately.
+
+For $\mathcal Y'$ the displaced intervals, including both support ends,
+have total length at most $2(1+2+1+1)B\le12B$. Subtraction now gives
+\begin{align*}
+ k_2={}&47l_w+3l_p+2(47b_w+D(p_1+4000B))+7b_p+P(w_1+1000B)\\
+       &{}+H^2w_1+6Hh_0+50j_w+3j_p,\\
+ f_2={}&2Hy_1+12BL(140+40)+40l_h+40h_0\\
+       &{}+2\bigl((y+140B)L+6(h_1+9B)\bigr)+2j_y L+40j_h .
+\end{align*}
+Here $k_i,f_i$ bound errors in the ordinary derivatives. The final two
+terms of each expression account for replacing the exact jumps by
+those of the approximations at the additional nodes. Consequently
+\begin{equation}\label{eq:response-second}
+ \abs{\zeta''-\tilde\zeta''}\le k_2+f_2<1.20\cdot10^{-25},\qquad
+ \abs{Y''-\widetilde Y''}\le
+ \frac{w_2+k_2+f_2+\varepsilon_Y''+160A}{a_-}<2.738\cdot10^{-23}.
+\end{equation}
+These inequalities apply outside strips about the moving breaks in
+\eqref{eq:response-mixed}, with the one-sided convention at fixed breaks.
+
+\begin{certificate}{auxiliary}{Enclosure of $Y$ and $\zeta$}\label{cert:auxiliary-Y}
+\certfield{Statement} $\varepsilon_Y\le2.58\cdot10^{-30}$, and
+\[
+\begin{aligned}
+ &\abs{Y-\widetilde Y}\le4.8\cdot10^{-26}\ \text{on }[\bref,1],\quad\le8.8\cdot10^{-26}\ \text{on }[1,1+\bref],\quad\le1.5\cdot10^{-25}\ \text{on }[1+\bref,\tfrac65];\\
+ &\abs{\zeta-\tilde\zeta}\le2.9\cdot10^{-25},\qquad\abs{\zeta'-\tilde\zeta'}\le7.7\cdot10^{-25},\qquad\abs{\zeta''-\tilde\zeta''}\le5.0\cdot10^{-24}\qquad\text{on }(0,\tfrac65],
+\end{aligned}
+\]
+and $\abs{Y'-\widetilde Y'}\le1.3\cdot10^{-24}$ on $[\bref,1]$, the derivatives outside the strips of Section~\ref{app:reference-transfer}. Here $\tilde\zeta:=\widetilde W\conv\tp-S_{\tih}^T\widetilde Y$.
+\certfield{Arithmetic} The coefficients of $\widetilde Y$ are fixed rational numbers; how they were found (collocation) is irrelevant. All convolutions are computed exactly as in \eqref{eq:reference-parts}, in ball arithmetic with 500 bits. The independent rational calculation in \file{checks/response.py} gives \eqref{eq:auxiliary-errors}--\eqref{eq:response-second}. These justify the tighter allowances even when a diagnostic in the original log rounds to a larger number.
+\certfield{Success} The rational bounds are below the thresholds of the statement. The two formulas for $\zeta(\bref)$ in \eqref{eq:auxiliary-zeta} give overlapping balls. Negative control: a change of one Chebyshev coefficient of $\widetilde Y$ by $10^{-6}$ raises the residual above $6\cdot10^{-7}$ (six coefficients, on the first, the middle and the last piece, were tried one at a time).
+\certfield{Used in} Certificates~\ref{cert:auxiliary-values}, \ref{cert:identity-P1}, and wherever values of $Y$ or $\zeta$ are used.
+\end{certificate}
+
+\subsection{Values}\label{app:auxiliary-values}
+
+Table~\ref{tab:auxiliary-values} collects values and extrema of $Y$, $\zeta$ and $S_hp$. The weighted norms that Section~\ref{sec:cluster} needs are suprema over shifts; they are defined in \eqref{eq:cluster-Hdef} and certified in Certificate~\ref{cert:cluster-couplings}.
+
+\begin{certificate}{auxiliary}{Values of $Y$, $\zeta$ and $S_hp$}\label{cert:auxiliary-values}
+\certfield{Statement} The entries of Table~\ref{tab:auxiliary-values} are correct: a decimal number differs from the exact value by at most one unit of its last digit.
+\certfield{Arithmetic} As in Certificate~\ref{cert:reference-table}, on the exact piecewise polynomials $\widetilde Y,\tilde\zeta$; the errors of Certificate~\ref{cert:auxiliary-Y} are added to every ball. The slope jumps are those of $\tilde\zeta$ at the break points; they agree with \eqref{eq:auxiliary-jumps}.
+\certfield{Success} The program prints the enclosures; the radii are below $10^{-10}$.
+\certfield{Used in} Sections~\ref{sec:identity}, \ref{sec:cluster} and Appendices~\ref{app:cluster}--\ref{app:transfer}: the values $Y(\bref)$, $\beta_0$, $\sup\abs Y$, $\sup\abs\zeta$, $\zeta'(\bref)$, $S_hp(\bref)$, the slope jumps of $\zeta$ and $\int Y(p+p\ac p)$. The other entries describe the functions and are not used in the proof.
+\end{certificate}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+quantity & value & quantity & value\\
+\midrule
+$Y(\bref)=\min Y$, $\ \sup\abs Y=-Y(\bref)$ & $-5.89582483144$ & $\zeta'(\bref)$ & $9.15722592167$\\
+$\max Y$, near $0.68766$ & $5.38128067146$ & $[\zeta']_{2\bref}$ & $0.855452708444$\\
+$Y(1)=\max_{[1,1.2]}Y$ & $1.35641772113$ & $[\zeta']_{1-\bref}=-[\zeta']_{1+\bref}$ & $8.99679888188$\\
+$Y(1.2)=\min_{[1,1.2]}Y$ & $-3.50088501044$ & $\int Y(p+p\ac p)$ & $-12.7500706334$\\
+$Y'(\bref)$ & $17.7159905649$ & $S_hp(\bref)=-\aref p(\bref)$ & $-3.31027198656$\\
+$\beta_0=-\zeta(\bref)=-\min_{[\bref,1.2]}\zeta$ & $3.85625688581$ & $\inf_{(0,\bref)}S_hp$ & $-4.38485340552$\\
+$\max_{[\bref,1.2]}\zeta$ & $2.07473636180$ & $\sup_{(0,\bref)}S_hp$ & $-3.31027198656$\\
+$\inf_{(0,\bref)}\zeta=-\sup\abs\zeta$ & $-4.60815055051$ & & \\
+\bottomrule
+\end{tabular}
+\caption{Certified values. On $(0,\bref)$, $\zeta\le-\beta_0$, and $-\beta_0$ is the limit at $\bref$. The supremum of $\abs\zeta$ is taken over $(0,1.2]$.}
+\label{tab:auxiliary-values}
+\end{table}
+
+\paragraph{Endpoint assertions in the table.}
+The rational check in \file{checks/smoothing.py} uses $K-F$ for $\zeta$
+on both sides of $\tb$. It checks the fifteen entries in the source of
+Table~\ref{tab:auxiliary-values}, with a reserve of $10^{-18}$ in the
+last-place comparison. For $S_hp=h\ac p+p\ac h$ the value error is
+at most $2(7h_0+Hl_0)$ by expansion. In the integral of $Y(p+p\ac p)$
+the errors in the two factors on common support are at most $y$ and
+$p_0+2Pl_0$. The unmatched interval costs at most $7B(P+P^2)$.
+All these terms and the trace errors above are below the reserve.
+
+For each reported interior extremum, a global polynomial bound is
+paired with a rational witness on a piece or its one-sided endpoint.
+For the claims that extrema occur \emph{at} support endpoints a
+further step is necessary. Write $T=10^{-6}$. On one-sided intervals
+of length $2T$ the approximate derivatives of $Y$ exceed $1$ at the
+left end and are below $-1$ to the right of $1$ and to the left of
+$6/5$. For $\zeta$ the slope exceeds $1$ on both sides of $\tb$ and
+for $S_hp$ it exceeds $1$ on the left. The latter derivative on
+$0<t<\bref$ is
+\[
+ -(h'\ac p)(t)+(p\ac h')(t)-p(1-t)/\aref .
+\]
+Its error is bounded by $2(Ll_0+P l_h)+Hp_0+Ph_0+2Pj_h$, since the
+trace $1-t$ is on common support there away from $t=0$. For comparisons
+at $t=\bref$ use limits on the same side. The positive slope of $\zeta$
+persists across $\bref$ by \eqref{eq:auxiliary-dWp} and \eqref{eq:auxiliary-dST}.
+For $Y'$ and the other endpoint slopes the first-derivative comparison
+extends to the respective side of each endpoint by the same formulas.
+On the rest, starting at distance $T$ rather than $2T$, the polynomial
+ranges have a gap of at least $10^{-7}$ from the proposed extremum.
+The intervals overlap even after the displacement of the endpoint.
+
+\subsection{The main term: a lower bound for \texorpdfstring{$Q_1''$}{Q1''}}\label{app:auxiliary-H1}
+
+The next two subsections concern the functions $q_e$ and $\vartheta$ of Section~\ref{sec:cluster-main}. We recall them in the form in which they are evaluated. Let $\Psi(z)=\int W(s)\phi(s+z)\dd s$ and $q_e=\frac12(\Psi-\Psi(0))$. Since $W$ and $\phi$ are even and $W=0$ on $(-\bref,\bref)$,
+\begin{equation}\label{eq:auxiliary-qe}
+ q_e(z)=\tfrac12\bigl(\Psi_+(z)+\Psi_+(-z)\bigr)-\Psi_+(0),\qquad\Psi_+(z):=\int_{\bref}^1w(t)\,\phi(t+z)\dd t\qquad(\abs z\le0.16).
+\end{equation}
+The integral ends at $1$ because $\phi(t+z)=0$ for $t\ge1$, $\abs z\le0.16<\bref$. Since $t+z>0$ on the domain of integration and $\phi'$ is continuous on $(0,\infty)$, $\Psi_+$ is twice differentiable with
+\begin{equation}\label{eq:auxiliary-qe2}
+ q_e''(z)=\tfrac12\int_{\bref}^1w(t)\,[\phi''(t+z)+\phi''(t-z)]\dd t,\qquad q_e''(0)=c_0 ,
+\end{equation}
+where $c_0=\int_{\bref}^1w\,\phi''$ is the number in Table~\ref{tab:reference-values}.
+For $0\le u,v\le0.16$ put
+\begin{equation}\label{eq:auxiliary-ABCE}
+ \mathsf A(u)=w(\bref+u),\quad\mathsf B(v)=\sigma_a(\bref-v),\quad\mathsf C(v)=1-\U(\bref-v),\quad\mathsf E(u)=h(\bref+u),
+\end{equation}
+where $\mathsf C(0)$ is the limit $1-\U(\bref-)$. Then for $0\le x\le0.16$ the function $\vartheta$ of \eqref{eq:cluster-theta} is
+\begin{equation}\label{eq:auxiliary-theta}
+ \vartheta(x)=\int_0^x\bigl[\mathsf A(x-v)\mathsf B(v)+\mathsf C(v)\mathsf E(x-v)\bigr]\dd v,\qquad\vartheta(-x)=\vartheta(x).
+\end{equation}
+All four functions are $C^2$ on $[0,0.16]$ (Table~\ref{tab:reference-breaks}; $0.16<\bref$ and $\bref+0.16<2\bref$), and by Lemmas~\ref{lem:reference-identities} and~\ref{lem:reference-breaks}
+\begin{equation}\label{eq:auxiliary-startvalues}
+\begin{aligned}
+ &\mathsf B(0)=0, & &\mathsf B'(0)=-\phi'(\bref)=\beta=\aref h'(\bref), & &\mathsf B''(0)=\phi''(\bref)=-\aref h''(\bref),\\
+ &\mathsf E(0)=0, & &\mathsf C(0)=\aref w(\bref), & &\mathsf C'(0)=\U'(\bref-)=-\aref w'(\bref).
+\end{aligned}
+\end{equation}
+Differentiating \eqref{eq:auxiliary-theta} twice we get, because $\mathsf B(0)=\mathsf E(0)=0$,
+\begin{equation}\label{eq:auxiliary-theta2}
+\begin{aligned}
+ \vartheta''(x)={}&\mathsf A(0)\mathsf B'(x)+\mathsf A'(0)\mathsf B(x)+\mathsf C(x)\mathsf E'(0)\\
+ &+\int_0^x\bigl[\mathsf A''(x-v)\mathsf B(v)+\mathsf C(v)\mathsf E''(x-v)\bigr]\dd v,
+\end{aligned}
+\end{equation}
+and $\vartheta(0)=\vartheta'(0)=0$, $\vartheta''(0)=w(\bref)\beta+\aref w(\bref)h'(\bref)=2w(\bref)\beta$. So the even extension is $C^2$ on $[-0.16,0.16]$. Let $Q_1:=q_e-\frac12\vartheta$, which is even as well.
+
+\begin{prop}[Lower bound for $Q_1''$]\label{prop:auxiliary-H1}\status{paper + Certificate~\ref{cert:auxiliary-H1}}
+\begin{equation}\label{eq:auxiliary-H1}
+ Q_1''(z)\ \ge\ 2.1528-22.6\,z^2\qquad\text{for }\abs z\le0.16 .
+\end{equation}
+\end{prop}
+\begin{proof}
+Use \eqref{eq:auxiliary-qe2} and \eqref{eq:auxiliary-theta2}.
+The script \file{checks/smoothing.py} uses the right sides with the
+rational approximations. It forms the derivatives \emph{inside} their
+integrals on the separate open pieces. Thus a small discontinuity of
+the approximations at a knot is never differentiated as if it were
+part of the exact function.
+
+Here are explicit transfer estimates. In $\Psi_+''$ the factor $w$
+has error below $10^{-30}$ on common support. The error in $\phi''$
+is below $10^{-30}$ off the strips, and both second derivatives have
+absolute value at most $20$ by \eqref{eq:reference-dphi} and the
+polynomial bounds. There are at most two strips on the positive
+half-line and the integration endpoints differ by at most $B$. Using
+$\abs{w}<1.301$ gives an error below $10^{-26}$.
+On $[0,0.16]$ the arguments defining $\mathsf A,\mathsf B,\mathsf C,\mathsf E$
+stay on their respective sides of the endpoint. Shifting that endpoint by
+at most $B$ costs at most $10^3\cdot 4B$ in each of orders $0,1,2$,
+by the one-sided bounds of Appendix~\ref{app:reference}. The factor
+$4$ allows comparison at a common interior point. For traces at an
+edge of a strip of width $16B$ use $16B$ instead of $4B$.
+The resulting errors in the four functions and the first derivatives
+used here are below $10^{-27}$. Those in $\mathsf A''$ and
+$\mathsf E''$ are below $4\cdot10^{-26}$ and $10^{-27}$. Each
+undifferentiated factor has size below $4$, and each derivative in
+\eqref{eq:auxiliary-theta2} has size below $20$. Expanding the differences
+of the five products, with length at most $0.16$ for the last two,
+gives an error below $10^{-23}$. The check reserves $10^{-20}$
+before testing the eight polynomial pieces. This proves the claimed
+inequality, including the values at the knots by continuity. At zero,
+$Q_1''(0)=c_0-w(\bref)\beta=2.1528342\ldots$.
+\end{proof}
+
+\begin{certificate}{auxiliary}{Lower bound for $Q_1''$}\label{cert:auxiliary-H1}
+\certfield{Statement} $\min_{0\le z\le0.16}\bigl(Q_1''(z)-2.1528+22.6z^2\bigr)\ge3.42\cdot10^{-5}$.
+\certfield{Arithmetic} Ball arithmetic (500 bits); $Q_1''$ with approximate functions is an exact piecewise polynomial; its range is found by certified monotone pieces, and the transfer error ($4.3\cdot10^{-26}$ for $q_e''$, $2.2\cdot10^{-25}$ for $\vartheta''$) is subtracted.
+\certfield{Success} The program prints a minimum $3.42218534\ldots\cdot10^{-5}$, attained at $z=0$, and $Q_1''(0)=2.15283422185$, $Q_1''(0.16)=1.61669430684$.
+\certfield{Used in} Proposition~\ref{prop:cluster-main} through \eqref{eq:cluster-H1}.
+\end{certificate}
+
+\subsection{The cost of smoothing: an upper bound for \texorpdfstring{$\vartheta$}{theta}}\label{app:auxiliary-H2}
+
+\begin{prop}[Upper bound for $\vartheta$]\label{prop:auxiliary-H2}\status{paper + Certificate~\ref{cert:auxiliary-H2}}
+\begin{equation}\label{eq:auxiliary-H2}
+ \vartheta(x)\ \le\ w(\bref)\,\beta\,x^2\,(1+2.7\,x^2)\qquad\text{for }\abs x\le0.11 .
+\end{equation}
+\end{prop}
+
+Both sides agree up to the order $x^3$ at $x=0$, so a computation on intervals cannot succeed near $0$. There we use an exact expansion.
+
+\begin{lem}[Fourth order bound near $0$]\label{lem:auxiliary-fourth}\status{paper}
+Let $0<x_1<0.16$. On $[0,x_1]$ suppose that $\mathsf B,\mathsf E\ge0$ are $C^3$ and $\mathsf A,\mathsf C$ are $C^2$, and let
+\[
+\begin{aligned}
+ \mathsf B'''&\le\beta_3, &\mathsf E'''&\le e_3, &\mathsf A''&\le\alpha_2, &\mathsf C''&\le\gamma_2,\\
+ \mathsf B(v)&\le M_Bv, &\mathsf E(u)&\le M_Eu, &\abs{\mathsf B'''}&\le M_{3B}, &\abs{\mathsf E'''}&\le M_{3E}
+\end{aligned}
+\]
+with $\alpha_2,\gamma_2\ge0$. Then for $0<x\le x_1$
+\begin{equation}\label{eq:auxiliary-fourth}
+\begin{aligned}
+ \frac{\vartheta(x)-w(\bref)\beta x^2}{x^4}\le{}&\frac1{24}\Bigl[-2\aref w'(\bref)h''(\bref)+w(\bref)\beta_3+\aref w(\bref)e_3+\alpha_2M_B+\gamma_2M_E\Bigr]\\
+ &+\frac{x_1}{120}\,w'(\bref)\,(M_{3B}+\aref M_{3E}).
+\end{aligned}
+\end{equation}
+\end{lem}
+\begin{proof}
+Write $w_0=w(\bref)$, $w_1=w'(\bref)>0$, $h_1=h'(\bref)$, $h_2=h''(\bref)$. By \eqref{eq:auxiliary-startvalues} and Taylor's formula
+\begin{align*}
+ \mathsf A(u)&=w_0+w_1u+\mathsf A_2(u), & \mathsf B(v)&=\aref h_1v-\tfrac12\aref h_2v^2+\mathsf B_3(v),\\
+ \mathsf C(v)&=\aref w_0-\aref w_1v+\mathsf C_2(v), & \mathsf E(u)&=h_1u+\tfrac12h_2u^2+\mathsf E_3(u),
+\end{align*}
+with $\mathsf A_2\le\frac12\alpha_2u^2$, $\mathsf C_2\le\frac12\gamma_2v^2$, $\mathsf B_3\le\frac16\beta_3v^3$, $\mathsf E_3\le\frac16e_3u^3$, $\abs{\mathsf B_3}\le\frac16M_{3B}v^3$, $\abs{\mathsf E_3}\le\frac16M_{3E}u^3$. Insert this in \eqref{eq:auxiliary-theta} with $u=x-v$. The terms of degree one in $(u,v)$ are
+$\aref w_0h_1(u+v)=w_0\beta x$; they integrate to $w_0\beta x^2$. The terms of degree two are $\frac12\aref w_0h_2(u^2-v^2)+(\aref w_1h_1-\aref w_1h_1)uv$, and they integrate to $0$. The remaining terms are
+\[
+ -\tfrac12\aref w_1h_2(uv^2+u^2v)+w_0\mathsf B_3(v)+\aref w_0\mathsf E_3(u)+\mathsf A_2(u)\mathsf B(v)+\mathsf C_2(v)\mathsf E(u)+w_1u\,\mathsf B_3(v)-\aref w_1v\,\mathsf E_3(u).
+\]
+Now use $\int_0^xu^mv^n\dd v=\frac{m!\,n!}{(m+n+1)!}x^{m+n+1}$. The first term gives $-\frac1{12}\aref w_1h_2x^4$. The next four are bounded with $\mathsf B,\mathsf E\ge0$ by $\frac{x^4}{24}$ times $w_0\beta_3$, $\aref w_0e_3$, $\alpha_2M_B$ and $\gamma_2M_E$. The last two are at most $\frac{x^5}{120}w_1M_{3B}$ and $\frac{x^5}{120}\aref w_1M_{3E}$.
+\end{proof}
+
+\paragraph{Endpoint calculation.}
+Set $I(t)=\int h'(x)h''(x+t)\dd x$, with ordinary derivatives extended
+by zero. From \eqref{eq:reference-dphi}, for $0<t<\bref$ one has
+$\phi'''(t)=-I(t)$, since $h'$ vanishes for $x>1-\bref$ and is
+continuous at $1-\bref$. For $\bref<t<1-\bref$ one has
+\begin{equation}\label{eq:auxiliary-third}
+ \aref h'''(t)=I(t)+h''(1-t)/\aref.
+\end{equation}
+In particular $\mathsf B'''(0+)=I(\bref)$ and
+$\aref\mathsf E'''(0+)=I(\bref)+h''((1-\bref)-)/\aref$. The side in this
+last term matters. We compute $I(\tb)$ for the approximations by
+\eqref{eq:rational-correlation}. Changing the argument by $B$ costs at
+most $117B$ since $\TV(h')\le13$ and $\abs{h''}\le9$. Changing the two
+factors costs at most
+\[
+ 9l_h+3.455(h_2+2\cdot 16B\cdot18)<10^{-26},
+\]
+using the two strips for $h''$. Here $h_2$ is the error bound from
+the beginning of this appendix. This calculation avoids any need to
+compare third derivatives across a jump of $h''$.
+
+Take $t_0=10^{-7}$. On $[0,t_0]$ the Lipschitz bounds for
+$\mathsf A'',\mathsf C''$ are $320,200$ by Appendix~\ref{app:reference}.
+For $\mathsf B''',\mathsf E'''$ they are $117,310$ by the translation
+bound on $I$ and \eqref{eq:auxiliary-third}, since
+\[
+ \abs I\le 1.596\cdot9<15,\qquad
+ \abs{h'''}\le2\cdot1.596\cdot9/0.626<46,\qquad
+ (117+1.596\cdot46)/0.626<310.
+\]
+Use the right endpoint derivative values at zero plus these Lipschitz
+bounds times $t_0$ as upper bounds for the four derivatives, taking the
+maximum with zero for the first two. Also take
+$M_B=\beta+15t_0$, $M_E=h'(\bref)+9t_0$, $M_{3B}=15$, $M_{3E}=46$.
+The bound for $M_B$ uses $\abs{\phi''}\le1.596\cdot3.455$ on $(0,\bref)$.
+The sign conditions follow from feasibility and $h\ge0$.
+
+All endpoint inputs, including the two third derivatives, have errors
+below $10^{-20}$ by the preceding estimates. In particular for the
+trace of $h''$ at $1-\bref$ use the common left side and the bound $46$.
+The script \file{checks/smoothing.py} uses the corresponding rational
+values and adds $10^{-14}$ to the final right side of
+\eqref{eq:auxiliary-fourth}. This covers substitution of the inputs
+by the product rule for differences, since the four second and third
+derivatives have absolute value below $50$, the other factors below $10$
+and $\max(0,\cdot)$ is $1$-Lipschitz. The result is below $0.83120955$.
+
+\paragraph{The interval away from zero.}
+For $t_0\le x\le0.11$ take the convolution in
+\eqref{eq:auxiliary-theta} of the four approximations as written,
+translating the endpoint in their definitions to $\tb$. The error in
+each factor is at most $10^{-29}$ by its value bound and its first
+derivative bound on the same side. Their sizes are below $4$. In
+$w(\bref)\beta$ the error is at most $10^{-28}$ by the same comparison
+and $\beta=\aref h'(\bref)$. Thus $10^{-27}x$ covers the total error in
+$w(\bref)\beta x^2(1+2.7x^2)-\vartheta(x)$. Subtract this allowance and
+$0.00635x^4$ and check nonnegativity on the four rational polynomial
+pieces. In particular no division by a small number is involved.
+
+\begin{certificate}{auxiliary}{Upper bound for $\vartheta$}\label{cert:auxiliary-H2}
+\certfield{Statement} (a) $w(\bref)\beta x^2(1+2.7x^2)-\vartheta(x)\ge0.00635\,x^4$ for $10^{-7}\le x\le0.11$. (b) With $x_1=10^{-7}$ the right side of \eqref{eq:auxiliary-fourth} is at most $0.83121$, while $2.7\,w(\bref)\beta\ge0.83898$.
+\certfield{Arithmetic} Rational arithmetic as above. Independently the ball computation with 500 bits uses the split at $10^{-6}$ and encloses the quotient on geometric cells $[u,1.05u]$ above that point.
+\certfield{Success} The rational comparison gives $0.83120955<0.83898$ in (b) and a nonnegative difference after subtracting the required margin in (a). The ball calculation gives $0.8312095\ldots$ at its own split and a lower bound $0.006353\ldots$ for the quotient above it.
+\certfield{Used in} Proposition~\ref{prop:cluster-main} through \eqref{eq:cluster-H2}.
+\end{certificate}
+
+\begin{proof}[Proof of Proposition~\ref{prop:auxiliary-H2}]
+Use evenness and $\vartheta(0)=0$. For $10^{-7}\le x\le0.11$ apply part (a) of Certificate~\ref{cert:auxiliary-H2}. For $0<x\le10^{-7}$ apply Lemma~\ref{lem:auxiliary-fourth} and part (b).
+\end{proof}
+
+The constant $2.7$ is nearly optimal. Letting $x_1\to0$ in \eqref{eq:auxiliary-fourth} and in the corresponding lower bound one finds
+\[
+ \lim_{x\to0}\frac{\vartheta(x)-w(\bref)\beta x^2}{w(\bref)\beta x^4}=2.67495016\ldots
+\]
+In \eqref{eq:auxiliary-H1} the constant $2.1528$ is the exact value $Q_1''(0)$ rounded down in the fourth decimal.
+
+\subsection{The pointwise inequality (P1)}\label{app:auxiliary-P1}
+
+The inequality \eqref{eq:identity-P1} is stated in Certificate~\ref{cert:identity-P1}, and Appendix~\ref{app:identity-positivity} reduces it to $a_1=0.6219$ and the two end points of the range of $\alpha'$. Here is how it is evaluated. On $[\bref,1]$ all of $w,Y,h,p$ are approximated on the \emph{same} partition. So on each of the $13$ intervals $\tw-\alpha'\widetilde Y$ and $\tih+\alpha'\tp$ are single polynomials. For a
+closed subinterval $[u,v]$, with $\kappa=1.3$ and $E_w,E_Y,E_h,E_p$ the error bounds,
+\begin{equation}\label{eq:auxiliary-P1}
+\begin{aligned}
+ \Xi\ \ge\ {}&\min_{[u,v]}(\tw-\alpha'\widetilde Y)-E_w-\abs{\alpha'}E_Y\\
+ &-\kappa\Lambda(v)\Bigl(\frac1{a_1}-\min_{[u,v]}(\tih+\alpha'\tp)+E_h+\abs{\alpha'}E_p\Bigr)_+\quad\text{on }[u,v].
+\end{aligned}
+\end{equation}
+Subintervals are bisected until the bound is sharp to $10^{-7}$. The first one starts at $\tb-10^{-32}<\bref$. Table~\ref{tab:auxiliary-P1} lists the minima; the outer two columns prove \eqref{eq:identity-P1}, the inner ones show how the margin depends on $\alpha'$.
+
+Here is a second calculation giving the location of the first minimum.
+It uses only the polynomial inputs. For all four displayed values of
+$\alpha'$ and $x\in[\bref,\bref+0.0002]$ the positive part is active.
+Indeed $h(x)\le3.455\cdot0.0002$, $\abs p<5.283$ and $a_1=0.6219$.
+In this interval $w'>1.94$, $\abs{Y'}<41$, $\abs{p'}<47$,
+$\kappa\Lambda<0.072$, and $h'\ge0$. The one-sided comparisons follow
+from the derivative bounds on the adjacent polynomial pieces. Hence
+\[
+ \Xi'\ge1.94-0.009\cdot41-
+       0.072(4\cdot1.66+0.009\cdot47)>1 .
+\]
+For $x\in[\tb+0.0001,1]$ set $t=4(x-\tb)+10^{-30}$ and bound
+$\kappa\Lambda$ from above by
+\[
+ U_+(x)=1.3\cdot0.055\left(\sum_{j=0}^{28}\frac{t^j}{j!}
+                             +\frac{2\cdot4^{29}}{29!}\right).
+\]
+Here $4(x-\bref)\le t\le4$ and the successive ratios in the tail are
+less than $1/2$. For the approximations the script checks that
+$\tw-\alpha'\widetilde Y$ and
+$\tw-\alpha'\widetilde Y-U_+(1/a_1-\tih-\alpha'\tp)$ both exceed the
+approximate value at $\tb$ by at least $10^{-18}$. Taking the lesser
+of the two allows either sign of the parenthesis. Since $U_+<4$, the
+transfer costs less than $10^{-20}$, including the endpoint value.
+The check on $[1,1.2]$ uses a lower bound on every piece and an upper
+witness on one of them. The program is \file{checks/smoothing.py}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$\alpha'$ & $-0.0048$ & $-0.0047$ & $0.0071$ & $0.0089$\\
+\midrule
+$\min_{[\bref,1]}\Xi$ for $a_1=0.6219$ (attained at $\bref$) & $0.0168451$ & $0.0174725$ & $0.0915004$ & $0.1027928$\\
+$\min_{[1,1.2]}(W-\alpha'Y)$ & $0.2097280$ & -- & $0.2513885$ & $0.2576901$\\
+\bottomrule
+\end{tabular}
+\caption{Minima for \eqref{eq:identity-P1}. The errors are at most $10^{-7}$.}
+\label{tab:auxiliary-P1}
+\end{table}

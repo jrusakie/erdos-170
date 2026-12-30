@@ -1,0 +1,54 @@
+typed copy of final_x.py (first 179 lines) executed; V_s = [2.24224431198e-8 +/- 4.72e-20]
+  s2     nondecreasing: from 0 (all variables 0) to [2.737898318e-7 +/- 2.20e-17]
+  sS     nondecreasing: from 0 (all variables 0) to [0.0005232493017 +/- 4.64e-14]
+  sT2    nondecreasing: from 0 (all variables 0) to [3.186347180e-7 +/- 1.76e-17]
+  sT     nondecreasing: from 0 (all variables 0) to [0.0005644773849 +/- 4.08e-14]
+  eLd    nondecreasing: from 1.00000 (all variables 0) to [1.246076731 +/- 4.13e-10]
+  EJ     nondecreasing: from 0 (all variables 0) to [0.01954577419 +/- 2.04e-12]
+  EK     nondecreasing: from 0 (all variables 0) to [5.115428754e-5 +/- 4.98e-15]
+  EJ0    nondecreasing: from 0 (all variables 0) to [0.01944222210 +/- 4.78e-12]
+  EK0    nondecreasing: from 0 (all variables 0) to [4.582575695e-5 +/- 4.42e-16]
+  Ae     nondecreasing: from 0 (all variables 0) to [1.081562789 +/- 2.99e-10]
+  E1     nondecreasing: from 0 (all variables 0) to [0.01029213057 +/- 5.51e-13]
+  EKk    nondecreasing: from 0 (all variables 0) to [1.702880403e-6 +/- 2.74e-16]
+  no_I   nondecreasing: from [2.09462 +/- 2.27e-6] (all variables 0) to [2.353120790 +/- 1.94e-10]
+  ni_I   nondecreasing: from [0.617891 +/- 2.01e-8] (all variables 0) to [0.6941453018 +/- 3.98e-12]
+  no_Id  nondecreasing: from [2.09462 +/- 2.27e-6] (all variables 0) to [2.637421948 +/- 1.47e-10]
+  ni_Id  nondecreasing: from [0.617891 +/- 2.01e-8] (all variables 0) to [0.7780110829 +/- 5.49e-12]
+  wo_I   nondecreasing: from [4.26401 +/- 4.33e-6] (all variables 0) to [4.759825685 +/- 4.78e-10]
+  wi_I   nondecreasing: from [1.25784 +/- 1.68e-6] (all variables 0) to [1.404097338 +/- 2.39e-10]
+  wo_Id  nondecreasing: from [4.71246 +/- 4.63e-6] (all variables 0) to [5.872092517 +/- 3.93e-10]
+  wi_Id  nondecreasing: from [1.39013 +/- 3.67e-6] (all variables 0) to [1.732204080 +/- 3.60e-10]
+(a) type check passed: 1352255 operations; evaluations certified nondecreasing in (V, delta, H1, H2, H3): {'eps_n': 1879, 'Jcost': 16911, 'eps_C': 1879, 'eps_L': 330, 'lipL': 220, 'eps_E': 110, 'lipE': 220}  (2 s)
+    negative control: V (1 - V/V_s) refused (product of variables without sign)
+(b) control (NUMERICAL): 40 random points of the box, max value/top value: {'eps_n': 1.0, 'eps_C': 1.0, 'eps_L': 0.947614, 'eps_E': 0.886087, 'lipL': 1.0, 'Jcost': 1.0}
+(c) windows
+  Fh, W*p at x+S                             needed [-0.110000,+0.270197] used [-0.110000,+0.270197]  outside by 0.00e+00 (left) 2.00e-33 (right)
+  P5 at T                                    needed [-0.160000,+0.160000] used [-0.160000,+0.160000]  outside by 0.00e+00 (left) 0.00e+00 (right)
+  P6 at x+S and T                            needed [-0.160000,+0.270197] used [-0.160000,+0.270197]  outside by 0.00e+00 (left) 2.00e-33 (right)
+  Fh, zeta, SpY at t+S                       needed [+0.050197,+1.110000] used [+0.050197,+1.110000]  outside by 2.00e-33 (left) 0.00e+00 (right)
+  Jb: h^', p' and jumps on b+x+S             needed [+0.160197,+0.430394] used [+0.160197,+0.430197]  outside by 2.00e-33 (left) 1.97e-04 (right)
+  T2, S13: b+T+x                             needed [+0.160197,+0.320197] used [+0.160197,+0.330197]  outside by 2.00e-33 (left) 0.00e+00 (right)
+  G6, G15: x+S                               needed [+0.160197,+0.270197] used [+0.160197,+0.280197]  outside by 2.00e-33 (left) 0.00e+00 (right)
+  J1: 1-x-u                                  needed [+0.729803,+1.000000] used [+0.720000,+1.000000]  outside by 0.00e+00 (left) 0.00e+00 (right)
+  cp Wc, Yc: s-x-u and s-u, s in I           needed [-0.110000,+1.110000] used [-0.110000,+1.110000]  outside by 2.00e-33 (left) 0.00e+00 (right)
+  cp hc, pc: s+x+u and s+u, s in I           needed [+0.050197,+1.270197] used [+0.050197,+1.270000]  outside by 2.00e-33 (left) 1.97e-04 (right)
+  cp We, Yev: t-s-u                          needed [-0.949803,+0.949803] used [-0.950000,+0.950000]  outside by 0.00e+00 (left) 0.00e+00 (right)
+  cp W, Y (Delta): s-u-z                     needed [+0.000197,+1.160000] used [+0.000197,+1.160000]  outside by 2.00e-33 (left) 0.00e+00 (right)
+  sup|W'|: s, s-x, t-s for s in I            needed [+0.160197,+1.055000] used [+0.160197,+1.110000]  outside by 2.00e-33 (left) 0.00e+00 (right)
+  costs: t+S                                 needed [+0.160197,+1.110000] used [+0.160197,+1.110000]  outside by 2.00e-33 (left) 0.00e+00 (right)
+  sup|h'| on [b,2b+.11]        = [3.454308743 +/- 3.05e-10] ; used (sup|h'| [b,b+.27]) = [3.454308743 +/- 3.05e-10] ; no larger: True
+  sup|p'| on [b,2b+.11]        = [24.28907777 +/- 2.61e-9] ; used (sup|p'| [b,b+.27]) = [24.28907777 +/- 2.61e-9] ; no larger: True
+  jumps of h on [b,2b+.11]     = [9.700381814e-44 +/- 1.01e-54] ; used (h sumJ (b,b+.27]) = [9.700381814e-44 +/- 1.01e-54] ; no larger: True
+  jumps of p on [b,2b+.11]     = [5.282904404 +/- 1.62e-10] ; used (p sumJ [b,b+.27]) = [5.282904404 +/- 1.62e-10] ; no larger: True
+  partition points of h~, p~ in (b+.27, 2b+.11]: []
+  h_c, p_c on [1,1.3] constant: True ; breaks in (1.27,1.3): []
+(d) sanity (NUMERICAL), max ratio true/bound over 4000 random laws and filters:
+  E1^2 (law): int e^{lam|y|} e_k^2 / E1^2       1.0000
+  Pt                                            1.0000
+  Et                                            1.0000
+  EKk^2 (law)                                   0.5459
+  EJ^2 (filter)                                 0.9995
+  EK^2 (filter)                                 0.1666
+  Ae (filter)                                   1.0000
+done 8 s -> data/loose5/vmono.json

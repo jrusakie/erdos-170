@@ -1,0 +1,18 @@
+(1) W' on [b, b+.11]: min [1.9436275 +/- 2.85e-8]  (>= 0: True)
+(2) A     |K_x''|_1 <= 16.8593, M(1)^2 = 0.003366: TV(K_x') = |K_x''|_1 + 4 M(1)^2 <= 16.8728;  delta_min >= 0.045604, TV/delta_min^2 <= 8113
+(2) A     TV(M_x) <= 4.95388: TV(K_x') <= TV(M)^2 = 24.5409 (consistent: True);  Kt family, beta <= .23: TV(Kt_x') <= 32.3562, / delta_min^2 <= 1.556e+04
+(2) B     |K_x''|_1 <= 25.9854, M(1)^2 = 0.0001789: TV(K_x') = |K_x''|_1 + 4 M(1)^2 <= 25.9861;  delta_min >= 0.041884, TV/delta_min^2 <= 1.481e+04
+(2) B     TV(M_x) <= 5.94214: TV(K_x') <= TV(M)^2 = 35.309 (consistent: True);  Kt family, beta <= .23: TV(Kt_x') <= 46.2262, / delta_min^2 <= 2.635e+04
+(2) C     |K_x''|_1 <= 45.6577, M(1)^2 = 0.000582: TV(K_x') = |K_x''|_1 + 4 M(1)^2 <= 45.6601;  delta_min >= 0.026388, TV/delta_min^2 <= 6.557e+04
+(2) C     TV(M_x) <= 8.0024: TV(K_x') <= TV(M)^2 = 64.0384 (consistent: True);  Kt family, beta <= .23: TV(Kt_x') <= 83.0267, / delta_min^2 <= 1.192e+05
+(2) G43   |K_x''|_1 <= 197.178, M(1)^2 = 2.185e-05: TV(K_x') = |K_x''|_1 + 4 M(1)^2 <= 197.178;  delta_min >= 0.029905, TV/delta_min^2 <= 2.205e+05
+(2) G43   TV(M_x) <= 16.7483: TV(K_x') <= TV(M)^2 = 280.504 (consistent: True);  Kt family, beta <= .23: TV(Kt_x') <= 358.175, / delta_min^2 <= 4.005e+05
+(2) G80c  |K_x''|_1 <= 655.505, M(1)^2 = 9.196e-07: TV(K_x') = |K_x''|_1 + 4 M(1)^2 <= 655.505;  delta_min >= 0.012291, TV/delta_min^2 <= 4.339e+06
+(2) G80c  TV(M_x) <= 30.733: TV(K_x') <= TV(M)^2 = 944.514 (consistent: True);  Kt family, beta <= .23: TV(Kt_x') <= 1198.21, / delta_min^2 <= 7.932e+06
+(3) SUMMAX = 81/128 = 0.6328125 (exact); corners of B: (310961/500000, 0), (39393/62500, 0), (39393/62500, 5049/2000000), (1256793/2000000, 69/15625), (310961/500000, 69/15625)
+(3) rectangles cover the budget box B: True (20 rectangles, 10 a1-bands)
+(3b) alpha'-intervals tile [a1min - a0, 81/128 - a0] = [-0.0046787736, 0.0062117264] exactly: True
+(3b) alpha' over the rectangles: min -0.0046787736, max 0.0064481639 (inside (C)'s box [-.0048, .0071] and (P1)'s box [-.0048, .0089]: True)
+(4) cubic: e^{-2b} = [0.725863 +/- 2.43e-7], cosh(lambda(1/2 - b + .055)) = [2.52863 +/- 3.06e-6], e^{-2b} e0 + cosh(.) e2 = [0.00103868 +/- 3.55e-9] <= .00107
+(4) e2 = 24125/10^8: cubic in [0.00103867645774 +/- 2.52e-15], upper end 1.0386764577e-03, <= .00107: True (margin .00107 - upper >= 3.132354e-05)
+(5) a0 W + corr(W,h) - 1 on [b, 1.15]: in [[+/- 2.27e-29], [+/- 2.27e-29]]

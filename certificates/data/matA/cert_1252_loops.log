@@ -1,0 +1,7 @@
+N 1252 n 1416 t 6.7077e-04: res: lambda_max(PBP) 0.1508908 (verified <= 0.1508908), beta_B 2.36e-04 => res <= 0.1508912   [5s]
+  KK values: 0.7s, max |D| 0.842, max error of D 9.35e-17
+  Gram: 51.8s ; |G-Ks^2|_max 3.123e-06 ; error bound (op norm) 2.02e-09 (quadrature part 1.4e-12 per entry, K_s(0)=32.515)
+  a1 0.6219 al -0.0048: lambda_min(A) 0.00686 gamma 0.03140 beta_C 0.00231 (HS 5.129 + J 5.680) |X_K| 4.60e-05 ; eps (float search) 0.00627 ; CERTIFIED T >= 0.00626 (pert 1.0e-13) p=(0.3, 0.6699999999999999, 0.03)  [63s]
+  a1 0.6219 al +0.0071: lambda_min(A) 0.00774 gamma 0.03127 beta_C 0.00244 (HS 4.650 + J 6.758) |X_K| 4.60e-05 ; eps (float search) 0.00711 ; CERTIFIED T >= 0.00710 (pert 1.0e-13) p=(0.25, 0.72, 0.03)  [70s]
+  a1 0.6303 al -0.0048: lambda_min(A) 0.01168 gamma 0.03567 beta_C 0.00231 (HS 5.126 + J 5.688) |X_K| 4.73e-05 ; eps (float search) 0.01108 ; CERTIFIED T >= 0.01107 (pert 1.0e-13) p=(0.3, 0.6699999999999999, 0.03)  [75s]
+  a1 0.6303 al +0.0071: lambda_min(A) 0.01246 gamma 0.03554 beta_C 0.00244 (HS 4.647 + J 6.765) |X_K| 4.73e-05 ; eps (float search) 0.01183 ; CERTIFIED T >= 0.01181 (pert 1.0e-13) p=(0.25, 0.72, 0.03)  [81s]

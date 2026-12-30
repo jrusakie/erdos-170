@@ -1,0 +1,66 @@
+% Title page: result first, then what was verified and how.
+\begingroup\normalsize
+\articlefront{19}{22.5}\vspace{9pt}
+
+\noindent{\bfseries Problem.}\enspace
+For each integer $N\ge0$, let $F(N)$ be the minimum size of a non-empty subset of
+$\{0,\dots,N\}$ whose differences include $1,\dots,N$. By the Erd\H os--G\'al theorem~\cite{eg}, $F(N)/\sqrt N$ has a limit $c$.
+Problem~170 asks for its value.
+
+\medskip
+\noindent{\bfseries Result.}\enspace
+For $a>0$, $0<b<\tfrac12$ and a continuous $h\ge0$ on $[b,1]$, zero off $[b,1]$, consider
+\[
+ a\,h(t)+\int_b^{1-t}h(x)\,h(x+t)\dd x=1\quad(b\le t\le1),\qquad h(b)=0,\qquad \int_b^1 w\,h=1,
+\]
+where the first integral is $0$ for $1-t<b$. The bounded Borel function $w$ solves
+\[
+ a\,w(x)+\int_b^1w(t)\,[h(x-t)+h(x+t)]\dd t=1\qquad (b\le x\le1).
+\]
+In the window \eqref{eq:intro-window} this system has exactly one solution $(\aref,b,h_*)$
+(Theorem~\ref{thm:reference}). Its mass determines the limit.
+\[
+ \setlength{\fboxsep}{6pt}
+ \boxed{\quad\begin{gathered}
+ c=\lim_{N\to\infty}\frac{F(N)}{\sqrt N}=\mref:=\aref+\int_b^1 h_*(x)\dd x\\[2pt]
+ c=1.5610178211032992034381358678503554035819193+\varepsilon
+ \end{gathered}\quad}
+\]
+Here $|\varepsilon|<3.2\cdot10^{-43}$. Two checks give
+$100$ decimal places for $\mref$ and its square (Theorem~\ref{thm:digits} and Appendix~\ref{app:evaluation}).
+A rational algorithm has polynomial bit cost in the precision (Theorem~\ref{thm:digits-computable}).
+
+\medskip
+\noindent{\bfseries Proof outline.}\enspace
+(i)~$c$ is the least mass of a positive measure $\mu$ on $[0,1]$ whose autocorrelation dominates Lebesgue measure on
+$[-1,1]$. Section~\ref{sec:reduction} uses the anonymous transfer of~\cite{anon}.
+(ii)~The measure $\muref=\aref\delta_0+h_*\dd x$ is feasible and has mass $\mref$, so $c\le\mref$
+(Section~\ref{sec:reference}).
+(iii)~Every feasible measure of nearly minimal mass lies near $\muref$ or its reflection
+(Theorem~\ref{thm:localization}). An exact identity and a coercivity inequality then exclude any smaller mass
+(Theorem~\ref{thm:local}).
+
+\medskip
+\noindent{\bfseries Comparison.}\enspace
+Martini~\cite{mart} bounds $c^2$ from above.
+We obtain $c^2=2.43677663780209183593\ldots$.
+Appendix~\ref{app:circle} examines the conflict with Yang and
+Liao~\cite{yl} on unrestricted bases and gives a separate finite test.
+
+\medskip
+\noindent{\bfseries Scope of verification.}\enspace
+In \id{Erdos170}, Lean proves (i) via \id{erdos170} and \id{erdos170.minimum}.
+The Lean proof of $c=\mref$ in \id{erdos170.by_equations} assumes explicit hypotheses.
+We establish them by analysis and computational certificates in
+Appendices~\ref{app:evaluation}--\ref{app:spectrum}. Section~\ref{sec:verification}
+documents the checks and author contributions.
+
+\medskip
+\noindent{\bfseries For the referee.}\enspace
+Section~\ref{sec:changed} compares the new method with the earlier signed series,
+Section~\ref{sec:map} maps the proof and Section~\ref{sec:route} gives a short route through its most delicate steps.
+\par\endgroup
+\clearpage
+{\setcounter{tocdepth}{1}\setlength{\parskip}{0pt}%
+ \linespread{.925}\small\tableofcontents}
+\clearpage

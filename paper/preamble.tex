@@ -1,0 +1,103 @@
+% Shared preamble for the article and research note on problem 170.
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,booktabs,array,longtable,tabularx,xcolor,fancyhdr,microtype,enumitem,graphicx,placeins,etoolbox}
+\usepackage[breakable,skins]{tcolorbox}
+\usepackage[unicode,colorlinks,linktoc=all,bookmarksnumbered,bookmarksopen=false,bookmarksdepth=2]{hyperref}
+\definecolor{ink}{gray}{0}
+\definecolor{graphite}{gray}{0.23}
+\hypersetup{linkcolor=black,urlcolor=black,citecolor=black,
+ pdftitle={An exact characterization of the restricted sparse-ruler constant (Erd\H{o}s problem 170)},
+ pdfauthor={Juan Rusakiewicz Serna},
+ pdfsubject={Erdos problem 170. Preprint, 30 December 2026. Independent Researcher, Spain. juan@rusakiewicz.com. ORCID 0009-0005-3830-8689},
+ pdfkeywords={sparse rulers, difference bases, autocorrelation, Erdos problem 170, computer-assisted proof, Lean 4}}
+\newcommand{\editiondate}{30 December 2026}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape J. Rusakiewicz Serna}
+\fancyhead[R]{\small\itshape The restricted sparse-ruler constant}
+\fancyfoot[C]{\normalfont\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\reviewline}{Preprint}
+\fancypagestyle{opening}{%
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\itshape\reviewline}
+  \fancyhead[R]{\footnotesize\editiondate}
+  \fancyfoot[C]{\normalfont\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\newcommand{\articlefront}[2]{%
+  \thispagestyle{opening}%
+  \begingroup\centering\setlength{\parskip}{0pt}%
+  {\fontsize{#1}{#2}\selectfont\bfseries An exact characterization of the restricted\\[1pt]
+  sparse-ruler constant (Erd\H{o}s problem 170)\par}%
+  \vspace{9pt}%
+  {\large\scshape Juan Rusakiewicz Serna\par}%
+  \vspace{2pt}%
+  {\small\itshape Independent Researcher, Spain\par}%
+  {\small\href{mailto:juan@rusakiewicz.com}{juan@rusakiewicz.com}%
+  \enspace\(\cdot\)\enspace ORCID\enspace\href{https://orcid.org/0009-0005-3830-8689}{0009-0005-3830-8689}\par}%
+  \endgroup\medskip}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .6pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.08}
+\raggedbottom
+\allowdisplaybreaks[2]
+\setlist{itemsep=2pt,parsep=1pt,topsep=4pt}
+\numberwithin{equation}{section}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{convention}[thm]{Convention}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+% --- certificates -------------------------------------------------------
+\newcounter{certificate}
+\renewcommand{\thecertificate}{C\arabic{certificate}}
+% \begin{certificate}{verify.py group}{Title} ... \end{certificate}
+\newenvironment{certificate}[2]{%
+ \begin{tcolorbox}[enhanced,colback=white,colframe=white,borderline north={0.45pt}{0pt}{ink},borderline south={0.35pt}{0pt}{ink!55},
+  boxrule=0pt,arc=0pt,left=8pt,right=6pt,top=4pt,bottom=4pt,before skip=8pt,after skip=8pt,fontupper=\small]%
+ \refstepcounter{certificate}%
+ {\bfseries Certificate \thecertificate. #2}\hfill{\footnotesize\ttfamily #1}\par\smallskip}%
+ {\end{tcolorbox}}
+\newcommand{\certfield}[1]{\par\noindent{\itshape #1.}\enspace}
+% Status of a statement: \status{Lean}, \status{paper}, \status{paper + \ref{cert:x}}
+% It ends the paragraph; the tag stands at the right margin, on a line of its own if necessary.
+\newcommand{\status}[1]{{\ifhmode\unskip\else\noindent\fi\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil
+  \mbox{\footnotesize\sffamily\color{graphite}[#1]}\parfillskip=0pt\finalhyphendemerits=0\par}}
+% No page break between the last line of a statement and its tag.
+\makeatletter
+\newcommand*{\statement@env}[1]{\AtBeginEnvironment{#1}{\@endparpenalty\@M\postdisplaypenalty\@M}}
+\forcsvlist{\statement@env}{thm,prop,lem,cor}
+\makeatother
+\newcommand{\id}[1]{{\footnotesize\texttt{\detokenize{#1}}}}
+\newcommand{\file}[1]{{\footnotesize\texttt{\detokenize{#1}}}}
+% --- mathematics --------------------------------------------------------
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}\newcommand{\ii}{\mathrm i}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Leb}{\mathrm{Leb}}\newcommand{\Var}{\operatorname{Var}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TV}{\operatorname{TV}}\newcommand{\osc}{\operatorname{osc}}\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ac}{\star}                % autocorrelation product (f \ac g)(t)=\int f(x)g(x+t)dx
+\newcommand{\conv}{*}                  % convolution
+\newcommand{\norm}[1]{\lVert #1\rVert}\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\mass}[1]{\lvert #1\rvert} % total mass of a positive measure
+\newcommand{\muref}{\mu_*}\newcommand{\mref}{m_*}\newcommand{\aref}{a_*}\newcommand{\bref}{b}
+\newcommand{\U}{U}                     % U = W * mu_*
+\newcommand{\fL}{f_{\Lambda}}          % sqrt(Lambda) f
+\newcommand{\Vtwo}{\nu_2}              % 2.30176508 = -<w,p+p\ac p>
+\newcommand{\cutp}{x_0}                % 1/20, the cluster cut
+\newcommand{\Mbound}{\Theta}           % 2.43677664, the squared-mass threshold
+\newcommand{\hap}{h_{\alpha'}}         % h + alpha' p
+\newcommand{\hb}{\bar h}               % eta \ac tau
+\newcommand{\mub}{\bar\mu}             % a_1 delta_0 + \hb
+\newcommand{\Dt}{\widetilde D}
+\newcommand{\Kl}{K_\lambda}
+\newcommand{\Vs}{V_{\mathrm s}}\newcommand{\Vm}{V_{\mathrm b}}\newcommand{\Vo}{V_0}
+\newcommand{\Ecl}{E_{\mathrm{cl}}}\newcommand{\Egap}{E_{\mathrm{gap}}}\newcommand{\Eexc}{E_{\mathrm{exc}}}\newcommand{\Etot}{E_{\mathrm{tot}}}
+\newcommand{\bcl}{\beta_{\mathrm{cl}}}

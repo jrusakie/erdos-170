@@ -1,0 +1,1091 @@
+% Appendix G: complete proof of the cluster budget.  Local macros (same as in Section 8).
+\providecommand{\grp}[1]{\textsf{#1}}
+\providecommand{\gD}{g_{D}}
+\providecommand{\Uh}{U_h}
+\providecommand{\taub}{\tau_b}
+\providecommand{\Leak}{\mathrm L}
+\providecommand{\tailK}{\mathfrak t}
+\providecommand{\tailE}{\mathfrak e}
+\providecommand{\Meff}{M_{\mathrm{eff}}}
+\providecommand{\acd}[1]{\{#1\}}          % pointwise derivative off the finitely many break points
+
+\section{Proof of the cluster budget}\label{app:cluster}
+
+This appendix proves Theorem~\ref{thm:cluster}. Section~\ref{app:cluster-facts} lists the facts on the reference functions and on the kernel that are used. Section~\ref{app:cluster-regrouping} rearranges the thirteen terms of $\Ecl$ by an exact identity. Sections~\ref{app:cluster-main}--\ref{app:cluster-onesided} bound the rearranged terms one by one, and Section~\ref{app:cluster-assembly} adds the bounds. The case $V=0$ is Section~\ref{app:cluster-zero}. The remaining sections describe how the input constants were certified, how they are transferred from the approximants to the exact reference functions, and how the final function of $V$ was evaluated.
+
+The setting and the notation are those of Section~\ref{sec:cluster-setting}. In particular $(a_1,\alpha')$ is any point of the box \eqref{eq:cluster-box}, $V\in(0,\Vo]$, $k=\eta\ac\eta$, $(\eta_i,M_i)$ is a kernel for $V$ that satisfies (K1), $u$ is admissible, and $S$, $Z$, $Z'$, $T=S+Z$, $R=Z+Z'$ are the random variables introduced there. We write $a_1^-=0.621922$, $a_1^+=0.630288$ and $\alpha'_+=\max(\alpha',0)$. The interval $I_\delta=[\bref-\delta,1+\delta]$ contains the support of $f_i=M_i\conv\Dt$. For a function $F$ that is twice differentiable off a finite set, $\acd{F'}$ and $\acd{F''}$ denote the derivatives at the points where they exist.
+
+\subsection{Facts that are used}\label{app:cluster-facts}
+
+\paragraph{Reference functions.} Put
+\[
+ X:=h+\aref p,\qquad X_b:=X(\bref+)=\aref p(\bref+),\qquad \beta:=\aref h'(\bref+),\qquad w:=W|_{[\bref,\infty)} .
+\]
+\begin{enumerate}[label=\textup{(F\arabic*)},leftmargin=3em]
+\item $h$ vanishes outside $[\bref,1]$, is continuous and nonnegative on $[\bref,1]$, $h(\bref)=0$ and $h(1)=1/\aref$; $\aref h+\phi=1$ on $[\bref,1]$. The function $\sigma_a=(\phi-1)\one_{(-\bref,\bref)}$ is even and continuous, and $0\le\sigma_a(t)\le\beta(\bref-\abs t)$ for $\abs t<\bref$.
+\item $W$ is even and vanishes on $(-\bref,\bref)$; $0\le W\le w_1$ on $[-0.2102,0.2102]$. Moreover $\U=1$ on $[\bref,\infty)$ and $\U(0)=1$. Hence $\Uh=\U$ on $(-\bref,\bref)$ and $\Uh=1-\aref W$ on $[\bref,\infty)$.
+\item $3.9537076\,y^2\le1-\U(y)\le4.179597\,y^2$ for $0\le y<\bref$, and $3.818115\,y^2\le1-\U(y)\le3.931643\,y^2$ for $-\bref<y\le0$.
+\item $p$ vanishes outside $[\bref,1]$ and is continuous on $[\bref,1]$. It satisfies
+\begin{equation}\label{eq:cluster-peq}
+ \aref p+S_hp+h=0\qquad\text{on }[\bref,\infty),
+\end{equation}
+that is, $X=-S_hp$ there. The function $S_hp$ is continuous on $(0,\infty)$, so $S_hp(\bref)=-X_b$. Moreover $p>0$ on $[\bref,0.37]$ and $p\le p_{\max}=p(\bref+)$ on $[\bref,\bref+0.11]$.
+\item $Y$ vanishes outside $[\bref,1.2]$, $\aref Y+S_h^TY=W+W\conv p$ on $[\bref,1.2]$, and $\abs Y\le y_{\max}$ on $[\bref,0.2102]$. The function $\zeta=W\conv p-S_h^TY$ is continuous on $(0,1.2]$, equals $\aref Y-W$ on $[\bref,1.2]$, and $\beta_0=-\zeta(\bref)=w(\bref)-\aref Y(\bref+)$.
+\item For $0<y\le0.11$: $\ -\bar\rho_1y\le S_hp(\bref-y)+X_b\le0$ and $-\bar\zeta_1y\le\zeta(\bref-y)+\beta_0\le0$.
+\item For $0\le s\le0.16$: $\ h(\bref+s)\,\ee^{\lambda\min(s,\cutp)}\le g_1s+g_2s^2$ and $p(\bref+s)\,\ee^{\lambda\min(s,\cutp)}\le\pi_0+\pi_1s$. On $[\bref,0.2102]$: $h+0.006212\,p\le h_{\max}$.
+\item The inequalities \eqref{eq:cluster-H1} and \eqref{eq:cluster-H2}; the function $Q_1$ is continuously differentiable on $[-0.16,0.16]$ with an absolutely continuous derivative.
+\end{enumerate}
+(F1)--(F3) are part of Theorem~\ref{thm:reference}, Lemma~\ref{lem:reference-identities} and \eqref{eq:reference-Uquad}; (F3) shows more decimals of the certified values (Appendix~\ref{app:reference}). On $[\bref,1]$ \eqref{eq:cluster-peq} is the definition \eqref{eq:reference-p} of $p$, and for $t>1$ all three terms vanish, because $S_hp$ lives on $\abs t\le1-\bref$. (F5) contains the definitions of $Y$, $\zeta$ and $\beta_0$, see \eqref{eq:identity-Y} and \eqref{eq:identity-zeta}; $\zeta$ is continuous because it is a sum of convolutions of bounded functions. The two inequalities in (F8) are certified in Appendix~\ref{app:auxiliary}. The regularity of $Q_1$ follows from Lemma~\ref{lem:cluster-jumps} below: $\Psi$ and the two integrals in \eqref{eq:cluster-theta} are correlations in which one factor is continuous at every point that matters, because $\phi$ is continuous, $\sigma_a(\bref)=0$ and $h(\bref)=0$; and $\vartheta(0)=\vartheta'(0+)=0$, so that the even extension is again continuously differentiable. The constants in (F2) and (F4)--(F7) are listed in Table~\ref{tab:cluster-constants} and certified in Section~\ref{app:cluster-inputs}.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+constant & value & constant & value & constant & value\\
+\midrule
+$w_1=\max_{[\bref,0.2102]}W$ & $\le0.270051012$ & $g_1=h'(\bref+)$ & $\le3.062509133$ & $\beta$ & $\le1.918970592$\\
+$h_{\max}$ & $\le0.185524741$ & $g_2$ & $\le16.770567506$ & $X_b$ & $\le3.310271987$\\
+$p_{\max}=p(\bref+)$ & $\le5.282904405$ & $\pi_0=p(\bref+)$ & $\le5.282904405$ & $\beta_0$ & $=3.8562568858\ldots$\\
+$y_{\max}$ & $\le5.895824832$ & $\pi_1$ & $\le2.157367301$ & $\frac12w(\bref)\beta$ & $\le0.155368001$\\
+$\bar\rho_1$ & $\le8.827041130$ & $\bar\zeta_1$ & $\le9.157225922$ & $\Vtwo$ & $\ge2.301765075$\\
+$\min_{[\bref,0.37]}p$ & $\ge0.463953619$ & $\bref$ & $>0.1601971605$ & $\ip Y{p+p\ac p}$ & $=-12.7500706334\ldots$\\
+\bottomrule
+\end{tabular}
+\caption{One-variable constants of the reference.}
+\label{tab:cluster-constants}
+\end{table}
+
+\paragraph{Moments.}
+
+\begin{lem}\label{lem:cluster-moments}\leavevmode
+\begin{enumerate}[beginpenalty=10000,label=\textup{(\roman*)}]
+\item $Z$ is symmetric, $\abs Z<\cutp$, $E Z^2=2V$, $E Z^4\le2\cutp^2V$, $E\abs Z^3\le2\cutp V$, and $P(Z>0)\le\frac12\le P(Z\ge0)$.
+\item $S$ and $T$ are symmetric, $\abs S\le2\delta\le0.11$, $\abs T<2\delta+\cutp\le0.16<\bref$, and $E T^2=t_2V$, $E\abs T^3\le t_3V$, $E T^4\le t_4V$.
+\item $R$ is symmetric, $\abs R<2\cutp$, $E R^2=4V$, and $P(R\ge x)\le2V/x^2$ for $x>0$.
+\item $P(S+R\ge\bref)\le\tailK V$ and $P(\abs{S+R}\ge\bref)\le2\tailK V$.
+\end{enumerate}\status{paper}
+\end{lem}
+
+\begin{proof}
+(i) is clear, since $Z=y'-y$ with independent $y,y'\in[0,\cutp)$ of variance $V$, and $E\abs Z^{2+j}\le\cutp^jE Z^2$.
+
+(ii) $K$ is an even probability density on $[-2\delta,2\delta]$. The odd moments of $Z$ vanish, which gives $E T^2=E S^2+2V$ and $E T^4=E S^4+6E S^2\cdot2V+E Z^4$. For the third moment fix $x$ and $z\ge0$. Then $\frac12(\abs{x+z}^3+\abs{x-z}^3)$ equals $\abs x^3+3\abs xz^2$ if $z\le\abs x$, and $z^3+3zx^2\le\abs x^3+3\abs xz^2+z^3$ if $z>\abs x$, because then $zx^2\le\abs xz^2$. Averaging over the symmetric variable $Z$ and then over $S$ gives $E\abs T^3\le E\abs S^3+6V E\abs S+2\cutp V$.
+
+(iii) $E R^2=2E Z^2$ and $P(R\ge x)=\frac12P(\abs R\ge x)\le E R^2/(2x^2)$.
+
+(iv) Let $S=s$. Since $\abs R<2\cutp$ and $\abs s\le0.11$, $\abs{s+R}\ge\bref$ is possible only if $\abs s>\bref-2\cutp$ and only on the side of the sign of $s$. By (iii) its conditional probability is at most $2V/(\bref-\abs s)^2$. Integration over $s$ gives the second inequality, and the first follows by symmetry.
+\end{proof}
+
+\paragraph{The kernel.}
+
+\begin{lem}\label{lem:cluster-kernel}
+For all real $t$
+\[
+ \gD(t)=\int\Lambda\bigl(\tfrac{t+r}2\bigr)\Kl(t-r)\,\Dt(r)\dd r,\qquad
+ 0\le\Lambda\bigl(\tfrac{t+r}2\bigr)\Kl(t-r)\le\kappa\,\Lambda(\min(t,r))\,K(t-r).
+\]\status{paper, uses (K1)}
+\end{lem}
+
+\begin{proof}
+The first formula is \eqref{eq:kernels-MLf}, applied to each $M_i$ and summed. For the second, $\Lambda(\frac{t+r}2)=\Lambda(\min(t,r))\,\ee^{\lambda\abs{t-r}/2}$ and (K1).
+\end{proof}
+
+\subsection{Exact regrouping}\label{app:cluster-regrouping}
+
+Define $\taub=K_2\conv\one_{(-\infty,\bref)}$ as in \eqref{eq:identity-aux}; by symmetry $\taub(x)=P(T>x-\bref)$. Let
+\begin{align*}
+ c_P&:=K_2\conv(1-\U), &
+ \chi_k(x)&:=P(x+Z<\bref),\\
+ Z_1&:=(\zeta+\beta_0)\one_{[\bref,\infty)}, &
+ \widetilde X&:=X-X_b\one_{[\bref,\infty)},\\
+ \psi_A&:=k\conv Z_1-Z_1, &
+ \rho_r&:=k\conv\widetilde X-\widetilde X,\\
+ \psi_B&:=-(\zeta+\beta_0)\one_{(0,\bref)}, &
+ \omega&:=-X_b\chi_k+(S_hp+X_b)\one_{(0,\bref)} .
+\end{align*}
+Put $\mathrm{Main}:=\grp{TW}-\ip{c_P}h$ and $\mathrm{Pos}:=\ip{c_P+\alpha'\beta_0\taub}u$, let $\Psi_A:=\ip{K\conv\psi_A}{\Dt}$, $\Psi_B:=\ip{K\conv\psi_B}{\Dt}$, and
+\begin{align*}
+ \mathcal A&:=(K\conv(1-\U))(0)+\ip qh-\ip{K\conv(\Uh-k\conv\Uh)}p+\ip{KY}{R_0}-\beta_0\ip{\taub}h,\\
+ \mathcal B&:=-\tfrac12N_{KW}(\delta_0+p,\delta_0+p)+\ip qp+\ip{KY}{\rho_p}-\beta_0\ip{\taub}p,\\
+ \mathcal C&:=\ip{KY}{k\conv p+p\ac p},\\
+ \mathcal D&:=\ip{\gD}{k\conv p+p\ac p}+\ip{KY}{k\conv\Dt+p\ac\Dt+\Dt\ac p}.
+\end{align*}
+$R_0$, $\rho_p$ and $q$ are defined in \eqref{eq:identity-aux} and before \eqref{eq:identity-g}.
+
+\begin{prop}[Regrouping]\label{prop:cluster-regrouping}
+Suppose that $k$ is an even probability measure on $(-\cutp,\cutp)$, that every $M_i$ is even with $\int M_i=1$ and support in $[-\delta,\delta]$, that $\cutp+2\delta<\bref$, that $\Dt=u-h-\alpha'p$, and that the equation \eqref{eq:cluster-peq} of $p$ holds on $[\bref,1+2\delta]$. Then
+\begin{equation}\label{eq:cluster-regrouped}
+\begin{aligned}
+ \Ecl={}&\mathrm{Main}+\grp{KK}+\grp{LS}+\grp{ell}+\Bigl[\grp Q+\frac1{2\mref}\Bigl(\int\Dt\Bigr)^2\Bigr]
+ +\bigl[\mathrm{Pos}+\alpha'\ip{\gD}\omega\bigr]\\
+ &+\alpha'(\mathcal A+\Psi_B)+\alpha'\bigl(\Psi_A+\ip{\gD}{\rho_r}\bigr)+\alpha'^2(\mathcal B+\mathcal D)+\alpha'^3\,\mathcal C .
+\end{aligned}
+\end{equation}\status{paper}
+\end{prop}
+
+\begin{proof}
+No inequality is used. All functions paired with $\Dt$ through $K$, and with $f_i$, $\gD$ or $KY$, are needed only at points $x\ge\bref-2\delta>0$, because $\Dt$ and $Y$ vanish to the left of $\bref$.
+
+\emph{Group} \grp{psi}. Since $k\conv1=1$, for $x>0$
+\[
+ \psi=k\conv(\zeta\one_{[\bref,\infty)})-\zeta-\beta_0+\beta_0\,k\conv\one_{[\bref,\infty)}
+ =k\conv Z_1-(\zeta+\beta_0)=\psi_A+\psi_B .
+\]
+
+\emph{Groups} \grp{P1} \emph{and} \grp{b0}. Here $D=u-h$ and $\Dt=u-h-\alpha'p$. Hence
+\[
+ \grp{P1}+\grp{b0}=\ip{c_P}{u-h}+\alpha'\beta_0\ip{\taub}{u-h-\alpha'p}=\mathrm{Pos}-\ip{c_P}h-\alpha'\beta_0\ip{\taub}h-\alpha'^2\beta_0\ip{\taub}p .
+\]
+
+\emph{Group} \grp{Lrho}. We claim that $\rho_p=\omega+\rho_r$ at every $x\in(0,1+2\delta]$. By symmetry of $k$, $k\conv\one_{[\bref,\infty)}=1-\chi_k$, so $k\conv X=k\conv\widetilde X+X_b(1-\chi_k)$. If $x\ge\bref$, then $\widetilde X(x)=X(x)-X_b$ and by \eqref{eq:cluster-peq}
+\[
+ \rho_p=k\conv X+S_hp=(k\conv\widetilde X-\widetilde X)+(X+S_hp)-X_b\chi_k=\rho_r-X_b\chi_k .
+\]
+If $0<x<\bref$, then $\widetilde X(x)=0$ and $\rho_p=\rho_r-X_b\chi_k+(X_b+S_hp)$. This is the claim. As $\gD$ lives on $[\bref-2\delta,1+2\delta]$, $\grp{Lrho}=\alpha'\ip{\gD}\omega+\alpha'\ip{\gD}{\rho_r}+\alpha'^2\ip{\gD}{k\conv p+p\ac p}$.
+
+\emph{Collection.} The rest is bookkeeping, displayed in Table~\ref{tab:cluster-regrouping}. The auxiliary quantities $\ip{c_P}h$, $\beta_0\ip{\taub}h$, $\beta_0\ip{\taub}p$ occur twice with opposite signs. Adding the right column gives \eqref{eq:cluster-regrouped}.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Term of $\Ecl$ & Image\\
+\midrule
+\grp{TW} & $\mathrm{Main}+\ip{c_P}h$\\
+\grp{P1} & $\ip{c_P}u-\ip{c_P}h$\\
+\grp{b0} & $\alpha'\beta_0\ip{\taub}u-\alpha'\beta_0\ip{\taub}h-\alpha'^2\beta_0\ip{\taub}p$\\
+\grp{psi} & $\alpha'\Psi_A+\alpha'\Psi_B$\\
+\grp{A1} & $\alpha'\mathcal A+\alpha'\beta_0\ip{\taub}h$\\
+\grp{B} & $\alpha'^2\mathcal B+\alpha'^2\beta_0\ip{\taub}p+\alpha'^3\mathcal C$\\
+\grp{Lrho}, \grp{KYD} & $\alpha'\ip{\gD}\omega+\alpha'\ip{\gD}{\rho_r}$, and together $\alpha'^2\mathcal D$\\
+\grp{KK}, \grp{LS}, \grp{ell} & unchanged\\
+\grp{Q}, $\frac1{2\mref}(\int\Dt)^2$ & unchanged\\
+\bottomrule
+\end{tabular}
+\caption{Bookkeeping for Proposition~\ref{prop:cluster-regrouping}. Every one of the thirteen terms of $\Ecl$ is used once.}
+\label{tab:cluster-regrouping}
+\end{table}
+
+The equation of $p$ is not among the hypotheses of the exact identity (Proposition~\ref{prop:identity}); it enters here. Without it the two sides of \eqref{eq:cluster-regrouped} differ by $\alpha'\int_{\bref}^{1+2\delta}\gD\,(X+S_hp)$.
+
+\subsection{The main term}\label{app:cluster-main}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cluster-main}]
+\emph{Identity.} First, $\one_{[-1,1]}-\aref(h+h^-)=\phi-\sigma_a$ almost everywhere. On $[\bref,1]$ this is $\aref h+\phi=1$; on $(-\bref,\bref)$ both sides are $1$; outside $[-1,1]$ both sides vanish; and all functions are even. With $q=KW-K_2W$,
+\[
+ \grp{TW}=-\tfrac12\ip{KW-K_2W}{\phi-\sigma_a}-\tfrac12\ip{KW}{\sigma_a}
+ =-\tfrac12\ip{KW-K_2W}\phi-\tfrac12\ip{K_2W}{\sigma_a}.
+\]
+Since $W$ and $\phi$ are even, $\ip{KW}\phi=E\Psi(S)$ and $\ip{K_2W}\phi=E\Psi(T)$. Let $0<z<\bref$. As $W=0$ on $(-\bref,\bref)$ and $\sigma_a$ lives on $(-\bref,\bref)$, only $t<z-\bref$ contributes to $\int W(t-z)\sigma_a(t)\dd t$, and the substitution $t\to-t$ gives $\int_{\bref-z}^{\bref}w(t+z)\sigma_a(t)\dd t=:B_1(z)$. The integral is even in $z$, so $\ip{K_2W}{\sigma_a}=E B_1(\abs T)$. Finally let $x\in[\bref,1]$. By (F2) the function $1-\U$ vanishes on $[\bref,\infty)$, so $c_P(x)=E[(1-\U)(x-T);\,T>x-\bref]$, and with $x=\bref+s$
+\[
+ \ip{c_P}h=E\int_0^{T_+}\bigl(1-\U(\bref+s-T)\bigr)h(\bref+s)\dd s=E B_2(T_+)=\tfrac12E B_2(\abs T),
+\]
+where $B_2(x)$ is the second integral in \eqref{eq:cluster-theta} and $B_2(0)=0$. Thus $\vartheta=B_1+B_2$ on $[0,\bref)$ and
+\[
+ \mathrm{Main}=E[q_e(T)-q_e(S)]-\tfrac12E\vartheta(T)=E[Q_1(T)-Q_1(S)]-\tfrac12E\vartheta(S).
+\]
+
+\emph{Bound.} Write $A=2.1528$, $B=22.6$. For $\abs x\le0.11$ and $\abs{x+z}\le0.16$, (F8) gives
+\[
+ Q_1(x+z)-Q_1(x)-Q_1'(x)z=z^2\int_0^1(1-t)\,Q_1''(x+tz)\dd t\ \ge\ z^2\Bigl[\frac A2-B\Bigl(\frac{x^2}2+\frac{xz}3+\frac{z^2}{12}\Bigr)\Bigr].
+\]
+Put $x=S$, $z=Z$ and average over $Z$: $E Z=E Z^3=0$, $E Z^2=2V$ and $E Z^4\le2\cutp^2V$. Then average over $S$. The result is at least $V[A-B(E S^2+\cutp^2/6)]$. By \eqref{eq:cluster-H2}, $\frac12E\vartheta(S)\le\frac12w(\bref)\beta\,(E S^2+2.7\,E S^4)$. With $E S^2=s_2V$, $E S^4=s_4V$ and Table~\ref{tab:cluster-constants} this is the first line of \eqref{eq:cluster-beta}.
+\end{proof}
+
+\subsection{The groups \texorpdfstring{\grp{KK}}{KK} and \texorpdfstring{\grp{LS}}{LS}}\label{app:cluster-KKLS}
+
+\begin{prop}\label{prop:cluster-KKLS}
+\begin{align*}
+ \grp{KK}&\ge-(a_1^+)^2w_1\,\tailK V,\\
+ \grp{LS}&\ge-\kappa\beta\ell_0\Bigl(\frac{g_1}{12}t_3+\frac{g_2}{24}t_4\Bigr)V-\kappa\ell_0(a_1^+)^2h_{\max}\,\tailK V
+ -\alpha'_+\,\kappa\beta\ell_0\Bigl(\frac{\pi_0}4t_2+\frac{\pi_1}{12}t_3\Bigr)V .
+\end{align*}\status{paper + certified constants}
+\end{prop}
+
+\begin{proof}
+\emph{The group} \grp{KK}. We have $\ip{KW}{k\conv k}=E W(S+R)$. Here $W(S+R)=0$ unless $\abs{S+R}\ge\bref$, and $\abs{S+R}<0.21<0.2102$. By (F2) and Lemma~\ref{lem:cluster-moments}(iv) the expectation is at most $2w_1\tailK V$.
+
+\emph{The group} \grp{LS}. The weight $\varpi:=k\conv\sigma_a+a_1^2\,k\conv k$ is nonnegative and $\grp{LS}=\ip{\gD}\varpi$. By Lemma~\ref{lem:cluster-kernel} the kernel of $\gD$ is nonnegative, and $\Dt\ge-\hap$ because $u\ge0$. Hence
+\[
+ \grp{LS}\ge-\kappa\iint\Lambda(\min(t,r))\,K(t-r)\,(\hap)_+(r)\,\varpi(t)\dd r\dd t ,
+\]
+where $t$ is integrated against the measure $\varpi$. The first part of $\varpi$ lives on $\abs t<\bref+\cutp$ and the second on $\abs t<2\cutp$. So only $r\in[\bref,\bref+\cutp+2\delta]\subset[\bref,0.3202)$ matters; there $p>0$ by (F4), and $(\hap)_+\le h+\alpha'_+p$.
+
+\emph{Part with $\sigma_a$.} Write $r=\bref+s$, $t=r-S$. Then $k\conv\sigma_a(t)=E_Z\sigma_a(\bref+s-S-Z)=E_Z\,\sigma_a(\bref+s-T)$. This vanishes unless $T>s$, and then $\sigma_a\le\beta(T-s)$ by (F1). On the event $T>s$ one has $s-S_+\le s-S<Z<\cutp$ and $s-S_+\le s$, so $\min(t,r)=\bref+s-S_+\le\bref+\min(s,\cutp)$ and $\Lambda(\min(t,r))\le\ell_0\ee^{\lambda\min(s,\cutp)}$. By (F7) this part of the double integral is at most
+\[
+ \beta\ell_0\,E\int_0^{T_+}(T-s)\bigl[g_1s+g_2s^2+\alpha'_+(\pi_0+\pi_1s)\bigr]\dd s
+ =\beta\ell_0\,E\Bigl[\frac{g_1T_+^3}6+\frac{g_2T_+^4}{12}+\alpha'_+\Bigl(\frac{\pi_0T_+^2}2+\frac{\pi_1T_+^3}6\Bigr)\Bigr],
+\]
+and $E T_+^j=\frac12E\abs T^j$. Insert Lemma~\ref{lem:cluster-moments}(ii).
+
+\emph{Part with $k\conv k$.} Now $\abs t<2\cutp<\bref$, so $\Lambda(\min(t,r))\le\ell_0$. Also $r\le t+2\delta<0.21$, hence $(\hap)_+(r)\le h_{\max}$. The remaining factor is $\int_{\bref}^\infty K(t-r)\dd r=P(S\ge\bref-t)$, whose integral against $k\conv k$ is $P(S+R\ge\bref)\le\tailK V$.
+\end{proof}
+
+\subsection{The coefficients of \texorpdfstring{$\alpha'$}{alpha'} that do not contain \texorpdfstring{$u$}{u}}\label{app:cluster-coefficients}
+
+Consider the following functions of one variable:
+\begin{align*}
+ \Phi_1(s)&=\int p(x)\,\Uh(x+s)\dd x, & \Phi_2(s)&=\int\phi(y-s)\,Y(y)\dd y,\\
+ \Phi_3(s)&=\int\sigma_a(y-s)\,Y(y)\dd y, & \Phi_5(s)&=(W\conv p)(s),\\
+ \Phi_6(s)&=\int(p\ac p)(t)\,W(t+s)\dd t, & \Phi_7(s)&=\int X(t)\,Y(t+s)\dd t,\\
+ \Phi_8(s)&=\int(S_hp)(y-s)\,Y(y)\dd y, & \Phi_{10}(s)&=\int p(y-s)\,Y(y)\dd y,\\
+ \Phi_{11}(s)&=\int(p\ac p)(y-s)\,Y(y)\dd y,
+\end{align*}
+and, for $s\ge0$, $\Phi_4(s)=\int_{\bref}^{\bref+s}h$ and $\Phi_9(s)=\int_{\bref}^{\bref+s}p$. Each of the nine displayed functions is a correlation $F_1\ac F_2$ of two piecewise smooth functions.
+
+\begin{lem}[Slope jumps]\label{lem:cluster-jumps}
+Let $F_1$, $F_2$ have compact support and be piecewise $C^2$ up to the finitely many break points, and let $\Phi(s)=\int F_1(x)F_2(x+s)\dd x$. Take one-sided traces in computing jumps, so isolated point
+values are immaterial. Then $\Phi$ is continuous. If $s$ is not a difference $y-x$ of a point $x$ where $F_1$ is discontinuous and a point $y$ where $F_2$ is discontinuous, then $\Phi$ is continuously differentiable at $s$. At such a difference $\Phi'$ jumps by $-\sum[F_1]_x[F_2]_y$, summed over the pairs with $y-x=s$. Between consecutive differences of break points $\Phi$ is $C^2$, with bounded second derivative.
+
+Consequently, on $[-0.16,0.16]$ the functions $\Phi_1$, $\Phi_2$, $\Phi_3$, and on $[-0.11,0.11]$ the functions $\Phi_6$, $\Phi_8$, $\Phi_{11}$, are $C^1$ with a Lipschitz derivative. On $[-0.16,0.16]$ the functions $\Phi_5$, $\Phi_7$, $\Phi_{10}$ have this property on each side of $0$, and their derivatives jump at $0$ by
+\begin{equation}\label{eq:cluster-jumps}
+ -w(\bref)p(\bref+),\qquad -X_bY(\bref+),\qquad -p(\bref+)Y(\bref+),
+\end{equation}
+whose values are $-0.855452708\ldots$, $19.516783777\ldots$ and $31.147078968\ldots$, in this order. Moreover $\Phi_3(s)=0$ for $s\le0$. \status{paper}
+\end{lem}
+
+\begin{proof}
+Write $F_2$ as a Lipschitz function plus $\sum_y[F_2]_y\one_{[y,\infty)}$ (with a cut-off far away). Then $\Phi'(s)=\int F_1(x)\acd{F_2'}(x+s)\dd x+\sum_y[F_2]_yF_1(y-s)$ whenever no $y-s$ is a break point of $F_1$. The integral is continuous in $s$, and $F_1(y-s)$ jumps by $-[F_1]_x$ when $s$ increases through $y-x$. Differentiating once more gives the last statement.
+
+For this application it suffices to truncate $W$ at $\pm1.2$.
+The new endpoints do not enter any of the displayed intervals,
+since $1.2-1>0.16$ and $2\bref>0.16$. For $\Uh$ the arguments of $W$
+are even in $[-1,1]$ since $\bref>0.16$.
+The relevant discontinuities are $W$ at $\pm\bref$; $h$ at $1$; $p$ at $\bref$ and $1$; $X$ at $\bref$ only, because $X=0$ on $[1-\bref,1]$; $Y$ at $\bref$ and $1.2$. The functions $\phi$, $\sigma_a$, $S_hp$, $p\ac p$ and $\Uh$ are continuous, since correlations of bounded functions are continuous and $\sigma_a(\pm\bref)=0$. So $\Phi_1$, $\Phi_2$, $\Phi_3$, $\Phi_6$, $\Phi_8$, $\Phi_{11}$ have one continuous factor. For $\Phi_5=W\ac p$ the differences are $0$, $2\bref$, $1-\bref$, $1+\bref$; for $\Phi_7=X\ac Y$ they are $0$, $1.2-\bref$; for $\Phi_{10}=p\ac Y$ they are $0$, $1.2-\bref$, $\bref-1$, $0.2$. Only $0$ lies in $[-0.16,0.16]$. The jumps at $0$ come from the pairs at $\bref$, with $[W]_{\bref}=w(\bref)$. If $s\le0$ and $y\ge\bref$, then $y-s\ge\bref$ and $\sigma_a(y-s)=0$.
+\end{proof}
+
+We use Taylor's formula in this form: if $\Phi$ is $C^1$ on $[0,L]$ with a Lipschitz derivative and $m\le\Phi''\le m'$, then $\Phi(x)-\Phi(0)-\Phi'(0+)x\in[\frac m2x^2,\frac{m'}2x^2]$, and similarly on $[-L,0]$. Table~\ref{tab:cluster-ranges} contains the certified ranges. The printed entries now suffice for all the outward roundings in
+Propositions~\ref{prop:cluster-A}--\ref{prop:cluster-C}. To check them
+separately run \file{checks/cluster_inputs.py} with {\footnotesize\texttt{-{}-\detokenize{scalars}}}.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{$0<s\le L$} & \multicolumn{2}{c}{$-L\le s<0$}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+quantity & $L$ & lower & upper & lower & upper\\
+\midrule
+$\Phi_1''$ & $0.16$ & $-14.023477106$ & $-6.686066694$ & $-14.023477106$ & $-6.686066694$\\
+$\Phi_2''$ & $0.16$ & $3.667256998$ & $11.639801885$ & $3.667256998$ & $11.639801885$\\
+$\Phi_3(s)/s^2$ & $0.16$ & $-5.656957242$ & $-4.051035900$ & \multicolumn{2}{c}{($\Phi_3=0$)}\\
+$\Phi_4(s)/s^2$ & $0.16$ & $1.531254556$ & $1.638943716$ & &\\
+$(\Phi_9(s)-p(\bref+)s)/s^2$ & $0.16$ & $-10.931895162$ & $-9.487340863$ & &\\
+\midrule
+$\Phi_5''$ & $0.16$ & $22.031708972$ & $33.496827831$ & $10.670377338$ & $20.156288226$\\
+$\Phi_6''$ & $0.11$ & $36.139997945$ & $37.700628395$ & $36.139997945$ & $37.700628395$\\
+$\Phi_7''$ & $0.16$ & $1.085004848$ & $55.689936084$ & $-17.303327014$ & $62.291995088$\\
+$\Phi_8''$ & $0.11$ & $-86.990257508$ & $-62.291995087$ & $-62.291995088$ & $-4.968566756$\\
+$\Phi_{10}''$ & $0.16$ & $91.769782935$ & $191.533025956$ & $4.144878444$ & $173.253510727$\\
+$\Phi_{11}''$ & $0.11$ & $16.270816394$ & $99.799996998$ & $-67.685095439$ & $16.270816395$\\
+\bottomrule
+\end{tabular}
+\caption{Certified ranges for the exact functions, rounded outward. For $\Phi_1''$ and $\Phi_2''$ one range was computed for $\abs s\le0.16$.}
+\label{tab:cluster-ranges}
+\end{table}
+
+\begin{prop}[The coefficient $\mathcal A$]\label{prop:cluster-A}
+\begin{equation}\label{eq:cluster-A}
+ \mathcal A=E(1-\U)(T)+E[\Phi_1(T)-\Phi_1(S)]-E[\Phi_2(T)-\Phi_2(S)]+E\Phi_3(T)+a_1^2E Y(S+R)-\beta_0E\Phi_4(T_+),
+\end{equation}
+and
+\[
+ -\bigl(25.663279+2.102661\,t_2+2.342193\,\tailK\bigr)V\ \le\ \mathcal A\ \le\ -\bigl(10.353323+0.922354\,t_2-2.342193\,\tailK\bigr)V .
+\]\status{paper + certified ranges}
+\end{prop}
+
+\begin{proof}
+By (F2), $\Uh=\U$ on $(-\bref,\bref)$, and $S$ and $T$ take values there. Since $K$, $K_2$ and $W$ are even,
+\[
+ (K\conv(1-\U))(0)+\ip qh=E(1-\U)(S)+E\Uh(S)-E\Uh(T)=E(1-\U)(T).
+\]
+The other terms follow from Fubini's theorem and the symmetry of $S$ and $T$: $\ip{K\conv(\Uh-k\conv\Uh)}p=E\Phi_1(S)-E\Phi_1(T)$; the four parts of $\ip{KY}{R_0}$ are $E\Phi_2(S)-E\Phi_2(T)$, $E\Phi_3(T)$ and $a_1^2E Y(S+R)$; and $\ip{\taub}h=\int h(x)P(T>x-\bref)\dd x=E\Phi_4(T_+)$.
+
+\emph{Range.} The variable $T$ is symmetric, so $E[T^2;T>0]=E[T^2;T<0]=\frac12t_2V$, and (F3) gives $E(1-\U)(T)\in\frac12[3.9537076+3.818115,\,4.179597+3.931643]\,t_2V$. For $\Phi=\Phi_1$ or $\Phi_2$, $E[\Phi(T)-\Phi(S)]=E\int_0^1(1-t)\Phi''(S+tZ)Z^2\dd t$ lies in $[\min\Phi'',\max\Phi'']\,V$. The terms with $\Phi_3$ and $\Phi_4$ are bounded with the ratios of Table~\ref{tab:cluster-ranges} and $E T_+^2=\frac12t_2V$. Finally $Y(S+R)=0$ unless $S+R\ge\bref$, and $S+R<0.2102$, so $\abs{a_1^2E Y(S+R)}\le(a_1^+)^2y_{\max}\tailK V$. For instance, using the following rounded bounds
+from Appendix~\ref{app:reference} and
+$3.8562568858<\beta_0<3.8562568859$, the lower and upper
+coefficients of $t_2$ satisfy respectively
+\begin{align*}
+ &\tfrac12(3.953707644+3.818115739-5.656957242-1.638943716\,\beta_0)
+    \ge-2.102661,\\
+ &\tfrac12(4.179596219+3.931642486-4.051035900-1.531254556\,\beta_0)
+    \le-0.922354 .
+\end{align*}
+For the constant in the lower bound note that
+$14.023477106+11.639801885=25.663278991<25.663279$.
+\end{proof}
+
+\begin{prop}[The coefficient $\mathcal B$]\label{prop:cluster-B}
+\begin{equation}\label{eq:cluster-B}
+ \mathcal B=-\tfrac12E\Phi_6(S)-E\Phi_5(T)+E\Phi_7(T)+E\Phi_8(S)-\beta_0E\Phi_9(T_+),
+\end{equation}
+and $\ \mathcal B\ge2.301765+0.824952\,t_2V-46.745721\,s_2V$. For $V=0$, $\mathcal B=\Vtwo$. \status{paper + certified ranges}
+\end{prop}
+
+\begin{proof}
+\emph{Identity.} $N_{KW}(\delta_0+p,\delta_0+p)=KW(0)+2\ip{KW}p+\ip{KW}{p\ac p}$ and $KW(0)=0$, so $-\frac12N_{KW}(\delta_0+p,\delta_0+p)=-E\Phi_5(S)-\frac12E\Phi_6(S)$. Further $\ip qp=E\Phi_5(S)-E\Phi_5(T)$, $\ip{KY}{k\conv X}=E\Phi_7(T)$, $\ip{KY}{S_hp}=E\Phi_8(S)$ and $\ip{\taub}p=E\Phi_9(T_+)$.
+
+\emph{Constant term.} $-\frac12\Phi_6(0)-\Phi_5(0)=-\ip{W\one_{[\bref,1]}}{p+p\ac p}=\Vtwo$, because $W$ and $p\ac p$ are even. And $\Phi_7(0)+\Phi_8(0)=\int Y(X+S_hp)=0$ by \eqref{eq:cluster-peq}.
+
+\emph{First-order terms.} $E S=E T=0$, so only the slope jumps contribute, multiplied by $E T_+$. By Lemma~\ref{lem:cluster-jumps} and $\Phi_9'(0+)=p(\bref+)$ the coefficient of $E T_+$ is
+\[
+ w(\bref)p(\bref+)-X_bY(\bref+)-\beta_0p(\bref+)=p(\bref+)\bigl[w(\bref)-\aref Y(\bref+)-\beta_0\bigr]=0 .
+\]
+This is the choice of $\beta_0$ in (F5). Without it a term of order $V^{1/2}$ would remain.
+
+\emph{Second-order terms.} Using one-sided ranges and $E[T^2;T>0]=E[T^2;T<0]=\frac12t_2V$, and the same for $S$,
+\begin{multline*}
+ \mathcal B-\Vtwo\ \ge\ \Bigl[-\tfrac14(33.496827831+20.156288226)\\
+ +\tfrac14(1.085004848-17.303327014)+\tfrac12\beta_0\cdot9.487340863\Bigr]t_2V\\
+ -\tfrac14\bigl[37.700628395+86.990257508+62.291995088\bigr]s_2V .
+\end{multline*}
+With the printed bounds the coefficients are at least $0.824952$ and $-46.745721$.
+\end{proof}
+
+\begin{prop}[The coefficient $\mathcal C$]\label{prop:cluster-C}
+$\mathcal C=E\Phi_{10}(T)+E\Phi_{11}(S)$, and
+\begin{align*}
+ \mathcal C&\ge-12.750071+23.978665\,t_2V-12.853570\,s_2V,\\
+ \mathcal C&\le-12.750070+15.573540\,(t_2V)^{1/2}+91.196635\,t_2V+29.017704\,s_2V .
+\end{align*}
+For $V=0$, $\mathcal C=\ip Y{p+p\ac p}$. \status{paper + certified ranges}
+\end{prop}
+
+\begin{proof}
+The identity is Fubini's theorem. The constant term is $\Phi_{10}(0)+\Phi_{11}(0)=\ip Y{p+p\ac p}$. The first-order term is $-p(\bref+)Y(\bref+)\,E T_+$; it is positive and is dropped in the lower bound. In the upper bound $E T_+=\frac12E\abs T\le\frac12(t_2V)^{1/2}$. The second-order terms are treated as before.
+\end{proof}
+
+\subsection{Smoothing, and the terms linear in \texorpdfstring{$\fL$}{f}}\label{app:cluster-smoothing}
+
+\begin{lem}[Smoothing]\label{lem:cluster-smoothing}
+Let $M$ be a bounded function supported in $[-\delta,\delta]$, and $J:=I_\delta+[-\cutp-\delta,\cutp+\delta]$. For $j=1,\dots,n$ let $\varrho^{(j)}\ge0$ be a bounded weight on $I_\delta$ and $G_j$ a continuous function on $J$ whose derivative exists and is Lipschitz off a finite set, and jumps by $c_{j,\xi}$ at the points $\xi$ of that set. Then
+\begin{multline*}
+ \Bigl\lVert\sum_j\varrho^{(j)}\,M\conv(k\conv G_j-G_j)\Bigr\rVert_{L^2(I_\delta)}
+ \le\int\abs M\ \Bigl[V\sup_{\abs v\le\cutp+\delta}\Bigl\lVert\sum_j\varrho^{(j)}\acd{G_j''}(\cdot+v)\Bigr\rVert_{L^2(I_\delta)}\\
+ +c_\varepsilon V^{3/4}\sum_{j,\xi}\abs{c_{j,\xi}}\,\sup\bigl\{\varrho^{(j)}(x):x\in I_\delta,\ \abs{x-\xi}\le\cutp+\delta\bigr\}\Bigr],
+ \qquad c_\varepsilon:=\bigl(\tfrac23\bigr)^{1/2}2^{-1/4}.
+\end{multline*} \status{paper}
+\end{lem}
+
+\begin{proof}
+Write $G_j=G_j^0+\sum_\xi c_{j,\xi}(\cdot-\xi)_+$; then $G_j^0$ is $C^1$ with a Lipschitz derivative, and $(G_j^0)''=\acd{G_j''}$ almost everywhere.
+
+\emph{Smooth part.} As $E Z=0$, $k\conv G_j^0(y)-G_j^0(y)=E\int_0^1(1-t)(G_j^0)''(y-tZ)Z^2\dd t$. Convolve with $M$ and use Minkowski's inequality in $(s,Z,t)$. The shift $v=-s-tZ$ satisfies $\abs v\le\delta+\cutp$, and it is the same for all $j$. Since $E\int_0^1(1-t)Z^2\dd t=V$, the first term results.
+
+\emph{One kink.} For $G=(\cdot-\xi)_+$ one finds $k\conv G-G=\varepsilon(\cdot-\xi)$ with $\varepsilon(v):=E(Z-\abs v)_+$: for $v\ge0$, $E(v-Z)_+-v=E(Z-v)_+$, and for $v<0$, $E(v-Z)_+=E(-Z-\abs v)_+$, and $Z$ is symmetric. The function $\varepsilon$ is nonnegative and vanishes for $\abs v\ge\cutp$. So $M\conv\varepsilon(\cdot-\xi)$ vanishes at distance more than $\cutp+\delta$ from $\xi$, and its $L^2$ norm is at most $\int\abs M\,\norm\varepsilon_2$.
+
+\emph{The norm of $\varepsilon$.} With an independent copy $Z'$ of $Z$,
+\[
+ \norm\varepsilon_2^2=E\int(Z-\abs v)_+(Z'-\abs v)_+\dd v=E\,\varphi(Z_+,Z'_+),\qquad \varphi(x,y)=2\int_0^{\min(x,y)}(x-v)(y-v)\dd v .
+\]
+If $m\le m'$ are the two numbers $x,y$ in increasing order, then $\varphi=m'm^2-\frac13m^3$. We claim $\varphi\le\frac23(mm')^{3/2}$. For $m>0$ put $m'=m\rho^2$ with $\rho\ge1$; the claim is $2\rho^3-3\rho^2+1=(\rho-1)^2(2\rho+1)\ge0$. Therefore, by H\"older's inequality, $E Z_+^2=V$ and $P(Z>0)\le\frac12$,
+\[
+ \norm\varepsilon_2^2\le\tfrac23\bigl(E Z_+^{3/2}\bigr)^2\le\tfrac23\,(E Z_+^2)^{3/2}P(Z>0)^{1/2}\le\tfrac23\,2^{-1/2}\,V^{3/2}. \qedhere
+\]
+\end{proof}
+
+For $\delta\le0.055$ the interval $J$ is contained in $[\bref-0.16,1.16]\subset(0.0001,1.1601)$. We write $I'=[\bref-0.055,1.055]$ and let $\norm\cdot$ be the norm of $L^2(I')$. Put
+\begin{equation}\label{eq:cluster-Hdef}
+\begin{aligned}
+ H_\ell&:=\sup_{\abs v\le0.105}\Bigl\lVert\frac{\acd{\Uh''}(\cdot+v)}{\sqrt\Lambda}-\sqrt\Lambda\,\acd{\phi''}(\cdot+v)\Bigr\rVert,&
+ H_A&:=\sup_{\abs v\le0.105}\Bigl\lVert\frac{\acd{Z_1''}(\cdot+v)}{\sqrt\Lambda}\Bigr\rVert,\\
+ H_r&:=\sup_{\abs v\le0.105}\bigl\lVert\sqrt\Lambda\,\acd{\widetilde X''}(\cdot+v)\bigr\rVert,\\
+ P_*&:=\sup_{\abs v\le0.105}\norm{\sqrt\Lambda\,p(\cdot+v)}+\sup_{\abs v\le0.055}\norm{\sqrt\Lambda\,(p\ac p)(\cdot+v)},\hspace{-3em}\\
+ Y_*&:=\sup_{\abs v\le0.105}\Bigl\lVert\frac{Y(\cdot+v)}{\sqrt\Lambda}\Bigr\rVert+\sup_{\abs v\le0.055}\Bigl\lVert\frac{(S_p^TY)(\cdot+v)}{\sqrt\Lambda}\Bigr\rVert .\hspace{-3em}
+\end{aligned}
+\end{equation}
+
+\begin{prop}[Linear couplings]\label{prop:cluster-couplings}
+With $n_\ell$, $n_A$, $n_{\mathcal D}$ from \eqref{eq:cluster-n},
+\[
+ \abs{\grp{ell}}+\abs{\alpha'}\,\bigl\lvert\Psi_A+\ip{\gD}{\rho_r}\bigr\rvert+\alpha'^2\abs{\mathcal D}
+ \ \le\ \Meff\bigl(V^{1/2}n_\ell+\abs{\alpha'}V^{1/2}n_A+\alpha'^2n_{\mathcal D}\bigr)\norm{\fL} .
+\]\status{paper + Certificate~\ref{cert:cluster-couplings}}
+\end{prop}
+
+\begin{proof}
+Let first the kernel have one component $M$. Recall $\fL=\sqrt\Lambda f$, supported in $I_\delta$.
+
+\emph{Kinks.} The derivative of a convolution $F_1\conv F_2$ jumps only at sums of discontinuities, by the product of the jumps (compare Lemma~\ref{lem:cluster-jumps}). The jumps of $W$ are $w(\bref)$ at $\bref$ and $-w(\bref)$ at $-\bref$; those of $h$: $-1/\aref$ at $1$; of $p$: $p(\bref+)$ at $\bref$ and $-p(1)=1/\aref^2$ at $1$; of $Y$: $Y(\bref+)$ at $\bref$ and one at $1.2$. In $(0.0001,1.1601)$ this gives the following, since $1+\bref>1.1601$.
+\begin{itemize}
+\item $\Uh=W\conv h$: at $1-\bref$ with jump $w(\bref)/\aref$. The function $\phi=h\ac h$ has no kink there, because $h(\bref)=0$.
+\item $\zeta=W\conv p-h\conv(Y+Y^-)$: at $2\bref$ with jump $w(\bref)p(\bref+)$, and at $1-\bref$ with jump $-w(\bref)/\aref^2-Y(\bref+)/\aref$. The function $Z_1$ is continuous at $\bref$ and has there the additional kink $\zeta'(\bref+)$.
+\item $S_hp$ on $(0,\infty)$: at $1-\bref$ with jump $p(\bref+)/\aref$. By \eqref{eq:cluster-peq} $\widetilde X=-S_hp-X_b$ on $[\bref,\infty)$ and $\widetilde X=0$ to the left, so $\widetilde X$ has signed slope jumps $-(S_hp)'(\bref)$ at $\bref$ and $-p(\bref+)/\aref$ at $1-\bref$. We use their absolute values.
+\end{itemize}
+The weights that multiply them are the suprema of $\Lambda^{\mp1/2}$ at distance at most $0.105$ inside $I'$. Table~\ref{tab:cluster-kinks} lists the numbers.
+
+\emph{The four pairings.} Since $K=M\conv M$ and $M$ is even, and by the rules for $S_p$ and $\ac$ of Section~\ref{sec:identity-conventions},
+\begin{align*}
+ \grp{ell}&=\ip{\Lambda^{-1/2}M\conv(k\conv\Uh-\Uh)-\Lambda^{1/2}M\conv(k\conv\phi-\phi)}{\fL},\\
+ \Psi_A&=\ip{M\conv\psi_A}f=\ip{\Lambda^{-1/2}M\conv(k\conv Z_1-Z_1)}{\fL},\\
+ \ip{\gD}{\rho_r}&=\ip{\Lambda f}{M\conv\rho_r}=\ip{\Lambda^{1/2}M\conv(k\conv\widetilde X-\widetilde X)}{\fL},\\
+ \mathcal D&=\ip{\Lambda^{1/2}M\conv(k\conv p+p\ac p)}{\fL}+\ip{\Lambda^{-1/2}M\conv(k\conv Y+S_p^TY)}{\fL}.
+\end{align*}
+Lemma~\ref{lem:cluster-smoothing}, with two weights for the first line and with one weight for the second and the third, gives
+\begin{align*}
+ \abs{\grp{ell}}&\le\int\abs M\,\bigl[H_\ell V+0.3491844\,c_\varepsilon V^{3/4}\bigr]\norm{\fL},\\
+ \abs{\Psi_A}+\abs{\ip{\gD}{\rho_r}}&\le\int\abs M\,\bigl[(H_A+H_r)V+(59.0097665+12.0503550)\,c_\varepsilon V^{3/4}\bigr]\norm{\fL}.
+\end{align*}
+In the fourth line $M\conv k\conv p$ is an average over shifts $\abs v\le\delta+\cutp$ of $p$, with total weight $\int\abs M$, and $M\conv(p\ac p)$ over shifts $\abs v\le\delta$. The same holds for $Y$ and $S_p^TY$. By Minkowski's inequality $\abs{\mathcal D}\le\int\abs M\,(P_*+Y_*)\norm{\fL}$.
+
+With Table~\ref{tab:cluster-couplings} and $c_\varepsilon\le0.68658905$ the bounds are $\int\abs M\,V^{1/2}n_\ell\norm{\fL}$, $\int\abs M\,V^{1/2}n_A\norm{\fL}$ and $\int\abs M\,n_{\mathcal D}\norm{\fL}$.
+
+\emph{Mixtures.} All four quantities are weighted sums over the components: $\grp{ell}=\sum\eta_i\ip{\ell_i}{f_i}$, $\ip{K\conv\psi_A}\Dt=\sum\eta_i\ip{M_i\conv\psi_A}{f_i}$, and similarly for $\gD=\sum\eta_iM_i\conv(\Lambda f_i)$ and $KY$. So the left side is at most $\bigl(V^{1/2}n_\ell+\dots\bigr)\sum_i\eta_i\int\abs{M_i}\,\norm{\sqrt\Lambda f_i}$. Apply the Cauchy--Schwarz inequality to the sum and use \eqref{eq:cluster-mixnorm}.
+\end{proof}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+function (weight) & point $\xi$ & kink & size $\le$ & weight $\le$ & sum of products $\le$\\
+\midrule
+$\Uh$ $(\Lambda^{-1/2})$ & $1-\bref$ & $w(\bref)/\aref$ & $0.2584237$ & $1.3512090$ & $0.3491844$\\
+\midrule
+$Z_1$ $(\Lambda^{-1/2})$ & $\bref$ & $\zeta'(\bref+)$ & $9.1572260$ & $4.7598257$ & \\
+ & $2\bref$ & $w(\bref)p(\bref+)$ & $0.8554528$ & $3.8183437$ & \\
+ & $1-\bref$ & $-w(\bref)/\aref^2-Y(\bref+)/\aref$ & $8.9967989$ & $1.3512090$ & $59.0097665$\\
+\midrule
+$\widetilde X$ $(\Lambda^{1/2})$ & $\bref$ & $-(S_hp)'(\bref)$ & $8.8270412$ & $0.2893232$ & \\
+ & $1-\bref$ & $-p(\bref+)/\aref$ & $8.4310532$ & $1.1263703$ & $12.0503550$\\
+\bottomrule
+\end{tabular}
+\caption{Slope jumps in $[\bref-0.16,1.16]$ and their weights. The sums were formed before rounding.}
+\label{tab:cluster-kinks}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+$H_\ell\le$ & $H_A\le$ & $H_r\le$ & $P_*\le$ & $Y_*\le$ & $c_\varepsilon\le$\\
+\midrule
+$13.6299887$ & $102.1891494$ & $23.1142413$ & $2.7220234$ & $20.0249003$ & $0.68658905$\\
+\bottomrule
+\end{tabular}
+\caption{Certified norms. $P_*$ is the sum of $1.9795727$ (for $p$) and $0.7424507$ (for $p\ac p$); $Y_*$ is the sum of $8.9821328$ (for $Y$) and $11.0427675$ (for $S_p^TY$). Each term includes the transfer allowance.}
+\label{tab:cluster-couplings}
+\end{table}
+
+\subsection{Two one-sided estimates}\label{app:cluster-onesided}
+
+\begin{prop}[The term $\Psi_B$]\label{prop:cluster-PsiB}
+If $\alpha'\ge0$, then
+\[
+ \alpha'\Psi_B\ge-\alpha'\bar\zeta_1\Bigl(\frac{g_1}{12}s_3+\frac{g_2}{24}s_4\Bigr)V-\alpha'^2\bar\zeta_1\Bigl(\frac{\pi_0}4s_2+\frac{\pi_1}{12}s_3\Bigr)V .
+\]
+If $\alpha'<0$, then $\ \alpha'\Psi_B\ge-\abs{\alpha'}\Bigl(\dfrac1{a_1^-}+\abs{\alpha'}p_{\max}\Bigr)\dfrac{\bar\zeta_1}4s_2V$. \status{paper + certified constants}
+\end{prop}
+
+\begin{proof}
+By (F6), $0\le\psi_B(\bref-y)\le\bar\zeta_1y$ for $0<y\le0.11$, and $\psi_B=0$ on $[\bref,\infty)$. As $K\ge0$, for $s\ge0$
+\[
+ 0\le(K\conv\psi_B)(\bref+s)\le\bar\zeta_1E(S-s)_+ .
+\]
+In particular only $s\le2\delta\le0.11$ matters. Let $\alpha'\ge0$. Then $\Dt\ge-\hap$, and by (F7), whose exponential weights are at least $1$, $\hap(\bref+s)\le g_1s+g_2s^2+\alpha'(\pi_0+\pi_1s)$. Use $\int_0^{S_+}(S-s)s^j\dd s=S_+^{j+2}/((j+1)(j+2))$ and $E S_+^j=\frac12E\abs S^j$. Let $\alpha'<0$. Then $\Dt\le1/a_1-\hap\le1/a_1+\abs{\alpha'}p$, because $h\ge0$, and $\int_0^\infty E(S-s)_+\dd s=\frac12E S_+^2=\frac14s_2V$.
+\end{proof}
+
+\begin{prop}[The boundary layer]\label{prop:cluster-Pos}
+If $\alpha'\ge0$, then $\mathrm{Pos}+\alpha'\ip{\gD}\omega\ge0$. If $\alpha'<0$, then $\mathrm{Pos}+\alpha'\ip{\gD}\omega\ge-\abs{\alpha'}\,\Pi V$ with
+\begin{equation}\label{eq:cluster-Pi}
+ \Pi:=\frac{\beta_0}{a_1^-}\,\tailE+\kappa X_b\ell_0\Bigl(\frac{g_1}4t_2+\frac{g_2}6t_3\Bigr)+\kappa\ell_0\bar\rho_1\Bigl(\frac{g_1}{12}s_3+\frac{g_2}{24}s_4\Bigr).
+\end{equation}\status{paper + certified constants}
+\end{prop}
+
+\begin{proof}
+Only points $t\ge\bref-2\delta\ge\bref-0.11$ occur in $\ip{\gD}\omega$. There $\omega\le0$ by (F6). Set $\omega^-=-\omega$ on $[\bref-2\delta,1+2\delta]$
+and zero elsewhere, and for $x\in[\bref,1]$ put
+\[
+ \Omega_-(x):=\int\omega^-(t)\,\Lambda\bigl(\tfrac{t+x}2\bigr)\Kl(t-x)\dd t\ \ge0 .
+\]
+By Lemma~\ref{lem:cluster-kernel}, $\ip{\gD}\omega=-\int\Dt\,\Omega_-$, and with $\Dt=u-\hap$
+\begin{equation}\label{eq:cluster-Pos}
+ \mathrm{Pos}+\alpha'\ip{\gD}\omega=\int u\,\bigl[c_P+\alpha'(\beta_0\taub-\Omega_-)\bigr]+\alpha'\int\hap\,\Omega_- .
+\end{equation}
+
+\emph{Claim: $\Omega_-\le0.428\,\taub$ on $[\bref,1]$.} Let $x=\bref+s$, $s\ge0$. By Lemma~\ref{lem:cluster-kernel}, $\Omega_-(x)\le\kappa E[\omega^-(t)\Lambda(\min(t,x))]$ with $t=x-S$. The function $\omega^-$ has two parts.
+
+First part, $X_b\chi_k$. We have $\chi_k(x-S)=P(S-Z>s\mid S)$. On the event $S-Z>s$ one has $s-S_+\le s-S<-Z<\cutp$, so $\min(t,x)=\bref+s-S_+\le\bref+\min(s,\cutp)$. Since $(S,-Z)$ and $(S,Z)$ have the same law, this part is at most
+\begin{equation}\label{eq:cluster-chipart}
+ \kappa X_b\ell_0\,\ee^{\lambda\min(s,\cutp)}P(T>s)\le\kappa X_b\ell_0\,\ee^{\lambda\cutp}\,\taub(x)\le0.2891\,\taub(x).
+\end{equation}
+Second part, $-(S_hp+X_b)\one_{(0,\bref)}$. It is at most $\bar\rho_1(\bref-t)$ by (F6), and $t<\bref\le x$ gives $\Lambda(\min(t,x))\le\ell_0$. So it contributes at most
+\begin{equation}\label{eq:cluster-spart}
+ \kappa\ell_0\bar\rho_1E(S-s)_+\le\kappa\ell_0\bar\rho_1\,2\delta\,P(S>s)\le4\delta\,\kappa\ell_0\bar\rho_1\,\taub(x)\le0.1389\,\taub(x),
+\end{equation}
+because $P(T>s)\ge P(S>s)P(Z\ge0)\ge\frac12P(S>s)$. The sum is at most $0.428\,\taub(x)$.
+
+\emph{Case $\alpha'\ge0$.} Since $0.428<\beta_0$ and $c_P\ge0$, the first integral in \eqref{eq:cluster-Pos} is nonnegative. The function $\Omega_-$ vanishes for $x\ge\bref+\cutp+2\delta$, and on $[\bref,0.3202)$ we have $\hap=h+\alpha'p\ge0$ by (F4).
+
+\emph{Case $\alpha'<0$.} The term $\abs{\alpha'}\int u\,\Omega_-\ge0$ is dropped. For $x\in[\bref,1]$, by (F2),
+\[
+ c_P(x)-\abs{\alpha'}\beta_0\taub(x)=E\bigl[(1-\U)(x-T)-\abs{\alpha'}\beta_0;\ T>x-\bref\bigr].
+\]
+On this event $0<x-T<\bref$, and $(1-\U)(y)\ge3.9537076\,y^2\ge\abs{\alpha'}\beta_0$ as soon as $y\ge\xi_0:=(0.004679\,\beta_0/3.9537076)^{1/2}$, and $\xi_0\le0.067554958$. Hence the expression is at least $-\abs{\alpha'}\beta_0P(T>x-\xi_0)$. As $0\le u\le1/a_1$ and $T\le S+\cutp$, the integral against $u(x)\dd x$ is at least $-\abs{\alpha'}\frac{\beta_0}{a_1^-}E(S-(\bref-\cutp-\xi_0))_+\ge-\abs{\alpha'}\frac{\beta_0}{a_1^-}\tailE V$, because $\bref-\cutp-\xi_0\ge0.1601971605-0.05-0.067554958>r_0=0.042642202$.
+
+In the second integral of \eqref{eq:cluster-Pos} $\hap\le h$ on the support of $\Omega_-$, since $p>0$ there. So it is at least $-\abs{\alpha'}\int h\,\Omega_-$. With the first bound in \eqref{eq:cluster-chipart} and (F7) the first part of $\Omega_-$ contributes at most
+\[
+ \kappa X_b\ell_0E\int_0^{T_+}(g_1s+g_2s^2)\dd s=\kappa X_b\ell_0E\Bigl[\frac{g_1T_+^2}2+\frac{g_2T_+^3}3\Bigr]\le\kappa X_b\ell_0\Bigl(\frac{g_1}4t_2+\frac{g_2}6t_3\Bigr)V .
+\]
+With the first bound in \eqref{eq:cluster-spart} the second part contributes at most $\kappa\ell_0\bar\rho_1E\int_0^{S_+}(S-s)(g_1s+g_2s^2)\dd s=\kappa\ell_0\bar\rho_1(\frac{g_1}{12}s_3+\frac{g_2}{24}s_4)V$.
+\end{proof}
+
+\subsection{The quadratic form and the constant \texorpdfstring{$I_2$}{I2}}\label{app:cluster-form}
+
+\begin{prop}\label{prop:cluster-form}
+\[
+ \grp{Q}+\frac1{2\mref}\Bigl(\int\Dt\Bigr)^2\ \ge\ (\varrho_0-2.533769\,V)\norm{\fL}^2+\varrho_1\ip{\omega_1}{\fL}^2+\varrho_2\ip{\omega_2}{\fL}^2-0.556406\,\Leak .
+\]\status{paper + certificates of Section~\ref{sec:coercivity}}
+\end{prop}
+
+\begin{proof}
+This is Corollary~\ref{cor:coercivity-use}, with the constants written out. The floor loss in \eqref{eq:coercivity-reduction} has the coefficient $a_1\frac{\lambda^2}4\cosh(\frac{\lambda\cutp}2)\le4\cdot0.630288\cosh(0.1)\le2.533769$. The leakage is $a_1I_2\Leak$ with $\Leak=\sum_i\eta_i\Leak(M_i)$ from \eqref{eq:kernels-leak}, and $0.630288\cdot0.8827797\le0.556406$ by the next lemma.
+\end{proof}
+
+\begin{lem}\label{lem:cluster-I2}
+Let $I_2$ be the number defined in \eqref{eq:coercivity-I2}. For $(a_1,\alpha')$ in the box \eqref{eq:cluster-box} and every admissible $u$, $\int\Lambda\Dt^2\le I_2\le0.8827797$. \status{paper + Certificate~\ref{cert:coercivity-I2}}
+\end{lem}
+
+\begin{proof}
+From $-\hap\le\Dt\le1/a_1-\hap$ we get $\Dt^2\le\max\{\hap^2,(1/a_1-\hap)^2\}$. At each point $x$ the numbers $\hap$ and $1/a_1-\hap$ are affine functions of $(1/a_1,\alpha')$, so the maximum of their squares is convex in $(1/a_1,\alpha')$, and so is its integral with the weight $\Lambda$. The box is a rectangle in the variables $(1/a_1,\alpha')$. A convex function on a rectangle attains its maximum at a corner. The four corner values are in Certificate~\ref{cert:coercivity-I2}; the largest one, below $0.8827797$, belongs to $(a_1,\alpha')=(0.621922,-0.004679)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:cluster}(a)}\label{app:cluster-assembly}
+
+Put $a:=\abs{\alpha'}$, so $a\le a_{\max}$ with $a_{\max}=0.006212$ if $\alpha'\ge0$ and $a_{\max}=0.004679$ if $\alpha'<0$. We insert the estimates in \eqref{eq:cluster-regrouped}.
+
+\emph{Square completion.} The terms linear in $\fL$ are bounded in Proposition~\ref{prop:cluster-couplings}. From Proposition~\ref{prop:cluster-form} we split off $r\norm{\fL}^2$ with $r=0.0158-2.533769\,V>0$. As $r t^2-nt\ge-n^2/(4r)$,
+\begin{equation}\label{eq:cluster-square}
+ r\norm{\fL}^2-\Meff\bigl(V^{1/2}n_\ell+aV^{1/2}n_A+a^2n_{\mathcal D}\bigr)\norm{\fL}\ \ge\ -\frac{\Meff^2n_\ell^2}{4r}V-d_1Va-d_2a^2-d_3a^3-d_4a^4,
+\end{equation}
+where $d_1,\dots,d_4$ are the numbers \eqref{eq:cluster-x}, obtained by expanding the square. What is left of Proposition~\ref{prop:cluster-form} is $(\varrho_0-0.0158)\norm{\fL}^2+\varrho_1\ip{\omega_1}{\fL}^2+\varrho_2\ip{\omega_2}{\fL}^2-0.556406\,\Leak$.
+
+\emph{Terms without $\alpha'$.} Propositions~\ref{prop:cluster-main} and~\ref{prop:cluster-KKLS}, the leakage and the first term on the right of \eqref{eq:cluster-square} give all terms of $V\bcl(V)$ except the last maximum.
+
+\emph{Terms with $\alpha'$.} Let $\alpha'\ge0$. By Propositions~\ref{prop:cluster-A}, \ref{prop:cluster-B}, \ref{prop:cluster-C}, \ref{prop:cluster-PsiB}, \ref{prop:cluster-Pos}, the last term in Proposition~\ref{prop:cluster-KKLS} and \eqref{eq:cluster-square}, the sum of the terms with $\alpha'$ is at least
+\[
+ c_1^+V\,a+\bar c_2^+a^2+c_3^+a^3-d_4a^4,
+\]
+where $\bar c_2^+$ is $c_2^+$ without its last two terms. Let $\alpha'<0$. Then $\alpha'\mathcal A=-a\mathcal A$ and $\alpha'^3\mathcal C=-a^3\mathcal C$, so the upper bounds for $\mathcal A$ and $\mathcal C$ are used, and the sum is at least $c_1^-Va+\bar c_2^-a^2+c_3^-a^3-d_4a^4$. Table~\ref{tab:cluster-coefficients} shows how the numerical coefficients in \eqref{eq:cluster-c} arise. Since $0\le a\le a_{\max}$ and $d_4\ge0$,
+\[
+ c_3^\pm a^3-d_4a^4\ge\bigl(\min(0,c_3^\pm)a_{\max}-d_4a_{\max}^2\bigr)a^2 ,
+\]
+and the sum is at least $c_1^\pm Va+c_2^\pm a^2$. If $c_2^\pm>0$, then its minimum over $a\ge0$ is $-V^2(c_1^\pm)_-^2/(4c_2^\pm)$. This is the last term of $V\bcl(V)$, and \eqref{eq:cluster-budget} is proved. \qed
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+coefficient & upper bound for & coefficient & upper bound for\\
+\midrule
+$0.035017$ & $\kappa\beta\ell_0g_1/12$ & $2.337008$ & $\bar\zeta_1g_1/12$\\
+$0.095877$ & $\kappa\beta\ell_0g_2/24$ & $6.398829$ & $\bar\zeta_1g_2/24$\\
+$0.112552$ & $(a_1^+)^2(w_1+\kappa\ell_0h_{\max})$ & $1.646292$ & $\bar\zeta_1\pi_1/12$\\
+$0.556406$ & $a_1^+I_2$ & $58.839909$ & $46.745721+\bar\zeta_1\pi_0/4$\\
+$2.283874$ & $2.102661+\kappa\beta\ell_0\pi_0/4$ & $3.681019$ & $\bar\zeta_1/(4a_1^-)$\\
+$0.024668$ & $\kappa\beta\ell_0\pi_1/12$ & $6.200548$ & $\beta_0/a_1^-$\\
+$2.342193$ & $(a_1^+)^2y_{\max}$ & $0.661556$ & $\kappa X_b\ell_0g_2/6$\\
+$-0.741141$ & $-0.922354+\kappa X_b\ell_0g_1/4$ & $0.161071$, $0.441020$ & $\kappa\ell_0\bar\rho_1g_1/12$, $\kappa\ell_0\bar\rho_1g_2/24$\\
+\bottomrule
+\end{tabular}
+\caption{Origin of the coefficients in \eqref{eq:cluster-c} and \eqref{eq:cluster-beta}. For $\alpha'<0$ the coefficient $58.839909$ of $s_2V$ in $c_2^-$ contains $\bar\zeta_1p_{\max}/4$, which has the same value because $p_{\max}=\pi_0$.}
+\label{tab:cluster-coefficients}
+\end{table}
+
+\subsection{The case \texorpdfstring{$V=0$}{V=0}}\label{app:cluster-zero}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cluster}(c)]
+Now $k=\delta_0$ and $M=K=\Kl=\delta_0$, so $S=Z=T=R=0$, $f=\Dt$ and $\gD=\Lambda\Dt$. Proposition~\ref{prop:cluster-regrouping} holds; its proof uses no property of $V$. We go through \eqref{eq:cluster-regrouped}. $\mathrm{Main}=0$ by \eqref{eq:cluster-mainidentity} and $\vartheta(0)=0$. $\grp{KK}=-\frac12a_1^2W(0)=0$. $\grp{LS}=\ip{\Lambda\Dt}{\sigma_a+a_1^2\delta_0}=0$, because $\Dt$ vanishes to the left of $\bref$. $\grp{ell}=0$, because $k\conv G=G$. $\mathrm{Pos}=0$, because $1-\U$ and $\taub=\one_{(-\infty,\bref)}$ vanish on $[\bref,1]$. For the same reason $\ip{\gD}\omega=0$ and $\Psi_B=0$, and $\psi_A=\rho_r=0$. $\mathcal A=0$ by \eqref{eq:cluster-A}, since $(1-\U)(0)=0$, $\Phi_3(0)=\Phi_4(0)=0$ and $Y(0)=0$. Finally $\mathcal B=\Vtwo$ and $\mathcal C=\ip Y{p+p\ac p}$. Hence
+\[
+ \Ecl=\Bigl[\grp Q+\frac1{2\mref}\Bigl(\int\Dt\Bigr)^2\Bigr]+\alpha'^2(\Vtwo+\alpha'\mathcal C)+\alpha'^2\mathcal D,\qquad
+ \mathcal D=\ip{\Lambda\Dt}{p+p\ac p}+\ip{Y+S_p^TY}\Dt .
+\]
+As in Proposition~\ref{prop:cluster-couplings}, with $v=0$ and $\int\abs M=1$, $\abs{\mathcal D}\le n_{\mathcal D}\norm{\fL}$. By Corollary~\ref{cor:coercivity-use} for $V=0$, where floor loss and leakage are $0$, the bracket is at least $\varrho_0\norm{\fL}^2+\varrho_1\ip{\omega_1}{\fL}^2+\varrho_2\ip{\omega_2}{\fL}^2$. And $0.0158\norm{\fL}^2-\alpha'^2n_{\mathcal D}\norm{\fL}\ge-\alpha'^4n_{\mathcal D}^2/(4\cdot0.0158)$. So \eqref{eq:cluster-zero} holds with the coefficient \eqref{eq:cluster-zerobracket} of $\alpha'^2$, which is
+\begin{align*}
+ &\ge2.301765-0.006212\cdot12.750071-0.006212^2\cdot\frac{22.746924^2}{0.0632}\ge1.90663&&(\alpha'\ge0),\\
+ &\ge2.301765-0.004679^2\cdot\frac{22.746924^2}{0.0632}\ge2.12252&&(\alpha'<0),
+\end{align*}
+where $\alpha'\mathcal C>0$ was dropped in the second case.
+\end{proof}
+
+\subsection{Certification of the one-variable constants}\label{app:cluster-inputs}
+
+\paragraph{A second calculation from the approximation coefficients.}
+Use \file{checks/cluster_inputs.py}. The input functions are the rational
+approximations of Appendices~\ref{app:reference} and~\ref{app:auxiliary},
+including the two steps of continuation for $Y$. The program does not
+read a table of ranges from a previous computation. Knots are rational,
+and arithmetic on polynomial coefficients uses $2048$-bit balls in
+physical coordinates. For piecewise polynomials $f,g$, the polynomial
+of $f\conv g$ on an interval is the sum, over knots $x,y$ with $x+y<t$,
+of
+\[
+  \sum_{i,j\ge0} [f^{(i)}]_x[g^{(j)}]_y
+       \frac{(t-x-y)^{i+j+1}}{(i+j+1)!}.
+\]
+Indeed, expand both factors from the left in truncated powers and
+integrate monomials on their common interval. The formula includes
+every rounding jump of the approximations. It also applies to a
+correlation after reflection. Only ordinary derivatives inside the
+resulting pieces are used for their ranges. For example $\Phi_1$ uses
+$\Uh$ on $[\bref-0.16,1.16]$ and $\Phi_5$ needs $W$ through $1.16$.
+In $\Phi_2,\Phi_3,\Phi_8,\Phi_{11}$ the argument $y-s$ is positive.
+No negative part may be discarded in $\Phi_6$.
+To enclose a polynomial on a closed interval, bound its Bernstein
+coefficients there, bisecting if needed.
+
+\paragraph{Vanishing denominators.}
+For $\Phi_3$, $\Phi_4$ and $\Phi_9-p(\bref+)s$ the value and right derivative
+at zero are zero. For $\Phi_3$ this follows also from
+$\sigma_a(\bref)=0$ and the length $s$ of the overlap.
+For each function use its piecewise second derivative on $[0,0.16]$
+and take two continuous primitives starting at zero. This removes
+spurious slope jumps in the approximating correlation. Test the two
+polynomial inequalities with the constants in Table~\ref{tab:cluster-ranges}
+multiplying $s^2$, cancelling $s^2$ on the first piece. A uniform
+error $e$ in the second derivative contributes at most $e s^2/2$.
+No division by an interval containing zero is used.
+
+\paragraph{Weighted bounds and slopes.}
+For (F7) let $G(s)=h(\bref+s)\ee^{4s}$ and
+$P(s)=p(\bref+s)\ee^{4s}$. On $[0,0.02]$ the tests give
+$G''\le33.541135012$ and $P'\le2.157367301$. Use $G(0)=0$,
+$G'(0+)=g_1$ and $P(0)=\pi_0$. On $[0.02,0.16]$ test the desired
+inequalities with the smaller coefficients $16.498187$ and $0.686247$
+in place of $g_2,\pi_1$, splitting at $0.05$ for the exponential.
+Its Taylor polynomial through degree $22$ on $[0,0.2]$ has error
+at most $2(1/5)^{23}/23!<10^{-37}$. The transfer margin given below
+includes this error. For (F6) the derivatives $(S_hp)'$ and $\zeta'$
+lie in $[5.886638,8.827041130]$ and $[2.924436,9.157225922]$,
+respectively, from $\bref-0.11$ to $\bref$. Integrate back from the
+exact endpoint identities.
+
+\begin{certificate}{cluster}{One-variable constants of the cluster budget}\label{cert:cluster-onevariable}
+\certfield{Statement} Tables~\ref{tab:cluster-constants}
+and~\ref{tab:cluster-ranges}, the three slope jumps at zero and the
+outward rounding in Table~\ref{tab:cluster-coefficients}.
+\certfield{Arithmetic} The polynomial tests above, with errors from
+Certificate~\ref{cert:cluster-transfer}. The final $40$ scalar
+comparisons use fractions, except for two exponential evaluations.
+The bounds on the reference alone are also checked in
+Appendix~\ref{app:reference}.
+\certfield{Success} All $11$ rows of Table~\ref{tab:cluster-ranges}
+and both sign branches of \eqref{eq:cluster-c} pass, including the
+separate inequalities at $V=0$. The input $p_{\max}=p(\bref+)$ uses
+the location of the maximum proved in Appendix~\ref{app:reference}.
+\certfield{Used in} Propositions~\ref{prop:cluster-KKLS}--\ref{prop:cluster-C},
+\ref{prop:cluster-PsiB}, \ref{prop:cluster-Pos}.
+\end{certificate}
+
+\subsection{Certification of the norms}\label{app:cluster-norms}
+
+\begin{lem}\label{lem:cluster-supnorm}
+Let $F$ be a bounded function, $\epsilon=\pm1$, and $\mathsf C(y):=\int_{-\infty}^y\ee^{-\epsilon\lambda t}F(t)^2\one_{[0,2]}(t)\dd t$. For $0<v^*<\bref-0.055$ and every $v\in[v_1,v_2]\subset[-v^*,v^*]$
+\[
+ \int_{\bref-0.055}^{1.055}\ee^{-\epsilon\lambda x}F(x+v)^2\dd x\ \le\ \max\bigl(\ee^{\epsilon\lambda v_1},\ee^{\epsilon\lambda v_2}\bigr)\bigl[\mathsf C(1.055+v_2)-\mathsf C(\bref-0.055+v_1)\bigr].
+\]\status{paper}
+\end{lem}
+
+\begin{proof}
+Substitute $t=x+v$: the left side is $\ee^{\epsilon\lambda v}[\mathsf C(1.055+v)-\mathsf C(\bref-0.055+v)]$, and $\mathsf C$ is nondecreasing.
+\end{proof}
+
+We give a shorter test which includes the cross term of $H_\ell$.
+For any two of the functions $F,G$ in \eqref{eq:cluster-Hdef}, allowing
+either to be zero, the squared norm in question has the form
+\[
+ N(v)=\int_{l+v}^{r+v}\!
+  \left[\frac{\ee^{4v}}{\Lambda(t)} F(t)^2
+            +\ee^{-4v}\Lambda(t)G(t)^2-2F(t)G(t)\right]\dd t ,
+ \qquad [l,r]=I'.
+\]
+For $v_1\le v\le v_2$ replace the interval by $[l+v_1,r+v_2]$,
+since the integrand is a square. On this fixed interval the integral
+is convex in $v$. Its larger endpoint value bounds every $N(v)$
+in the cell. This uses exactly three primitives on the common
+partition and treats the cross term without an absolute-value estimate.
+For each primitive of the approximation use the Taylor polynomial
+through degree $67$ for the exponential, with pointwise error
+$2\cdot4^{68}/68!<10^{-54}$ as $\abs{4(t-\tb)}<4$. The convexity
+and enlargement refer to the square with the true exponential.
+The polynomial is used only to enclose its integrals.
+
+\begin{certificate}{cluster}{Norms and slope jumps}\label{cert:cluster-couplings}
+\certfield{Statement} Tables~\ref{tab:cluster-kinks} and~\ref{tab:cluster-couplings}.
+\certfield{Arithmetic} Start with the full symmetric interval of
+shifts, bisecting until the larger endpoint bound above, increased
+by $10^{-10}$ in the \emph{squared} norm, is below the square of
+the corresponding printed bound. For $H_r$ use the regular second
+derivative of $-S_hp$ on $[\bref,1]$ and zero elsewhere.
+For $H_A$ use the regular second derivative of $\zeta$ to the right
+of $\bref$ only. For each slope jump use the two traces and the
+larger endpoint weight on the intersection with $I'$.
+\certfield{Success} The script \file{checks/cluster_inputs.py} accepts $104$ cells.
+For $H_\ell,H_A,H_r,p,p\ac p,Y,S_p^TY$ the counts are $20,17,1,37,1,15,13$, respectively.
+The three sums of absolute weighted jumps are below $0.3491844$,
+$59.0097665$ and $12.0503550$. A separate calculation using
+Lemma~\ref{lem:cluster-supnorm} on $2100$ cells is retained in
+\id{core}.
+\certfield{Used in} Proposition~\ref{prop:cluster-couplings}, Section~\ref{app:cluster-zero}.
+\end{certificate}
+
+\subsection{From the approximants to the exact functions}\label{app:cluster-transfer}
+
+We give a common error estimate for the computation from the printed
+coefficients above. It will be enough to bound a second derivative on
+each open piece. An atom of a distributional second derivative is
+handled instead by the exact jump formulas of Lemma~\ref{lem:cluster-jumps}.
+
+\paragraph{Comparing at a moving break.}
+Use the functions $h,p,W,Y$, their reflections and restrictions, and
+$X=h+\aref p$. Truncate $W$ at $\pm1.2$ where needed. For $\Phi_3$
+we may take $\sigma_a$ only on $[0,\bref]$, zero elsewhere, since
+$y-s\ge\bref-0.16>0$ whenever $Y(y)\ne0$.
+Call these the factors. By
+Tables~\ref{tab:transfer-errors} and~\ref{tab:transfer-sups},
+Propositions~\ref{prop:transfer-breaks} and~\ref{prop:transfer-second},
+and the same-side comparisons of Appendix~\ref{app:transfer}, the
+following generous constants apply to each factor and its approximation:
+\begin{itemize}
+\item the support has length at most $3$, the function has absolute
+value at most $8$, its ordinary derivative at most $200$ and its
+piecewise second derivative at most $4000$;
+\item for the function and the regular first derivative, the error is
+at most $10^{-22}$ at arguments at distance at most $10^{-29}$
+lying on corresponding sides of each true break, including one-sided
+limits. Indeed outside the strips the error for each primitive is
+below $2\cdot10^{-24}$, and moving to a common point on that side
+costs at most $4\cdot4000\cdot10^{-29}$ plus the rounding jumps
+of Appendix~\ref{app:transfer}. For $X$ use also
+$\abs{\aref-\ta}<10^{-33}$. For the restriction of $\sigma_a$
+use the row for $\phi$ on the positive side;
+\item with an arbitrary translation of at most $10^{-29}$ the
+$L^1$ error of either density is at most $4\cdot10^{-22}$. Add
+to $3\cdot10^{-22}$ at most $50$ intervals of length $2\cdot10^{-29}$
+and height $400$ for mismatched sides.
+\end{itemize}
+There are fewer than $10$ true value jumps in any factor, counting
+the endpoints. In the first derivative measure the sum of absolute
+atomic weights is at most $200$. After matching the true jumps, the
+sum of absolute errors of the weights, including unmatched rounding
+jumps, is at most $2\cdot10^{-20}$. This follows by taking the two
+traces and using the jump sums of Appendix~\ref{app:transfer}.
+The variation of each derivative measure is thus at most $800$.
+
+For a pointwise comparison of a convolution, compare $t$ with a point
+$\tilde t$ on the same side of all corresponding sums of breaks.
+The displacement can be taken below $10^{-30}$. Indeed the true
+breaks of the factors or their first derivatives have the form
+$m/5+k\bref$ with $\abs k\le3$ by
+Proposition~\ref{prop:transfer-breaks}. The sums of up to three
+of them, together with the endpoints in use, have the form
+$m/10000+k\bref$, $\abs k\le 10$. They retain their order on replacing
+$\bref$ by $\tb$. For $1\le j\le20$ the distance from $j\tb$ to
+the nearest multiple of $10^{-4}$ exceeds $10^{-8}$ by direct rational
+comparison. Equal formal sums stay equal. Interpolate linearly between
+the corresponding points. This prescription also compares traces
+at the endpoints of the ranges. Any argument obtained by subtracting
+the locations of at most two matched atoms still moves by less than
+$10^{-29}$, and is on the corresponding side of the remaining
+factor's breaks.
+
+\begin{lem}[Convolution errors]\label{lem:cluster-termbounds}
+For two factors the error of a convolution, its first derivative
+or the regular part of its second derivative at corresponding points
+is below $9\cdot10^{-18}$. For three factors it is below $10^{-14}$.
+The same estimates apply to correlations.
+\status{paper}
+\end{lem}
+\begin{proof}
+Reflect to obtain convolutions. In the derivative of order $j\le2$
+differentiate $j$ distinct factors once each. For two factors the
+product of the two atomic parts produces only atoms. For the two
+ordinary densities the error is bounded by
+$2\cdot200\cdot4\cdot10^{-22}$. For each of the two possible
+atom-density terms it is at most
+$200\cdot2\cdot10^{-20}+200\cdot10^{-22}$, using matched arguments
+for the second summand. Adding proves the first assertion.
+
+For three factors leave one undifferentiated. Replacing the two
+lists of atomic weights costs altogether at most
+$2\cdot2\cdot10^{-20}\cdot800\cdot200$. Now expand the first two
+factors into densities and atoms, hence at most four terms.
+When both are atomic the remaining error is at most $200^2\cdot10^{-22}$.
+In any other term there are at least two densities. Move the total
+translation into one of them, including the displacement of the
+matched atom if present. Change the densities in turn. Use the
+$L^1$ error for the one being changed, the supremum for another
+and total variation for the last factor. This costs at most
+$3\cdot4\cdot10^{-22}\cdot200\cdot800$ per term.
+These bounds sum to less than $10^{-14}$.
+\end{proof}
+
+All the second derivatives in Table~\ref{tab:cluster-ranges} are
+of this form or sums of at most two such terms, apart from the
+single derivatives for $\Phi_4,\Phi_9$. For instance
+$\Phi_1=p\ac(W\conv h)$, $\Phi_6=(p\ac p)\ac W$ and
+$\Phi_8=(h\ac p+p\ac h)\ac Y$. For the three ratios the second
+derivatives can be compared at the same $s\in(0,0.16)$.
+In $\Phi_3$ the only moving comparison near zero is between
+$\bref-s$ and $\tb-s$, both strictly inside the positive part of
+the corresponding support. The left endpoint of the restriction
+at $0$ has no overlap with $Y$ there. For $\Phi_4,\Phi_9$ compare
+at $\bref+s,\tb+s$, below the next possible break.
+Thus two integrations with the exact initial conditions give
+the ratio estimates directly. The weighted tests near zero use
+the second derivative of $h$ on the same side of $\bref$, with
+error below $10^{-22}$ by Appendix~\ref{app:reference}.
+The estimates also cover the traces used in the jump sums and
+the endpoint and integral constants. In particular these
+comparisons fit inside the $10^{-12}$ reserved in the scalar tests.
+
+\paragraph{Norms.}
+The factors $F,G$ in the squared norm are single functions or
+regular parts of at most two two-factor convolutions. Indeed,
+$\Uh=W\conv h$, $\zeta=W\conv p-(Y+Y^-)\conv h$ and we use
+$-S_hp$ for the second derivative of $\widetilde X$ on $[\bref,1]$.
+Their errors are at most $2\cdot10^{-17}$ outside the displaced
+breaks. The absolute values for the approximations are checked
+below $999$, hence the exact ones are below $1000$ by the
+same-side estimates. The factors $\Lambda^{1/2}$ and
+$\Lambda^{-1/2}$ are below $2$ and $5$, respectively, on $I'$.
+At a common point the quantity being squared is at most $7000$
+in absolute value and changes by at most $1.5\cdot10^{-16}$,
+including the change of $\bref$ in the weight.
+The error in the square is therefore below $3\cdot10^{-12}$.
+For fixed $v$ mismatched sides of pairs of knots and the change
+of the integration endpoints have total length below
+$10^4\cdot2\cdot10^{-29}$, since each factor has fewer than
+$50$ relevant true breaks. On that set use $2\cdot7000^2$.
+Thus $10^{-10}$ in the squared norm covers every error, including
+the polynomial replacement of the exponential. This argument
+compares each original norm with its approximate counterpart
+\emph{before} the interval of integration is enlarged.
+
+\begin{certificate}{transfer}{Transfer for the cluster budget}\label{cert:cluster-transfer}
+\certfield{Statement} The scalar comparisons in
+Certificate~\ref{cert:cluster-onevariable} allow $10^{-12}$
+and the squared norms in Certificate~\ref{cert:cluster-couplings}
+allow $10^{-10}$ for transfer.
+\certfield{Arithmetic} Lemma~\ref{lem:cluster-termbounds} and
+the squared-norm calculation above, starting at the bounds of
+Appendices~\ref{app:reference}, \ref{app:auxiliary} and
+\ref{app:transfer}. The separate term-by-term computation in
+\id{coreT4} checks the earlier interval implementation.
+\certfield{Success} The regular second derivatives require at
+most $2\cdot10^{-14}$ and the squared norms less than $10^{-11}$.
+The corner integrals $I_2$ have their own error estimate in
+Appendix~\ref{app:coercivity}.
+\certfield{Used in} Certificates~\ref{cert:cluster-onevariable}
+and~\ref{cert:cluster-couplings}.
+\end{certificate}
+
+\subsection{The functionals of the kernels}\label{app:cluster-functionals}
+
+The function $\bcl$ depends on the kernel through $s_1,\dots,s_4$, $\tailK$, $\tailE$, $\Meff$ and $\Leak$.
+
+\paragraph{Legendre kernels.} Let $\Delta$ be the shape parameter and $\delta=\Delta(V/\theta)^{1/2}$. Then $S=\delta\,\mathsf S$, where $\mathsf S$ has a fixed polynomial density on $[0,2]$ and on $[-2,0]$, with rational coefficients. Hence, with $C_4=\Delta^4E\mathsf S^4/\theta^2$,
+\begin{equation}\label{eq:cluster-legendre}
+ s_1=\Delta\Bigl(\frac V\theta\Bigr)^{1/2}E\abs{\mathsf S},\qquad s_2=\frac{p_2}\theta,\qquad s_3=\frac{\Delta^3V^{1/2}}{\theta^{3/2}}E\abs{\mathsf S}^3,\qquad s_4=C_4V .
+\end{equation}
+All moments are exact rational numbers. Both $\tailK$ and $E(S-r_0)_+=V\tailE$ are nondecreasing in $\delta$. On an interval $[V_1,V_2]$ they are bounded by their values at a rational number $\delta_2\ge\Delta(V_2/\theta)^{1/2}$, and $\tailE$ by $E(\delta_2\mathsf S-r_0)_+/V_1$. For $\tailK$ the range $[(b_--2\cutp)/\delta_2,2]$ of $\mathsf S$, $b_-:=0.1601971605<\bref$, is divided into $64$ cells, and $(b_--\delta_2x)^{-2}$ is replaced by its value at the right end of each cell; this uses $K\ge0$. $E(\delta_2\mathsf S-r_0)_+$ is an exact integral. The number $\int\abs M$ is bounded above by splitting $[0,1]$ into intervals on which the sign of the polynomial is certified by its Bernstein coefficients, and by $\sup\abs M$ on the remaining intervals, which are shorter than $2^{-40}$. Certificate~\ref{cert:kernels-legendre-leakage} bounds $\Leak$ independently of $V$.
+
+A uniform check using the polynomial from Appendix~\ref{app:kernels}
+will be useful below. The $\tailK$ column of Table~\ref{tab:cluster-legendre}
+bounds all $0<\delta\le0.055$ by monotonicity. For the other column put
+$y=r_0/\delta$, $y_*=r_0/0.055$. For $y\ge2$ the tail vanishes.
+On $[y_*,2]$ it is the polynomial
+\[
+ \tailE=L(y):=\frac{\Delta^2y}{\theta r_0}\int_y^2(x-y)\Ku(x)\dd x .
+\]
+The sign test in \file{checks/legendre.py} verifies positivity of
+$(L(y_*)-L(y))/(y-y_*)$ on this closed interval after cancelling
+the linear factor. Thus $L(y_*)$ suffices for \emph{all} the widths.
+The same program verifies both columns and the first five quantities
+in each row with exact rational arithmetic.
+
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}lllllllll@{}}
+\toprule
+kernel & $\Delta$ & $p_2\le$ & $C_4\le$ & $\int\abs M\le$ & $E\abs{\mathsf S}\le$ & $E\abs{\mathsf S}^3\le$ & $\tailK\le$ & $\tailE\le$\\
+\midrule
+A & $13.27$ & $10.092946$ & $405.68$ & $1.023148$ & $0.190528$ & $0.0229182$ & $0.07054$ & $1.4295$\\
+B & $16$ & $10.300594$ & $542.39$ & $1.036957$ & $0.156849$ & $0.0147070$ & $0.01603$ & $1.3613$\\
+C & $21$ & $10.406882$ & $716.06$ & $1.046140$ & $0.118994$ & $0.0071178$ & $0.00686$ & $1.1639$\\
+G43 & $43.5$ & $10.771071$ & $1712.87$ & $1.054426$ & $0.057398$ & $0.0010551$ & $0.000121$ & $0.7158$\\
+G80c & $80$ & $10.436861$ & $2174.50$ & $1.054301$ & $0.031205$ & $0.0001613$ & $0.000002$ & $0.2441$\\
+\bottomrule
+\end{tabular}
+\caption{Functionals of the Legendre kernels. The last two bounds hold for $0<\delta\le0.055$.}
+\label{tab:cluster-legendre}
+\end{table}
+
+\paragraph{Two-component kernels.} On $[V_{i+1},V_i]$ the profile with parameter $\Delta_i$ is used (Section~\ref{sec:kernels-families}). Its second moment $p_2$ is enclosed in ball arithmetic, and an upper bound for $E S^4=C_4V^2$ is known. The rest follows from general inequalities:
+\begin{equation}\label{eq:cluster-two}
+\begin{aligned}
+ E\abs S&\le(s_2V)^{1/2},\qquad s_3\le(s_2s_4)^{1/2},\qquad s_4=C_4V,\\
+ \tailK&\le\frac{s_4V}{(\bref-0.11)^2(\bref-0.1)^4},\qquad \tailE\le\frac{27\,s_4}{512\,r_0^3},\qquad
+ \Meff^2\le(1-\eta)\Bigl(\int\abs{M_1}\Bigr)^2+\eta .
+\end{aligned}
+\end{equation}
+The first two are the Cauchy--Schwarz inequality. The third uses $\abs S\le0.11$ and Markov's inequality for $S^4$. For the fourth, $(y-r_0)_+\le27y^4/(256r_0^3)$, because $(y-r_0)/y^4$ is largest at $y=\frac43r_0$, and one half is gained by symmetry. In the last one $\eta$ is the weight of the second component (Section~\ref{sec:kernels-families}), not the cluster law, and $M_2\ge0$, $\int M_2=1$. All of them use $K\ge0$. Table~\ref{tab:cluster-two} lists the inputs. The bounds for $\Meff^2$ used here are cruder than those of Theorem~\ref{thm:kernels}(b). The bounds for $\Leak$ exceed the rigorous bounds in Table~\ref{tab:kernels-two} for all $26$ profiles; the quotient of the latter by the former is below $0.90$.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}rllllll@{}}
+\toprule
+$\Delta_i$ & lower end $V_{i+1}$ & $p_2\le$ & $C_4\le$ & $\Meff^2\le$ & $a_1^+I_2\,\Leak/V_{i+1}\le$ & $\bcl\ge$\\
+\midrule
+$358$ & $1.5542\cdot10^{-8}$ & $11.49053$ & $5314$ & $1.15710$ & $4.983\cdot10^{-2}$ & $0.2086$\\
+$430$ & $1.0793\cdot10^{-8}$ & $11.51673$ & $6658$ & $1.15602$ & $2.529\cdot10^{-2}$ & $0.2291$\\
+$516$ & $7.4759\cdot10^{-9}$ & $11.53540$ & $8383$ & $1.15528$ & $1.291\cdot10^{-2}$ & $0.2385$\\
+$620$ & $5.1916\cdot10^{-9}$ & $11.54852$ & $10633$ & $1.15477$ & $6.531\cdot10^{-3}$ & $0.2429$\\
+$744$ & $3.6118\cdot10^{-9}$ & $11.55731$ & $13534$ & $1.15442$ & $3.338\cdot10^{-3}$ & $0.2448$\\
+$892$ & $2.5100\cdot10^{-9}$ & $11.56292$ & $17284$ & $1.15418$ & $1.731\cdot10^{-3}$ & $0.2455$\\
+$1070$ & $1.7431\cdot10^{-9}$ & $11.56621$ & $22177$ & $1.15401$ & $9.074\cdot10^{-4}$ & $0.2459$\\
+$1284$ & $1.2117\cdot10^{-9}$ & $11.56776$ & $28568$ & $1.15389$ & $4.825\cdot10^{-4}$ & $0.2461$\\
+$1540$ & $8.4148\cdot10^{-10}$ & $11.56805$ & $36882$ & $1.15381$ & $2.638\cdot10^{-4}$ & $0.2463$\\
+$1848$ & $5.8415\cdot10^{-10}$ & $11.56744$ & $47769$ & $1.15376$ & $1.481\cdot10^{-4}$ & $0.2466$\\
+$2218$ & $4.0554\cdot10^{-10}$ & $11.56617$ & $62013$ & $1.15372$ & $8.545\cdot10^{-5}$ & $0.2469$\\
+$2662$ & $2.8170\cdot10^{-10}$ & $11.56447$ & $80643$ & $1.15369$ & $5.111\cdot10^{-5}$ & $0.2472$\\
+$3194$ & $1.9570\cdot10^{-10}$ & $11.56247$ & $104983$ & $1.15367$ & $3.184\cdot10^{-5}$ & $0.2476$\\
+$3832$ & $1.3593\cdot10^{-10}$ & $11.56031$ & $136820$ & $1.15366$ & $2.072\cdot10^{-5}$ & $0.2480$\\
+$4598$ & $9.4381\cdot10^{-11}$ & $11.55804$ & $178530$ & $1.15365$ & $1.337\cdot10^{-5}$ & $0.2484$\\
+$5518$ & $6.5535\cdot10^{-11}$ & $11.55575$ & $233216$ & $1.15364$ & $9.673\cdot10^{-6}$ & $0.2489$\\
+$6622$ & $4.5515\cdot10^{-11}$ & $11.55347$ & $304876$ & $1.15364$ & $7.268\cdot10^{-6}$ & $0.2493$\\
+$7946$ & $3.1602\cdot10^{-11}$ & $11.55125$ & $398746$ & $1.15364$ & $5.457\cdot10^{-6}$ & $0.2497$\\
+$9536$ & $2.1943\cdot10^{-11}$ & $11.54909$ & $521909$ & $1.15364$ & $3.838\cdot10^{-6}$ & $0.2500$\\
+$11444$ & $1.5240\cdot10^{-11}$ & $11.54702$ & $683427$ & $1.15363$ & $2.875\cdot10^{-6}$ & $0.2504$\\
+$13732$ & $1.0584\cdot10^{-11}$ & $11.54506$ & $895134$ & $1.15363$ & $2.729\cdot10^{-6}$ & $0.2507$\\
+$16478$ & $7.3495\cdot10^{-12}$ & $11.54320$ & $1172905$ & $1.15363$ & $2.760\cdot10^{-6}$ & $0.2511$\\
+$19774$ & $5.1042\cdot10^{-12}$ & $11.54144$ & $1537464$ & $1.15363$ & $2.961\cdot10^{-6}$ & $0.2514$\\
+$23728$ & $3.5445\cdot10^{-12}$ & $11.53979$ & $2015741$ & $1.15363$ & $3.341\cdot10^{-6}$ & $0.2517$\\
+$28474$ & $2.4616\cdot10^{-12}$ & $11.53825$ & $2643647$ & $1.15363$ & $3.924\cdot10^{-6}$ & $0.2519$\\
+$34168$ & $1.7094\cdot10^{-12}$ & $11.53681$ & $3467724$ & $1.15363$ & $4.774\cdot10^{-6}$ & $0.2522$\\
+\bottomrule
+\end{tabular}
+\caption{The $26$ two-component kernels. The profile $\Delta_i$ is used on $[V_{i+1},V_i]$ with $V_i=\theta(0.055/\Delta_i)^2$, $V_1=\Vs$ and $V_{27}=\Vm$. The column $V_{i+1}$ is rounded to nearest; the exact rational value is used in the computation. The last column gives lower bounds from the original calculation, checked again by Lemma~\ref{lem:cluster-endpoints}.}
+\label{tab:cluster-two}
+\end{table}
+
+\paragraph{Uniform family.} For $0<V\le7.184375\cdot10^{-12}$ Theorem~\ref{thm:kernels} gives, uniformly in $V$, $p_2\le11.544913$, $s_4\le3.8\cdot10^{-5}$, $\Meff^2\le1.1158$ and $a_1^+I_2\Leak\le7.46\cdot10^{-6}\,V$. The other functionals are bounded by \eqref{eq:cluster-two}.
+
+\begin{certificate}{cluster}{Functionals of the kernels}\label{cert:cluster-functionals}
+\certfield{Statement} The bounds of Table~\ref{tab:cluster-legendre} and, for the $26$ profiles, the bounds for $p_2$, $C_4$ and $\Meff^2$ of Table~\ref{tab:cluster-two}.
+\certfield{Arithmetic} Exact rational arithmetic for the polynomials; ball arithmetic for $\tailK$ and for the two-component moments.
+\certfield{Success} The program asserts that $\int M=1$, $E\mathsf S^2=2\int x^2M$ and $E\mathsf S^4=2\int x^4M+6(\int x^2M)^2$ exactly, that $p_2$ and $C_4$ coincide with the numbers certified in Appendix~\ref{app:kernels}, and that $r_0\le\bref-\cutp-\xi_0$.
+\certfield{Used in} Certificate~\ref{cert:cluster-evaluation}.
+\end{certificate}
+
+\subsection{Evaluation for all \texorpdfstring{$V$}{V}}\label{app:cluster-evaluation}
+
+The functionals of the kernels are known through upper bounds. These may be inserted in \eqref{eq:cluster-beta}, for the following reason.
+
+\begin{lem}[Monotonicity in the functionals]\label{lem:cluster-monotone}
+Fix $V\in(0,\Vo]$ and regard \eqref{eq:cluster-c} and \eqref{eq:cluster-beta}, with \eqref{eq:cluster-moments}, as functions of the eight independent variables $s_1,s_2,s_3,s_4,\tailK,\tailE,\Meff,\Leak\ge0$. Then $c_1^\pm$ and $c_2^\pm$ are nonincreasing in each variable, and so is $\bcl$ where $c_2^+>0$ and $c_2^->0$. Consequently, if $c_2^\pm>0$ holds with upper bounds for the functionals of a kernel, then $c_2^\pm>0$ holds for the kernel, and the value of \eqref{eq:cluster-beta} with these upper bounds is a lower bound for $\bcl(V)$. \status{paper}
+\end{lem}
+
+\begin{proof}
+The numbers $r>0$, $n_\ell$, $n_A$, $n_{\mathcal D}$ depend only on $V$. So $d_1,\dots,d_4$ are nondecreasing in $\Meff$ and do not depend on the other variables, and they enter $c_1^\pm$, $c_2^\pm$, $c_3^\pm$ with the sign $-$ (in $c_2^\pm$ this uses that $\min(0,\cdot)$ is nondecreasing). The variables $s_1,s_3,s_4,\tailK,\tailE,\Leak$ occur, directly or through $t_3=s_3+6s_1+2\cutp$ and $t_4$, only with coefficients $\le0$. It remains to look at $s_2$, which also occurs in $t_2=s_2+2$ and in $t_4$. Its coefficient is $-2.283874$ in $c_1^+$ and $0.741141-3.681019<0$ in $c_1^-$, and all terms of $c_3^-$ with $s_2$ are nonincreasing. In $c_2^\pm$ the coefficient of the terms written explicitly is $(0.824952-58.839909)V=-58.014957\,V$. The only increasing function of $s_2$ is $c_3^+$, with the coefficient $(23.978665-12.853570)V=11.125095\,V$. It enters $c_2^+$ through $0.006212\min(0,c_3^+)$, which grows with $s_2$ at a rate of at most $0.0692\,V<58.014957\,V$. So $c_2^+$ is decreasing in $s_2$. Finally, in \eqref{eq:cluster-beta} all functionals outside the maximum have coefficients $\le0$, and $(c)_-^2/(4c')$ is nonincreasing in $c$ and in $c'>0$.
+\end{proof}
+
+Here are the substitutions used in the proof. In all three cases $s_2$
+is replaced by a constant upper bound $s\ge1$ and $\Meff^2$ by a
+constant upper bound. In particular, we do \emph{not} assume an
+unproved lower bound of $1$ on a kernel moment.
+\begin{itemize}
+\item For Legendre profiles use Table~\ref{tab:cluster-legendre} in
+\eqref{eq:cluster-legendre}, both tail bounds on the full range as
+proved above, and the five constant bounds for $\Leak$ from
+Certificate~\ref{cert:kernels-legendre-leakage}. The last named bound
+is divided by the variable $V$ in \eqref{eq:cluster-beta}.
+\item For the $26$ fixed mixtures use the entries $p_2,C_4,\Meff^2$
+of Table~\ref{tab:cluster-two} and \eqref{eq:cluster-two} with
+$\bref$ replaced in the denominator by $0.1601971605$. For $\Leak/V$
+use the last column of Table~\ref{tab:kernels-two} divided by
+$0.6303\cdot0.8833$.
+\item For the uniform family use the same moment and tail inequalities
+with $p_2\le11.544913$, $s_4\le3.8\cdot10^{-5}$ and
+$\Meff^2\le1.1158$. Here $\Leak/V\le7.46\cdot10^{-6}/(0.6303\cdot0.8833)$
+by Appendix~\ref{app:kernels}.
+\end{itemize}
+Denote the expressions after these substitutions by bars.
+
+\begin{lem}[Reduction to endpoints]\leavevmode\label{lem:cluster-endpoints}\ignorespaces
+For each of these choices $\bar c_2^\pm$ are nonincreasing and
+concave in $t=\log V$. On the interval where both are positive,
+$\overline{\bcl}$ is concave in $t$. For each of the mixtures and
+the uniform family it is also nonincreasing. Thus both endpoints of
+each Legendre interval, and just the upper endpoint of each other
+interval, suffice to give lower bounds for the original quantities.
+\status{paper}
+\end{lem}
+\begin{proof}
+Every nonnegative power $V^\gamma$ is a nonnegative, nondecreasing
+convex function of $t$. So is $1/r$ since $r$ is positive, concave
+and decreasing. This class is closed under addition, maximum and
+products. For products this follows by applying convexity to the
+factors and using that their increments have the same sign.
+The bounds on $s_j,t_j$, the tails and $d_i$ are in the class, and
+so are $(\bar c_1^\pm)_-$, since all terms of $-\bar c_1^\pm$ that
+depend on $V$ are in the class. Constants of either sign do not
+affect convexity or monotonicity.
+
+Write each $\bar c_2^\pm$ as the minimum of the two branches in
+\eqref{eq:cluster-c}. Except for a constant, the negative of either
+branch is in the class. Indeed the only possible cancellation is in
+the coefficient of $V$ for the plus sign, and for $s\ge1$
+\[
+ 58.839909s-0.824952(s+2)
+ >0.006212\bigl(23.978665(s+2)-12.853570s\bigr)>0.
+\]
+Thus $\bar c_2^\pm$ are nonincreasing and concave. Where they are
+positive their reciprocals are in the class. The losses in
+\eqref{eq:cluster-beta} are therefore nondecreasing and convex
+except possibly for the leakage. For a Legendre profile the latter
+is a positive multiple of $\exp(-t)$, still convex, and for every
+other profile it is constant. The assertions follow since concavity
+bounds a function below by its endpoint chord.
+Lemma~\ref{lem:cluster-monotone} transfers the bounds to each actual
+kernel. At a shared endpoint this proof works for either indicated
+choice, with its own bounds.
+\end{proof}
+
+\begin{certificate}{cluster}{Evaluation of the cluster budget}\label{cert:cluster-evaluation}
+\certfield{Statement} Theorem~\ref{thm:cluster}(b), Table~\ref{tab:cluster-values}
+and the last column of Table~\ref{tab:cluster-two}.
+\certfield{Arithmetic} In \file{checks/cluster.py}, use rational numbers
+for the exact endpoints of Table~\ref{tab:kernels}, the $26$ numbers
+$\theta(0.055/\Delta_i)^2$, and $\theta(0.055/20000)^2$.
+For $x\ge0$ use
+$2^{-80}(1+\lfloor\sqrt{\lfloor2^{160}x\rfloor}\rfloor)$
+as an upper bound on $\sqrt x$. The square root inside the outer floor
+is evaluated by integer square root. In \eqref{eq:cluster-n},
+\eqref{eq:cluster-x}, the loss in $c_3^-$ and the moment upper bounds,
+all occurrences of roots have the required direction. The positive
+term in $c_3^+$ uses the exact rational $V$. Evaluate $c_2^\pm$
+before dividing by either one.
+\certfield{Success} All $37$ evaluations give $c_2^+>1.59479$ and
+$c_2^->1.88577$. Lower bounds for $\bcl$ are $0.306118$ for the
+Legendre kernels, $0.213828$ for the fixed mixtures and $0.250501$
+for the uniform family. This check uses the printed bounds directly.
+The separate $360$-cell computations in \id{core} are retained for
+comparison. No coverage assertion here depends on their stored endpoints.
+\certfield{Used in} Theorem~\ref{thm:cluster}(b).
+\end{certificate}
+
+This proves Theorem~\ref{thm:cluster}(b). \qed
+
+\subsection{An exact control of the algebra}\label{app:cluster-lattice}
+
+The regrouping \eqref{eq:cluster-regrouped} and the one-variable formulas are bookkeeping, and bookkeeping errors are the most likely ones in a computation of this kind. They were therefore tested on a discrete analogue in which every identity must hold exactly in rational numbers. This is a control, not a part of the proof.
+
+\begin{certificate}{cluster}{Lattice control of the regrouping}\label{cert:cluster-lattice}
+\certfield{Statement} On ten grids $\{j/n\}$ with $16\le n\le50$ all functions are replaced by rational vectors and all integrals by finite sums. For $900$ random instances the difference of the two sides of \eqref{eq:cluster-regrouped} is exactly $0$. The same holds row by row for Table~\ref{tab:cluster-regrouping}, and for the exact formulas \eqref{eq:cluster-mainidentity}, \eqref{eq:cluster-A}, \eqref{eq:cluster-B} and Proposition~\ref{prop:cluster-C} on all instances that satisfy their hypotheses.
+\certfield{Arithmetic} Rational numbers only. The instances include single kernels and mixtures, signed and positive kernels, $k=\delta_0$, $M=\delta_0$, and both signs of $\alpha'$.
+\certfield{Success} The residual is $0$ in every instance. In negative controls, violating the equation of $p$, the evenness of $k$ or of $M$, or $\int k=1$, and omitting or doubling any single group or any single term of \eqref{eq:cluster-regrouped}, each produced a nonzero residual.
+\certfield{Used in} Not used in the proof; it confirms the algebra of Proposition~\ref{prop:cluster-regrouping} and Sections~\ref{app:cluster-main} and~\ref{app:cluster-coefficients}.
+\end{certificate}

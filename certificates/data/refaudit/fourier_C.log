@@ -1,0 +1,9 @@
+--- |v^-2 m w(b) sin(b xi)/xi|<=C/xi^2 on xi>=20
+   jumps of n' : [(0.1602, '[-1.9011300 +/- 7.00e-9]'), (0.8398, '[0.40340399 +/- 1.33e-9]'), (1.0, '[-1.5959125 +/- 1.14e-8]')]
+   limsup amplitude 2 sqrt((m w'(b))^2+(2 m w(b)/a^2)^2) = [6.59189864784 +/- 9.15e-13]
+   for xi>=400: |E|<= 7.1521  remainder const R=224.08
+   for xi>=600: |E|<= 6.9638  remainder const R=223.12
+   for xi>=1000: |E|<= 6.8143  remainder const R=222.36
+   for xi>=3000: |E|<= 6.6658  remainder const R=221.61
+   float scan: max |E| on [20,700] = 7.081287648242696 at 42.29999999999953 ; on [100,700]: 6.6715644840016335
+   CERTIFIED |E(xi)|<= [7.09000 +/- 3e-10] for all xi>=20  (boxes 11326)  time 7.3

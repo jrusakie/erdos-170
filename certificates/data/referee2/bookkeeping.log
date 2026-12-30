@@ -1,0 +1,63 @@
+== (a) chain constants ==
+  m*^2 = [2.4367766378020918359 +/- 3.48e-20] ; M - m*^2 = [2.19791e-9 +/- 1.84e-15]
+  [OK] m*^2 < M = 2.43677664
+== (b) regime boundaries ==
+  V_s = [2.24224431198e-8 +/- 4.72e-20]  V_b = [1.70938111520e-12 +/- 4.99e-24]  theta(.055/20000)^2 = [7.18437500000e-12 +/- 3e-28]
+  small-variance run, V_s field: None
+  [OK] Theorem A range (0, 7.184375e-12] contains (0, V_b]
+  [OK] theta(.055/20000)^2 == 7.184375e-12 exactly
+  core pieces: 360  first vlo = 1.7093811152049862e-12  last vhi = 1.63e-05  min beta_core = 0.20866600382709807
+  [OK] core pieces contiguous (float endpoints as stored)
+  [OK] core first piece starts at or below V_b (float)
+  [OK] core covers up to V0
+  core G80c starts at 2.2422443119752816e-08 (V_s = [2.24224431197528e-8 +/- 1.68e-23] )
+== (b) filter half-widths delta = c sqrt(V/theta) at the top of each range (core ranges and fix3g ranges) ==
+  [OK] A     core  top V = 1.63e-5   : delta = [0.054967112 +/- 3.69e-10] <= .055
+  [OK] A     fix3g top V = 1.6301e-5 : delta = [0.054968798 +/- 4.51e-10] <= .055
+  [OK] B     core  top V = 1.122e-5  : delta = [0.054986314 +/- 8.68e-11] <= .055
+  [OK] B     fix3g top V = 1.1221e-5 : delta = [0.054988764 +/- 4.03e-10] <= .055
+  [OK] C     core  top V = 6.51e-6   : delta = [0.054972816 +/- 2.49e-10] <= .055
+  [OK] C     fix3g top V = 6.5101e-6 : delta = [0.054973238 +/- 4.66e-10] <= .055
+  [OK] G43   core  top V = 1.5e-6    : delta = [0.054660435 +/- 3.21e-11] <= .055
+  [OK] G43   fix3g top V = 1.5001e-6 : delta = [0.054662257 +/- 1.63e-11] <= .055
+  [OK] G80c  core  top V = 4.49e-7   : delta = [0.054998565 +/- 4.26e-10] <= .055
+  [OK] G80c  fix3g top V = 4.4901e-7 : delta = [0.054999177 +/- 2.74e-11] <= .055
+  [OK] filtB shape c_i at its top V = theta(.055/c_i)^2: delta = .055 exactly (by construction)
+== geometry used by the identity, Lemma P and the sign steps ==
+  [OK] kappa = 1.3 >= e^{lambda delta} = e^{.22}
+  [OK] c + 2 delta = .16 < b
+  [OK] 2b - 2 delta > .2 (e2 bounds e([2b - 2delta, 1]))
+  [OK] 1 + c + 2 delta = 1.16 < 1 + b and <= 1.2 ((P1) second part, Y solved on [b,1.2])
+== data box (main-06 section 1) ==
+  alpha' range of B: [ [-0.00467877361009 +/- 2.39e-15] , [0.00621172638991 +/- 2.39e-15] ]
+  [OK] alpha' range inside core's [-.004679, .006212]
+  [OK] alpha' range inside (C) box [-.0048, .0071] and (P1) box [-.0048, .0089]
+  [OK] a1 range [.621922,.630288] inside (C)/(P1) a1-range [.6219,.6303]
+  [OK] 81/128 == .6328125
+  floor coefficient a1 (lam^2/4) cosh(lam c/2) <= [2.533768268 +/- 3.03e-10] ; fl at V0 = [4.1300423e-5 +/- 2.27e-13] (main-06 prints '<= 4.13e-5')
+  [OK] floor coefficient <= 2.5338
+== (d) allocation of (C) ==
+  r total = [0.04022600000 +/- 3e-16] ; spare of R1 = [0.0007740000000 +/- 1e-18]
+  [OK] r total <= R1 = .041 (spare .000774)
+  [OK] mu1 shares .5 + .3 <= 1; mu2 shares .20 + .05 <= .25
+  [OK] gamma share: gamma <= .004416 (exact per-box max .0044156485)
+== (i) e2 correction and cubic coefficient ==
+  e2' - e2 = [1.00000e-8 +/- 3e-18] ; C_e drop <= (e2' - e2) S_true = [4.7639000e-8 +/- 3e-20]
+  [OK] C_e drop <= 4.8e-8
+  fix3g: C_e >= [0.08149295236 +/- 1.01e-12] ; ratio_exc <= [0.1462200855 +/- 2.30e-11] (main-06 quotes 0.14623)
+  [OK] fix3g: patched ratio_exc <= 0.14623 < 1 and C_e > 0
+  fix3s: C_e >= [0.08193795236 +/- 1.01e-12] ; ratio_exc <= [0.2155801253 +/- 3.90e-11] (main-06 quotes 0.21559)
+  [OK] fix3s: patched ratio_exc <= 0.21559 < 1 and C_e > 0
+  cubic coefficient: new e2 [0.001038676458 +/- 2.58e-13] ; old e2 [0.001038651171 +/- 4.13e-13]
+  [OK] cubic coefficient (e2 = 2.4125e-4) <= .00107 (share) and <= 1.065e-3 (budB (4.4))
+== (i) assembly margins of main-06 section 10 ==
+  [V_s,V0]   beta_core - 5.70 C0 = [0.3016523280 +/- 3e-15] (main-06: 0.30165)
+  [OK] [V_s,V0]: margin >= 0.30165 > 0
+  [V_b,V_s]  beta_core - 5.70 C0 = [0.2073547210 +/- 3e-15] (main-06: 0.20735)
+  [OK] [V_b,V_s]: margin >= 0.20735 > 0
+  (0,V_b)    beta_core - 5.70 C0 = [0.2492567210 +/- 3e-15] (main-06: 0.24925)
+  [OK] (0,V_b): margin >= 0.24925 > 0
+  worst-case cross check .2086 - 5.70 x 4.4696e-4 = [0.2060523280 +/- 3e-15]
+  [OK] cross-regime worst case still > 0
+  [OK] gap ratios < 1: .58779 (fix3g), .32720 (fix3s); n > 0
+ALL CHECKS PASSED

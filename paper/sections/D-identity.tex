@@ -1,0 +1,426 @@
+% Appendix D. Local macros (same as in Section 5).
+\providecommand{\grp}[1]{\textsf{#1}}
+\providecommand{\gD}{g_{D}}
+\providecommand{\Uh}{U_h}
+\providecommand{\taub}{\tau_b}
+
+\section{The exact identity, its consequence and positivity}\label{app:identity}
+
+This appendix proves Proposition~\ref{prop:identity}, Lemma~\ref{lem:consequence} and Lemma~\ref{lem:positivity}. The proof of the identity is written so that it can be checked by hand, group by group. We work with a general mixture; a single smoothing kernel is the case of one component. The conventions of Section~\ref{sec:identity-conventions} are in force.
+
+\subsection{Rules of calculation}\label{app:identity-rules}
+
+Let $\nu,\nu'$ be measures, $\varphi$ a function, and $\varkappa$ an even measure. The following rules are Fubini's theorem and a change of variables.
+\begin{enumerate}[label=\textup{(R\arabic*)}]
+\item $\nu\ac\nu'=\nu^-\conv\nu'$ and $(\nu\ac\nu')^-=\nu'\ac\nu$. If $\nu$ lives on $A$ and $\nu'$ on $B$, then $\nu\ac\nu'$ lives on $B-A$.
+\item $\ip{\varphi}{\nu\ac\nu'}=\ip{\nu\conv\varphi}{\nu'}=\ip{\nu'\conv\varphi^-}{\nu}$. In particular $N_\varphi(\nu,\nu')=\ip{\nu\conv\varphi}{\nu'}$, and $N_\varphi$ is symmetric if $\varphi$ is even.
+\item $\ip{\varkappa\conv\varphi}{\nu}=\ip{\varphi}{\varkappa\conv\nu}$ and $\varkappa\conv(\nu\ac\nu')=(\varkappa\conv\nu)\ac\nu'=\nu\ac(\varkappa\conv\nu')$.
+\item $\ip{\varphi}{S_\xi\nu}=\ip{S^T_\xi\varphi}{\nu}$ and $S_\xi^T(\varkappa\conv\varphi)=\varkappa\conv S_\xi^T\varphi$.
+\item $N_\varphi(\delta_0,\nu)=\ip\varphi\nu$, and $N_\varphi(\delta_0,\delta_0)=\varphi(0)$.
+\end{enumerate}
+For (R4) note that $\ip\varphi{\xi\ac\nu}=\ip{\xi\conv\varphi}\nu$ and $\ip\varphi{\nu\ac\xi}=\ip{\xi\conv\varphi^-}\nu$ by (R2).
+
+\subsection{Hypotheses, and what is not used}\label{app:identity-hypotheses}
+
+The identity holds under the following hypotheses, and the proof uses nothing else about the data. All of them hold in the setting of Section~\ref{sec:identity}.
+\begin{enumerate}[label=\textup{(I\arabic*)},start=0]
+\item $\mu$ is a finite signed Borel measure that lives on $[0,1]$, $0<\cutp<1$, and $a_1=\mu([0,\cutp))\ne0$. The objects $\eta,\tau,k,\hb,\mub$ are defined by \eqref{eq:identity-cluster}, $G=\hb|_{(0,\bref)}$, and $\gamma,\alpha,\alpha',\hap,D,\Dt$ are defined by \eqref{eq:identity-split} and \eqref{eq:identity-Dt} with the $u$ of (I8). The bars $\mass{\cdot}$ in the definitions of $J$ and $\gamma$ mean the total integral.
+\item $h$ vanishes outside $[\bref,1]$, $0<\bref<1$, and $\aref h+\phi=1$ almost everywhere on $[\bref,1]$, with $\phi=h\ac h$. Equivalently, \eqref{eq:identity-rhoref} holds with $\sigma_a=0$ outside $(-\bref,\bref)$.
+\item $\mref=\aref+\int h$, so that $J=\ip1{\mub-\muref}$.
+\item $W$ is even and vanishes on $(-\bref,\bref)$; $\U:=W\conv\muref$ and $\Uh:=W\conv h$ are names.
+\item $p$ vanishes outside $[\bref,1]$.
+\item $Y$ vanishes on $(-\infty,\bref)$, and $\aref Y+S_h^TY=W+W\conv p$ almost everywhere on $[\bref,1+2\delta+\cutp)$; $\zeta:=W\conv p-S_h^TY$.
+\item $K=\sum_i\eta_iM_i\conv M_i$ with finitely many $M_i$, each a bounded even function vanishing outside $[-\delta,\delta]$, or $\delta_0$; and $\int K=1$. The function $\Lambda$ is any locally bounded Borel function.
+\item $\cutp+2\delta\le\bref$.
+\item $\hb|_{[\bref,1]}=u\dd x+e$ with a bounded function $u$ vanishing outside $[\bref,1]$ and a finite signed measure $e$ on $[\bref,1]$. The number $\beta_0$ is arbitrary.
+\end{enumerate}
+The assumption (I0) has these consequences. The measure $\eta$ has total integral $1$ and lives on $[0,\cutp)$, so $k$ is even, lives on $(-\cutp,\cutp)$, and $\int\dd k=1$. As $\mu$ has no mass outside $[0,1]$, $\hb$ lives on $(0,1]$ and $\rho$, $\sigma$ live on $[-1,1]$; this is used below each time a term is dropped because of its support. The total integrals of $\mub$ and $\mu$ agree. Part (iii) and the first formula of part (ii) of Lemma~\ref{lem:identity-condensation}, and the first formula of Lemma~\ref{lem:split}(iii), are algebraic; their proofs do not use a sign and hold for signed measures.
+
+Table~\ref{tab:identity-unused} lists the facts that hold in our setting but are not used by the identity, together with the place where they are needed.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}p{72mm}p{82mm}@{}}
+\toprule
+Not used by the identity & Needed for\\
+\midrule
+feasibility and positivity of $\mu$; $u\le1/a_1$; $e\ge0$ & Lemmas~\ref{lem:consequence}, \ref{lem:positivity} and all estimates\\
+$\U=1$ on $[\bref,\infty)$, $\U(0)=1$ & smallness of \grp{P1} and \grp{A1} (Section~\ref{sec:cluster}); the terms of first order in $G$ and $e$ (Section~\ref{sec:gapexcess})\\
+$\int p=-1$ & $J=\int\Dt+\mass e$, the splitting of \grp{J2}\\
+$\aref p+S_hp+h=0$ & smallness of $\rho_p$ in \grp{B} and \grp{Lrho} (Section~\ref{sec:cluster})\\
+\eqref{eq:identity-Y} on $[1+2\delta+\cutp,1.2]$ & nothing: these values of $Y$ do not enter $\Etot$\\
+$\Lambda$ exponential; $K\ge0$; condition (K1) & Lemma~\ref{lem:positivity} and the estimates\\
+$\int M_i=+1$ for each $i$ (only $\int K=1$ is used) & $\int f_i=\int\Dt$ in the splitting of \grp{J2}\\
+$\beta_0=-\zeta(\bref)$ & continuity of $(\zeta+\beta_0)\one_{[\bref,\infty)}$, hence smallness of $\psi$\\
+\bottomrule
+\end{tabular}
+\caption{Facts that the exact identity does not use.}
+\label{tab:identity-unused}
+\end{table}
+
+We record the consequences for the supports of the smoothed objects. The measure $K_2=k\conv K$ lives on $(-\cutp-2\delta,\cutp+2\delta)\subset(-\bref,\bref)$. Hence
+\begin{equation}\label{eq:identity-zeros}
+ KW(0)=K_2W(0)=q(0)=0 .
+\end{equation}
+The functions $f_i=M_i\conv\Dt$ vanish outside $[\bref-\delta,1+\delta]$, and $\gD=\sum_i\eta_iM_i\conv(\Lambda f_i)$ and $KY$ vanish on $(-\infty,\bref-2\delta)$. As $\bref-2\delta\ge\cutp$,
+\begin{equation}\label{eq:identity-gzero2}
+ g=\gD+\alpha'KY=0\quad\text{on }(-\infty,\cutp).
+\end{equation}
+
+\subsection{Three exact steps}\label{app:identity-steps}
+
+Put $\nu:=\mub-\muref$, $\bar\rho:=\mub\ac\mub$, $\rho_*:=\muref\ac\muref$, $L:=\Leb|_{[-1,1]}$.
+
+\paragraph{Step 1.} For an even function $\varphi$, (R2) gives
+$\ip\varphi{\bar\rho-\rho_*}=N_\varphi(\muref+\nu,\muref+\nu)-N_\varphi(\muref,\muref)=2\ip{\muref\conv\varphi}{\nu}+N_\varphi(\nu,\nu)$.
+Take $\varphi=KW$; then $\muref\conv KW=K\conv\U$. Since $J=\ip1\nu$ by (I2) and $K\conv1=1$,
+\begin{equation}\label{eq:identity-D1}
+ J=\ip{K\conv(1-\U)}\nu+\tfrac12\ip{KW}{\bar\rho-\rho_*}-\tfrac12N_{KW}(\nu,\nu).
+\end{equation}
+
+\paragraph{Step 2.} Insert $\rho=L+\sigma$ in Lemma~\ref{lem:identity-condensation}(iii), and $\rho_*=\aref^2\delta_0+L+\sigma_a$ from (I1):
+\begin{align}
+ \bar\rho-\rho_*&=k\conv\sigma+B,\label{eq:identity-D2}\\
+ B&:=-(\delta_0-k)\conv L-\sigma_a+(a_1^2-\aref^2)\delta_0-a_1^2\,k\conv k+a_1(\delta_0-k)\conv(\hb+\hb^-).\notag
+\end{align}
+
+\paragraph{Step 3.} The measures $\sigma$ and $k$ are even, so $\ip{g^-}{k\conv\sigma}=\ip g{k\conv\sigma}$, and
+$-\frac12\int k\conv y\dd\sigma=-\frac12\ip{KW}{k\conv\sigma}+\ip{g}{k\conv\sigma}$. Together with \eqref{eq:identity-D1} and \eqref{eq:identity-D2},
+\begin{equation}\label{eq:identity-D3}
+ \Etot=\frac{J^2}{2\mref}+\ip{K\conv(1-\U)}\nu-\tfrac12N_{KW}(\nu,\nu)+\tfrac12\ip{KW}{B}+\ip gR,\qquad R:=k\conv\sigma .
+\end{equation}
+This formula is valid for every function $g$. The special form of $g$ is used from now on.
+
+\subsection{Four lemmas}\label{app:identity-lemmas}
+
+Put $\Delta:=\hb-h=G+\alpha'p+\Dt+e$.
+
+\begin{lem}\label{lem:identity-D1}
+$\tfrac12\ip{KW}{B}=\grp{TW}+\grp{KK}+\alpha\ip qh+a_1\ip q\Delta$. \status{paper}
+\end{lem}
+
+\begin{proof}
+For an even measure or function $X$ one has $\ip{KW}{(\delta_0-k)\conv X}=\ip{KW-k\conv KW}{X}=\ip qX$ by (R3). The coefficient of $KW(0)$ is irrelevant by \eqref{eq:identity-zeros}. Hence $\ip{KW}B=-\ip qL-\ip{KW}{\sigma_a}-a_1^2\ip{KW}{k\conv k}+a_1\ip q{\hb+\hb^-}$. The function $q$ is even, so the last term is $2a_1\ip q{\hb}=2a_1\ip qh+2a_1\ip q\Delta$, and $2a_1\ip qh=\aref\ip q{h+h^-}+2\alpha\ip qh$. Divide by two.
+\end{proof}
+
+\begin{lem}\label{lem:identity-D2}
+Let $R_0,\rho_p,R_G$ be as in \eqref{eq:identity-aux} and $R_e:=a_1k\conv e+u\ac e+e\ac u+G\ac e+e\ac e$. Then
+\[
+ \ip gR=\ip g{\,R_0+\alpha'\rho_p+\alpha'^2(k\conv p+p\ac p)+R_G+a_1k\conv\Dt+S_{\hap}\Dt+\Dt\ac\Dt+R_e}.
+\]\status{paper}
+\end{lem}
+
+\begin{proof}
+From Lemma~\ref{lem:identity-condensation}, $k\conv\rho=a_1^2k\conv k+a_1k\conv(\hb+\hb^-)+k\conv(\tau\ac\tau)$, and $k\conv(\tau\ac\tau)=\hb\ac\hb$. Therefore $R=k\conv\rho-k\conv L=\hb\ac\hb+a_1k\conv(\hb+\hb^-)+a_1^2k\conv k-k\conv L$. By (I1), $L=\aref(h+h^-)+\phi-\sigma_a$, and $\hb\ac\hb=\phi+S_h\Delta+\Delta\ac\Delta$. Hence
+\begin{equation}\label{eq:identity-R}
+ R=R_0+\alpha\,k\conv(h+h^-)+a_1\,k\conv(\Delta+\Delta^-)+S_h\Delta+\Delta\ac\Delta .
+\end{equation}
+Now drop what $g$ does not see. By \eqref{eq:identity-gzero2} these are all measures that live on $(-\infty,\cutp)$:
+\begin{itemize}
+\item $k\conv h^-$ and $k\conv\Delta^-$, because $h^-$ and $\Delta^-$ live on $[-1,0)$ and $k$ on $(-\cutp,\cutp)$;
+\item $X\ac G$ for $X\in\{h,p,\Dt,e\}$, because $X$ lives on $[\bref,1]$ and $G$ on $(0,\bref)$, so that $X\ac G$ lives on $(-1,0)$ by (R1).
+\end{itemize}
+Insert $\Delta=G+\alpha'p+\Dt+e$ in \eqref{eq:identity-R}, and write $\alpha=\alpha'-\gamma$, $a_1=\aref+\alpha'-\gamma$ in the terms that contain only $h$ and $p$. We sort by the deviations.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Only $h$ and $p$:
+$\alpha k\conv h+a_1\alpha'k\conv p+\alpha'S_hp+\alpha'^2p\ac p=\alpha'\rho_p+\alpha'^2(k\conv p+p\ac p)-\gamma\,k\conv\hap$.
+\item Terms with $G$ but not $e$: $a_1k\conv G+S_hG+\alpha'S_pG+G\ac\Dt+\Dt\ac G+G\ac G$. Without the dropped parts this is $a_1k\conv G+G\ac\hap+G\ac\Dt+G\ac G$. With $-\gamma k\conv\hap$ from (a) it is $R_G$.
+\item Terms with $\Dt$ but neither $G$ nor $e$: $a_1k\conv\Dt+S_h\Dt+\alpha'S_p\Dt+\Dt\ac\Dt=a_1k\conv\Dt+S_{\hap}\Dt+\Dt\ac\Dt$.
+\item Terms with $e$: $a_1k\conv e+S_he+\alpha'S_pe+S_{\Dt}e+G\ac e+e\ac G+e\ac e$. As $h+\alpha'p+\Dt=u$, this is $R_e+e\ac G$, and $e\ac G$ is dropped.
+\end{enumerate}
+All 16 products in $\Delta\ac\Delta$ have been used once.
+\end{proof}
+
+\begin{lem}\label{lem:identity-D3}\leavevmode
+\begin{enumerate}[beginpenalty=10000,label=\textup{(\roman*)}]
+\item $K\conv(1-\U)=K_2\conv(1-\U)-\aref q-K\conv(\Uh-k\conv\Uh)$.
+\item For every real $\beta_0$,
+\[
+ \alpha'\ip{-K_2W-KW\conv p+\aref\,k\conv KY+K\conv S_h^TY}{\Dt}=\alpha'\beta_0\ip{\taub}{\Dt}+\alpha'\ip{K\conv\psi}{\Dt}=\grp{b0}+\grp{psi}.
+\]
+\end{enumerate}\status{paper}
+\end{lem}
+
+\begin{proof}
+(i) $(K-K_2)\conv1=0$, so $K\conv(1-\U)-K_2\conv(1-\U)=-(K-K_2)\conv(\aref W+\Uh)$, and $(K-K_2)\conv W=q$, $(K-K_2)\conv\Uh=K\conv(\Uh-k\conv\Uh)$.
+
+(ii) By (R3) the left side is $\alpha'\ip{H}{K\conv\Dt}$ with $H:=k\conv(\aref Y-W)-(W\conv p-S_h^TY)=k\conv(\aref Y-W)-\zeta$. The measure $K\conv\Dt$ has a density and lives on $I':=[\bref-2\delta,1+2\delta]$. For $x\in I'$ the number $k\conv(\aref Y-W)(x)$ involves $\aref Y-W$ only on $(\bref-2\delta-\cutp,1+2\delta+\cutp)$. On $[\bref,1+2\delta+\cutp)$ this function is equal to $\zeta$ almost everywhere by (I5). On $(\bref-2\delta-\cutp,\bref)\subset[0,\bref)$, see (I7), both $Y$ and $W$ vanish. Therefore, almost everywhere on $I'$,
+\[
+ H=k\conv(\zeta\one_{[\bref,\infty)})-\zeta=\psi+\beta_0\,k\conv\one_{(-\infty,\bref)} .
+\]
+Finally $\ip{k\conv\one_{(-\infty,\bref)}}{K\conv\Dt}=\ip{\taub}{\Dt}$ and $\ip\psi{K\conv\Dt}=\ip{K\conv\psi}\Dt$.
+
+The exceptional null sets are harmless although $k$ may have atoms: the convolution of a measure with a function that vanishes almost everywhere vanishes almost everywhere, and $K\conv\Dt$ is absolutely continuous.
+\end{proof}
+
+\begin{lem}\label{lem:identity-D4}
+For a function $\varphi$ and a measure $\xi$,
+\begin{align*}
+ \ip{K\conv\varphi}{\Dt}&=\sum_i\eta_i\ip{M_i\conv\varphi}{f_i},&
+ \ip{\gD}{\xi}&=\sum_i\eta_i\ip{\Lambda f_i}{M_i\conv\xi},\\
+ N_{KW}(\Dt,\Dt)&=\sum_i\eta_i\ip{W\conv f_i}{f_i},&
+ \ip{KY}{\Dt\ac\Dt}&=\sum_i\eta_i\ip{Y}{f_i\ac f_i},
+\end{align*}
+and $M_i\conv(k\conv\Dt)=k\conv f_i$, $M_i\conv(\Dt\ac\xi)=f_i\ac\xi$, $M_i\conv(\xi\ac\Dt)=\xi\ac f_i$. \status{paper}
+\end{lem}
+
+\begin{proof}
+All formulas are (R2) and (R3) with the even measures $M_i$. For the third one, $N_{KW}(\Dt,\Dt)=\ip{\Dt\conv K\conv W}{\Dt}=\sum_i\eta_i\ip{M_i\conv\Dt\conv W}{M_i\conv\Dt}$.
+\end{proof}
+
+\subsection{Collecting the 17 groups}\label{app:identity-collect}
+
+Write $\pi:=\delta_0+p$ and $\hat G:=G-\gamma\delta_0$, so that $\nu=\alpha'\pi+\hat G+\Dt+e$ by Lemma~\ref{lem:split}(iii), and $N:=N_{KW}$. We insert this and $\Delta=G+D+e$, $D=\alpha'p+\Dt$, in \eqref{eq:identity-D3} and Lemma~\ref{lem:identity-D1}. The part of $\Etot$ that does not contain $g$ is the sum of
+\begin{align*}
+ &w_1=\grp{TW}, && w_2=\grp{KK}, && w_3=J^2/(2\mref),\\
+ &w_4=\alpha'(K\conv(1-\U))(0), && w_5=\ip{K\conv(1-\U)}{D}, && w_6=\ip{K\conv(1-\U)}{\hat G},\\
+ &w_7=\ip{K\conv(1-\U)}{e}, && w_8=-\tfrac12\alpha'^2N(\pi,\pi), && w_9=-\alpha'N(\pi,\hat G),\\
+ &w_{10}=-\alpha'N(\pi,\Dt), && w_{11}=-\alpha'N(\pi,e), && w_{12}=-\tfrac12N(\hat G,\hat G),\\
+ &w_{13}=-N(\hat G,\Dt), && w_{14}=-N(\hat G,e), && w_{15}=-\tfrac12N(\Dt,\Dt),\\
+ &w_{16}=-N(\Dt,e), && w_{17}=-\tfrac12N(e,e), && w_{18}=\alpha\ip qh,\\
+ &w_{19}=a_1\ip qG, && w_{20}=a_1\ip qD, && w_{21}=a_1\ip qe .
+\end{align*}
+The part with $g=\gD+\alpha'KY$ is, by Lemma~\ref{lem:identity-D2}, the sum of
+\begin{align*}
+ g_1&=\ip{\gD}{\phi-k\conv\phi}, & g_2&=\ip{\gD}{k\conv\sigma_a+a_1^2k\conv k},\\
+ g_3&=\alpha'\ip{KY}{R_0}, & g_4&=\alpha'\ip{\gD}{\rho_p}+\alpha'^2\ip{\gD}{k\conv p+p\ac p},\\
+ g_5&=\alpha'^2\ip{KY}{\rho_p}+\alpha'^3\ip{KY}{k\conv p+p\ac p}, & g_6&=\ip g{R_G},\\
+ g_7&=\ip{\gD}{a_1k\conv\Dt+S_{\hap}\Dt+\Dt\ac\Dt}, & g_8&=\alpha'\ip{KY}{\aref k\conv\Dt+S_h\Dt},\\
+ g_9&=\alpha'^2\ip{KY}{k\conv\Dt+S_p\Dt}, & g_{10}&=-\gamma\alpha'\ip{KY}{k\conv\Dt},\\
+ g_{11}&=\alpha'\ip{KY}{\Dt\ac\Dt}, & g_{12}&=\ip g{R_e} .
+\end{align*}
+Here the linear terms in $\Dt$ of $\alpha'KY$ have been split into $g_8,g_9,g_{10}$ by $a_1=\aref+\alpha'-\gamma$ and $S_{\hap}=S_h+\alpha'S_p$. Lemma~\ref{lem:identity-D3}(i) gives
+\[
+ w_5=\ip{K_2\conv(1-\U)}{D}-\aref\ip qD-\ip{K\conv(\Uh-k\conv\Uh)}{D}.
+\]
+We now combine terms.
+
+\paragraph{(A) $q$ against $h$ and $p$.} From $w_{18}$, from $w_{20}$ and from $w_5$ we take
+\[
+ \alpha\ip qh+a_1\alpha'\ip qp-\aref\alpha'\ip qp=\alpha\ip q{\hap}=(\alpha'-\gamma)\ip q{\hap}
+ =\alpha'\ip qh+\alpha'^2\ip qp-\gamma\ip q{\hap}.
+\]
+
+\paragraph{(B) Terms linear in $\Dt$ through $K$.} By (R2) and (R5), $w_{10}=-\alpha'\ip{KW+KW\conv p}\Dt$ and $w_{13}=-\ip{KW\conv\Dt}{G}+\gamma\ip{KW}\Dt$. By (R3) and (R4), $g_8=\alpha'\ip{\aref k\conv KY+K\conv S_h^TY}\Dt$. From $w_{20}$ and $w_5$ we take $(a_1-\aref)\ip q\Dt=(\alpha'-\gamma)\ip q\Dt$. As $q-KW=-K_2W$, the sum of these four contributions is
+\[
+ \alpha'\ip{-K_2W-KW\conv p+\aref k\conv KY+K\conv S_h^TY}\Dt+\gamma\ip{K_2W}{\Dt}-\ip{KW\conv\Dt}G
+ =\grp{b0}+\grp{psi}+\grp{GD},
+\]
+by Lemma~\ref{lem:identity-D3}(ii).
+
+\paragraph{(C) Terms with $G$ through $K$.} For every function $\varphi$, $\ip\varphi{\hat G}=\ip{\osc\varphi}G$. By Lemma~\ref{lem:identity-D3}(i) and $q(0)=0$,
+\[
+ w_6=\ip{\osc(K_2\conv(1-\U))-\osc(K\conv(\Uh-k\conv\Uh))}G-\aref\ip qG .
+\]
+Further $w_9=-\alpha'\ip{\osc(KW+KW\conv p)}G=-\alpha'\ip{KW}G-\alpha'\ip{\osc(KW\conv p)}G$ and
+$w_{12}=-\frac12N(G,G)+\gamma\ip{KW}G$, both by \eqref{eq:identity-zeros}, and $w_{19}=a_1\ip qG$. The coefficients of $q$ and $KW$ add up to $\alpha q-\alpha'KW+\gamma KW=\alpha(q-KW)=-\alpha K_2W$. So $w_6+w_9+w_{12}+w_{19}=\grp{Gmain}+\gamma\ip q{\hap}$, and the term $-\gamma\ip q\hap$ of (A) completes \grp{Gmain}.
+
+\paragraph{(D) Smoothing terms linear in $f$.} From $w_5$ we take $-\ip{K\conv(\Uh-k\conv\Uh)}\Dt$ and add $g_1$. By Lemma~\ref{lem:identity-D4} the sum is
+\[
+ \sum_i\eta_i\ip{\ell_i}{f_i},\qquad \ell_i:=-M_i\conv(\Uh-k\conv\Uh)+\Lambda\cdot M_i\conv(\phi-k\conv\phi),
+\]
+which is \grp{ell}.
+
+\paragraph{(E) Terms quadratic in $f$.} By Lemma~\ref{lem:identity-D4}, $w_{15}=-\frac12\sum_i\eta_i\ip{W\conv f_i}{f_i}$, $g_{11}=\alpha'\sum_i\eta_i\ip Y{f_i\ac f_i}$ and
+\[
+ g_7=\sum_i\eta_i\ip{\Lambda f_i}{a_1k\conv f_i+\hap\ac f_i+f_i\ac\hap+\Dt\ac f_i}
+ =\sum_i\eta_i\ip{\Lambda f_i}{a_1k\conv f_i+u\ac f_i+f_i\ac\hap},
+\]
+because $\hap+\Dt=u$. The sum is $\sum_i\eta_i\,\grp{Q}(f_i)$, where $\grp{Q}(f)$ is the entry of Table~\ref{tab:identity}.
+
+\paragraph{Assignment.} Table~\ref{tab:identity-assignment} shows where every term goes. For the row \grp{e} note that $N(\pi,e)=\ip{KW\conv\pi}e$, $N(\hat G,e)=\ip{KW\conv G-\gamma KW}e$ and $N(\Dt,e)=\ip{KW\conv\Dt}e$. Each of $w_1,\dots,w_{21}$, $g_1,\dots,g_{12}$ is used exactly once; $w_5$ and $w_{20}$ are split as indicated above. This proves the following statement, which contains Proposition~\ref{prop:identity} as the case of one component.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+Group & Terms & Group & Terms\\
+\midrule
+\grp{TW}, \grp{KK}, \grp{J2} & $w_1$, $w_2$, $w_3$ & \grp{Lrho} & $g_4$\\
+\grp{P1} & $\ip{K_2\conv(1-\U)}{D}$ of $w_5$ & \grp{KYD} & $g_9$\\
+\grp{b0}, \grp{psi}, \grp{GD} & (B): $w_{10}$, $w_{13}$, $g_8$, parts of $w_5$, $w_{20}$ & \grp{Q} & (E): $w_{15}$, $g_7$, $g_{11}$\\
+\grp{ell} & (D): $g_1$ and part of $w_5$ & \grp{Gmain} & (C): $w_6$, $w_9$, $w_{12}$, $w_{19}$; $-\gamma\ip q\hap$ of (A)\\
+\grp{LS} & $g_2$ & \grp{Gg} & $g_6$, $g_{10}$\\
+\grp{A1} & $w_4$; $\alpha'\ip qh$ of (A); $g_3$; & \grp{e} & $w_7$, $w_{11}$, $w_{14}$, $w_{16}$, $w_{17}$, $w_{21}$, $g_{12}$\\
+ & $-\alpha'\ip{K\conv(\Uh-k\conv\Uh)}p$ of $w_5$ & & \\
+\grp{B} & $w_8$; $\alpha'^2\ip qp$ of (A); $g_5$ & & \\
+\bottomrule
+\end{tabular}
+\caption{Assignment of the elementary terms to the 17 groups.}
+\label{tab:identity-assignment}
+\end{table}
+
+\begin{prop}[Exact identity for mixtures]\label{prop:identity-mixture}
+Under \textup{(I0)--(I8)}, with $K=\sum_i\eta_iM_i\conv M_i$, $f_i=M_i\conv\Dt$ and $\gD=\sum_i\eta_iM_i\conv(\Lambda f_i)$, the quantity $\Etot$ of \eqref{eq:identity-Etot} is the sum of the 17 groups of Table~\ref{tab:identity}, where \grp{ell} is read as $\sum_i\eta_i\ip{\ell_i}{f_i}$ and \grp{Q} as $\sum_i\eta_i\,\grp{Q}(f_i)$. \status{paper}
+\end{prop}
+
+\begin{rem}[How mixtures enter the estimates]\label{rem:identity-mixture}
+The mixture cannot be replaced by the averaged kernel $\bar M=\sum_i\eta_iM_i$, since $K\ne\bar M\conv\bar M$ in general. The groups \grp{TW}, \grp{KK}, \grp{P1}, \grp{b0}, \grp{psi}, \grp{A1}, \grp{B}, \grp{KYD}, \grp{Gmain}, \grp{GD}, \grp{J2} and the $KW$ part of \grp{e} depend on the kernel only through $K$. The groups \grp{LS}, \grp{Lrho}, \grp{Gg} and the $g$ part of \grp{e} depend on it through $K$ and $\gD$, and $\ip\gD\xi=\sum_i\eta_i\ip{\Lambda f_i}{M_i\conv\xi}$ is a weighted sum of pairings with the $f_i$. The same holds for any $\ip{K\conv\varphi}\Dt$. Quadratic lower bounds and all applications of Young's inequality can therefore be made for each component separately and then averaged with the weights $\eta_i$. If $\int M_i=1$ for every $i$, then $\int f_i=\int\Dt$ and $(\int\Dt)^2=\sum_i\eta_i(\int f_i)^2$, so that the part $(\int\Dt)^2/(2\mref)$ of \grp{J2} is also a weighted sum over the components.
+\end{rem}
+
+\subsection{Proof of Lemma~\ref{lem:consequence}}\label{app:identity-consequence}
+
+The measure $\sigma$ is positive, even and lives on $[-1,1]$. The function $k\conv y$ is even, because $k$ and $y$ are, and nonnegative on $[-1,1]$. Therefore
+\begin{equation}\label{eq:identity-half}
+ \tfrac12\int k\conv y\dd\sigma=\tfrac12(k\conv y)(0)\,\sigma(\{0\})+\int_{(0,1]}k\conv y\dd\sigma\ \ge\ \int_{(0,1]}k\conv y\dd\sigma\ \ge\ a_1\int k\conv y\dd e .
+\end{equation}
+The last step uses Lemma~\ref{lem:split}(ii); recall that $e$ lives on $[\bref,1]$. Adding $\Etot$ gives \eqref{eq:identity-Phi}. If $\Phi\ge0$, then $J\,(1+J/(2\mref))\ge0$. Since $\mass\mu\ge0$ we have $J\ge-\mref$, so the second factor is at least $\frac12$, and $J\ge0$. \qed
+
+\subsection{Forms of the gap and excess groups used later}\label{app:identity-forms}
+
+\begin{lem}\label{lem:identity-forms}
+Assume \textup{(I0)--(I8)}; recall that $\alpha'=a_1+\gamma-\aref$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The gap part is
+\begin{align*}
+ \Egap={}&\ip{\osc(K\conv(1-\U))-\alpha KW+a_1q-\alpha'\osc(KW\conv p)}{G}-\gamma\ip q\hap\\
+ &-\ip{KW\conv\Dt}G+\gamma\ip{K_2W}\Dt+\ip g{R_G}-\gamma\alpha'\ip{KY}{k\conv\Dt}-\tfrac12N_{KW}(G,G).
+\end{align*}
+\item The excess group and the term added in \eqref{eq:identity-Phi} combine to
+\begin{equation}\label{eq:identity-excess}
+ \grp{e}+a_1\int k\conv y\dd e=\ip{C+C_f+C_G}{e}-\tfrac12N_{KW}(e,e)+\ip g{e\ac e},
+\end{equation}
+where, on $[\bref,1]$,
+\begin{align*}
+ C&:=1-K\conv\Uh-\alpha'K\conv\zeta+\alpha'^2K\conv S_p^TY,\\
+ C_f&:=-KW\conv\Dt+\alpha'S_{\Dt}^T(KY)+S_u^T\gD,\qquad C_G:=G\conv(g-KW).
+\end{align*}
+\end{enumerate}\status{paper}
+\end{lem}
+
+\begin{proof}
+(i) By Lemma~\ref{lem:identity-D3}(i) and $q(0)=0$, $\osc(K_2\conv(1-\U))-\osc(K\conv(\Uh-k\conv\Uh))=\osc(K\conv(1-\U))+\aref q$. Add $-\alpha K_2W=-\alpha KW+\alpha q$, and note $\aref+\alpha=a_1$.
+
+(ii) For $t\ge\bref$ the numbers $t-z$ with $\abs z<\cutp$ are positive, and $g^-$ vanishes on $(0,\infty)$. Hence $(k\conv g^-)(t)=0$ and $a_1(k\conv y)(t)=a_1K_2W(t)-a_1(k\conv g)(t)$. The term $\ip g{a_1k\conv e}=a_1\ip{k\conv g}e$ of \grp{e} cancels the last one. Next, $a_1q+a_1K_2W=a_1KW$, and with $-\alpha'KW$ and $+\gamma KW$ the total coefficient of $KW$ is $a_1-\alpha'+\gamma=\aref$. By (R4), $\ip g{u\ac e+e\ac u}=\ip{S_u^Tg}e$, and by (R2), $\ip g{G\ac e}=\ip{G\conv g}e$. So the coefficient of $e$ is
+\[
+ K\conv(1-\U)+\aref KW-\alpha'KW\conv p-KW\conv G-KW\conv\Dt+S_u^Tg+G\conv g .
+\]
+Here $K\conv(1-\U)+\aref KW=1-K\conv\Uh$. In $S_u^Tg=S_u^T\gD+\alpha'S_u^T(KY)$ write $u=h+\alpha'p+\Dt$; then $\alpha'S_h^T(KY)-\alpha'KW\conv p=\alpha'K\conv(S_h^TY-W\conv p)=-\alpha'K\conv\zeta$ and $\alpha'^2S_p^T(KY)=\alpha'^2K\conv S_p^TY$.
+\end{proof}
+
+The right side of \eqref{eq:identity-excess} no longer contains $k$: the law of the cluster has disappeared from the excess. The function $C$ is explicit and contains neither $\Dt$ nor $G$ nor $e$. The function $C_f$ contains $\Dt$ linearly, and also quadratically through $S_{\Dt}^T\gD$. The cross term $(\mass e/\mref)\int\Dt$ of \eqref{eq:identity-Egap} has to be added.
+
+\subsection{Proof of Lemma~\ref{lem:positivity}}\label{app:identity-positivity}
+
+Let $K=\sum_i\eta_iM_i\conv M_i$ satisfy \eqref{eq:identity-K1}, and suppose first that the $M_i$ are functions.
+
+\emph{(i) A formula for $\gD$.} We have $\gD(t)=\sum_i\eta_i\iint M_i(t-s)\Lambda(s)M_i(s-r)\Dt(r)\dd r\dd s$. Substitute $s=\frac{t+r}2+w$. Then $\Lambda(s)=\Lambda(\frac{t+r}2)\ee^{\lambda w}$, $t-s=\frac{t-r}2-w$, $s-r=\frac{t-r}2+w$. The product $M_i(\frac{t-r}2-w)M_i(\frac{t-r}2+w)$ is even in $w$, so $\ee^{\lambda w}$ may be replaced by $\cosh(\lambda w)$. By \eqref{eq:identity-Klambda},
+\begin{equation}\label{eq:identity-gDformula}
+ \gD(t)=\int\Lambda\Bigl(\frac{t+r}2\Bigr)\Kl(t-r)\,\Dt(r)\dd r .
+\end{equation}
+
+\emph{(ii) Upper bound for $g$.} By Lemma~\ref{lem:split}(i), $\Dt\le(1/a_1-\hap)_+\one_{[\bref,1]}=:v$ everywhere. Moreover $\Lambda(\frac{t+r}2)=\Lambda(r)\ee^{\lambda(t-r)/2}\le\Lambda(r)\ee^{\lambda\abs{t-r}/2}$. As $\Lambda>0$ and $\Kl\ge0$, \eqref{eq:identity-gDformula} and \eqref{eq:identity-K1} give
+\[
+ \gD(t)\le\int\Lambda(r)\,\ee^{\lambda\abs{t-r}/2}\Kl(t-r)\,v(r)\dd r\le\kappa\int K(t-r)\Lambda(r)v(r)\dd r .
+\]
+Therefore $g\le K\conv(\kappa\Lambda v+\alpha'Y)$. The sign of $\alpha'$ plays no role.
+
+\emph{(iii) Supports.} $g$ vanishes outside $[\bref-2\delta,1.2+2\delta]$, and $\bref-2\delta>\cutp>0$. So for $t\ge0$ we have $g^-(t)=g(-t)=0$, and with $\Xi_0=W-\alpha'Y-\kappa\Lambda v$
+\[
+ y(t)=KW(t)-g(t)\ge(K\conv\Xi_0)(t),\qquad t\ge0 .
+\]
+
+\emph{(iv) Sign of $\Xi_0$.} Let $0\le t\le1+\cutp$. Since $K$ lives on $[-2\delta,2\delta]$, $(K\conv\Xi_0)(t)$ depends only on $\Xi_0$ on $[-2\delta,1+\cutp+2\delta]\subset[-0.11,1.16]$. On $[-2\delta,\bref)$ all three terms of $\Xi_0$ vanish, because $2\delta<\bref$, $W=0$ on $(-\bref,\bref)$ and $Y=v=0$ to the left of $\bref$. On $[\bref,1]$ we have $\Xi_0=\Xi\ge0$, and on $(1,1.16]$ we have $\Xi_0=W-\alpha'Y\ge0$, both by \eqref{eq:identity-P1}. As $K\ge0$, $y\ge K\conv\Xi_0\ge0$ on $[0,1+\cutp]$.
+
+\emph{(v) Conclusion.} The function $y=KW-g-g^-$ is even, because $K$ and $W$ are. Hence $y\ge0$ on $[-1-\cutp,1+\cutp]$. For $\abs t\le1$ the number $(k\conv y)(t)=\int y(t-z)\dd k(z)$ is an average of values of $y$ on $(-1-\cutp,1+\cutp)$, and it is nonnegative.
+
+If $M=\delta_0$, then $\gD=\Lambda\Dt\le\kappa\Lambda v$ holds at every point, since $\kappa\ge1$ and $v\ge0$; steps (iii)--(v) are unchanged with $\delta=0$. \qed
+
+\paragraph{Reduction of \eqref{eq:identity-P1} to two parameter values.}
+Fix $x$. As $a_1$ increases, $1/a_1-\hap(x)$ decreases, so $\Xi(x)$ does not decrease; it suffices to treat the smallest $a_1$. As a function of $\alpha'$, $\Xi(x)$ is an affine function minus a positive multiple of the positive part of an affine function, hence concave. On an interval of $\alpha'$ its minimum is attained at an end point, and the minimum over $x$ inherits this. The function $W-\alpha'Y$ is affine in $\alpha'$. This is the reduction used in Certificate~\ref{cert:identity-P1}. Since $\Xi$ is evaluated on closed intervals that cover $[\bref,1]$, and all functions are continuous there, the end points are included.
+
+\subsection{The algebraic identity in Lean}\label{app:identity-lean}
+
+The declaration \id{Ruler170.Identity.assemble} checks the rearrangement
+for arbitrary linear and bilinear maps with explicit hypotheses.
+The modules from \file{Tests.lean} through \file{Realization.lean}
+construct the model for the actual competing measure. The space in
+\id{Ruler170.Borel} consists of differences of the actions of finite
+positive measures on bounded Borel tests. Indicators of Borel sets
+separate measures. Fubini gives a well-defined bilinear correlation
+on this space by evaluating a test $\varphi$ at $y-x$. Indeed, fixing
+either variable and integrating out the other gives another bounded
+Borel test. Thus two representations of one difference give the
+same result. Reflection acts on the test by $t\mapsto-t$.
+We may use bounded extensions of the locally bounded tests here by
+the support bounds in Section~\ref{app:block-data}.
+
+In \id{Ruler170.Identity.Terms}, take
+\[
+  (a,\beta,\gamma)=(\aref,\alpha',\gamma),\quad
+  (o,h,p,G,d,e)=(\delta_0,h\,\dd x,p\,\dd x,G,\Dt\,\dd x,e).
+\]
+Thus $A=a+\beta-\gamma=a_1$, $H=\hap$, $u=H+d$ and
+$\widehat G=G-\gamma\delta_0$. The remaining entries are as follows.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{25mm}X@{}}
+\toprule
+field & interpretation\\
+\midrule
+$P_0,P_1$ & $\phi-k\conv\phi$ and $k\conv\sigma_a+a_1^2 k\conv k$\\
+$k,c,N$ & convolution by $k$, ordered correlation, and the form $N_{KW}$\\
+$r,r_2,q,l$ & pairing with $K\conv(1-\U)$, $K_2\conv(1-\U)$, $q$ and $K\conv(\Uh-k\conv\Uh)$\\
+$L,Y$ & pairing with $\gD$ and $KY$ respectively\\
+\bottomrule
+\end{tabularx}
+\end{center}
+In the formal model $r$ acts by total mass less $N_{KW}(\muref,\cdot)$,
+$r_2$ by applying $r$ after convolution by $k$, and $l=r_2-\aref q-r$.
+These agree with the table by symmetry and unit mass of $K,k$.
+The two zero values follow from \eqref{eq:identity-zeros}. The last
+field \id{first} now follows by substitution. Reflection supplies
+\id{neg}. Use $\Leb|_{[-1,1]},\sigma_a,k\conv k$ as the three additional
+measure arguments of \id{Terms.Realizes}. In the code the reference
+excess is defined as $\aref(h+h^-)+h\ac h-\Leb|_{[-1,1]}$.
+Equation~\eqref{eq:identity-rhoref} identifies it with $\sigma_a$
+and distinguishes it from the competitor's slack.
+
+The declaration \id{Ruler170.Borel.Smoothed.realizes} supplies the
+fields of \id{Terms.Realizes}. These include the support cancellations
+of Lemma~\ref{lem:identity-D2}. For the field \id{adjoint} only a sum
+is required. Its two arguments are \id{Terms.response} and zero.
+Lemma~\ref{lem:identity-D3}(ii) splits their sum into \grp{b0} and
+\grp{psi} for the analytic estimates. No vanishing of \grp{psi}
+is assumed. The field \id{derivative} follows from the definition
+of $r$ and the equality of the original and condensed masses.
+Take $v=\int\Dt$ and $z=\mass e$. For \id{mass} use
+Lemma~\ref{lem:split}(iii). For \id{full} and \id{paid} use
+\[
+ P=\int k\conv y\,\dd\sigma,\qquad
+ D_{\rm paid}=a_1\int k\conv y\,\dd e.
+\]
+Indeed \id{residual} equals $k\conv\sigma$ by condensation,
+and $g^-$ vanishes at the shifts of $e$ used in the second integral.
+The last three fields specify the values of the three budgets:
+\[
+ (B,G_{\rm scalar},E)=
+ (\Ecl,\Egap,\Eexc+D_{\rm paid}).
+\]
+In making these identifications, move the smoothing operators by
+Lemma~\ref{lem:identity-D4} and the linear forms by (R2)--(R4).
+For $E$ use the right side of \eqref{eq:identity-excess} plus $zv/\mref$.
+Lean checks its equality to the paid excess in \id{Terms.cancel}.
+The groups \grp{TW}, \grp{KK} and the mass term are also included.
+The conclusion, with no division by the mass of the gap or of the excess, is
+\[
+ B+G_{\rm scalar}+E+\frac{z^2}{2\mref}
+     =J+\frac{J^2}{2\mref}-\frac P2+D_{\rm paid}.
+\]
+It is this equality that \id{Ruler170.Dual.estimates} uses.
+The bound $D_{\rm paid}\le P/2$ follows in Lean from the two-sided
+measure comparison \eqref{eq:identity-bothsides}.
+
+\subsection{An exact control of the transcription}\label{app:identity-lattice}
+
+The proof above is complete and does not depend on a computation. A table with 17 entries can still contain a misprint. Therefore the formulas were also evaluated by programs, in exact rational arithmetic, on a discrete model.
+
+The rules (R1)--(R5) hold on the lattice $n^{-1}\Z$ if measures are finite families of point masses, functions are arbitrary functions on the lattice, and a function $\xi$ is identified with the measure of masses $\xi(x)/n$. So the whole proof of Sections~\ref{app:identity-steps}--\ref{app:identity-collect} applies word for word, provided that (I0)--(I8) hold on the lattice. This can be arranged with random data. One chooses $\aref$, $h$, $p$, $W$, $\Lambda$, $\mu$, the kernels, $\beta_0$ and the split $u,e$ at random; one replaces Lebesgue measure on $[-1,1]$ by the even measure with masses $1/n$ at $\abs t<\bref$ and $\frac1n(\aref h+\phi)(\abs t)$ at $\bref\le\abs t\le1$, so that (I1) is true by construction; and one solves (I5) exactly for $Y$.
+
+\begin{certificate}{identity}{Exact lattice control of Table~\ref{tab:identity}}\label{cert:identity-lattice}
+\certfield{Statement} For each instance of a finite list of random lattice data that satisfy (I0)--(I8), the number $\Etot$, computed from $\mu$ by its definition \eqref{eq:identity-Etot}, minus the sum of the 17 expressions of Table~\ref{tab:identity} is the rational number $0$. The list contains instances with $n=25$ and $n=50$, with $\cutp+2\delta=\bref$ exactly, and an instance with a mixture of three kernels. In the instances with one kernel the facts of Table~\ref{tab:identity-unused} that concern $\U$ and the equation of $p$ are false; the output shows by how much.
+\certfield{Arithmetic} Rational numbers with exact numerators and denominators (the denominator of $\Etot$ has up to 157 digits). There is no rounding.
+\certfield{Success} Every residual is printed as $0$. In the negative controls one used fact is made false and the residual must be different from $0$: changing $Y$ by $1/1000$ at the point $x=1$ gives $-6.340\cdot10^{-6}$ for $n=25$ and $-2.538\cdot10^{-5}$ for $n=50$.
+\certfield{Used in} No proof. The certificate controls the transcription of the formulas. It is evidence for finitely many instances of an algebraic identity and does not replace the proof given above.
+\end{certificate}
+
+Two further programs, written independently, evaluate on such instances the splitting \eqref{eq:identity-assembly} and Lemma~\ref{lem:identity-forms}, with residual $0$ (here $\int p=-1$ is imposed on the lattice as well). Another program evaluates the table in double precision for discretizations of the actual reference data with $n=200$ and $n=400$, also for mixtures of three kernels; the difference between the two sides is always below $4.5\cdot10^{-16}$.
