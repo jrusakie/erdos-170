@@ -1,8 +1,13 @@
 name: Erdős 170 · verification inputs and Linux receipts
+run-name: "${{ inputs.audit_receipts && 'Audit the Linux receipts' || 'Check hosted Linux and the published input revisions' }}"
 on:
-  push:
-    branches:
-      - verification/receipt-audit-436-20261230
+  workflow_dispatch:
+    inputs:
+      audit_receipts:
+        description: Also audit and sign the prior Linux records
+        type: boolean
+        required: true
+        default: false
 
 permissions: {}
 
@@ -10,6 +15,7 @@ env:
   REPLAY_REV: 55f2e9881f6606117ff66ff078cc4c994879f6d9
   BUILD_REV: cb5380f5fffb9a82ebd4c1f68c9656136ef9ea35
   SOURCE_REV: ef882ed10e01e1e1fa563524e2cd24edc9472a4d
+  AUDIT_REV: 70cb7f734aea8e14c9ad4db3c1a9acd5b0f0a11b
   VERIFICATION_TREE: 65a6bb78a8a9184208f13edc456331487bb47161
   STATEMENT_BLOB: d1348b90e538887f098dbbbee847c0c1b1f7b918
 
@@ -17,35 +23,48 @@ jobs:
   revisions:
     name: Compare the published revisions and the formal statement
     if: github.repository == 'jrusakie/erdos-170' && github.actor == 'jrusakie'
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - name: Confirm the GitHub-hosted Linux environment for the clean build
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ARCH" = X64
+          test "$(uname -m)" = x86_64
+          git --version
+          python3 --version
+          echo "GitHub-hosted Linux x86-64. The checks cover Git objects only." >> "$GITHUB_STEP_SUMMARY"
       - name: Verify the public Git objects without executing project code
         shell: bash
         run: |
           set -euo pipefail
           git init -q
           git remote add origin https://github.com/jrusakie/erdos-170.git
-          git fetch --no-tags --filter=blob:none --depth=4 origin "$GITHUB_SHA"
+          git fetch --no-tags --filter=blob:none --depth=5 origin "$GITHUB_SHA"
           test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse FETCH_HEAD^)" = "$SOURCE_REV"
-          test "$(git rev-parse FETCH_HEAD^^)" = "$BUILD_REV"
-          test "$(git rev-parse FETCH_HEAD^^^)" = "$REPLAY_REV"
-          for rev in "$REPLAY_REV" "$BUILD_REV" "$SOURCE_REV" "$GITHUB_SHA"; do
+          test "$(git rev-parse FETCH_HEAD^)" = "$AUDIT_REV"
+          test "$(git rev-parse "$AUDIT_REV^")" = "$SOURCE_REV"
+          test "$(git rev-parse "$SOURCE_REV^")" = "$BUILD_REV"
+          test "$(git rev-parse "$BUILD_REV^")" = "$REPLAY_REV"
+          for rev in "$REPLAY_REV" "$BUILD_REV" "$SOURCE_REV" "$AUDIT_REV" "$GITHUB_SHA"; do
             test "$(git rev-parse "$rev:verification")" = "$VERIFICATION_TREE"
             test "$(git rev-parse "$rev:lean/upstream/170.lean.txt")" = "$STATEMENT_BLOB"
           done
           git diff --exit-code "$BUILD_REV" "$GITHUB_SHA" -- rebuild
           test "$(git diff --name-only "$SOURCE_REV" "$GITHUB_SHA")" = .github/workflows/receipt-audit-436.yml
           {
-            echo "All four revisions have the same verification tree and formal statement."
+            echo "All five revisions have the same verification tree and formal statement."
             echo "Verification tree: $VERIFICATION_TREE"
             echo "Statement blob: $STATEMENT_BLOB"
           } >> "$GITHUB_STEP_SUMMARY"
 
   receipts:
     name: Audit the recorded module checks and sign the audit report
-    if: github.repository == 'jrusakie/erdos-170' && github.actor == 'jrusakie'
+    needs: revisions
+    if: inputs.audit_receipts && github.repository == 'jrusakie/erdos-170' && github.actor == 'jrusakie'
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 15
     permissions:
