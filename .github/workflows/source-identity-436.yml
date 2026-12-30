@@ -1,0 +1,65 @@
+name: Erdős 170 · source identity
+'on':
+  push:
+    branches:
+      - verification/source-identity-436-20261230
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    name: Compare both Lean 4.36 source trees and the formal statement
+    if: github.repository == 'jrusakie/erdos-170' && github.actor == 'jrusakie'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - name: Require identical inputs in the two published verification revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          build=cb5380f5fffb9a82ebd4c1f68c9656136ef9ea35
+          replay=55f2e9881f6606117ff66ff078cc4c994879f6d9
+          test "$(git rev-parse HEAD^)" = "$build"
+          test "$(git rev-parse HEAD^^)" = "$replay"
+          for rev in "$replay" "$build" HEAD; do
+            test "$(git rev-parse "$rev:verification")" = 65a6bb78a8a9184208f13edc456331487bb47161
+            test "$(git rev-parse "$rev:lean/upstream/170.lean.txt")" = d1348b90e538887f098dbbbee847c0c1b1f7b918
+          done
+          git diff --exit-code "$replay" "$build" -- verification lean/upstream/170.lean.txt
+          python3 -IB - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import hashlib
+          import json
+          from pathlib import Path
+
+          def require(ok, message):
+              if not ok:
+                  raise ValueError(message)
+
+          root = Path("verification/project")
+          plan = json.loads(Path("verification/plan.public.json").read_bytes())
+          statement = Path("lean/upstream/170.lean.txt")
+          require(hashlib.sha256(statement.read_bytes()).hexdigest() == plan["statement"], "statement")
+          modules = {}
+          for path in root.rglob("*.lean"):
+              name = ".".join(path.relative_to(root).with_suffix("").parts)
+              require(not path.is_symlink() and name not in modules, name)
+              modules[name] = path
+          require(len(modules) == 2744 and modules.keys() == plan["sources"].keys(), "module set")
+          manifest = hashlib.sha256()
+          for name, path in sorted(modules.items()):
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              require(digest == plan["sources"][name]["source"], name)
+              manifest.update(f"{digest}  {path.relative_to(root)}\n".encode())
+          require(manifest.hexdigest() == plan["sha256"] ==
+                  "362d5db431b3dc9e0f202223112b1cc00e2e54e0892db50ce22734680f46411b", "manifest")
+          print("The two revisions share the same verification tree and formal statement.")
+          print("The source manifest covers all 2,744 Lean modules.")
+          print("SHA-256", manifest.hexdigest())
+          print("This comparison concerns the inputs only. Compilation and proof replay have separate results.")
+          PY
