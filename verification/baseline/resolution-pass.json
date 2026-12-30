@@ -1,0 +1,94 @@
+{
+  "build": "82aa7e9fd5652befdaff4081259c9bdaa45a0cf6e70da68288d35bcfbbfa2f22",
+  "driver": "f0cc85a0c19b4f114defdfe87ff2656650795b74dcaa1accc289849663fe3cff",
+  "ledger": "44363a8f98da9901e7a32a7e18cc3a42b4f17081378bc693258f7c463496e79c",
+  "modules": "ce3eaaf8c5b3e45b5f254fd12be8d119216bcf014e032c206c9da34934ebe6f8",
+  "tool": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+  "trials": {
+    "FormalConjecturesForMathlib": {
+      "count": 14452,
+      "paths": [
+        "/srv/lean170/toolchain/lib/lean",
+        "/srv/lean170/run/vendor",
+        "/srv/lean170/run/project/.lake/build/lib/lean/FormalConjecturesForMathlib",
+        "/srv/lean170/run/project/.lake/build/lib/lean"
+      ],
+      "selection": [
+        "FormalConjecturesForMathlib"
+      ],
+      "sha": "0c27b1733f556e367f157c232f1aaaccc38c345f081a09755db971ab2cdc1a89",
+      "tag": "resolution/lin-FormalConjecturesForMathlib"
+    },
+    "FormalConjecturesForMathlib.Combinatorics.Ramsey": {
+      "count": 14452,
+      "paths": [
+        "/srv/lean170/toolchain/lib/lean",
+        "/srv/lean170/run/vendor",
+        "/srv/lean170/run/project/.lake/build/lib/lean/FormalConjecturesForMathlib/Combinatorics/Ramsey",
+        "/srv/lean170/run/project/.lake/build/lib/lean"
+      ],
+      "selection": [
+        "FormalConjecturesForMathlib.Combinatorics.Ramsey"
+      ],
+      "sha": "f3c0a75a4f88869aaf8736f87504af47b58ca7ce79109cb94ccb5cac8a25666b",
+      "tag": "resolution/lin-FormalConjecturesForMathlib.Combinatorics.Ramsey"
+    },
+    "FormalConjecturesForMathlib.Combinatorics.StableMarriage": {
+      "count": 14452,
+      "paths": [
+        "/srv/lean170/toolchain/lib/lean",
+        "/srv/lean170/run/vendor",
+        "/srv/lean170/run/project/.lake/build/lib/lean/FormalConjecturesForMathlib/Combinatorics/StableMarriage",
+        "/srv/lean170/run/project/.lake/build/lib/lean"
+      ],
+      "selection": [
+        "FormalConjecturesForMathlib.Combinatorics.StableMarriage"
+      ],
+      "sha": "6ff613136596212e4a4c6dcb336c493c401a96be62e41d9bacebfb625b6a74b1",
+      "tag": "resolution/lin-FormalConjecturesForMathlib.Combinatorics.StableMarriage"
+    },
+    "FormalConjecturesForMathlib.Geometry.2d": {
+      "count": 14452,
+      "paths": [
+        "/srv/lean170/run/project/.lake/build/lib/lean",
+        "/srv/lean170/toolchain/lib/lean",
+        "/srv/lean170/run/vendor"
+      ],
+      "selection": [
+        "FormalConjecturesForMathlib.Geometry.2d"
+      ],
+      "sha": "2e5b4c07278ffc92879229883694ef039d2eb2e02ef140e1183658a2c4a28963",
+      "tag": "resolution/lin-FormalConjecturesForMathlib.Geometry.2d"
+    },
+    "FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet": {
+      "count": 14452,
+      "paths": [
+        "/srv/lean170/toolchain/lib/lean",
+        "/srv/lean170/run/vendor",
+        "/srv/lean170/run/project/.lake/build/lib/lean/FormalConjecturesForMathlib/NumberTheory/AutomorphicForm/BorelJacquet",
+        "/srv/lean170/run/project/.lake/build/lib/lean"
+      ],
+      "selection": [
+        "FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet"
+      ],
+      "sha": "c4d4e82d42e744d332e89b55355fe4642028a049445348b953c3c34c05455d1d",
+      "tag": "resolution/lin-FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet"
+    },
+    "FormalConjecturesUtil": {
+      "count": 14452,
+      "paths": [
+        "/srv/lean170/toolchain/lib/lean",
+        "/srv/lean170/run/vendor",
+        "/srv/lean170/run/project/.lake/build/lib/lean/FormalConjecturesUtil",
+        "/srv/lean170/run/project/.lake/build/lib/lean"
+      ],
+      "selection": [
+        "FormalConjecturesUtil"
+      ],
+      "sha": "cb9b6c62294c5bc027042cb1eddc96f6a464a72435975b87c6c2a8c07e2b14bb",
+      "tag": "resolution/lin-FormalConjecturesUtil"
+    }
+  },
+  "utc": "2026-12-30T14:06:26.254+00:00",
+  "verifier": "383cc0bb16d8aa6919d8a2af77778774cb1820d9e7967578e388fe5ce233add4"
+}

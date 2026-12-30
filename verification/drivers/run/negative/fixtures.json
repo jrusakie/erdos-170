@@ -1,0 +1,11 @@
+{
+  "MissingBlock.lean": "51ca33a11cb724a806782213d570651e3a367d24159c50345c6cc0e97de02dcf",
+  "Width.lean": "81a83c1cc9408d63e653cb7cb3947dd4e03773a2419a2ae39075c8d52537ec4f",
+  "extraAxiom/Challenge.lean": "8b27dd1ba1496bb190df8133be0fc05eceffd1e236da5cf341a4786ec44e7f93",
+  "kernel/Planted.lean": "915b1772e24dd703caaa4c06ce128aff09663e68f19f8f02cda353add67268ed",
+  "kernel/Sound.lean": "54113d4598f97e7752de262ffc9ef29c7bba3ae2bd657ee3eb458c9d8c06e0b9",
+  "openHole/Challenge.lean": "996dc7c81e84a2939b70652f2b96bfcdc4adc85db67af007d1b72f94c8b8bb6e",
+  "original/Challenge.lean": "efdb1a133be32a42f37e036372e10dd98bf8eacbf13289c9e7df934bcf41c7dc",
+  "removed/Challenge.lean": "fa6be0d9fe725ea6a9598ae9c5f1654a148d99fd5b3273a5aaf248ea76d8691f",
+  "weaker/Challenge.lean": "22949d9f612217e16bcd703d96116414a53f160623d861c2174b6228a0301dc9"
+}

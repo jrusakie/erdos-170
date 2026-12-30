@@ -1,0 +1,335 @@
+name: Erdős 170 — Linux verification record
+'on':
+  push:
+    branches:
+      - verification/lean436-20261230
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    if: github.repository == 'jrusakie/erdos-170' && github.actor == 'jrusakie' && github.event_name == 'push' && github.ref == 'refs/heads/verification/lean436-20261230'
+    name: GitHub · sources and prior Linux evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      attestations: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Check sources, dependencies, receipts, declared axioms and failure controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$GITHUB_SHA" = "${{ github.workflow_sha }}"
+          mkdir audit-output
+          {
+            echo "Source commit $GITHUB_SHA"
+            echo "Run $GITHUB_RUN_ID / attempt $GITHUB_RUN_ATTEMPT"
+            python3 -IB verification/audit.py
+          } | tee audit-output/hosted-audit.txt
+          cp verification/digests.json audit-output/
+          ( cd audit-output && sha256sum hosted-audit.txt digests.json > SHA256SUMS )
+          cat audit-output/hosted-audit.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Sign provenance of the hosted receipt audit
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: audit-output/hosted-audit.txt
+          create-storage-record: false
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: hosted-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: audit-output/
+          if-no-files-found: error
+          retention-days: 90
+
+  long:
+    name: Clouding · fresh replay, independent checks and closure
+    if: github.repository == 'jrusakie/erdos-170' && github.actor == 'jrusakie' && github.event_name == 'push' && github.ref == 'refs/heads/verification/lean436-20261230'
+    needs: audit
+    runs-on: erdos170-436-a921c718d5
+    permissions: {}
+    timeout-minutes: 2280
+    outputs:
+      digest: ${{ steps.collect.outputs.digest }}
+      r0: ${{ steps.collect.outputs.r0 }}
+      r1: ${{ steps.collect.outputs.r1 }}
+      r2: ${{ steps.collect.outputs.r2 }}
+      r3: ${{ steps.collect.outputs.r3 }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Verify the fixed relay and request a read-only preflight
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          test "$(id -un)" = gha170
+          test ! -r /srv/lean170/run/evidence/ordinary-pass.json
+          test ! -w /opt/gate170/bridge.py
+          echo "1fe780f484b6085336410cb428168df56e6f07e85981f7024e10b371ff4d5b11  /opt/gate170/service.py" | sha256sum --strict -c -
+          echo "1d913b61ffb0e3d3e70eae76b38c878636874fab0e123c0772437a2e70c88637  /opt/gate170/bridge.py" | sha256sum --strict -c -
+          echo "377316096c572f9e2744b60811b0c062e88acc9f8869ec1ae56c7730ad2f71b9  /opt/gate170/digests.json" | sha256sum --strict -c -
+          echo "ac99921a087569037cec4405ae62d70eb42a03190d16a2cffa55bb65b8e02d99  /opt/gate170/nanoda-build.json" | sha256sum --strict -c -
+          /usr/bin/python3 -IBu /opt/gate170/bridge.py arm
+      - name: Start after the archived handoff and validate all prior receipts
+        timeout-minutes: 55
+        run: /usr/bin/python3 -IBu /opt/gate170/bridge.py launch
+      - name: Follow the single verification process · window 1
+        timeout-minutes: 190
+        run: /usr/bin/python3 -IBu /opt/gate170/bridge.py observe
+      - name: Follow the single verification process · window 2
+        timeout-minutes: 190
+        run: /usr/bin/python3 -IBu /opt/gate170/bridge.py observe
+      - name: Follow the single verification process · window 3
+        timeout-minutes: 190
+        run: /usr/bin/python3 -IBu /opt/gate170/bridge.py observe
+      - name: Follow the single verification process · window 4
+        timeout-minutes: 190
+        run: /usr/bin/python3 -IBu /opt/gate170/bridge.py observe
+      - name: Follow the single verification process · window 5
+        timeout-minutes: 190
+        run: /usr/bin/python3 -IBu /opt/gate170/bridge.py observe
+      - name: Follow the single verification process · window 6
+        timeout-minutes: 190
+        run: /usr/bin/python3 -IBu /opt/gate170/bridge.py observe
+      - name: Follow the single verification process · window 7
+        timeout-minutes: 190
+        run: /usr/bin/python3 -IBu /opt/gate170/bridge.py observe
+      - name: Follow the single verification process · window 8
+        timeout-minutes: 190
+        run: /usr/bin/python3 -IBu /opt/gate170/bridge.py observe
+      - name: Follow the single verification process · window 9
+        timeout-minutes: 190
+        run: /usr/bin/python3 -IBu /opt/gate170/bridge.py observe
+      - name: Follow the single verification process · window 10
+        timeout-minutes: 190
+        run: /usr/bin/python3 -IBu /opt/gate170/bridge.py observe
+      - name: Follow the single verification process · window 11
+        timeout-minutes: 190
+        run: /usr/bin/python3 -IBu /opt/gate170/bridge.py observe
+      - name: Follow the single verification process · window 12
+        timeout-minutes: 190
+        run: /usr/bin/python3 -IBu /opt/gate170/bridge.py observe
+
+      - name: Collect only completed receipts
+        id: collect
+        timeout-minutes: 5
+        run: /usr/bin/python3 -IBu /opt/gate170/bridge.py finish
+
+  final:
+    name: GitHub · recheck and attest the Linux report
+    needs: long
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      attestations: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Recompute receipt hashes and check official, independent and mutation records
+        shell: bash
+        env:
+          BUNDLE_SHA: ${{ needs.long.outputs.digest }}
+          R0: ${{ needs.long.outputs.r0 }}
+          R1: ${{ needs.long.outputs.r1 }}
+          R2: ${{ needs.long.outputs.r2 }}
+          R3: ${{ needs.long.outputs.r3 }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -IB verification/audit.py
+          python3 -IB verification/report.py
+          cd "$RUNNER_TEMP/verified-receipts"
+          sha256sum --strict -c SHA256SUMS
+      - name: Sign the complete receipt bundle and manifest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: |
+            ${{ runner.temp }}/verified-receipts/bundle.json
+            ${{ runner.temp }}/verified-receipts/SHA256SUMS
+          create-storage-record: false
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: verified-receipts-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/verified-receipts/
+          if-no-files-found: error
+          retention-days: 90
+
+  verify:
+    name: GitHub · preprint only · clean Lean build, replay and two kernels
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      GIT_TERMINAL_PROMPT: '0'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PIP_NO_CACHE_DIR: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      LEAN_NUM_THREADS: '1'
+      CARGO_BUILD_JOBS: '1'
+      WORKFLOW_SHA: ${{ github.workflow_sha }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Require immutable target and workflow revisions
+        env:
+          REQUEST: 'b2b41f2e5a9de7dc0a283f394e9df7194c43fa28'
+        run: |
+          set -euo pipefail
+          target=${REQUEST:-$GITHUB_SHA}
+          [[ "$target" =~ ^[0-9a-f]{40}$ && "$WORKFLOW_SHA" =~ ^[0-9a-f]{40}$ ]]
+          echo "TARGET_SHA=$target" >> "$GITHUB_ENV"
+          echo "Target $target, workflow $WORKFLOW_SHA"
+          echo "GitHub build-cache restores 0. No cache action or saved workloads."
+      - name: Read the verification kit at the workflow commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: kit
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            ci
+            lean/checks
+            lean/requirements.txt
+          sparse-checkout-cone-mode: false
+      - name: Read the exact edition to be tested
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TARGET_SHA }}
+          path: subject
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Inspect both clean checkouts and prepare the pinned Python environment
+        run: |
+          set -euo pipefail
+          test "$(git -C kit rev-parse HEAD)" = "$WORKFLOW_SHA"
+          test "$(git -C subject rev-parse HEAD)" = "$TARGET_SHA"
+          for dir in subject/lean subject/Short170; do test ! -e "$dir/.lake"; done
+          test -z "$(find subject -name .git -prune -o \( -name .lake -o -name '*.olean*' -o -name '*.ilean' \) -print -quit)"
+          python3.12 -m venv "$RUNNER_TEMP/py"
+          py=$RUNNER_TEMP/py/bin/python
+          "$py" -m pip install --no-cache-dir --require-hashes --only-binary=:all: -r kit/lean/requirements.txt
+          "$py" -m pip check
+          echo "PYTHON=$py" >> "$GITHUB_ENV"
+          echo "RUN=$RUNNER_TEMP/clean-review" >> "$GITHUB_ENV"
+          df -h .
+      - name: Source and manuscript digests, recovery and forbidden-feature tests
+        run: |
+          set -euo pipefail
+          bash kit/ci/review.sh --sources subject "$RUN"
+      - name: Check both installer digests and select the exact Lean binary
+        run: |
+          set -euo pipefail
+          bash kit/ci/toolchain.sh "$RUNNER_TEMP/pinned436" | tee -a "$RUN/reports/environment.txt"
+      - name: Fetch eleven pinned checkouts and the official Mathlib cache
+        run: |
+          set -euo pipefail
+          bash kit/ci/review.sh --cache subject "$RUN"
+          df -h .
+      - name: Build, compare to Formal Conjectures, replay, mutate and check each fresh root
+        run: |
+          set -euo pipefail
+          for dir in subject/lean subject/Short170; do test ! -e "$dir/.lake/build"; done
+          bash kit/ci/review.sh --full subject "$RUN"
+          "$PYTHON" -IB kit/ci/report_controls.py "$RUN/reports"
+          git -C subject diff --exit-code HEAD -- .
+          git -C kit diff --exit-code HEAD -- .
+          test -s "$RUN/reports/report.json"
+          test -s "$RUN/reports/REPORT.md"
+          cat "$RUN/reports/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve the report and raw evidence for 90 days
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lean-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/clean-review/reports
+          if-no-files-found: error
+          retention-days: 90
+
+  arithmetic:
+    name: GitHub · preprint · full arithmetic archive
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      GIT_TERMINAL_PROMPT: '0'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PIP_NO_CACHE_DIR: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      WORKFLOW_SHA: ${{ github.workflow_sha }}
+      EXTENT: full
+      CC: gcc
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Require immutable target and workflow commits
+        env:
+          REQUEST: 'b2b41f2e5a9de7dc0a283f394e9df7194c43fa28'
+        run: |
+          set -euo pipefail
+          target=${REQUEST:-$GITHUB_SHA}
+          test "$(uname -sm)" = 'Linux x86_64'
+          [[ "$target" =~ ^[0-9a-f]{40}$ && "$WORKFLOW_SHA" =~ ^[0-9a-f]{40}$ ]]
+          echo "TARGET_SHA=$target" >> "$GITHUB_ENV"
+          echo "Target $target, workflow $WORKFLOW_SHA"
+          echo "GitHub build-cache restores 0. No project build cache is used."
+      - name: Read the verification kit at the workflow revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: kit
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            ci
+      - name: Fetch the specified subject
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TARGET_SHA }}
+          path: subject
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Validate the complete source manifest and install only pinned wheels
+        run: |
+          set -euo pipefail
+          test "$(git -C kit rev-parse HEAD)" = "$WORKFLOW_SHA"
+          test "$(git -C subject rev-parse HEAD)" = "$TARGET_SHA"
+          test -f subject/certificates/MANIFEST.json
+          python3.12 -IB kit/ci/facts.py check subject
+          python3.12 -m venv "$RUNNER_TEMP/py"
+          py=$RUNNER_TEMP/py/bin/python
+          "$py" -m pip install --no-cache-dir --require-hashes --only-binary=:all: -r subject/certificates/requirements.txt
+          "$py" -m pip check
+          "$py" -m pip freeze
+          gcc --version
+          df -h .
+      - name: Probe a leaf, a filter and the final margin before the complete selected checks
+        working-directory: subject
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/py/bin/python" -Bu ../kit/ci/arithmetic.py "$EXTENT" "$RUNNER_TEMP/arithmetic" --jobs 2
+          git diff --exit-code HEAD -- .
+          cd "$RUNNER_TEMP/arithmetic/reports"
+          sha256sum --strict -c SHA256SUMS
+          test -s report.json && test -s REPORT.md
+          cat REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve reports and logs for 90 days
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: arithmetic-full-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/arithmetic/reports
+          if-no-files-found: error
+          retention-days: 90

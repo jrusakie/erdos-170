@@ -1,0 +1,590 @@
+Ruler170.Focus.Lite.Path.Cover.complete : Ruler170.Focus.Lite.Closed Ruler170.Focus.Lite.initPage
+'Ruler170.Focus.Lite.Path.Cover.complete' depends on axioms: [propext]
+Erdos170.erdos170.restricted_profile : ∃ a b h w,
+  Ruler170.Stationary.Solution a b h w ∧
+    Ruler170.Exact.Short.answer = Ruler170.Stationary.mass a h ∧
+      MeasureTheory.IsFiniteMeasure (Ruler170.Profile.measure a h) ∧
+        SparseRulers.Feasible (Ruler170.Profile.measure a h) ∧
+          (Ruler170.Profile.measure a h).real (Set.Icc 0 1) = Ruler170.Exact.Short.answer
+'Erdos170.erdos170.restricted_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos170.erdos170.restricted_minimum : IsLeast SparseRulers.Reference.feasibleMasses Ruler170.Exact.Short.answer
+'Erdos170.erdos170.restricted_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos170.erdos170.restricted_constant : SparseRulers.Reference.rulerConstant = Ruler170.Exact.Short.answer
+'Erdos170.erdos170.restricted_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos170.erdos170.restricted_limit : Filter.Tendsto (fun N => ↑(Erdos170.F N) / √↑N) Filter.atTop
+  (nhds Ruler170.Exact.Short.answer)
+'Erdos170.erdos170.restricted_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Question.erdos170 : Filter.Tendsto (fun N => ↑(Ruler170.Question.F N) / √↑N) Filter.atTop
+  (nhds Ruler170.Question.erdos170.answer)
+'Ruler170.Question.erdos170' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos170.erdos170.integral_limit : ∃ a b h w,
+  Ruler170.Stationary.Solution a b h w ∧
+    (∀ (a' b' : ℝ) (h' w' : ℝ → ℝ), Ruler170.Stationary.Solution a' b' h' w' → a' = a ∧ b' = b ∧ h' = h ∧ w' = w) ∧
+      Filter.Tendsto (fun N => ↑(Erdos170.F N) / √↑N) Filter.atTop (nhds (a + ∫ (t : ℝ) in Set.Icc b 1, h t))
+'Erdos170.erdos170.integral_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos170.erdos170.determination : Filter.Tendsto (fun N => ↑(Erdos170.F N) / √↑N) Filter.atTop
+    (nhds Ruler170.Exact.Short.answer) ∧
+  (∀ (c : ℝ), Ruler170.Stationary.Value c ↔ c = Ruler170.Exact.Short.answer) ∧
+    (∃ a b h w,
+        Ruler170.Stationary.Solution a b h w ∧
+          Ruler170.Exact.Short.answer = a + ∫ (t : ℝ) in Set.Icc b 1, h t ∧
+            MeasureTheory.IsFiniteMeasure (Ruler170.Profile.measure a h) ∧
+              SparseRulers.Feasible (Ruler170.Profile.measure a h) ∧
+                (Ruler170.Profile.measure a h).real (Set.Icc 0 1) = Ruler170.Exact.Short.answer ∧
+                  Ruler170.Profile.measure a h ≠ Ruler170.Reduction.reflect (Ruler170.Profile.measure a h) ∧
+                    ∀ (μ : MeasureTheory.Measure ℝ),
+                      MeasureTheory.IsFiniteMeasure μ →
+                        SparseRulers.Feasible μ →
+                          Ruler170.Exact.Short.answer ≤ μ.real (Set.Icc 0 1) ∧
+                            (μ.real (Set.Icc 0 1) = Ruler170.Exact.Short.answer ↔
+                              μ = Ruler170.Profile.measure a h ∨
+                                μ = Ruler170.Reduction.reflect (Ruler170.Profile.measure a h))) ∧
+      (∀ (n : ℕ),
+          Ruler170.Exact.Short.answer * √(↑n + 1) + 1 / Real.exp 1 < ↑(Erdos170.F n) + 1 ∧
+            ⌊Ruler170.Exact.Short.answer * √(↑n + 1) + 1 / Real.exp 1⌋₊ ≤ Erdos170.F n) ∧
+        (∀ (n : ℕ), |↑(Ruler170.Exact.Short.value n) - Ruler170.Exact.Short.answer| < (1 / 2) ^ n) ∧
+          (∀ (n : ℕ) (s : String),
+              |↑(Ruler170.Exact.Short.withFallback n s) - Ruler170.Exact.Short.answer| < (1 / 2) ^ n) ∧
+            |↑Ruler170.Rapid.amount - Ruler170.Exact.Short.answer| ≤ 414e-77 ∧
+              (∀ (n : ℕ),
+                  Ruler170.Rapid.Construct.checkTape n (Ruler170.Rapid.Construct.tape n) =
+                      some (Ruler170.Rapid.Construct.approximation n) ∧
+                    |↑(Ruler170.Rapid.Construct.approximation n) - Ruler170.Exact.Short.answer| < (1 / 2) ^ n) ∧
+                (∀ (n : ℕ), |↑(Ruler170.Rapid.Construct.calculate n) - Ruler170.Exact.Short.answer| < (1 / 2) ^ n) ∧
+                  ∀ (c : ℝ),
+                    Filter.Tendsto (fun N => ↑(Erdos170.F N) / √↑N) Filter.atTop (nhds c) ↔
+                      ∀ (n : ℕ), |↑(Ruler170.Rapid.Construct.calculate n) - c| < (1 / 2) ^ n
+'Erdos170.erdos170.determination' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos170.erdos170.restricted_value : Erdos170.erdos170.answer = Ruler170.Exact.Short.answer
+'Erdos170.erdos170.restricted_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.data_size : ∃ C,
+  ∀ (n : ℕ),
+    have L := C * (n + 1) ^ 2;
+    have T := Ruler170.Rapid.Construct.trials n;
+    T.order ≤ L ∧
+      List.length T.g ≤ Ruler170.Rapid.Construct.Footprint.capacity L ∧
+        List.length T.q ≤ Ruler170.Rapid.Construct.Footprint.capacity L ∧
+          2 ^ Ruler170.Rapid.Construct.depth T.order ≤ 64 * (2 * L + 1) ^ 2 ∧
+            (Ruler170.Rapid.Construct.tape n).length ≤
+              8 +
+                (L + 2) *
+                  (Ruler170.Rapid.Construct.Footprint.capacity L + Ruler170.Rapid.Construct.Footprint.capacity L)
+'Ruler170.Rapid.Construct.data_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.search_grid : ∃ J,
+  0 < J ∧
+    ∀ (n : ℕ),
+      have k := Ruler170.Rapid.Construct.precision n;
+      have D := Ruler170.Rapid.Construct.Footprint.resolution (2 * k);
+      have T := Ruler170.Rapid.Construct.trials n;
+      D ≤ 2 ^ (150 + 2 * (2 * k)) ∧ T.s.den ∣ D ∧ ∀ c ∈ T.g ++ T.q, c.cut.x.den ∣ J * D
+'Ruler170.Rapid.Construct.search_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Contact.minimum : IsLeast Ruler170.Contact.costs Ruler170.Exact.Short.answer
+'Ruler170.Contact.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Contact.unique : ∃! h, Ruler170.Contact.Shape h ∧ Ruler170.Contact.cost h = Ruler170.Exact.Short.answer
+'Ruler170.Contact.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Question.coverage_eq : Ruler170.Question.PerfectRuler = Erdos170.PerfectRuler
+'Ruler170.Question.coverage_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Question.domains_eq : Ruler170.Question.PerfectRulersLengthN = Erdos170.PerfectRulersLengthN
+'Ruler170.Question.domains_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Question.minimum_eq : Ruler170.Question.F = Erdos170.F
+'Ruler170.Question.minimum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Question.at_zero : Ruler170.Question.F 0 = 1
+'Ruler170.Question.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Question.value_slot : ∀ (x : ℝ),
+  Filter.Tendsto (fun N => ↑(Ruler170.Question.F N) / √↑N) Filter.atTop (nhds x) ↔ Ruler170.Stationary.Value x
+'Ruler170.Question.value_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Question.rational_slot : ∀ (x : ℝ),
+  Filter.Tendsto (fun N => ↑(Ruler170.Question.F N) / √↑N) Filter.atTop (nhds x) ↔
+    ∀ (n : ℕ), |↑(Ruler170.Rapid.Construct.calculate n) - x| < (1 / 2) ^ n
+'Ruler170.Question.rational_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Question.contact_slot : ∀ (x : ℝ),
+  Filter.Tendsto (fun N => ↑(Ruler170.Question.F N) / √↑N) Filter.atTop (nhds x) ↔ IsLeast Ruler170.Contact.costs x
+'Ruler170.Question.contact_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Contact.lower : ∀ {g : ℝ → ℝ},
+  Ruler170.Contact.Shape g → Ruler170.Exact.Short.answer ≤ Ruler170.Contact.cost g
+'Ruler170.Contact.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Contact.identifies : ∀ {a b : ℝ} {h w g : ℝ → ℝ},
+  Ruler170.Stationary.Solution a b h w →
+    Ruler170.Contact.Shape g → (Ruler170.Contact.cost g = Ruler170.Exact.Short.answer ↔ g = h)
+'Ruler170.Contact.identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Contact.characterization : ∀ (x : ℝ),
+  Filter.Tendsto (fun n => ↑(Erdos170.F n) / √↑n) Filter.atTop (nhds x) ↔ IsLeast Ruler170.Contact.costs x
+'Ruler170.Contact.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Contact.Shape.feasible : ∀ {f : ℝ → ℝ},
+  Ruler170.Contact.Shape f → SparseRulers.Feasible (Ruler170.Profile.measure (f 1)⁻¹ f)
+'Ruler170.Contact.Shape.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Contact.injective : ∀ {f g : ℝ → ℝ},
+  Ruler170.Contact.Shape f →
+    Ruler170.Contact.Shape g → Ruler170.Profile.measure (f 1)⁻¹ f = Ruler170.Profile.measure (g 1)⁻¹ g → f = g
+'Ruler170.Contact.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos170.erdos170.restricted_lower : ∀ (μ : MeasureTheory.Measure ℝ),
+  MeasureTheory.IsFiniteMeasure μ → SparseRulers.Feasible μ → Ruler170.Exact.Short.answer ≤ μ.real (Set.Icc 0 1)
+'Erdos170.erdos170.restricted_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos170.erdos170.restricted_iff : ∀ (c : ℝ),
+  Filter.Tendsto (fun N => ↑(Erdos170.F N) / √↑N) Filter.atTop (nhds c) ↔ Ruler170.Stationary.Value c
+'Erdos170.erdos170.restricted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos170.erdos170.restricted_equality : ∀ {a b : ℝ} {h w : ℝ → ℝ},
+  Ruler170.Stationary.Solution a b h w →
+    ∀ {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ],
+      SparseRulers.Feasible μ →
+        (μ.real (Set.Icc 0 1) = Ruler170.Exact.Short.answer ↔
+          μ = Ruler170.Profile.measure a h ∨ μ = Ruler170.Reduction.reflect (Ruler170.Profile.measure a h))
+'Erdos170.erdos170.restricted_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos170.erdos170.distinct_profiles : ∀ {a b : ℝ} {h w : ℝ → ℝ},
+  Ruler170.Stationary.Solution a b h w →
+    Ruler170.Profile.measure a h ≠ Ruler170.Reduction.reflect (Ruler170.Profile.measure a h)
+'Erdos170.erdos170.distinct_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos170.erdos170.minimizers : ∀ {a b : ℝ} {h w : ℝ → ℝ},
+  Ruler170.Stationary.Solution a b h w →
+    {μ |
+        MeasureTheory.IsFiniteMeasure μ ∧
+          SparseRulers.Feasible μ ∧ μ.real (Set.Icc 0 1) = Ruler170.Exact.Short.answer} =
+      {Ruler170.Profile.measure a h, Ruler170.Reduction.reflect (Ruler170.Profile.measure a h)}
+'Erdos170.erdos170.minimizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos170.erdos170.strict_finite : ∀ (n : ℕ),
+  Ruler170.Exact.Short.answer * √(↑n + 1) + 1 / Real.exp 1 < ↑(Erdos170.F n) + 1
+'Erdos170.erdos170.strict_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos170.erdos170.finite_floor : ∀ (n : ℕ), ⌊Ruler170.Exact.Short.answer * √(↑n + 1) + 1 / Real.exp 1⌋₊ ≤ Erdos170.F n
+'Erdos170.erdos170.finite_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos170.erdos170.lower_by_rigidity : ∀ (μ : MeasureTheory.Measure ℝ),
+  MeasureTheory.IsFiniteMeasure μ → SparseRulers.Feasible μ → Ruler170.Exact.Short.answer ≤ μ.real (Set.Icc 0 1)
+'Erdos170.erdos170.lower_by_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos170.erdos170.mirror_counterexample : ∀ {a b : ℝ} {h w : ℝ → ℝ},
+  Ruler170.Stationary.Solution a b h w →
+    ∃ μ,
+      MeasureTheory.IsFiniteMeasure μ ∧
+        SparseRulers.Feasible μ ∧ μ.real (Set.Icc 0 1) = Ruler170.Exact.Short.answer ∧ μ ≠ Ruler170.Profile.measure a h
+'Erdos170.erdos170.mirror_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos170.erdos170.no_increase : ∀ {c : ℝ},
+  Ruler170.Exact.Short.answer < c →
+    ¬∀ (μ : MeasureTheory.Measure ℝ),
+        MeasureTheory.IsFiniteMeasure μ → SparseRulers.Feasible μ → c ≤ μ.real (Set.Icc 0 1)
+'Erdos170.erdos170.no_increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos170.erdos170.checked_output : ∀ {n : ℕ} {s : String} {y : ℚ},
+  Ruler170.Portable.Codec.evaluate n s = some y →
+    0 < ↑y.den ∧ |↑y.num / ↑y.den - Ruler170.Exact.Short.answer| < (1 / 2) ^ n
+'Erdos170.erdos170.checked_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos170.erdos170.effective_limit : ∀ (c : ℝ),
+  Filter.Tendsto (fun N => ↑(Erdos170.F N) / √↑N) Filter.atTop (nhds c) ↔
+    ∀ (n : ℕ), |↑(Ruler170.Rapid.Construct.calculate n) - c| < (1 / 2) ^ n
+'Erdos170.erdos170.effective_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Exact.Short.selected : Ruler170.Stationary.Value Ruler170.Exact.Short.answer
+'Ruler170.Exact.Short.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Exact.Short.value_iff : ∀ (c : ℝ), Ruler170.Stationary.Value c ↔ c = Ruler170.Exact.Short.answer
+'Ruler170.Exact.Short.value_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Exact.Short.solution_mass : ∀ {a b : ℝ} {h w : ℝ → ℝ},
+  Ruler170.Stationary.Solution a b h w → Ruler170.Stationary.mass a h = Ruler170.Exact.Short.answer
+'Ruler170.Exact.Short.solution_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Exact.Short.integral_value : ∀ {a b : ℝ} {h w : ℝ → ℝ},
+  Ruler170.Stationary.Solution a b h w → Ruler170.Exact.Short.answer = a + ∫ (t : ℝ) in Set.Icc b 1, h t
+'Ruler170.Exact.Short.integral_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Exact.Short.square_cut : Ruler170.Exact.Short.answer ^ 2 < 2.43677664
+'Ruler170.Exact.Short.square_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Exact.Short.value_error : ∀ (n : ℕ),
+  |↑(Ruler170.Exact.Short.value n) - Ruler170.Exact.Short.answer| < (1 / 2) ^ n
+'Ruler170.Exact.Short.value_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Exact.Short.withFallback_error : ∀ (n : ℕ) (s : String),
+  |↑(Ruler170.Exact.Short.withFallback n s) - Ruler170.Exact.Short.answer| < (1 / 2) ^ n
+'Ruler170.Exact.Short.withFallback_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Portable.Codec.equivalent : ∀ (n : ℕ) (s : String),
+  Ruler170.Portable.Codec.evaluate n s = Ruler170.Rapid.Codec.evaluate n s
+'Ruler170.Portable.Codec.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Portable.Codec.returned : ∀ {n : ℕ} {s : String} {y : ℚ},
+  Ruler170.Portable.Codec.evaluate n s = some y →
+    0 < ↑y.den ∧ |↑y.num / ↑y.den - Ruler170.Exact.Short.answer| < (1 / 2) ^ n
+'Ruler170.Portable.Codec.returned' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Rapid.Construct.trials_error : ∀ {a b : ℝ} {h w : ℝ → ℝ},
+  Ruler170.Stationary.Solution a b h w →
+    ∀ (n : ℕ),
+      have T := Ruler170.Rapid.Construct.trials n;
+      have δ := ↑(Ruler170.Rapid.tolerance n) / 200;
+      b ≤ ↑T.s ∧
+        ↑T.s - b ≤ δ ∧
+          |↑T.u - a| ≤ δ ∧ (∀ (x : ℝ), |T.g.val x - h x| ≤ δ) ∧ ∀ x ∈ Set.Icc (↑T.s) 1, |T.q.val x - w x| ≤ δ
+'Ruler170.Rapid.Construct.trials_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Rapid.Construct.proposal_matches : ∀ {a b : ℝ} {h w : ℝ → ℝ},
+  Ruler170.Stationary.Solution a b h w →
+    ∀ (n : ℕ),
+      Ruler170.Rapid.Control.Matches (Ruler170.Rapid.Construct.proposal n) a b h w (↑(Ruler170.Rapid.tolerance n) / 200)
+'Ruler170.Rapid.Construct.proposal_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.accepted : ∀ (n : ℕ),
+  Ruler170.Rapid.Control.Layout (Ruler170.Rapid.Construct.proposal n) (Ruler170.Rapid.Construct.trials n).order ∧
+    Ruler170.Rapid.verify n (Ruler170.Rapid.Construct.proposal n) = some (Ruler170.Rapid.Construct.approximation n) ∧
+      |↑(Ruler170.Rapid.Construct.approximation n) - Ruler170.Exact.Short.answer| < (1 / 2) ^ n
+'Ruler170.Rapid.Construct.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.read_proposal : ∀ (n : ℕ),
+  Ruler170.Rapid.Codec.read (Ruler170.Rapid.Construct.tape n) = some (Ruler170.Rapid.Construct.proposal n)
+'Ruler170.Rapid.Construct.read_proposal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Rapid.Construct.check_sound : ∀ {n : ℕ} {l : List ℤ} {y : ℚ},
+  Ruler170.Rapid.Construct.checkTape n l = some y → |↑y - Ruler170.Exact.Short.answer| < (1 / 2) ^ n
+'Ruler170.Rapid.Construct.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.check_complete : ∀ (n : ℕ),
+  Ruler170.Rapid.Construct.checkTape n (Ruler170.Rapid.Construct.tape n) =
+    some (Ruler170.Rapid.Construct.approximation n)
+'Ruler170.Rapid.Construct.check_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.num_den : ∀ (n : ℕ),
+  0 < ↑(Ruler170.Rapid.Construct.approximation n).den ∧
+    |↑(Ruler170.Rapid.Construct.approximation n).num / ↑(Ruler170.Rapid.Construct.approximation n).den -
+          Ruler170.Exact.Short.answer| <
+      (1 / 2) ^ n
+'Ruler170.Rapid.Construct.num_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.calculate_error : ∀ (n : ℕ),
+  |↑(Ruler170.Rapid.Construct.calculate n) - Ruler170.Exact.Short.answer| < (1 / 2) ^ n
+'Ruler170.Rapid.Construct.calculate_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.value_iff_error : ∀ (c : ℝ),
+  Ruler170.Stationary.Value c ↔ ∀ (n : ℕ), |↑(Ruler170.Rapid.Construct.calculate n) - c| < (1 / 2) ^ n
+'Ruler170.Rapid.Construct.value_iff_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.amount_error : |↑Ruler170.Rapid.amount - Ruler170.Exact.Short.answer| ≤ 414e-77
+'Ruler170.Rapid.amount_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Rapid.amount_bits : ∀ {n : ℕ}, n ≤ 247 → |↑Ruler170.Rapid.amount - Ruler170.Exact.Short.answer| < (1 / 2) ^ n
+'Ruler170.Rapid.amount_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Question.PerfectRuler : ℕ → Finset ℕ → Prop
+'Ruler170.Question.PerfectRuler' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Question.PerfectRulersLengthN : ℕ → Finset (Finset ℕ)
+'Ruler170.Question.PerfectRulersLengthN' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Question.TrivialRuler : ℕ → Finset ℕ
+'Ruler170.Question.TrivialRuler' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Question.F : ℕ → ℕ
+'Ruler170.Question.F' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Question.erdos170.answer : ℝ
+'Ruler170.Question.erdos170.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.phi : (ℝ → ℝ) → ℝ → ℝ
+'Ruler170.phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Contact.Shape : (ℝ → ℝ) → Prop
+'Ruler170.Contact.Shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Contact.cost : (ℝ → ℝ) → ℝ
+'Ruler170.Contact.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Contact.costs : Set ℝ
+'Ruler170.Contact.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Stationary.axis : Set ℝ
+'Ruler170.Stationary.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Stationary.model : ℝ → ℝ
+'Ruler170.Stationary.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Stationary.quintic : ℝ → ℝ
+'Ruler170.Stationary.quintic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Stationary.defect : (ℝ → ℝ) → (ℝ → ℝ) → ℝ
+'Ruler170.Stationary.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Stationary.Solution : ℝ → ℝ → (ℝ → ℝ) → (ℝ → ℝ) → Prop
+'Ruler170.Stationary.Solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Stationary.Value : ℝ → Prop
+'Ruler170.Stationary.Value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Stationary.mass : ℝ → (ℝ → ℝ) → ℝ
+'Ruler170.Stationary.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Exact.Short.answer : ℝ
+'Ruler170.Exact.Short.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Exact.Short.seed : Ruler170.Exact.Curve
+'Ruler170.Exact.Short.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Exact.Short.input : List Ruler170.Exact.Short.Panel
+'Ruler170.Exact.Short.input' does not depend on any axioms
+Ruler170.Exact.Short.term : ℕ → ℚ
+'Ruler170.Exact.Short.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Exact.Short.bit : ℕ → ℤ
+'Ruler170.Exact.Short.bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Exact.Short.entry : ℕ → ℤ
+'Ruler170.Exact.Short.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Exact.Short.value : ℕ → ℚ
+'Ruler170.Exact.Short.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Exact.Short.withFallback : ℕ → String → ℚ
+'Ruler170.Exact.Short.withFallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.amount : ℚ
+'Ruler170.Rapid.amount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.verify : ℕ → Ruler170.Rapid.Offer → Option ℚ
+'Ruler170.Rapid.verify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.trials : ℕ → Ruler170.Rapid.Construct.TrialData
+'Ruler170.Rapid.Construct.trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.proposal : ℕ → Ruler170.Rapid.Offer
+'Ruler170.Rapid.Construct.proposal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.tape : ℕ → List ℤ
+'Ruler170.Rapid.Construct.tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.checkTape : ℕ → List ℤ → Option ℚ
+'Ruler170.Rapid.Construct.checkTape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.calculate : ℕ → ℚ
+'Ruler170.Rapid.Construct.calculate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.approximation : ℕ → ℚ
+'Ruler170.Rapid.Construct.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Portable.Codec.evaluate : ℕ → String → Option ℚ
+'Ruler170.Portable.Codec.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+SparseRulers.Feasible : MeasureTheory.Measure ℝ → Prop
+'SparseRulers.Feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.once_eq : ∀ (n : ℕ), Ruler170.Rapid.Construct.once n = Ruler170.Rapid.Construct.trials n
+'Ruler170.Rapid.Construct.once_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Rapid.Construct.header_bounds : ∀ {L : ℕ} {a m b s z d : ℤ} {r : List ℤ},
+  Ruler170.Rapid.Construct.headerFits L (a :: m :: b :: s :: z :: d :: r) = true →
+    0 ≤ m ∧ m.toNat ≤ L ∧ 0 ≤ d ∧ 2 ^ d.toNat ≤ 64 * (2 * L + 1) ^ 2
+'Ruler170.Rapid.Construct.header_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Rapid.Construct.guarded_accept : ∀ {n : ℕ} {l : List ℤ} {y : ℚ},
+  Ruler170.Rapid.Construct.guarded n l = some y →
+    Ruler170.Rapid.Construct.headerFits l.length (Ruler170.Rapid.Construct.unpad l) = true ∧
+      Ruler170.Rapid.Construct.checkTape n (Ruler170.Rapid.Construct.unpad l) = some y
+'Ruler170.Rapid.Construct.guarded_accept' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Rapid.Construct.guarded_sound : ∀ {n : ℕ} {l : List ℤ} {y : ℚ},
+  Ruler170.Rapid.Construct.guarded n l = some y → |↑y - Ruler170.Exact.Short.answer| < (1 / 2) ^ n
+'Ruler170.Rapid.Construct.guarded_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.guarded_complete : ∀ (n : ℕ),
+  Ruler170.Rapid.Construct.guarded n (Ruler170.Rapid.Construct.padded n) =
+    some (Ruler170.Rapid.Construct.approximation n)
+'Ruler170.Rapid.Construct.guarded_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.padded_size : ∃ C,
+  ∀ (n : ℕ),
+    have L := C * (n + 1) ^ 2;
+    (Ruler170.Rapid.Construct.padded n).length ≤
+      L +
+        (8 + (L + 2) * (Ruler170.Rapid.Construct.Footprint.capacity L + Ruler170.Rapid.Construct.Footprint.capacity L))
+'Ruler170.Rapid.Construct.padded_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.once : ℕ → Ruler170.Rapid.Construct.TrialData
+'Ruler170.Rapid.Construct.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.guarded : ℕ → List ℤ → Option ℚ
+'Ruler170.Rapid.Construct.guarded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.padded : ℕ → List ℤ
+'Ruler170.Rapid.Construct.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Contact.Shape.continuous : ∀ {f : ℝ → ℝ}, Ruler170.Contact.Shape f → ContinuousOn f (Set.Icc 0 1)
+'Ruler170.Contact.Shape.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Contact.Shape.upper : ∀ {f : ℝ → ℝ},
+  Ruler170.Contact.Shape f → SparseRulers.Reference.rulerConstant ≤ Ruler170.Contact.cost f
+'Ruler170.Contact.Shape.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Contact.attained : ∀ {a b : ℝ} {h w : ℝ → ℝ},
+  Ruler170.Stationary.Solution a b h w →
+    Ruler170.Contact.Shape h ∧ Ruler170.Contact.cost h = Ruler170.Exact.Short.answer
+'Ruler170.Contact.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Contact.family : ∃ F,
+  (∀ (s : ↑Ruler170.Stationary.axis), Ruler170.Contact.Shape (F s)) ∧ StrictMono fun s => F s 1
+'Ruler170.Contact.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Contact.many : ∃ f g, Ruler170.Contact.Shape f ∧ Ruler170.Contact.Shape g ∧ f 1 < g 1
+'Ruler170.Contact.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Exact.Short.expansion_certificate : (∀ (n : ℕ),
+    -1 ≤ Ruler170.Exact.Short.bit n ∧ Ruler170.Exact.Short.bit n ≤ 1) ∧
+  HasSum (fun n => ↑(Ruler170.Exact.Short.term n)) (Ruler170.Exact.Short.answer - 2) ∧
+    (Summable fun n => |↑(Ruler170.Exact.Short.term n)|) ∧
+      ∀ (n : ℕ),
+        |2 + ∑ i ∈ Finset.range n, ↑(Ruler170.Exact.Short.term i) - Ruler170.Exact.Short.answer| <
+          2147483649 / 4294967296 / 2 ^ n
+'Ruler170.Exact.Short.expansion_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Question.series_slot : ∀ (x : ℝ),
+  Filter.Tendsto (fun N => ↑(Ruler170.Question.F N) / √↑N) Filter.atTop (nhds x) ↔
+    HasSum (fun i => ↑(Ruler170.Exact.Short.term i)) (x - 2)
+'Ruler170.Question.series_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Question.witness_slot : ∀ (x : ℝ),
+  Filter.Tendsto (fun N => ↑(Ruler170.Question.F N) / √↑N) Filter.atTop (nhds x) ↔
+    ∀ (n : ℕ), ∃ l y, Ruler170.Rapid.Construct.guarded n l = some y ∧ |↑y - x| < (1 / 2) ^ n
+'Ruler170.Question.witness_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.search_probes : ∃ J B,
+  0 < J ∧
+    ∀ (j : ℕ),
+      have c := Ruler170.Exact.center Ruler170.Rapid.Construct.system Ruler170.Exact.Short.seed j;
+      have d := Ruler170.Rapid.Construct.Footprint.resolution (j + 1);
+      have k := 40 + 2 * j;
+      d ≤ 2 ^ (150 + 2 * (j + 1)) ∧
+        ∀ (s : ℚ),
+          s = c - Ruler170.Exact.radius j / 3 ∨ s = c + Ruler170.Exact.radius j / 3 →
+            s.den ∣ d ∧ Ruler170.Rapid.Construct.Footprint.Probe (J * d) (B * (k + 8 + 1)) s k
+'Ruler170.Rapid.Construct.search_probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.final_stages : ∃ J B,
+  0 < J ∧
+    ∀ (k : ℕ),
+      have d := Ruler170.Rapid.Construct.Footprint.resolution (2 * k);
+      have s := Ruler170.Rapid.Construct.right k;
+      have L := B * (k + 8 + 1);
+      Ruler170.Rapid.Construct.Footprint.Probe (J * d) L s k ∧
+        ∀ (j : ℕ),
+          Ruler170.Rapid.Construct.Footprint.Small (J * d) (L * (j + 1))
+            (Ruler170.Rapid.Construct.iterateQ Ruler170.Rapid.Construct.dualSystem s (Ruler170.Rapid.Construct.primal k)
+              j)
+'Ruler170.Rapid.Construct.final_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Rapid.Construct.Footprint.Small : ℕ → ℕ → Ruler170.Exact.Curve → Prop
+'Ruler170.Rapid.Construct.Footprint.Small' depends on axioms: [propext]
+Ruler170.Rapid.Construct.Footprint.Probe : ℕ → ℕ → ℚ → ℕ → Prop
+'Ruler170.Rapid.Construct.Footprint.Probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Weights.rule : ∀ (F : ℕ → ℕ) (c : ℝ),
+  Ruler170.Weights.Lower c →
+    Ruler170.Stationary.Value c →
+      (∀ {a b : ℝ} {h w : ℝ → ℝ}, Ruler170.Stationary.Solution a b h w → ∀ (t : ℝ), h t ≤ 1.6) →
+        Ruler170.Weights.Converges F c → Ruler170.Weights.Evaluation F c
+'Ruler170.Weights.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Weights.Evaluation.value : ∀ {F : ℕ → ℕ} {c : ℝ},
+  Ruler170.Weights.Evaluation F c → Ruler170.Weights.answer = c
+'Ruler170.Weights.Evaluation.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Weights.Evaluation.limit : ∀ {F : ℕ → ℕ} {c : ℝ},
+  Ruler170.Weights.Evaluation F c → Ruler170.Weights.Converges F Ruler170.Weights.answer
+'Ruler170.Weights.Evaluation.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Weights.Evaluation.interval : ∀ {F : ℕ → ℕ} {c : ℝ},
+  Ruler170.Weights.Evaluation F c →
+    ∀ {m : ℕ}, 0 < m → ↑(Ruler170.Weights.fraction m) - 13 / 5 / ↑m < c ∧ c ≤ ↑(Ruler170.Weights.fraction m)
+'Ruler170.Weights.Evaluation.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Weights.Evaluation.every : ∀ {F : ℕ → ℕ} {c : ℝ},
+  Ruler170.Weights.Evaluation F c → ∀ (n : ℕ), |↑(Ruler170.Weights.simple n) - c| < (1 / 2) ^ n
+'Ruler170.Weights.Evaluation.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Weights.Evaluation.expansion : ∀ {F : ℕ → ℕ} {c : ℝ},
+  Ruler170.Weights.Evaluation F c →
+    HasSum (fun n => ↑(Ruler170.Weights.term n)) (2 - c) ∧
+      (Summable fun n => |↑(Ruler170.Weights.term n)|) ∧
+        ∀ (n : ℕ),
+          0 ≤ 2 - ∑ i ∈ Finset.range n, ↑(Ruler170.Weights.term i) - c ∧
+            2 - ∑ i ∈ Finset.range n, ↑(Ruler170.Weights.term i) - c < 13 / 5 / 2 ^ n
+'Ruler170.Weights.Evaluation.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Weights.Evaluation.elementary : ∀ {F : ℕ → ℕ} {c : ℝ},
+  Ruler170.Weights.Evaluation F c →
+    ∀ (x : ℝ), Ruler170.Weights.Converges F x ↔ ∀ (n : ℕ), |↑(Ruler170.Weights.simple n) - x| < (1 / 2) ^ n
+'Ruler170.Weights.Evaluation.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Weights.Evaluation.criterion : ∀ {F : ℕ → ℕ} {c : ℝ},
+  Ruler170.Weights.Evaluation F c →
+    ∀ (x : ℝ),
+      Ruler170.Weights.Converges F x ↔
+        ∀ (m : ℕ),
+          0 < m →
+            5 * ↑(Ruler170.Weights.minimum m) - 13 * ↑m < 5 * x * ↑m ^ 2 ∧ x * ↑m ^ 2 ≤ ↑(Ruler170.Weights.minimum m)
+'Ruler170.Weights.Evaluation.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Weights.minimum : ℕ → ℕ
+'Ruler170.Weights.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Weights.costs : ℕ → Finset ℕ
+'Ruler170.Weights.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Weights.words : (m : ℕ) → Finset (Ruler170.Weights.Word m)
+'Ruler170.Weights.words' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Weights.cost : {m : ℕ} → Ruler170.Weights.Word m → ℕ
+'Ruler170.Weights.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Weights.tail : {m : ℕ} → Ruler170.Weights.Word m → ℕ → ℕ
+'Ruler170.Weights.tail' depends on axioms: [propext]
+Ruler170.Weights.total : ℕ → ℕ → (ℕ → ℕ) → ℕ
+'Ruler170.Weights.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Weights.Valid : ℕ → ℕ → (ℕ → ℕ) → Prop
+'Ruler170.Weights.Valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Weights.Ordered : ℕ → (ℕ → ℕ) → Prop
+'Ruler170.Weights.Ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Weights.tally : ℕ → ℕ → (ℕ → ℕ) → ℕ → ℕ
+'Ruler170.Weights.tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Weights.pairs : ℕ → (ℕ → ℕ) → ℕ → ℕ
+'Ruler170.Weights.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Weights.fraction : ℕ → ℚ
+'Ruler170.Weights.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Weights.simple : ℕ → ℚ
+'Ruler170.Weights.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Weights.term : ℕ → ℚ
+'Ruler170.Weights.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Weights.rebate : ℕ → ℕ
+'Ruler170.Weights.rebate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Weights.answer : ℝ
+'Ruler170.Weights.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Weights.minimum_double : ∀ {m : ℕ}, 0 < m → Ruler170.Weights.minimum (2 * m) ≤ 4 * Ruler170.Weights.minimum m
+'Ruler170.Weights.minimum_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Weights.integral_phi : ∀ {a b : ℝ} {h : ℝ → ℝ},
+  Ruler170.Stationary.Candidate a b h →
+    MeasureTheory.Integrable (Ruler170.phi h) MeasureTheory.volume ∧ ∫ (t : ℝ), Ruler170.phi h t = (∫ (x : ℝ), h x) ^ 2
+'Ruler170.Weights.integral_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Weights.off_diagonal : ∀ {a b : ℝ} {h : ℝ → ℝ},
+  Ruler170.Stationary.Candidate a b h → 2 + a ^ 2 ≤ Ruler170.Stationary.mass a h ^ 2
+'Ruler170.Weights.off_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Weights.coarse : ∀ {a b : ℝ} {h : ℝ → ℝ},
+  Ruler170.Stationary.Candidate a b h → 3 / 2 < Ruler170.Stationary.mass a h
+'Ruler170.Weights.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Weights.improved : ∀ {m : ℕ} {a b : ℝ} {h : ℝ → ℝ},
+  Ruler170.Stationary.Candidate a b h →
+    h 1 ≤ 1.6 →
+      3 / 2 < Ruler170.Stationary.mass a h →
+        0 < m → ↑(Ruler170.Weights.fraction m) < Ruler170.Stationary.mass a h + 13 / 5 / ↑m
+'Ruler170.Weights.improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Weights.identifies : ∀ {c : ℝ},
+  Ruler170.Weights.Lower c →
+    Ruler170.Weights.Reached c → ∀ (x : ℝ), x = c ↔ ∀ (n : ℕ), |↑(Ruler170.Weights.simple n) - x| < (1 / 2) ^ n
+'Ruler170.Weights.identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Weights.jump : ∀ (n : ℕ),
+  ↑(Ruler170.Weights.term n) = ↑(Ruler170.Weights.fraction (2 ^ n)) - ↑(Ruler170.Weights.fraction (2 ^ (n + 1)))
+'Ruler170.Weights.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Weights.series : ∀ {c : ℝ},
+  Ruler170.Weights.Lower c → Ruler170.Weights.Reached c → HasSum (fun n => ↑(Ruler170.Weights.term n)) (2 - c)
+'Ruler170.Weights.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Weights.determination : Ruler170.Weights.Evaluation Ruler170.Question.F Ruler170.Exact.Short.answer
+'Ruler170.Weights.determination' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Weights.limit : Filter.Tendsto (fun n => ↑(Ruler170.Question.F n) / √↑n) Filter.atTop
+  (nhds Ruler170.Weights.answer)
+'Ruler170.Weights.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Weights.elementary : ∀ (x : ℝ),
+  Filter.Tendsto (fun n => ↑(Ruler170.Question.F n) / √↑n) Filter.atTop (nhds x) ↔
+    ∀ (n : ℕ), |↑(Ruler170.Weights.simple n) - x| < (1 / 2) ^ n
+'Ruler170.Weights.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Weights.integer_criterion : ∀ (x : ℝ),
+  Filter.Tendsto (fun n => ↑(Ruler170.Question.F n) / √↑n) Filter.atTop (nhds x) ↔
+    ∀ (m : ℕ),
+      0 < m → 5 * ↑(Ruler170.Weights.minimum m) - 13 * ↑m < 5 * x * ↑m ^ 2 ∧ x * ↑m ^ 2 ≤ ↑(Ruler170.Weights.minimum m)
+'Ruler170.Weights.integer_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Balanced.seven : Ruler170.Arithmetic.u 0 = 2 ∧
+  Ruler170.Arithmetic.u 1 = 3 ∧
+    Ruler170.Arithmetic.u 2 = 6 ∧
+      Ruler170.Arithmetic.u 3 = 12 ∧
+        Ruler170.Arithmetic.u 4 = 25 ∧
+          Ruler170.Arithmetic.u 5 = 50 ∧
+            Ruler170.Arithmetic.u 6 = 100 ∧
+              Ruler170.Arithmetic.u 7 = 200 ∧
+                Ruler170.Arithmetic.delta 0 = -1 ∧
+                  Ruler170.Arithmetic.delta 1 = 0 ∧
+                    Ruler170.Arithmetic.delta 2 = 0 ∧
+                      Ruler170.Arithmetic.delta 3 = 1 ∧
+                        Ruler170.Arithmetic.delta 4 = 0 ∧
+                          Ruler170.Arithmetic.delta 5 = 0 ∧ Ruler170.Arithmetic.delta 6 = 0
+'Ruler170.Balanced.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Enclose.verified_residuals : Ruler170.Enclose.Residuals
+'Ruler170.Enclose.verified_residuals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Localization.Drift.local_exclusion : Ruler170.Localization.Drift.Exclusion
+'Ruler170.Localization.Drift.local_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+SparseRulers.Reference.tendsto_ruler_minimum : Filter.Tendsto (fun N => ↑(SparseRulers.Reference.F N) / √↑N)
+  Filter.atTop (nhds SparseRulers.Reference.rulerConstant)
+'SparseRulers.Reference.tendsto_ruler_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+SparseRulers.Reference.rulerConstant_eq_inf : SparseRulers.Reference.rulerConstant =
+  sInf SparseRulers.Reference.feasibleMasses
+'SparseRulers.Reference.rulerConstant_eq_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+SparseRulers.IsRuler : ℕ → Finset ℕ → Prop
+'SparseRulers.IsRuler' depends on axioms: [propext, Classical.choice, Quot.sound]
+SparseRulers.Reference.F : ℕ → ℕ
+'SparseRulers.Reference.F' depends on axioms: [propext, Classical.choice, Quot.sound]
+SparseRulers.Reference.feasibleMasses : Set ℝ
+'SparseRulers.Reference.feasibleMasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos170.membership : ∀ (N : ℕ) (A : Finset ℕ),
+  A ∈ Erdos170.PerfectRulersLengthN N ↔ SparseRulers.IsRuler N A ∧ A.Nonempty
+'Erdos170.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos170.endpoints : ∀ {N : ℕ} {A : Finset ℕ}, A ∈ Erdos170.PerfectRulersLengthN N → 0 ∈ A ∧ N ∈ A
+'Erdos170.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos170.minimum_eq : ∀ (N : ℕ), Erdos170.F N = SparseRulers.Reference.F N
+'Erdos170.minimum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos170.zero_only : ∀ (A : Finset ℕ), A ∈ Erdos170.PerfectRulersLengthN 0 ↔ A = {0}
+'Erdos170.zero_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos170.target_eq : ∀ (x : ℝ),
+  Erdos170.Target x ↔ Filter.Tendsto (fun N => ↑(SparseRulers.Reference.F N) / √↑N) Filter.atTop (nhds x)
+'Erdos170.target_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SparseRulers.feasible_to_rulers : ∀ (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure μ],
+  SparseRulers.Feasible μ →
+    ∀ {ε : ℝ},
+      0 < ε → ∀ (L : ℕ), ∃ N > L, ∃ A, SparseRulers.IsRuler N A ∧ ↑A.card ^ 2 ≤ (μ.real (Set.Icc 0 1) ^ 2 + ε) * ↑N
+'SparseRulers.feasible_to_rulers' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SparseRulers.Reference.eventually_product : ∀ {s : ℕ},
+  0 < s →
+    ∀ (A : Finset ℕ),
+      SparseRulers.IsRuler s A → ∀ᶠ (N : ℕ) in Filter.atTop, ↑(SparseRulers.Reference.F N) / √↑N ≤ (↑A.card + 7) / √↑s
+'SparseRulers.Reference.eventually_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+SparseRulers.Reference.rulerConstant_le_mass : ∀ (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure μ],
+  SparseRulers.Feasible μ → SparseRulers.Reference.rulerConstant ≤ μ.real (Set.Icc 0 1)
+'SparseRulers.Reference.rulerConstant_le_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SparseRulers.Reference.measure_of_ruler : ∀ {N : ℕ},
+  0 < N →
+    ∀ {A : Finset ℕ},
+      SparseRulers.IsRuler N A →
+        ∃ μ,
+          MeasureTheory.IsFiniteMeasure μ ∧ SparseRulers.Feasible μ ∧ μ.real (Set.Icc 0 1) ≤ (↑A.card + 2) / √(↑N + 1)
+'SparseRulers.Reference.measure_of_ruler' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Focus.Lite.to_five : Ruler170.Focus.Lite.Closed Ruler170.Focus.Lite.initPage →
+  Ruler170.Localization.Drift.AtFive Ruler170.Exact.Short.answer
+'Ruler170.Focus.Lite.to_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos170.erdos170.marked_lower : Ruler170.Localization.Drift.AtFive Ruler170.Exact.Short.answer →
+  ∀ (μ : MeasureTheory.Measure ℝ),
+    MeasureTheory.IsFiniteMeasure μ → SparseRulers.Feasible μ → Ruler170.Exact.Short.answer ≤ μ.real (Set.Icc 0 1)
+'Erdos170.erdos170.marked_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ruler170.Stationary.Solution.h_top : ∀ {a b : ℝ} {h w : ℝ → ℝ},
+  Ruler170.Stationary.Solution a b h w → ∀ (t : ℝ), h t ≤ 1.6
+'Ruler170.Stationary.Solution.h_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.value_eq : Ruler170.value = SparseRulers.Reference.rulerConstant
+'Ruler170.value_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Arithmetic.formula : Ruler170.value =
+  ↑(Ruler170.Arithmetic.u 0) + ∑' (n : ℕ), ↑(Ruler170.Arithmetic.delta n) / 2 ^ (n + 1)
+'Ruler170.Arithmetic.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruler170.Arithmetic.certified : ∀ (n : ℕ),
+  |↑(Ruler170.Arithmetic.u 0) + ∑ i ∈ Finset.range n, ↑(Ruler170.Arithmetic.delta i) / 2 ^ (i + 1) - Ruler170.value| ≤
+    5 / 8 / 2 ^ n
+'Ruler170.Arithmetic.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+AXIOM LIST 170

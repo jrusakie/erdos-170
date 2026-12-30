@@ -1,0 +1,18 @@
+{
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "compiler": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "end": "2026-12-30T10:54:58.190115+00:00",
+  "flags": [
+    "--locked",
+    "--release"
+  ],
+  "jobs": 16,
+  "lock": "b5e760944612c80f23247460dbbdfc76974274644e15aed2689652877f4ee8f2",
+  "log": "8bdb1a0a512f9ca171a92fdf4e1145b7fdab607f9d74ab1b2f3eed754d46a4be",
+  "path": "/srv/lean170/nanoda/target/release/nanoda_bin",
+  "provision": "7771d5012bf1a4f48731733a29396688d9e4e9714b14c4b2383ece85d16329eb",
+  "revision": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "sha256": "45b6b2a281a8209f6b7067aa881cdc71b03d7cfbfa07d7d790fe64664f193035",
+  "source": "https://github.com/ammkrn/nanoda_lib.git",
+  "start": "2026-12-30T10:54:39Z"
+}

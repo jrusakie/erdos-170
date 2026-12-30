@@ -1,0 +1,17 @@
+{
+  "build": "874f82eef387e9cd7135dc323af98da319909f2f26bd43c2f01452b5766744dc",
+  "checked": 2744,
+  "checker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+  "cpu_seconds": 76427.19,
+  "driver": "52b28e33f4658205f07d52f434c9073bf52d0583a69c8c4242add820054eccb2",
+  "invocations": 2744,
+  "ledger": "86ed26d747690d7bdbc86e111ebb1393c1e51e9f18a9b3a8eee6c168ce559653",
+  "linux_only": true,
+  "maxrss": 8225697792,
+  "modules": 2744,
+  "order": "2f09e7b0ce798b625f5bbb7ddda2902fafa111a955dbc1df429b8ead38a796f6",
+  "proof": "82aa7e9fd5652befdaff4081259c9bdaa45a0cf6e70da68288d35bcfbbfa2f22",
+  "resolution": "dbaf2a4d931b077077cc36feffbb504fe2ec070bc63a7396290cff086db7f2e3",
+  "selection": "dbaf2a4d931b077077cc36feffbb504fe2ec070bc63a7396290cff086db7f2e3",
+  "utc": "2026-12-30T15:41:00.656+00:00"
+}

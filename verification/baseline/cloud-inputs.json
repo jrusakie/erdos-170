@@ -1,0 +1,38 @@
+{
+  "env": {
+    "BLIS_NUM_THREADS": "1",
+    "HOME": "/srv/lean170/run/home",
+    "LANG": "C.UTF-8",
+    "LEAN_ABORT_ON_PANIC": "1",
+    "LEAN_NUM_THREADS": "1",
+    "LEAN_PATH": "/srv/lean170/run/project/.lake/build/lib/lean:/srv/lean170/toolchain/lib/lean:/srv/lean170/run/vendor",
+    "LEAN_SYSROOT": "/srv/lean170/toolchain",
+    "MKL_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PATH": "/srv/lean170/toolchain/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/srv/lean170/run/tmp",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "inputs": {
+    "build170.py": "d6ef1f0cf103285d19da1372ed5991147e2bb274f5f2b40ae3144c6dac03226a",
+    "dispatch170.py": "ab579a34c84772971677b54a091bba18540f51c0e4e7eb5575bc0921e771f3a0",
+    "evidence/cache.json": "edbfced713bd13b477a5f0f6b1b7899b3fb5a098e7a9e3a3f7afa1b53d855ea9",
+    "evidence/clean.json": "44256cf744a867dfb18649d4945bed1ccee153ac384d476f89dace63444bba6b",
+    "evidence/dependencies.lock.json": "ea5a72e7a90e692d770b3e93dc3f2bef4c79307f5376cf47224652fd17c6a392",
+    "evidence/distribution.json": "9028dba564766270155c8b2c7b52b311f783cfc563e8c288820c21444eb7e734",
+    "evidence/ltars.json": "967fa640d3e3ea57f3a436a963278c9b8f722ea05a344480f42ccc383e2e23dd",
+    "evidence/notation-flag.json": "5322d8246ac9bc559f49f593655b2369d5908e0322fe2f98ccff2b7891394b1c",
+    "evidence/plan.json": "5b7c7e231df36616d1f39dcbb271a240b2383c768e68b0dd14b1a614b49a42e6",
+    "evidence/vendor.json": "7d50b47739b5e5926279658ffe5a6cf12cd3e25af76b7a50e4e9135e08cd1cdb",
+    "guard.py": "be7f88d0c8c6b41894322ce34eca116a02432ae5f168e515b524cb905c27b565",
+    "inputs170.py": "ad3532f384959442a69486988eb76031a86bb45627816a0ff7e8a1ec396b8d8e",
+    "linux_workers.py": "17eebc640b5154296f3f1ba8f1af9b1cc5ad4db1c605fc3f94ba884ec696ede6",
+    "project/lake-manifest.json": "fd842a619be0e333f6e8fac00ca0a11e77ad721d78afba015ac1ba8b66b92bee",
+    "project/lakefile.toml": "9f9735983ff4cf9e3e5d7ca33210d417f054190743e744705f544e0716f15027",
+    "project/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  }
+}

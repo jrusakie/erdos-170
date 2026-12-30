@@ -1,0 +1,842 @@
+{
+  "Erdos170.endpoints": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.erdos170.checked_output": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.erdos170.determination": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.erdos170.distinct_profiles": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.erdos170.effective_limit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.erdos170.finite_floor": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.erdos170.integral_limit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.erdos170.lower_by_rigidity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.erdos170.marked_lower": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.erdos170.minimizers": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.erdos170.mirror_counterexample": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.erdos170.no_increase": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.erdos170.restricted_constant": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.erdos170.restricted_equality": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.erdos170.restricted_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.erdos170.restricted_limit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.erdos170.restricted_lower": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.erdos170.restricted_minimum": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.erdos170.restricted_profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.erdos170.restricted_value": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.erdos170.strict_finite": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.membership": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.minimum_eq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.target_eq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos170.zero_only": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Arithmetic.certified": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Arithmetic.formula": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Balanced.seven": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Contact.Shape": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Contact.Shape.continuous": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Contact.Shape.feasible": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Contact.Shape.upper": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Contact.attained": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Contact.characterization": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Contact.cost": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Contact.costs": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Contact.family": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Contact.identifies": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Contact.injective": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Contact.lower": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Contact.many": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Contact.minimum": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Contact.unique": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Enclose.verified_residuals": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Exact.Short.answer": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Exact.Short.bit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Exact.Short.entry": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Exact.Short.expansion_certificate": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Exact.Short.input": [],
+  "Ruler170.Exact.Short.integral_value": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Exact.Short.seed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Exact.Short.selected": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Exact.Short.solution_mass": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Exact.Short.square_cut": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Exact.Short.term": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Exact.Short.value": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Exact.Short.value_error": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Exact.Short.value_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Exact.Short.withFallback": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Exact.Short.withFallback_error": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Focus.Lite.Path.Cover.complete": [
+    "propext"
+  ],
+  "Ruler170.Focus.Lite.to_five": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Localization.Drift.local_exclusion": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Portable.Codec.equivalent": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Portable.Codec.evaluate": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Portable.Codec.returned": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Question.F": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Question.PerfectRuler": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Question.PerfectRulersLengthN": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Question.TrivialRuler": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Question.at_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Question.contact_slot": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Question.coverage_eq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Question.domains_eq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Question.erdos170": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Question.erdos170.answer": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Question.minimum_eq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Question.rational_slot": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Question.series_slot": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Question.value_slot": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Question.witness_slot": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.Footprint.Probe": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.Footprint.Small": [
+    "propext"
+  ],
+  "Ruler170.Rapid.Construct.accepted": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.approximation": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.calculate": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.calculate_error": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.checkTape": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.check_complete": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.check_sound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.data_size": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.final_stages": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.guarded": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.guarded_accept": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.guarded_complete": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.guarded_sound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.header_bounds": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.num_den": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.once": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.once_eq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.padded": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.padded_size": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.proposal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.proposal_matches": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.read_proposal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.search_grid": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.search_probes": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.tape": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.trials": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.trials_error": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.Construct.value_iff_error": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.amount": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.amount_bits": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.amount_error": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Rapid.verify": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Stationary.Solution": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Stationary.Solution.h_top": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Stationary.Value": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Stationary.axis": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Stationary.defect": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Stationary.mass": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Stationary.model": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Stationary.quintic": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.Evaluation.criterion": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.Evaluation.elementary": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.Evaluation.every": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.Evaluation.expansion": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.Evaluation.interval": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.Evaluation.limit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.Evaluation.value": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.Ordered": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.Valid": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.answer": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.coarse": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.cost": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.costs": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.determination": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.elementary": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.fraction": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.identifies": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.improved": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.integer_criterion": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.integral_phi": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.jump": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.limit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.minimum": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.minimum_double": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.off_diagonal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.pairs": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.rebate": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.rule": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.series": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.simple": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.tail": [
+    "propext"
+  ],
+  "Ruler170.Weights.tally": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.term": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.total": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.Weights.words": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.phi": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Ruler170.value_eq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SparseRulers.Feasible": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SparseRulers.IsRuler": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SparseRulers.Reference.F": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SparseRulers.Reference.eventually_product": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SparseRulers.Reference.feasibleMasses": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SparseRulers.Reference.measure_of_ruler": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SparseRulers.Reference.rulerConstant_eq_inf": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SparseRulers.Reference.rulerConstant_le_mass": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SparseRulers.Reference.tendsto_ruler_minimum": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SparseRulers.feasible_to_rulers": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

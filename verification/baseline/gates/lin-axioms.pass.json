@@ -1,0 +1,18 @@
+{
+  "additions": {
+    "AuxArithmeticV2.lean": "4a04f473a75150bc6869d970acbda22e48424df6a532d9d41509993470fa81c2",
+    "AxiomsV2.lean": "ad8a72525536b2719aaee1b851eb89a5ee89eead7d4af3f4ec21fc29db1908b2",
+    "ExtraTypesV2.lean": "d65818ada682ac88f69f78ac6459b0cbf720acdbd773a101105eb216f95bd39d",
+    "OwnHeadersV2.lean": "41dac6e03d18d65655e56b8670de7c11c3e86afa2b3c7f73ed748ceafbea2a6c"
+  },
+  "common": "0f3b12f146075d047487f68157f744905b2a3d6f91338a8450dfd625b97217a6",
+  "inputs": "148986be1fcb32fb093b8f955913c5e185f815f6ea3051f457839bb81ddd26e7",
+  "ledger": "44363a8f98da9901e7a32a7e18cc3a42b4f17081378bc693258f7c463496e79c",
+  "proof": "5b7c7e231df36616d1f39dcbb271a240b2383c768e68b0dd14b1a614b49a42e6",
+  "receipt": "7bd874b5573b83fd46b5a0ee29f9ae9b14cd27ecf32f4f1f035f81efcdabfbbe",
+  "supervisor": "be7f88d0c8c6b41894322ce34eca116a02432ae5f168e515b524cb905c27b565",
+  "tag": "gates/lin-axioms",
+  "verification": "eee234892ef70cd3a95c9b943d02d803d67844fedca75085f726be27b291c42c",
+  "when": "2026-12-30T14:06:12.584+00:00",
+  "which": "axioms"
+}
