@@ -50,10 +50,10 @@ jobs:
           retention-days: 90
 
   long:
-    name: Clouding · fresh replay, independent checks and closure
+    name: Self-hosted Linux · Lean and Nanoda
     if: github.repository == 'jrusakie/erdos-170' && github.actor == 'jrusakie' && github.event_name == 'push' && github.ref == 'refs/heads/verification/lean436-20261230'
     needs: audit
-    runs-on: erdos170-436-a921c718d5
+    runs-on: erdos170-436-b2d86c8079
     permissions: {}
     timeout-minutes: 2280
     outputs:

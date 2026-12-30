@@ -103,7 +103,7 @@ if __name__=='__main__':
         p.write_bytes(v.encode())
     md=('# Linux verification record\n\nCommit '+bundle['identity']['commit']+' · run '+bundle['identity']['run']+
         '\n\nThe hosted job checked the 2,744 recorded build and ordinary replay entries and the final receipts. '
-        'The full fresh replay and 16 independent steps ran on a self-hosted Clouding machine. '
+        'The full fresh replay and 16 independent steps ran on a self-hosted Linux runner. '
         'The earlier compilation and ordinary replay predate this run. No external review is implied.\n\n'
         +str(report['declarations'])+' declarations, '+str(report['term_pairs'])+' term pairs and 170 roots.\n\n'
         +'Negative tests rejected an altered replay log and a missing full Nanoda record.\n')
