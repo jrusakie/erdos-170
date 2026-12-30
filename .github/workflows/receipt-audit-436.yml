@@ -1,10 +1,15 @@
 name: Erdős 170 · verification inputs and Linux receipts
-run-name: "${{ inputs.audit_receipts && 'Audit the Linux receipts' || 'Check hosted Linux and the published input revisions' }}"
+run-name: "${{ inputs.check_isolation && 'Check self-hosted Linux isolation only' || inputs.audit_receipts && 'Audit the Linux receipts' || 'Check hosted Linux and the published input revisions' }}"
 on:
   workflow_dispatch:
     inputs:
       audit_receipts:
         description: Also audit and sign the prior Linux records
+        type: boolean
+        required: true
+        default: false
+      check_isolation:
+        description: Test only the isolated self-hosted runner, without checking out the repository
         type: boolean
         required: true
         default: false
@@ -16,13 +21,38 @@ env:
   BUILD_REV: cb5380f5fffb9a82ebd4c1f68c9656136ef9ea35
   SOURCE_REV: ef882ed10e01e1e1fa563524e2cd24edc9472a4d
   AUDIT_REV: 70cb7f734aea8e14c9ad4db3c1a9acd5b0f0a11b
+  PREFLIGHT_REV: ff5a4465f1e5d947681726c212fc4e5d562fff09
   VERIFICATION_TREE: 65a6bb78a8a9184208f13edc456331487bb47161
   STATEMENT_BLOB: d1348b90e538887f098dbbbee847c0c1b1f7b918
 
 jobs:
+  isolation:
+    name: Self-hosted Linux · delivery and isolation only
+    if: >-
+      inputs.check_isolation && !inputs.audit_receipts &&
+      github.repository == 'jrusakie/erdos-170' && github.actor == 'jrusakie' &&
+      github.triggering_actor == 'jrusakie' && github.run_attempt == '1' &&
+      github.ref == 'refs/heads/verification/receipt-audit-436-20261230'
+    runs-on: erdos170-linux-f8cc3a13c4642989
+    timeout-minutes: 3
+    permissions: {}
+    steps:
+      - name: Confirm restricted execution without accessing proof data
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = self-hosted
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ARCH" = X64
+          test "$(id -u)" != 0
+          test ! -r /srv/lean170/run/evidence/ordinary-pass.json
+          test ! -w /run/erdos170/in
+          test ! -e .git
+          echo "Self-hosted delivery and isolation check only. No proof verification was performed." >> "$GITHUB_STEP_SUMMARY"
+
   revisions:
     name: Compare the published revisions and the formal statement
-    if: github.repository == 'jrusakie/erdos-170' && github.actor == 'jrusakie'
+    if: ${{ !inputs.check_isolation && github.repository == 'jrusakie/erdos-170' && github.actor == 'jrusakie' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -43,20 +73,21 @@ jobs:
           set -euo pipefail
           git init -q
           git remote add origin https://github.com/jrusakie/erdos-170.git
-          git fetch --no-tags --filter=blob:none --depth=5 origin "$GITHUB_SHA"
+          git fetch --no-tags --filter=blob:none --depth=6 origin "$GITHUB_SHA"
           test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse FETCH_HEAD^)" = "$AUDIT_REV"
+          test "$(git rev-parse FETCH_HEAD^)" = "$PREFLIGHT_REV"
+          test "$(git rev-parse "$PREFLIGHT_REV^")" = "$AUDIT_REV"
           test "$(git rev-parse "$AUDIT_REV^")" = "$SOURCE_REV"
           test "$(git rev-parse "$SOURCE_REV^")" = "$BUILD_REV"
           test "$(git rev-parse "$BUILD_REV^")" = "$REPLAY_REV"
-          for rev in "$REPLAY_REV" "$BUILD_REV" "$SOURCE_REV" "$AUDIT_REV" "$GITHUB_SHA"; do
+          for rev in "$REPLAY_REV" "$BUILD_REV" "$SOURCE_REV" "$AUDIT_REV" "$PREFLIGHT_REV" "$GITHUB_SHA"; do
             test "$(git rev-parse "$rev:verification")" = "$VERIFICATION_TREE"
             test "$(git rev-parse "$rev:lean/upstream/170.lean.txt")" = "$STATEMENT_BLOB"
           done
           git diff --exit-code "$BUILD_REV" "$GITHUB_SHA" -- rebuild
           test "$(git diff --name-only "$SOURCE_REV" "$GITHUB_SHA")" = .github/workflows/receipt-audit-436.yml
           {
-            echo "All five revisions have the same verification tree and formal statement."
+            echo "All six revisions have the same verification tree and formal statement."
             echo "Verification tree: $VERIFICATION_TREE"
             echo "Statement blob: $STATEMENT_BLOB"
           } >> "$GITHUB_STEP_SUMMARY"
@@ -64,7 +95,7 @@ jobs:
   receipts:
     name: Audit the recorded module checks and sign the audit report
     needs: revisions
-    if: inputs.audit_receipts && github.repository == 'jrusakie/erdos-170' && github.actor == 'jrusakie'
+    if: inputs.audit_receipts && !inputs.check_isolation && github.repository == 'jrusakie/erdos-170' && github.actor == 'jrusakie'
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 15
     permissions:
