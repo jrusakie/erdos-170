@@ -1,0 +1,188 @@
+name: Erdős 170 · clean Lean build
+'on':
+  push:
+    branches:
+      - verification/clean-436-20261230
+  workflow_dispatch:
+    inputs:
+      target_ref:
+        description: 'Optional SHA of the fixed Lean 4.36 reference or this workflow revision'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+env:
+  WORKFLOW_SHA: ${{ github.workflow_sha }}
+  TARGET_REF: ${{ inputs.target_ref || '' }}
+  PYTHONDONTWRITEBYTECODE: '1'
+  GIT_TERMINAL_PROMPT: '0'
+
+jobs:
+  seed:
+    name: Common sources · 9 modules
+    if: github.repository == 'jrusakie/erdos-170' && github.actor == 'jrusakie' && github.ref == 'refs/heads/verification/clean-436-20261230'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate source inventory, partition and compiler inputs
+        run: |
+          set -euo pipefail
+          test ! -e verification/project/.lake
+          python3 -IBu rebuild/clean.py plan
+          python3 -IBu rebuild/test_clean.py
+      - name: Compile the common imports from an empty build directory
+        run: python3 -IBu rebuild/clean.py seed
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: objects-seed-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/clean-436/out/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  libraries:
+    name: Official Mathlib cache · 9,117 pinned archives
+    if: github.repository == 'jrusakie/erdos-170' && github.actor == 'jrusakie' && github.ref == 'refs/heads/verification/clean-436-20261230'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Fetch and hash each external dependency exactly once
+        run: python3 -IBu rebuild/clean.py archives
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dependencies-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/clean-436/out/mathlib.pack
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  core:
+    name: Analytic and formal developments · 2,118 modules
+    needs: [seed, libraries]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: dependencies-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/clean-436/in
+          digest-mismatch: error
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: objects-seed-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/clean-436/in
+          digest-mismatch: error
+      - name: Build from source using only verified prerequisites
+        run: python3 -IBu rebuild/clean.py core
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: objects-core-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/clean-436/out/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  cases:
+    name: Case proofs · ${{ matrix.part }}
+    needs: seed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        part: [focus-00, focus-01, focus-02, focus-03, focus-04, focus-05, focus-06, focus-07, focus-08, focus-09]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: objects-seed-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/clean-436/in
+          digest-mismatch: error
+      - name: Build the assigned proofs from source
+        env:
+          PART: ${{ matrix.part }}
+        run: python3 -IBu rebuild/clean.py "$PART"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: objects-${{ matrix.part }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/clean-436/out/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  join:
+    name: Final 23 modules · verify all 13,720 outputs
+    needs: [seed, libraries, cases, core]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: dependencies-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/clean-436/in
+          digest-mismatch: error
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: objects-*-${{ github.run_id }}-${{ github.run_attempt }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/clean-436/in
+          digest-mismatch: error
+      - name: Validate every input, compile the final closure and compare every output
+        run: python3 -IBu rebuild/clean.py join
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: clean-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/clean-436/report/
+          if-no-files-found: error
+          retention-days: 90
+
+  provenance:
+    name: Independently recheck records and sign the report
+    needs: join
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      attestations: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: clean-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/clean-436/report
+          digest-mismatch: error
+      - name: Check all receipts against the exact reference tree
+        run: |
+          set -euo pipefail
+          python3 -IBu rebuild/clean.py certify
+          cd "$RUNNER_TEMP/clean-436/report"
+          sha256sum --strict -c SHA256SUMS
+      - name: Attest the validated report, manifest and compiled-file digest list
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: |
+            ${{ runner.temp }}/clean-436/report/report.json
+            ${{ runner.temp }}/clean-436/report/SHA256SUMS
+            ${{ runner.temp }}/clean-436/report/objects.sha256
+          create-storage-record: false
