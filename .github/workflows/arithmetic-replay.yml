@@ -2,6 +2,8 @@ name: Erdős 170 — Strict arithmetic replay
 'on':
   push:
     branches: [verification/arithmetic-replay-436]
+    # The historical record reader is separate. Its archive cannot change a fresh generation.
+    paths: [ci/strict_probe.py]
 
 permissions:
   contents: read

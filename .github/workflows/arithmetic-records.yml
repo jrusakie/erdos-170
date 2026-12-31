@@ -1,0 +1,57 @@
+name: Erdős 170 — Historical arithmetic records
+'on':
+  push:
+    branches: [verification/arithmetic-replay-436]
+    paths:
+      - archive/**
+      - ci/check_historical.py
+      - .github/workflows/arithmetic-records.yml
+
+permissions:
+  contents: read
+
+jobs:
+  records:
+    if: github.repository == 'jrusakie/erdos-170' && github.actor == 'jrusakie'
+    name: Strict replay of archived arithmetic records
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      TARGET_SHA: b2b41f2e5a9de7dc0a283f394e9df7194c43fa28
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: kit
+          persist-credentials: false
+          sparse-checkout: |
+            ci
+            archive
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.TARGET_SHA }}
+          path: subject
+          persist-credentials: false
+      - name: Check all recorded outputs, comparisons and negative controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C kit rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C subject rev-parse HEAD)" = "$TARGET_SHA"
+          python3.12 -IB kit/ci/check_historical.py subject kit/archive | tee "$RUNNER_TEMP/records.log"
+          {
+            echo '### Historical arithmetic records'
+            echo "Target: `$TARGET_SHA`"
+            echo "Verification: `$GITHUB_SHA`"
+            echo 'This checks the archived run. The two fresh regeneration attempts remain separate and unresolved.'
+            echo '~~~'
+            cat "$RUNNER_TEMP/records.log"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the strict replay log
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: records-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/records.log
+          if-no-files-found: error
+          retention-days: 90
