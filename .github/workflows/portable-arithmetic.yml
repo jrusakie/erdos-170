@@ -1,0 +1,212 @@
+name: Erdős 170 — Published bounds and independent refinement
+'on':
+  push:
+    branches: [verification/arithmetic-replay-436]
+    paths:
+      - ci/portable/**
+      - .github/workflows/portable-arithmetic.yml
+
+permissions:
+  contents: read
+
+env:
+  TARGET_SHA: b2b41f2e5a9de7dc0a283f394e9df7194c43fa28
+  TARGET_TREE: 5a0413791d862904691a5c0847f4a90152fa2330
+  WORKFLOW_SHA: ${{ github.workflow_sha }}
+  PYTHONDONTWRITEBYTECODE: '1'
+  PIP_NO_CACHE_DIR: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+
+jobs:
+  arithmetic:
+    if: github.repository == 'jrusakie/erdos-170' && github.actor == 'jrusakie'
+    name: Arithmetic · ${{ matrix.task }} · ${{ matrix.host }}
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [linux, apple]
+        task: [validate, generate]
+        include:
+          - host: linux
+            image: ubuntu-24.04
+            compiler: gcc
+            processes: 4
+            memory: 9200
+          - host: apple
+            image: xcode-27
+            compiler: clang
+            processes: 3
+            memory: 4300
+    runs-on: ${{ matrix.image }}
+    timeout-minutes: 355
+    env:
+      CC: ${{ matrix.compiler }}
+      COUNT: ${{ matrix.processes }}
+      MEMORY: ${{ matrix.memory }}
+      TASK: ${{ matrix.task }}
+      HOST_ID: ${{ matrix.host }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: kit
+          persist-credentials: false
+          sparse-checkout: ci
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.TARGET_SHA }}
+          path: subject
+          persist-credentials: false
+      - name: Check both revisions and install pinned packages without a cache
+        run: |
+          set -euo pipefail
+          test "$GITHUB_SHA" = "$WORKFLOW_SHA"
+          test "$(git -C kit rev-parse HEAD)" = "$WORKFLOW_SHA"
+          test "$(git -C subject rev-parse HEAD)" = "$TARGET_SHA"
+          test "$(git -C subject rev-parse 'HEAD^{tree}')" = "$TARGET_TREE"
+          if [[ "$HOST_ID" == apple ]]; then
+            test "$(uname -sm)" = "Darwin arm64"
+            sw_vers
+            sysctl -n machdep.cpu.brand_string
+            curl --fail --location --retry 3 --proto '=https' -o "$RUNNER_TEMP/py.tgz" \
+              https://github.com/astral-sh/python-build-standalone/releases/download/20260901/cpython-3.12.14%2B20260901-aarch64-apple-darwin-install_only_stripped.tar.gz
+            echo "81a359f1cfadd4da11766534c5913791cea55f26e1bb902cacd2a531bb1e4b2b  $RUNNER_TEMP/py.tgz" | shasum -a 256 -c -
+            mkdir "$RUNNER_TEMP/runtime"
+            tar -xzf "$RUNNER_TEMP/py.tgz" -C "$RUNNER_TEMP/runtime"
+            python="$RUNNER_TEMP/runtime/python/bin/python3.12"
+            echo "2d96eb826dc74db4fcd5da6dde045a6fa145e292e07e69d1bdd1a19fa90ffc22  $python" | shasum -a 256 -c -
+          else
+            test "$(uname -sm)" = "Linux x86_64"
+            python=python3.12
+          fi
+          "$CC" --version
+          "$python" -IB kit/ci/facts.py check subject
+          "$python" -IB -m venv "$RUNNER_TEMP/py"
+          py="$RUNNER_TEMP/py/bin/python"
+          "$py" -m pip install --no-cache-dir --require-hashes --only-binary=:all: -r subject/certificates/requirements.txt
+          "$py" -m pip check
+          "$py" -m pip freeze
+          "$py" -IBu kit/ci/portable/test_exact.py
+      - name: Generate the supplementary pair without reading archived approximations
+        if: matrix.task == 'generate'
+        working-directory: subject
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/py/bin/python" -IBu ../kit/ci/portable/record.py generate \
+            "$RUNNER_TEMP/refinement" "$RUNNER_TEMP/evidence" "$COUNT" "$MEMORY"
+      - name: Run independent short checks and all negative tests of the short reader
+        if: matrix.task == 'validate'
+        working-directory: subject
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/py/bin/python" -Bu ../kit/ci/arithmetic.py short "$RUNNER_TEMP/short" --jobs 2
+          (cd "$RUNNER_TEMP/short/reports" && shasum -a 256 -c SHA256SUMS)
+      - name: Recompute all 163 steps on the unchanged published inputs
+        if: matrix.task == 'validate'
+        working-directory: subject
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/py/bin/python" -IBu verify.py validate --full --clean \
+            --work "$RUNNER_TEMP/primary/long" --jobs "$COUNT" --memory "$MEMORY"
+      - name: Run all 17 negative controls and replay the 527 comparisons from raw files
+        if: matrix.task == 'validate'
+        working-directory: subject
+        run: |
+          set -euo pipefail
+          py="$RUNNER_TEMP/py/bin/python"
+          "$py" -IBu verify.py controls --work "$RUNNER_TEMP/primary/controls" --jobs "$COUNT" --memory "$MEMORY"
+          "$py" -IBu ../kit/ci/portable/record.py validate "$RUNNER_TEMP/primary" "$RUNNER_TEMP/evidence"
+          cp -R "$RUNNER_TEMP/short/reports" "$RUNNER_TEMP/evidence/short"
+      - name: Check the source tree again and record the origin
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/py/bin/python" -IB kit/ci/facts.py check subject
+          git -C subject diff --exit-code HEAD -- .
+          git -C kit diff --exit-code HEAD -- .
+          printf '%s\n' "$TARGET_SHA" "$TARGET_TREE" "$WORKFLOW_SHA" "$GITHUB_RUN_ID" \
+            "$GITHUB_RUN_ATTEMPT" "$TASK" "$HOST_ID" > "$RUNNER_TEMP/evidence/origin.txt"
+      - name: Preserve incomplete evidence after a failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: incomplete-${{ matrix.task }}-${{ matrix.host }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/short/reports/
+            ${{ runner.temp }}/primary/long/tree/data/
+            ${{ runner.temp }}/primary/long/log/
+            ${{ runner.temp }}/primary/long/*.json
+            ${{ runner.temp }}/primary/controls/report-controls.json
+            ${{ runner.temp }}/refinement/tree/data/
+            ${{ runner.temp }}/refinement/log/
+            ${{ runner.temp }}/refinement/*.json
+            ${{ runner.temp }}/evidence/
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Preserve raw files for independent replay
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ matrix.task }}-${{ matrix.host }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence
+          retention-days: 30
+          if-no-files-found: error
+
+  compare:
+    name: Independent replay · bounds, refinement and strict difference inventory
+    needs: arithmetic
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: kit
+          persist-credentials: false
+          sparse-checkout: ci
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.TARGET_SHA }}
+          path: subject
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: '*-*-${{ github.run_attempt }}'
+          path: ${{ runner.temp }}/raw
+      - name: Require identical new witnesses and independently check both published-input runs
+        shell: bash
+        working-directory: subject
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET_SHA"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$TARGET_TREE"
+          test "$(git -C ../kit rev-parse HEAD)" = "$WORKFLOW_SHA"
+          python3.12 -IB -m venv "$RUNNER_TEMP/py"
+          py="$RUNNER_TEMP/py/bin/python"
+          "$py" -m pip install --no-cache-dir --require-hashes --only-binary=:all: -r certificates/requirements.txt
+          "$py" -m pip check
+          cd "$RUNNER_TEMP/raw"
+          for task in generate validate; do
+            mkdir "$task"
+            for host in apple linux; do
+              mv "$task-$host-$GITHUB_RUN_ATTEMPT" "$task/$host"
+            done
+          done
+          cd "$GITHUB_WORKSPACE/subject"
+          for host in apple linux; do
+            report="$RUNNER_TEMP/raw/validate/$host/short"
+            (cd "$report" && sha256sum --strict -c SHA256SUMS)
+            "$py" -IB ../kit/ci/recheck_arithmetic.py "$report" --controls
+          done
+          "$py" -IBu ../kit/ci/portable/crosscheck.py "$RUNNER_TEMP/raw/validate" \
+            "$RUNNER_TEMP/raw/generate" "$RUNNER_TEMP/summary"
+          cat "$RUNNER_TEMP/summary/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve the full comparison and every substitution diagnostic
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: comparison-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/summary
+          if-no-files-found: error
+          retention-days: 90
