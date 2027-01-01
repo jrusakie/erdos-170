@@ -1,0 +1,5756 @@
+{
+ "README": "Table of the steps run by verify.py. Commands are run with the current directory at the root of the disposable work tree; paths are relative to it. kind: decisive = a step of the proof; cross-check = independent check of a decisive step; generator = produces a candidate that the certificates then verify (only regenerate runs it).",
+ "steps": [
+  {
+   "id": "L1.verify3",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1fin/verify3.py",
+   "args": [
+    "deep",
+    "data/l1fin/bak_K40",
+    "16",
+    "data/l1fin/deep80",
+    "data/l1fin/table_K80_v3.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/logs/verify3_K80.log",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/bak_K40/chain_16_0.npz",
+    "data/l1fin/bak_K40/chain_16_1.npz",
+    "data/l1fin/bak_K40/chain_16_10.npz",
+    "data/l1fin/bak_K40/chain_16_11.npz",
+    "data/l1fin/bak_K40/chain_16_12.npz",
+    "data/l1fin/bak_K40/chain_16_13.npz",
+    "data/l1fin/bak_K40/chain_16_14.npz",
+    "data/l1fin/bak_K40/chain_16_15.npz",
+    "data/l1fin/bak_K40/chain_16_2.npz",
+    "data/l1fin/bak_K40/chain_16_3.npz",
+    "data/l1fin/bak_K40/chain_16_4.npz",
+    "data/l1fin/bak_K40/chain_16_5.npz",
+    "data/l1fin/bak_K40/chain_16_6.npz",
+    "data/l1fin/bak_K40/chain_16_7.npz",
+    "data/l1fin/bak_K40/chain_16_8.npz",
+    "data/l1fin/bak_K40/chain_16_9.npz",
+    "data/l1fin/bak_K40/chain_root.npz",
+    "data/l1fin/bak_K40/p_test1.npz",
+    "data/l1fin/bak_K40/p_test4.npz",
+    "data/l1fin/bak_K40/q1.npz",
+    "data/l1fin/bak_K40/q2.npz",
+    "data/l1fin/bak_K40/q3.npz",
+    "data/l1fin/bak_K40/run1.npz",
+    "data/l1fin/bak_K40/stage1_K12.npz",
+    "data/l1fin/deep80/a0_0.npz",
+    "data/l1fin/deep80/a0_1.npz",
+    "data/l1fin/deep80/a1_0.npz",
+    "data/l1fin/deep80/a1_1.npz",
+    "data/l1fin/deep80/a2_0.npz",
+    "data/l1fin/deep80/a2_1.npz",
+    "data/l1fin/deep80/a3_0.npz",
+    "data/l1fin/deep80/a3_1.npz",
+    "data/l1fin/deep80/a4_0.npz",
+    "data/l1fin/deep80/a4_1.npz",
+    "data/l1fin/deep80/a5_0.npz",
+    "data/l1fin/deep80/a5_1.npz",
+    "data/l1fin/deep80/b0_0_0.npz",
+    "data/l1fin/deep80/b0_0_1.npz",
+    "data/l1fin/deep80/b0_1_0.npz",
+    "data/l1fin/deep80/b0_1_1.npz",
+    "data/l1fin/deep80/b1_0_0.npz",
+    "data/l1fin/deep80/b1_0_1.npz",
+    "data/l1fin/deep80/b1_1_0.npz",
+    "data/l1fin/deep80/b1_1_1.npz",
+    "data/l1fin/deep80/b2_0_0.npz",
+    "data/l1fin/deep80/b2_0_1.npz",
+    "data/l1fin/deep80/b2_1_0.npz",
+    "data/l1fin/deep80/b2_1_1.npz",
+    "data/l1fin/deep80/b3_0_0.npz",
+    "data/l1fin/deep80/b3_0_1.npz",
+    "data/l1fin/deep80/b3_1_0.npz",
+    "data/l1fin/deep80/b3_1_1.npz",
+    "data/l1fin/deep80/fin/b0_0_0.npz",
+    "data/l1fin/deep80/fin/b0_0_1.npz",
+    "data/l1fin/deep80/fin/b0_1_0.npz",
+    "data/l1fin/deep80/fin/b0_1_1.npz",
+    "data/l1fin/deep80/fin/b1_0_0.npz",
+    "data/l1fin/deep80/fin/b1_0_1.npz",
+    "data/l1fin/deep80/fin/b1_1_0.npz",
+    "data/l1fin/deep80/fin/b1_1_1.npz",
+    "data/l1fin/deep80/fin/b2_0_0.npz",
+    "data/l1fin/deep80/fin/b2_0_1.npz",
+    "data/l1fin/deep80/fin/b2_1_0.npz",
+    "data/l1fin/deep80/fin/b2_1_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/table_K80_v3.npz",
+    "data/l1fin/logs/verify3_K80.log"
+   ],
+   "seconds": 93.6,
+   "megabytes": 2100,
+   "quick": true,
+   "code": [
+    "code/l1fin/verify3.py",
+    "code/lib/dataio.py",
+    "code/refaudit/binary64.py",
+    "code/refaudit/reductions.py"
+   ]
+  },
+  {
+   "id": "L1.scan",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/iface/scan_inputs.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/iface/scan_inputs.log",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/bak_K40/chain_16_0.npz",
+    "data/l1fin/bak_K40/chain_16_1.npz",
+    "data/l1fin/bak_K40/chain_16_10.npz",
+    "data/l1fin/bak_K40/chain_16_11.npz",
+    "data/l1fin/bak_K40/chain_16_12.npz",
+    "data/l1fin/bak_K40/chain_16_13.npz",
+    "data/l1fin/bak_K40/chain_16_14.npz",
+    "data/l1fin/bak_K40/chain_16_15.npz",
+    "data/l1fin/bak_K40/chain_16_2.npz",
+    "data/l1fin/bak_K40/chain_16_3.npz",
+    "data/l1fin/bak_K40/chain_16_4.npz",
+    "data/l1fin/bak_K40/chain_16_5.npz",
+    "data/l1fin/bak_K40/chain_16_6.npz",
+    "data/l1fin/bak_K40/chain_16_7.npz",
+    "data/l1fin/bak_K40/chain_16_8.npz",
+    "data/l1fin/bak_K40/chain_16_9.npz",
+    "data/l1fin/bak_K40/chain_root.npz",
+    "data/l1fin/bak_K40/p_test1.npz",
+    "data/l1fin/bak_K40/p_test4.npz",
+    "data/l1fin/bak_K40/q1.npz",
+    "data/l1fin/bak_K40/q2.npz",
+    "data/l1fin/bak_K40/q3.npz",
+    "data/l1fin/bak_K40/run1.npz",
+    "data/l1fin/bak_K40/stage1_K12.npz",
+    "data/l1fin/deep80/a0_0.npz",
+    "data/l1fin/deep80/a0_1.npz",
+    "data/l1fin/deep80/a1_0.npz",
+    "data/l1fin/deep80/a1_1.npz",
+    "data/l1fin/deep80/a2_0.npz",
+    "data/l1fin/deep80/a2_1.npz",
+    "data/l1fin/deep80/a3_0.npz",
+    "data/l1fin/deep80/a3_1.npz",
+    "data/l1fin/deep80/a4_0.npz",
+    "data/l1fin/deep80/a4_1.npz",
+    "data/l1fin/deep80/a5_0.npz",
+    "data/l1fin/deep80/a5_1.npz",
+    "data/l1fin/deep80/b0_0_0.npz",
+    "data/l1fin/deep80/b0_0_1.npz",
+    "data/l1fin/deep80/b0_1_0.npz",
+    "data/l1fin/deep80/b0_1_1.npz",
+    "data/l1fin/deep80/b1_0_0.npz",
+    "data/l1fin/deep80/b1_0_1.npz",
+    "data/l1fin/deep80/b1_1_0.npz",
+    "data/l1fin/deep80/b1_1_1.npz",
+    "data/l1fin/deep80/b2_0_0.npz",
+    "data/l1fin/deep80/b2_0_1.npz",
+    "data/l1fin/deep80/b2_1_0.npz",
+    "data/l1fin/deep80/b2_1_1.npz",
+    "data/l1fin/deep80/b3_0_0.npz",
+    "data/l1fin/deep80/b3_0_1.npz",
+    "data/l1fin/deep80/b3_1_0.npz",
+    "data/l1fin/deep80/b3_1_1.npz",
+    "data/l1fin/deep80/fin/b0_0_0.npz",
+    "data/l1fin/deep80/fin/b0_0_1.npz",
+    "data/l1fin/deep80/fin/b0_1_0.npz",
+    "data/l1fin/deep80/fin/b0_1_1.npz",
+    "data/l1fin/deep80/fin/b1_0_0.npz",
+    "data/l1fin/deep80/fin/b1_0_1.npz",
+    "data/l1fin/deep80/fin/b1_1_0.npz",
+    "data/l1fin/deep80/fin/b1_1_1.npz",
+    "data/l1fin/deep80/fin/b2_0_0.npz",
+    "data/l1fin/deep80/fin/b2_0_1.npz",
+    "data/l1fin/deep80/fin/b2_1_0.npz",
+    "data/l1fin/deep80/fin/b2_1_1.npz"
+   ],
+   "outputs": [
+    "data/iface/scan_inputs.log"
+   ],
+   "seconds": 4.7,
+   "megabytes": 175.2,
+   "quick": true,
+   "code": [
+    "code/iface/scan_inputs.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.K40.old",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/replay.py",
+   "args": [
+    "old",
+    "data/l1fin/bak_K40/stage1_K12.npz",
+    "data/l1fin/bak_K40/p_test1.npz",
+    "data/l1fin/bak_K40/p_test4.npz",
+    "data/l1fin/bak_K40/q1.npz",
+    "data/l1fin/bak_K40/q2.npz",
+    "data/l1fin/bak_K40/q3.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1audit/log_old.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/bak_K40/p_test1.npz",
+    "data/l1fin/bak_K40/p_test4.npz",
+    "data/l1fin/bak_K40/q1.npz",
+    "data/l1fin/bak_K40/q2.npz",
+    "data/l1fin/bak_K40/q3.npz",
+    "data/l1fin/bak_K40/stage1_K12.npz"
+   ],
+   "outputs": [
+    "data/l1audit/log_old.txt"
+   ],
+   "seconds": 149.4,
+   "megabytes": 149.6,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.K40.engine",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/replay.py",
+   "args": [
+    "engine"
+   ],
+   "env": {},
+   "stdout": "data/l1audit/log_engine.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/bak_K40/run1.npz"
+   ],
+   "outputs": [
+    "data/l1audit/st_engine.npz",
+    "data/l1audit/log_engine.txt"
+   ],
+   "seconds": 188.9,
+   "megabytes": 213.2,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.K40.root",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/replay.py",
+   "args": [
+    "root"
+   ],
+   "env": {},
+   "stdout": "data/l1audit/log_root.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1audit/st_engine.npz",
+    "data/l1fin/bak_K40/chain_root.npz"
+   ],
+   "outputs": [
+    "data/l1audit/st_root.npz",
+    "data/l1audit/log_root.txt"
+   ],
+   "seconds": 23.2,
+   "megabytes": 150.3,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.K40.piece_a",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/replay.py",
+   "args": [
+    "piece",
+    "15,14,13,12,11,10,9,5"
+   ],
+   "env": {},
+   "stdout": "data/l1audit/log_piece_a.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1audit/st_root.npz",
+    "data/l1fin/bak_K40/chain_16_10.npz",
+    "data/l1fin/bak_K40/chain_16_11.npz",
+    "data/l1fin/bak_K40/chain_16_12.npz",
+    "data/l1fin/bak_K40/chain_16_13.npz",
+    "data/l1fin/bak_K40/chain_16_14.npz",
+    "data/l1fin/bak_K40/chain_16_15.npz",
+    "data/l1fin/bak_K40/chain_16_5.npz",
+    "data/l1fin/bak_K40/chain_16_9.npz"
+   ],
+   "outputs": [
+    "data/l1audit/st_piece_15.npz",
+    "data/l1audit/st_piece_14.npz",
+    "data/l1audit/st_piece_13.npz",
+    "data/l1audit/st_piece_12.npz",
+    "data/l1audit/st_piece_11.npz",
+    "data/l1audit/st_piece_10.npz",
+    "data/l1audit/st_piece_9.npz",
+    "data/l1audit/st_piece_5.npz",
+    "data/l1audit/log_piece_a.txt"
+   ],
+   "seconds": 107.7,
+   "megabytes": 277.2,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.a5_0",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/a5_0.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_a5_0.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1audit/st_piece_5.npz",
+    "data/l1fin/deep80/a5_0.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_a5_0.npz",
+    "data/l1fin/arb80/log/run_a5_0.txt"
+   ],
+   "seconds": 6.2,
+   "megabytes": 329.1,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.a5_1",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/a5_1.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_a5_1.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1audit/st_piece_5.npz",
+    "data/l1fin/deep80/a5_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_a5_1.npz",
+    "data/l1fin/arb80/log/run_a5_1.txt"
+   ],
+   "seconds": 3.7,
+   "megabytes": 429.0,
+   "quick": true,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.K40.piece_b",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/replay.py",
+   "args": [
+    "piece",
+    "0,1,8,7"
+   ],
+   "env": {},
+   "stdout": "data/l1audit/log_piece_b.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1audit/st_root.npz",
+    "data/l1fin/bak_K40/chain_16_0.npz",
+    "data/l1fin/bak_K40/chain_16_1.npz",
+    "data/l1fin/bak_K40/chain_16_7.npz",
+    "data/l1fin/bak_K40/chain_16_8.npz"
+   ],
+   "outputs": [
+    "data/l1audit/st_piece_0.npz",
+    "data/l1audit/st_piece_1.npz",
+    "data/l1audit/st_piece_8.npz",
+    "data/l1audit/st_piece_7.npz",
+    "data/l1audit/log_piece_b.txt"
+   ],
+   "seconds": 180.9,
+   "megabytes": 268.0,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.a0_0",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/a0_0.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_a0_0.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1audit/st_piece_0.npz",
+    "data/l1fin/deep80/a0_0.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_a0_0.npz",
+    "data/l1fin/arb80/log/run_a0_0.txt"
+   ],
+   "seconds": 68.5,
+   "megabytes": 785.2,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.a0_1",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/a0_1.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_a0_1.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1audit/st_piece_0.npz",
+    "data/l1fin/deep80/a0_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_a0_1.npz",
+    "data/l1fin/arb80/log/run_a0_1.txt"
+   ],
+   "seconds": 69.4,
+   "megabytes": 784.7,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.a1_0",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/a1_0.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_a1_0.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1audit/st_piece_1.npz",
+    "data/l1fin/deep80/a1_0.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_a1_0.npz",
+    "data/l1fin/arb80/log/run_a1_0.txt"
+   ],
+   "seconds": 54.5,
+   "megabytes": 489.2,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.a1_1",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/a1_1.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_a1_1.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1audit/st_piece_1.npz",
+    "data/l1fin/deep80/a1_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_a1_1.npz",
+    "data/l1fin/arb80/log/run_a1_1.txt"
+   ],
+   "seconds": 53.9,
+   "megabytes": 488.7,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.b0_0_0",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/b0_0_0.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_b0_0_0.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_a0_0.npz",
+    "data/l1fin/deep80/b0_0_0.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_b0_0_0.npz",
+    "data/l1fin/arb80/log/run_b0_0_0.txt"
+   ],
+   "seconds": 87.3,
+   "megabytes": 864.0,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.b0_0_1",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/b0_0_1.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_b0_0_1.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_a0_0.npz",
+    "data/l1fin/deep80/b0_0_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_b0_0_1.npz",
+    "data/l1fin/arb80/log/run_b0_0_1.txt"
+   ],
+   "seconds": 84.2,
+   "megabytes": 631.1,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.b0_1_0",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/b0_1_0.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_b0_1_0.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_a0_1.npz",
+    "data/l1fin/deep80/b0_1_0.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_b0_1_0.npz",
+    "data/l1fin/arb80/log/run_b0_1_0.txt"
+   ],
+   "seconds": 81.3,
+   "megabytes": 887.6,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.b0_1_1",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/b0_1_1.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_b0_1_1.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_a0_1.npz",
+    "data/l1fin/deep80/b0_1_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_b0_1_1.npz",
+    "data/l1fin/arb80/log/run_b0_1_1.txt"
+   ],
+   "seconds": 94.5,
+   "megabytes": 889.4,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.b1_0_0",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/b1_0_0.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_b1_0_0.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_a1_0.npz",
+    "data/l1fin/deep80/b1_0_0.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_b1_0_0.npz",
+    "data/l1fin/arb80/log/run_b1_0_0.txt"
+   ],
+   "seconds": 89.1,
+   "megabytes": 821.2,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.b1_0_1",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/b1_0_1.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_b1_0_1.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_a1_0.npz",
+    "data/l1fin/deep80/b1_0_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_b1_0_1.npz",
+    "data/l1fin/arb80/log/run_b1_0_1.txt"
+   ],
+   "seconds": 91.6,
+   "megabytes": 1192.9,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.b1_1_0",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/b1_1_0.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_b1_1_0.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_a1_1.npz",
+    "data/l1fin/deep80/b1_1_0.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_b1_1_0.npz",
+    "data/l1fin/arb80/log/run_b1_1_0.txt"
+   ],
+   "seconds": 109.6,
+   "megabytes": 839.7,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.b1_1_1",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/b1_1_1.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_b1_1_1.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_a1_1.npz",
+    "data/l1fin/deep80/b1_1_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_b1_1_1.npz",
+    "data/l1fin/arb80/log/run_b1_1_1.txt"
+   ],
+   "seconds": 114.9,
+   "megabytes": 883.1,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.fin.b0_0_0",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "final",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/fin",
+    "b0_0_0"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/final_b0_0_0.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_b0_0_0.npz",
+    "data/l1fin/deep80/fin/b0_0_0.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/fin_b0_0_0.npz",
+    "data/l1fin/arb80/log/final_b0_0_0.txt"
+   ],
+   "seconds": 22.5,
+   "megabytes": 448.2,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.fin.b0_0_1",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "final",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/fin",
+    "b0_0_1"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/final_b0_0_1.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_b0_0_1.npz",
+    "data/l1fin/deep80/fin/b0_0_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/fin_b0_0_1.npz",
+    "data/l1fin/arb80/log/final_b0_0_1.txt"
+   ],
+   "seconds": 22.7,
+   "megabytes": 427.1,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.fin.b0_1_0",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "final",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/fin",
+    "b0_1_0"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/final_b0_1_0.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_b0_1_0.npz",
+    "data/l1fin/deep80/fin/b0_1_0.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/fin_b0_1_0.npz",
+    "data/l1fin/arb80/log/final_b0_1_0.txt"
+   ],
+   "seconds": 21.9,
+   "megabytes": 448.4,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.fin.b0_1_1",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "final",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/fin",
+    "b0_1_1"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/final_b0_1_1.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_b0_1_1.npz",
+    "data/l1fin/deep80/fin/b0_1_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/fin_b0_1_1.npz",
+    "data/l1fin/arb80/log/final_b0_1_1.txt"
+   ],
+   "seconds": 21.9,
+   "megabytes": 439.0,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.fin.b1_0_0",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "final",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/fin",
+    "b1_0_0"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/final_b1_0_0.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_b1_0_0.npz",
+    "data/l1fin/deep80/fin/b1_0_0.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/fin_b1_0_0.npz",
+    "data/l1fin/arb80/log/final_b1_0_0.txt"
+   ],
+   "seconds": 21.3,
+   "megabytes": 447.4,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.fin.b1_0_1",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "final",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/fin",
+    "b1_0_1"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/final_b1_0_1.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_b1_0_1.npz",
+    "data/l1fin/deep80/fin/b1_0_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/fin_b1_0_1.npz",
+    "data/l1fin/arb80/log/final_b1_0_1.txt"
+   ],
+   "seconds": 23.5,
+   "megabytes": 441.8,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.fin.b1_1_0",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "final",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/fin",
+    "b1_1_0"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/final_b1_1_0.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_b1_1_0.npz",
+    "data/l1fin/deep80/fin/b1_1_0.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/fin_b1_1_0.npz",
+    "data/l1fin/arb80/log/final_b1_1_0.txt"
+   ],
+   "seconds": 23.9,
+   "megabytes": 442.2,
+   "quick": true,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.fin.b1_1_1",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "final",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/fin",
+    "b1_1_1"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/final_b1_1_1.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_b1_1_1.npz",
+    "data/l1fin/deep80/fin/b1_1_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/fin_b1_1_1.npz",
+    "data/l1fin/arb80/log/final_b1_1_1.txt"
+   ],
+   "seconds": 25.2,
+   "megabytes": 439.0,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.K40.piece_c",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/replay.py",
+   "args": [
+    "piece",
+    "2,3,4,6"
+   ],
+   "env": {},
+   "stdout": "data/l1audit/log_piece_c.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1audit/st_root.npz",
+    "data/l1fin/bak_K40/chain_16_2.npz",
+    "data/l1fin/bak_K40/chain_16_3.npz",
+    "data/l1fin/bak_K40/chain_16_4.npz",
+    "data/l1fin/bak_K40/chain_16_6.npz"
+   ],
+   "outputs": [
+    "data/l1audit/st_piece_2.npz",
+    "data/l1audit/st_piece_3.npz",
+    "data/l1audit/st_piece_4.npz",
+    "data/l1audit/st_piece_6.npz",
+    "data/l1audit/log_piece_c.txt"
+   ],
+   "seconds": 217.0,
+   "megabytes": 278.8,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.a2_0",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/a2_0.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_a2_0.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1audit/st_piece_2.npz",
+    "data/l1fin/deep80/a2_0.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_a2_0.npz",
+    "data/l1fin/arb80/log/run_a2_0.txt"
+   ],
+   "seconds": 103.7,
+   "megabytes": 768.3,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.a2_1",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/a2_1.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_a2_1.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1audit/st_piece_2.npz",
+    "data/l1fin/deep80/a2_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_a2_1.npz",
+    "data/l1fin/arb80/log/run_a2_1.txt"
+   ],
+   "seconds": 114.7,
+   "megabytes": 765.4,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.a3_0",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/a3_0.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_a3_0.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1audit/st_piece_3.npz",
+    "data/l1fin/deep80/a3_0.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_a3_0.npz",
+    "data/l1fin/arb80/log/run_a3_0.txt"
+   ],
+   "seconds": 104.6,
+   "megabytes": 490.0,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.a3_1",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/a3_1.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_a3_1.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1audit/st_piece_3.npz",
+    "data/l1fin/deep80/a3_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_a3_1.npz",
+    "data/l1fin/arb80/log/run_a3_1.txt"
+   ],
+   "seconds": 113.0,
+   "megabytes": 488.4,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.a4_0",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/a4_0.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_a4_0.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1audit/st_piece_4.npz",
+    "data/l1fin/deep80/a4_0.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_a4_0.npz",
+    "data/l1fin/arb80/log/run_a4_0.txt"
+   ],
+   "seconds": 57.8,
+   "megabytes": 426.1,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.a4_1",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/a4_1.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_a4_1.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1audit/st_piece_4.npz",
+    "data/l1fin/deep80/a4_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_a4_1.npz",
+    "data/l1fin/arb80/log/run_a4_1.txt"
+   ],
+   "seconds": 25.7,
+   "megabytes": 423.8,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.b2_0_0",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/b2_0_0.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_b2_0_0.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_a2_0.npz",
+    "data/l1fin/deep80/b2_0_0.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_b2_0_0.npz",
+    "data/l1fin/arb80/log/run_b2_0_0.txt"
+   ],
+   "seconds": 143.3,
+   "megabytes": 870.3,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.b2_0_1",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/b2_0_1.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_b2_0_1.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_a2_0.npz",
+    "data/l1fin/deep80/b2_0_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_b2_0_1.npz",
+    "data/l1fin/arb80/log/run_b2_0_1.txt"
+   ],
+   "seconds": 142.5,
+   "megabytes": 883.9,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.b2_1_0",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/b2_1_0.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_b2_1_0.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_a2_1.npz",
+    "data/l1fin/deep80/b2_1_0.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_b2_1_0.npz",
+    "data/l1fin/arb80/log/run_b2_1_0.txt"
+   ],
+   "seconds": 115.4,
+   "megabytes": 878.9,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.b2_1_1",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/b2_1_1.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_b2_1_1.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_a2_1.npz",
+    "data/l1fin/deep80/b2_1_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_b2_1_1.npz",
+    "data/l1fin/arb80/log/run_b2_1_1.txt"
+   ],
+   "seconds": 115.9,
+   "megabytes": 891.0,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.b3_0_0",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/b3_0_0.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_b3_0_0.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_a3_0.npz",
+    "data/l1fin/deep80/b3_0_0.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_b3_0_0.npz",
+    "data/l1fin/arb80/log/run_b3_0_0.txt"
+   ],
+   "seconds": 90.5,
+   "megabytes": 877.0,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.b3_0_1",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/b3_0_1.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_b3_0_1.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_a3_0.npz",
+    "data/l1fin/deep80/b3_0_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_b3_0_1.npz",
+    "data/l1fin/arb80/log/run_b3_0_1.txt"
+   ],
+   "seconds": 67.7,
+   "megabytes": 877.0,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.b3_1_0",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/b3_1_0.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_b3_1_0.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_a3_1.npz",
+    "data/l1fin/deep80/b3_1_0.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_b3_1_0.npz",
+    "data/l1fin/arb80/log/run_b3_1_0.txt"
+   ],
+   "seconds": 17.6,
+   "megabytes": 480.1,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.b3_1_1",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "run",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/b3_1_1.npz"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/run_b3_1_1.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_a3_1.npz",
+    "data/l1fin/deep80/b3_1_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/st_b3_1_1.npz",
+    "data/l1fin/arb80/log/run_b3_1_1.txt"
+   ],
+   "seconds": 9.8,
+   "megabytes": 554.0,
+   "quick": true,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.tree",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "tree",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/tree.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1audit/st_piece_0.npz",
+    "data/l1audit/st_piece_1.npz",
+    "data/l1audit/st_piece_2.npz",
+    "data/l1audit/st_piece_3.npz",
+    "data/l1audit/st_piece_4.npz",
+    "data/l1audit/st_piece_5.npz",
+    "data/l1fin/arb80/st_a0_0.npz",
+    "data/l1fin/arb80/st_a0_1.npz",
+    "data/l1fin/arb80/st_a1_0.npz",
+    "data/l1fin/arb80/st_a1_1.npz",
+    "data/l1fin/arb80/st_a2_0.npz",
+    "data/l1fin/arb80/st_a2_1.npz",
+    "data/l1fin/arb80/st_a3_0.npz",
+    "data/l1fin/arb80/st_a3_1.npz",
+    "data/l1fin/arb80/st_a4_0.npz",
+    "data/l1fin/arb80/st_a4_1.npz",
+    "data/l1fin/arb80/st_a5_0.npz",
+    "data/l1fin/arb80/st_a5_1.npz",
+    "data/l1fin/arb80/st_b0_0_0.npz",
+    "data/l1fin/arb80/st_b0_0_1.npz",
+    "data/l1fin/arb80/st_b0_1_0.npz",
+    "data/l1fin/arb80/st_b0_1_1.npz",
+    "data/l1fin/arb80/st_b1_0_0.npz",
+    "data/l1fin/arb80/st_b1_0_1.npz",
+    "data/l1fin/arb80/st_b1_1_0.npz",
+    "data/l1fin/arb80/st_b1_1_1.npz",
+    "data/l1fin/arb80/st_b2_0_0.npz",
+    "data/l1fin/arb80/st_b2_0_1.npz",
+    "data/l1fin/arb80/st_b2_1_0.npz",
+    "data/l1fin/arb80/st_b2_1_1.npz",
+    "data/l1fin/arb80/st_b3_0_0.npz",
+    "data/l1fin/arb80/st_b3_0_1.npz",
+    "data/l1fin/arb80/st_b3_1_0.npz",
+    "data/l1fin/arb80/st_b3_1_1.npz",
+    "data/l1fin/deep80/a0_0.npz",
+    "data/l1fin/deep80/a0_1.npz",
+    "data/l1fin/deep80/a1_0.npz",
+    "data/l1fin/deep80/a1_1.npz",
+    "data/l1fin/deep80/a2_0.npz",
+    "data/l1fin/deep80/a2_1.npz",
+    "data/l1fin/deep80/a3_0.npz",
+    "data/l1fin/deep80/a3_1.npz",
+    "data/l1fin/deep80/a4_0.npz",
+    "data/l1fin/deep80/a4_1.npz",
+    "data/l1fin/deep80/a5_0.npz",
+    "data/l1fin/deep80/a5_1.npz",
+    "data/l1fin/deep80/b0_0_0.npz",
+    "data/l1fin/deep80/b0_0_1.npz",
+    "data/l1fin/deep80/b0_1_0.npz",
+    "data/l1fin/deep80/b0_1_1.npz",
+    "data/l1fin/deep80/b1_0_0.npz",
+    "data/l1fin/deep80/b1_0_1.npz",
+    "data/l1fin/deep80/b1_1_0.npz",
+    "data/l1fin/deep80/b1_1_1.npz",
+    "data/l1fin/deep80/b2_0_0.npz",
+    "data/l1fin/deep80/b2_0_1.npz",
+    "data/l1fin/deep80/b2_1_0.npz",
+    "data/l1fin/deep80/b2_1_1.npz",
+    "data/l1fin/deep80/b3_0_0.npz",
+    "data/l1fin/deep80/b3_0_1.npz",
+    "data/l1fin/deep80/b3_1_0.npz",
+    "data/l1fin/deep80/b3_1_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/log/tree.txt"
+   ],
+   "seconds": 0.4,
+   "megabytes": 78.7,
+   "quick": true,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.fin.b2_0_0",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "final",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/fin",
+    "b2_0_0"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/final_b2_0_0.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_b2_0_0.npz",
+    "data/l1fin/deep80/fin/b2_0_0.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/fin_b2_0_0.npz",
+    "data/l1fin/arb80/log/final_b2_0_0.txt"
+   ],
+   "seconds": 28.3,
+   "megabytes": 433.0,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.fin.b2_0_1",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "final",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/fin",
+    "b2_0_1"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/final_b2_0_1.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_b2_0_1.npz",
+    "data/l1fin/deep80/fin/b2_0_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/fin_b2_0_1.npz",
+    "data/l1fin/arb80/log/final_b2_0_1.txt"
+   ],
+   "seconds": 26.0,
+   "megabytes": 441.0,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.fin.b2_1_0",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "final",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/fin",
+    "b2_1_0"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/final_b2_1_0.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_b2_1_0.npz",
+    "data/l1fin/deep80/fin/b2_1_0.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/fin_b2_1_0.npz",
+    "data/l1fin/arb80/log/final_b2_1_0.txt"
+   ],
+   "seconds": 27.8,
+   "megabytes": 432.6,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.arb.fin.b2_1_1",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1audit/deep.py",
+   "args": [
+    "final",
+    "data/l1fin/arb80",
+    "data/l1fin/deep80/fin",
+    "b2_1_1"
+   ],
+   "env": {},
+   "stdout": "data/l1fin/arb80/log/final_b2_1_1.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/st_b2_1_1.npz",
+    "data/l1fin/deep80/fin/b2_1_1.npz"
+   ],
+   "outputs": [
+    "data/l1fin/arb80/fin_b2_1_1.npz",
+    "data/l1fin/arb80/log/final_b2_1_1.txt"
+   ],
+   "seconds": 26.4,
+   "megabytes": 428.9,
+   "quick": false,
+   "code": [
+    "code/l1audit/arbv.py",
+    "code/l1audit/deep.py",
+    "code/l1audit/replay.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "L1.summary",
+   "group": "localization",
+   "kind": "decisive",
+   "script": "code/l1fin/arbsummary.py",
+   "args": [
+    "data/l1fin/table_K80_v3.npz",
+    "data/l1fin/arb80",
+    "data/l1fin/table_K80.npz",
+    "data/l1fin/arb80/summary.txt"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/arb80/fin_b0_0_0.npz",
+    "data/l1fin/arb80/fin_b0_0_1.npz",
+    "data/l1fin/arb80/fin_b0_1_0.npz",
+    "data/l1fin/arb80/fin_b0_1_1.npz",
+    "data/l1fin/arb80/fin_b1_0_0.npz",
+    "data/l1fin/arb80/fin_b1_0_1.npz",
+    "data/l1fin/arb80/fin_b1_1_0.npz",
+    "data/l1fin/arb80/fin_b1_1_1.npz",
+    "data/l1fin/arb80/fin_b2_0_0.npz",
+    "data/l1fin/arb80/fin_b2_0_1.npz",
+    "data/l1fin/arb80/fin_b2_1_0.npz",
+    "data/l1fin/arb80/fin_b2_1_1.npz",
+    "data/l1fin/arb80/st_a0_0.npz",
+    "data/l1fin/arb80/st_a0_1.npz",
+    "data/l1fin/arb80/st_a1_0.npz",
+    "data/l1fin/arb80/st_a1_1.npz",
+    "data/l1fin/arb80/st_a2_0.npz",
+    "data/l1fin/arb80/st_a2_1.npz",
+    "data/l1fin/arb80/st_a3_0.npz",
+    "data/l1fin/arb80/st_a3_1.npz",
+    "data/l1fin/arb80/st_a4_0.npz",
+    "data/l1fin/arb80/st_a4_1.npz",
+    "data/l1fin/arb80/st_a5_0.npz",
+    "data/l1fin/arb80/st_a5_1.npz",
+    "data/l1fin/arb80/st_b0_0_0.npz",
+    "data/l1fin/arb80/st_b0_0_1.npz",
+    "data/l1fin/arb80/st_b0_1_0.npz",
+    "data/l1fin/arb80/st_b0_1_1.npz",
+    "data/l1fin/arb80/st_b1_0_0.npz",
+    "data/l1fin/arb80/st_b1_0_1.npz",
+    "data/l1fin/arb80/st_b1_1_0.npz",
+    "data/l1fin/arb80/st_b1_1_1.npz",
+    "data/l1fin/arb80/st_b2_0_0.npz",
+    "data/l1fin/arb80/st_b2_0_1.npz",
+    "data/l1fin/arb80/st_b2_1_0.npz",
+    "data/l1fin/arb80/st_b2_1_1.npz",
+    "data/l1fin/arb80/st_b3_0_0.npz",
+    "data/l1fin/arb80/st_b3_0_1.npz",
+    "data/l1fin/arb80/st_b3_1_0.npz",
+    "data/l1fin/arb80/st_b3_1_1.npz",
+    "data/l1fin/table_K80_v3.npz"
+   ],
+   "outputs": [
+    "data/l1fin/table_K80.npz",
+    "data/l1fin/arb80/summary.txt"
+   ],
+   "seconds": 0.4,
+   "megabytes": 39.6,
+   "quick": true,
+   "code": [
+    "code/l1fin/arbsummary.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "vcert.gamma_joint",
+   "group": "data",
+   "kind": "cross-check",
+   "script": "code/vcert/gamma_joint.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/vcert/gamma_joint.log",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/table_K80.npz"
+   ],
+   "outputs": [
+    "data/vcert/gamma_joint.log",
+    "data/vcert/gamma_joint.npz"
+   ],
+   "seconds": 0.2,
+   "megabytes": 39.0,
+   "quick": true,
+   "code": [
+    "code/lib/dataio.py",
+    "code/vcert/gamma_joint.py"
+   ]
+  },
+  {
+   "id": "vcert.gamma_cantelli",
+   "group": "data",
+   "kind": "cross-check",
+   "script": "code/vcert/gamma_cantelli.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/vcert/gamma_cantelli.log",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/table_K80.npz"
+   ],
+   "outputs": [
+    "data/vcert/gamma_cantelli.log"
+   ],
+   "seconds": 0.2,
+   "megabytes": 38.1,
+   "quick": true,
+   "code": [
+    "code/lib/dataio.py",
+    "code/vcert/gamma_cantelli.py",
+    "code/vcert/gamma_joint.py"
+   ]
+  },
+  {
+   "id": "ref.hpsolve",
+   "group": "reference",
+   "kind": "generator",
+   "script": "code/repro170/regenerate_anchored.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/refaudit/hpsolve.log",
+   "delete_first": [],
+   "inputs": [
+    "data/repro170/anchors.json",
+    "data/repro170/integral.txt"
+   ],
+   "outputs": [
+    "data/refaudit/approx.json"
+   ],
+   "seconds": 7.7,
+   "megabytes": 134.1,
+   "quick": false,
+   "code": [
+    "code/refaudit/core.py",
+    "code/refaudit/dbl.py",
+    "code/refaudit/hpsolve.py",
+    "code/repro170/anchored.py",
+    "code/repro170/regenerate_anchored.py",
+    "code/repro170/shape_project.py"
+   ]
+  },
+  {
+   "id": "ref.resid",
+   "group": "reference",
+   "kind": "decisive",
+   "script": "code/refaudit/resid.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/refaudit/resid.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/refaudit/resid.log"
+   ],
+   "seconds": 1.2,
+   "megabytes": 35.6,
+   "quick": true,
+   "code": [
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/resid.py"
+   ]
+  },
+  {
+   "id": "ref.opnorm",
+   "group": "reference",
+   "kind": "cross-check",
+   "script": "code/refaudit/opnorm.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/refaudit/opnorm.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/refaudit/opnorm.log"
+   ],
+   "seconds": 2.2,
+   "megabytes": 181.3,
+   "quick": true,
+   "code": [
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py"
+   ]
+  },
+  {
+   "id": "ref.certify",
+   "group": "reference",
+   "kind": "decisive",
+   "script": "code/refaudit/certify.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/refaudit/certify.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/refaudit/certify.log"
+   ],
+   "seconds": 10.1,
+   "megabytes": 176.1,
+   "quick": true,
+   "code": [
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py"
+   ]
+  },
+  {
+   "id": "ref.table",
+   "group": "reference",
+   "kind": "decisive",
+   "script": "code/refaudit/table.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/refaudit/table.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/refaudit/table.log",
+    "data/refaudit/table.json"
+   ],
+   "seconds": 11.6,
+   "megabytes": 178.2,
+   "quick": true,
+   "code": [
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/table.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "ref.fourier_decay",
+   "group": "reference",
+   "kind": "cross-check",
+   "script": "code/refaudit/fourier.py",
+   "args": [
+    "decay"
+   ],
+   "env": {},
+   "stdout": "data/refaudit/fourier_decay.log",
+   "delete_first": [
+    "data/refaudit/fourier.json"
+   ],
+   "inputs": [
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/refaudit/fourier_decay.log"
+   ],
+   "seconds": 8.9,
+   "megabytes": 39.5,
+   "quick": false,
+   "code": [
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/fourier.py",
+    "code/refaudit/lap.py",
+    "code/refaudit/wext.py"
+   ],
+   "chain": "fourier"
+  },
+  {
+   "id": "ref.fourier_sign",
+   "group": "reference",
+   "kind": "cross-check",
+   "script": "code/refaudit/fourier.py",
+   "args": [
+    "sign"
+   ],
+   "env": {},
+   "stdout": "data/refaudit/fourier_sign.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/refaudit/fourier_sign.log"
+   ],
+   "seconds": 7.4,
+   "megabytes": 48.8,
+   "quick": false,
+   "code": [
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/fourier.py",
+    "code/refaudit/lap.py",
+    "code/refaudit/wext.py"
+   ],
+   "after": [
+    "ref.fourier_decay"
+   ],
+   "chain": "fourier"
+  },
+  {
+   "id": "ref.fourier_C",
+   "group": "reference",
+   "kind": "cross-check",
+   "script": "code/refaudit/fourier.py",
+   "args": [
+    "C",
+    "7.09",
+    "700"
+   ],
+   "env": {},
+   "stdout": "data/refaudit/fourier_C.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/refaudit/fourier_C.log"
+   ],
+   "seconds": 7.9,
+   "megabytes": 49.0,
+   "quick": false,
+   "code": [
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/fourier.py",
+    "code/refaudit/lap.py",
+    "code/refaudit/wext.py"
+   ],
+   "after": [
+    "ref.fourier_sign"
+   ],
+   "chain": "fourier"
+  },
+  {
+   "id": "ref.modes",
+   "group": "reference",
+   "kind": "cross-check",
+   "script": "code/refaudit/modes.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/refaudit/modes.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/refaudit/modes.log",
+    "data/refaudit/modes.json"
+   ],
+   "seconds": 23.6,
+   "megabytes": 38.8,
+   "quick": false,
+   "code": [
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/fourier.py",
+    "code/refaudit/lap.py",
+    "code/refaudit/majorant.py",
+    "code/refaudit/modes.py",
+    "code/refaudit/wext.py"
+   ],
+   "after": [
+    "ref.fourier_C"
+   ]
+  },
+  {
+   "id": "ref.extra",
+   "group": "reference",
+   "kind": "cross-check",
+   "script": "code/refaudit/extra.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/refaudit/extra.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/refaudit/extra.log",
+    "data/refaudit/fourier.json"
+   ],
+   "seconds": 12.9,
+   "megabytes": 73.1,
+   "quick": false,
+   "code": [
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/extra.py",
+    "code/refaudit/fourier.py",
+    "code/refaudit/lap.py",
+    "code/refaudit/wext.py"
+   ],
+   "after": [
+    "ref.fourier_C"
+   ],
+   "chain": "fourier"
+  },
+  {
+   "id": "ref.make_ref",
+   "group": "reference",
+   "kind": "decisive",
+   "script": "code/refaudit/make_ref.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/refaudit/make_ref.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json",
+    "data/refaudit/modes.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/refaudit/make_ref.log",
+    "data/refaudit/ref.json"
+   ],
+   "seconds": 25.9,
+   "megabytes": 79.0,
+   "quick": false,
+   "code": [
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/fourier.py",
+    "code/refaudit/lap.py",
+    "code/refaudit/make_ref.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "ref.facts",
+   "group": "reference",
+   "kind": "decisive",
+   "script": "code/refaudit/facts.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/refaudit/facts.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/ref.json"
+   ],
+   "outputs": [
+    "data/refaudit/facts.log"
+   ],
+   "seconds": 2.3,
+   "megabytes": 1180.4,
+   "quick": true,
+   "code": [
+    "code/refaudit/binary64.py",
+    "code/refaudit/facts.py"
+   ]
+  },
+  {
+   "id": "ref.test_facts",
+   "group": "reference",
+   "kind": "cross-check",
+   "script": "code/refaudit/test_facts.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/refaudit/test_facts.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json",
+    "data/refaudit/ref.json"
+   ],
+   "outputs": [
+    "data/refaudit/test_facts.log"
+   ],
+   "seconds": 12.2,
+   "megabytes": 83.8,
+   "quick": false,
+   "code": [
+    "code/ref/star_p24.json",
+    "code/refaudit/binary64.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/facts.py",
+    "code/refaudit/fourier.py",
+    "code/refaudit/lap.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/table.py",
+    "code/refaudit/test_facts.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "ref.sanity",
+   "group": "reference",
+   "kind": "cross-check",
+   "script": "code/refaudit/sanity.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/refaudit/sanity.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json",
+    "data/refaudit/ref.json"
+   ],
+   "outputs": [
+    "data/refaudit/sanity.log"
+   ],
+   "seconds": 29.6,
+   "megabytes": 764.2,
+   "quick": false,
+   "code": [
+    "code/refaudit/binary64.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/dbl.py",
+    "code/refaudit/dbl_strict.py",
+    "code/refaudit/facts.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/sanity.py"
+   ]
+  },
+  {
+   "id": "ref.negcontrol",
+   "group": "reference",
+   "kind": "cross-check",
+   "script": "code/refaudit/negcontrol.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/refaudit/negcontrol.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/refaudit/negcontrol.log"
+   ],
+   "seconds": 15.3,
+   "megabytes": 269.3,
+   "quick": false,
+   "code": [
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/dbl.py",
+    "code/refaudit/hpsolve.py",
+    "code/refaudit/negcontrol.py",
+    "code/refaudit/opnorm.py"
+   ]
+  },
+  {
+   "id": "ref.cover0",
+   "group": "reference",
+   "kind": "cross-check",
+   "script": "code/refaudit/cover.py",
+   "args": [
+    "0.0880",
+    "0.1925",
+    "0.0001",
+    "0",
+    "2"
+   ],
+   "env": {},
+   "stdout": "data/refaudit/cover_err_0.log",
+   "delete_first": [],
+   "inputs": [],
+   "outputs": [
+    "data/refaudit/cover_0.log"
+   ],
+   "seconds": 613.7,
+   "megabytes": 513.8,
+   "quick": false,
+   "code": [
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/cover.py",
+    "code/refaudit/data.py",
+    "code/refaudit/dbl.py",
+    "code/refaudit/hpsolve.py",
+    "code/refaudit/opnorm.py"
+   ]
+  },
+  {
+   "id": "ref.cover1",
+   "group": "reference",
+   "kind": "cross-check",
+   "script": "code/refaudit/cover.py",
+   "args": [
+    "0.0880",
+    "0.1925",
+    "0.0001",
+    "1",
+    "2"
+   ],
+   "env": {},
+   "stdout": "data/refaudit/cover_err_1.log",
+   "delete_first": [],
+   "inputs": [],
+   "outputs": [
+    "data/refaudit/cover_1.log"
+   ],
+   "seconds": 293.0,
+   "megabytes": 231.5,
+   "quick": false,
+   "code": [
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/cover.py",
+    "code/refaudit/data.py",
+    "code/refaudit/dbl.py",
+    "code/refaudit/hpsolve.py",
+    "code/refaudit/opnorm.py"
+   ]
+  },
+  {
+   "id": "ref2.ysolve",
+   "group": "auxiliary",
+   "kind": "generator",
+   "script": "code/repro170/portable_y.py",
+   "args": [],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/ref2/Ytilde.json"
+   ],
+   "seconds": 3.8,
+   "megabytes": 170.0,
+   "quick": false,
+   "code": [
+    "code/ref2/base.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py",
+    "code/repro170/portable_y.py"
+   ]
+  },
+  {
+   "id": "ref2.ycert",
+   "group": "auxiliary",
+   "kind": "decisive",
+   "script": "code/ref2/ycert.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/ref2/ycert.log",
+   "delete_first": [],
+   "inputs": [
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/ref2/ycert.json",
+    "data/ref2/ycert.log"
+   ],
+   "seconds": 6.6,
+   "megabytes": 178.6,
+   "quick": true,
+   "code": [
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/table.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "ref2.q1cert",
+   "group": "auxiliary",
+   "kind": "decisive",
+   "script": "code/ref2/q1cert.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/ref2/q1cert.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/ref2/q1cert.json",
+    "data/ref2/q1cert.log"
+   ],
+   "seconds": 5.4,
+   "megabytes": 173.0,
+   "quick": true,
+   "code": [
+    "code/ref2/base.py",
+    "code/ref2/q1cert.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "ref2.p1cert",
+   "group": "auxiliary",
+   "kind": "decisive",
+   "script": "code/ref2/p1cert.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/ref2/p1cert.log",
+   "delete_first": [],
+   "inputs": [
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/ref2/p1cert.json",
+    "data/ref2/p1cert.log"
+   ],
+   "seconds": 5.3,
+   "megabytes": 180.2,
+   "quick": true,
+   "code": [
+    "code/ref2/base.py",
+    "code/ref2/p1cert.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "ref2.opnorm2",
+   "group": "reference",
+   "kind": "cross-check",
+   "script": "code/ref2/opnorm2.py",
+   "args": [
+    "600"
+   ],
+   "env": {},
+   "stdout": "data/ref2/opnorm2.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/ref2/opnorm2.log"
+   ],
+   "seconds": 8.6,
+   "megabytes": 285.1,
+   "quick": true,
+   "code": [
+    "code/ref2/base.py",
+    "code/ref2/opnorm2.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "ident.exact25",
+   "group": "identity",
+   "kind": "decisive",
+   "script": "code/ident/exact.py",
+   "args": [
+    "25",
+    "2"
+   ],
+   "env": {},
+   "stdout": "data/ident/exact_25.log",
+   "delete_first": [],
+   "inputs": [],
+   "outputs": [
+    "data/ident/exact_25.log"
+   ],
+   "seconds": 0.8,
+   "megabytes": 40.3,
+   "quick": true,
+   "code": [
+    "code/ident/disc.py",
+    "code/ident/exact.py"
+   ]
+  },
+  {
+   "id": "ident.exact50",
+   "group": "identity",
+   "kind": "decisive",
+   "script": "code/ident/exact.py",
+   "args": [
+    "50",
+    "2"
+   ],
+   "env": {},
+   "stdout": "data/ident/exact_50.log",
+   "delete_first": [],
+   "inputs": [],
+   "outputs": [
+    "data/ident/exact_50.log"
+   ],
+   "seconds": 2.1,
+   "megabytes": 42.8,
+   "quick": true,
+   "code": [
+    "code/ident/disc.py",
+    "code/ident/exact.py"
+   ]
+  },
+  {
+   "id": "ident.run",
+   "group": "identity",
+   "kind": "decisive",
+   "script": "code/ident/run_ident.py",
+   "args": [
+    "200",
+    "400"
+   ],
+   "env": {},
+   "stdout": "data/ident/run_ident.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/ref.json"
+   ],
+   "outputs": [
+    "data/ident/run_ident.log"
+   ],
+   "seconds": 1.0,
+   "megabytes": 57.1,
+   "quick": true,
+   "code": [
+    "code/ident/disc_ordered.py",
+    "code/ident/run_ident.py",
+    "code/refaudit/binary64.py",
+    "code/refaudit/facts.py",
+    "code/refaudit/extra_binary.py"
+   ]
+  },
+  {
+   "id": "ident.lemmaP200",
+   "group": "identity",
+   "kind": "cross-check",
+   "script": "code/ident/lemmaP.py",
+   "args": [
+    "200"
+   ],
+   "env": {},
+   "stdout": "data/ident/lemmaP_200.log",
+   "delete_first": [],
+   "inputs": [
+    "data/main/f9_t0.95_c13.27_e0.0024.npy",
+    "data/refaudit/ref.json"
+   ],
+   "outputs": [
+    "data/ident/lemmaP_200.log"
+   ],
+   "seconds": 0.8,
+   "megabytes": 71.1,
+   "quick": true,
+   "code": [
+    "code/ident/disc_ordered.py",
+    "code/ident/lemmaP.py",
+    "code/refaudit/binary64.py",
+    "code/refaudit/facts.py",
+    "code/refaudit/extra_binary.py"
+   ]
+  },
+  {
+   "id": "ident.lemmaP400",
+   "group": "identity",
+   "kind": "cross-check",
+   "script": "code/ident/lemmaP.py",
+   "args": [
+    "400"
+   ],
+   "env": {},
+   "stdout": "data/ident/lemmaP_400.log",
+   "delete_first": [],
+   "inputs": [
+    "data/main/f9_t0.95_c13.27_e0.0024.npy",
+    "data/refaudit/ref.json"
+   ],
+   "outputs": [
+    "data/ident/lemmaP_400.log"
+   ],
+   "seconds": 0.7,
+   "megabytes": 81.7,
+   "quick": true,
+   "code": [
+    "code/ident/disc_ordered.py",
+    "code/ident/lemmaP.py",
+    "code/refaudit/binary64.py",
+    "code/refaudit/facts.py",
+    "code/refaudit/extra_binary.py"
+   ]
+  },
+  {
+   "id": "expchk.part1",
+   "group": "identity",
+   "kind": "cross-check",
+   "script": "code/expchk/run_part1.py",
+   "args": [],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [],
+   "outputs": [
+    "data/expchk/part1.txt",
+    "data/expchk/part1.json"
+   ],
+   "seconds": 1.6,
+   "megabytes": 37.4,
+   "quick": true,
+   "code": [
+    "code/expchk/model.py",
+    "code/expchk/pf.py",
+    "code/expchk/run_part1.py"
+   ]
+  },
+  {
+   "id": "expchk.part2",
+   "group": "identity",
+   "kind": "cross-check",
+   "script": "code/expchk/run_part2.py",
+   "args": [],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [],
+   "outputs": [
+    "data/expchk/part2.txt",
+    "data/expchk/part2.json"
+   ],
+   "seconds": 31.9,
+   "megabytes": 36.0,
+   "quick": true,
+   "code": [
+    "code/expchk/feasible.py",
+    "code/expchk/ineq.py",
+    "code/expchk/model.py",
+    "code/expchk/pf.py",
+    "code/expchk/run_part2.py",
+    "code/expchk/targeted.py"
+   ]
+  },
+  {
+   "id": "lat5.lattice",
+   "group": "cluster",
+   "kind": "cross-check",
+   "script": "code/lat5/run_lattice.py",
+   "args": [
+    "2",
+    "8"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [],
+   "outputs": [
+    "data/lat5/lattice.txt",
+    "data/lat5/lattice.json"
+   ],
+   "seconds": 118.5,
+   "megabytes": 74.8,
+   "quick": false,
+   "code": [
+    "code/expchk/model.py",
+    "code/expchk/pf.py",
+    "code/lat5/cmp_expchk.py",
+    "code/lat5/groups.py",
+    "code/lat5/lat.py",
+    "code/lat5/run_lattice.py"
+   ]
+  },
+  {
+   "id": "matA.Y",
+   "group": "coercivity",
+   "kind": "decisive",
+   "script": "code/matA/mA_Y.py",
+   "args": [
+    "16"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json",
+    "data/refaudit/ref.json"
+   ],
+   "outputs": [
+    "data/matA/Y.json"
+   ],
+   "seconds": 1.2,
+   "megabytes": 50.1,
+   "quick": true,
+   "code": [
+    "code/matA/mA_Y.py",
+    "code/refaudit/binary64.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/facts.py",
+    "code/refaudit/extra_binary.py"
+   ]
+  },
+  {
+   "id": "matA.gal",
+   "group": "coercivity",
+   "kind": "decisive",
+   "script": "code/matA/mA_gal.py",
+   "args": [
+    "1252"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/matA/Y.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/ref.json"
+   ],
+   "outputs": [
+    "data/matA/gal_1252.json"
+   ],
+   "seconds": 1.2,
+   "megabytes": 37.3,
+   "quick": true,
+   "code": [
+    "code/matA/mA_arb.py",
+    "code/matA/mA_gal.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py"
+   ]
+  },
+  {
+   "id": "matA.rank2",
+   "group": "coercivity",
+   "kind": "decisive",
+   "script": "code/matA/mA_rank2.py",
+   "args": [
+    "1252"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/matA/Y.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/ref.json"
+   ],
+   "outputs": [
+    "data/matA/phi_1252.json"
+   ],
+   "seconds": 0.8,
+   "megabytes": 33.3,
+   "quick": true,
+   "code": [
+    "code/matA/mA_arb.py",
+    "code/matA/mA_rank2.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py"
+   ]
+  },
+  {
+   "id": "matA.hs",
+   "group": "coercivity",
+   "kind": "decisive",
+   "script": "code/matA/mA_hs.py",
+   "args": [
+    "1252",
+    "1000"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/matA/Y.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/ref.json"
+   ],
+   "outputs": [
+    "data/matA/hs_1252.json"
+   ],
+   "seconds": 1.2,
+   "megabytes": 276.1,
+   "quick": true,
+   "code": [
+    "code/matA/mA_arb.py",
+    "code/matA/mA_hs.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py"
+   ]
+  },
+  {
+   "id": "matA.cert",
+   "group": "coercivity",
+   "kind": "decisive",
+   "script": "code/matA/mA_cert.py",
+   "args": [
+    "1252"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/matA/Y.json",
+    "data/matA/gal_1252.json",
+    "data/matA/hs_1252.json",
+    "data/matA/phi_1252.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/ref.json"
+   ],
+   "outputs": [
+    "data/matA/cert_1252_R0.0410_m1.000_0.250.json"
+   ],
+   "seconds": 7.8,
+   "megabytes": 484.2,
+   "quick": true,
+   "code": [
+    "code/matA/mA_Ks.py",
+    "code/matA/mA_arb.py",
+    "code/matA/mA_cert.py",
+    "code/matA/mA_load.py",
+    "code/matA/mA_mm.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/matrix_binary.py"
+   ]
+  },
+  {
+   "id": "matA.gal1023",
+   "group": "coercivity",
+   "kind": "cross-check",
+   "script": "code/matA/mA_gal.py",
+   "args": [
+    "1023"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/matA/Y.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/ref.json"
+   ],
+   "outputs": [
+    "data/matA/gal_1023.json"
+   ],
+   "seconds": 1.1,
+   "megabytes": 36.0,
+   "quick": false,
+   "code": [
+    "code/matA/mA_arb.py",
+    "code/matA/mA_gal.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py"
+   ]
+  },
+  {
+   "id": "matA.rank2_1023",
+   "group": "coercivity",
+   "kind": "cross-check",
+   "script": "code/matA/mA_rank2.py",
+   "args": [
+    "1023"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/matA/Y.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/ref.json"
+   ],
+   "outputs": [
+    "data/matA/phi_1023.json"
+   ],
+   "seconds": 0.5,
+   "megabytes": 33.8,
+   "quick": false,
+   "code": [
+    "code/matA/mA_arb.py",
+    "code/matA/mA_rank2.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py"
+   ]
+  },
+  {
+   "id": "matA.hs1023",
+   "group": "coercivity",
+   "kind": "cross-check",
+   "script": "code/matA/mA_hs.py",
+   "args": [
+    "1023",
+    "1000"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/matA/Y.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/ref.json"
+   ],
+   "outputs": [
+    "data/matA/hs_1023.json"
+   ],
+   "seconds": 1.1,
+   "megabytes": 274.0,
+   "quick": false,
+   "code": [
+    "code/matA/mA_arb.py",
+    "code/matA/mA_hs.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py"
+   ]
+  },
+  {
+   "id": "matA.cert1023",
+   "group": "coercivity",
+   "kind": "cross-check",
+   "script": "code/matA/mA_cert.py",
+   "args": [
+    "1023"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/matA/Y.json",
+    "data/matA/gal_1023.json",
+    "data/matA/hs_1023.json",
+    "data/matA/phi_1023.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/ref.json"
+   ],
+   "outputs": [
+    "data/matA/cert_1023_R0.0410_m1.000_0.250.json"
+   ],
+   "seconds": 6.0,
+   "megabytes": 341.9,
+   "quick": false,
+   "code": [
+    "code/matA/mA_Ks.py",
+    "code/matA/mA_arb.py",
+    "code/matA/mA_cert.py",
+    "code/matA/mA_load.py",
+    "code/matA/mA_mm.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/matrix_binary.py"
+   ]
+  },
+  {
+   "id": "matB.yref",
+   "group": "coercivity",
+   "kind": "decisive",
+   "script": "code/matB/yref.py",
+   "args": [
+    "20"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json",
+    "data/refaudit/ref.json"
+   ],
+   "outputs": [
+    "data/matB/ycand.json"
+   ],
+   "seconds": 1.1,
+   "megabytes": 52.1,
+   "quick": true,
+   "code": [
+    "code/matB/yref.py",
+    "code/refaudit/binary64.py",
+    "code/refaudit/facts.py",
+    "code/refaudit/extra_binary.py"
+   ]
+  },
+  {
+   "id": "matB.yrig",
+   "group": "coercivity",
+   "kind": "decisive",
+   "script": "code/matB/yrig.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/matB/yrig.log",
+   "delete_first": [],
+   "inputs": [
+    "data/matB/ycand.json",
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/matB/yrig.json",
+    "data/matB/yrig.log"
+   ],
+   "seconds": 0.4,
+   "megabytes": 38.2,
+   "quick": true,
+   "code": [
+    "code/matB/yrig.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py"
+   ]
+  },
+  {
+   "id": "matB.galrig600",
+   "group": "coercivity",
+   "kind": "decisive",
+   "script": "code/matB/galrig.py",
+   "args": [
+    "600",
+    "all"
+   ],
+   "env": {},
+   "stdout": "data/matB/galrig_N600.log",
+   "delete_first": [],
+   "inputs": [
+    "data/matB/ycand.json",
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/matB/gal_N600_all.npz",
+    "data/matB/galrig_N600.log"
+   ],
+   "seconds": 2.4,
+   "megabytes": 44.7,
+   "quick": true,
+   "code": [
+    "code/matB/galrig.py",
+    "code/matB/yrig.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py"
+   ]
+  },
+  {
+   "id": "matB.galphi600",
+   "group": "coercivity",
+   "kind": "decisive",
+   "script": "code/matB/galphi.py",
+   "args": [
+    "600"
+   ],
+   "env": {},
+   "stdout": "data/matB/galphi_N600.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/matB/phi_N600.npz",
+    "data/matB/phi_N600.json",
+    "data/matB/galphi_N600.log"
+   ],
+   "seconds": 0.6,
+   "megabytes": 43.2,
+   "quick": true,
+   "code": [
+    "code/matB/galphi.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py"
+   ]
+  },
+  {
+   "id": "matB.crude600",
+   "group": "coercivity",
+   "kind": "decisive",
+   "script": "code/matB/crude.py",
+   "args": [
+    "600"
+   ],
+   "env": {},
+   "stdout": "data/matB/crude_N600.log",
+   "delete_first": [],
+   "inputs": [
+    "data/matB/ycand.json",
+    "data/matB/yrig.json",
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/matB/crude_N600.json",
+    "data/matB/crude_N600.log"
+   ],
+   "seconds": 0.5,
+   "megabytes": 33.1,
+   "quick": true,
+   "code": [
+    "code/matB/crude.py",
+    "code/matB/yrig.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py"
+   ]
+  },
+  {
+   "id": "matB.assemble600",
+   "group": "coercivity",
+   "kind": "decisive",
+   "script": "code/matB/assemble.py",
+   "args": [
+    "600",
+    "0,1,2,3"
+   ],
+   "env": {},
+   "stdout": "data/matB/assemble_N600.log",
+   "delete_first": [],
+   "inputs": [
+    "data/matB/crude_N600.json",
+    "data/matB/gal_N600_all.npz",
+    "data/matB/phi_N600.json",
+    "data/matB/phi_N600.npz",
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/matB/cert_N600.json",
+    "data/matB/assemble_N600.log"
+   ],
+   "seconds": 36.6,
+   "megabytes": 555.0,
+   "quick": true,
+   "code": [
+    "code/matB/assemble.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/matrix_binary.py"
+   ]
+  },
+  {
+   "id": "matB.galrig480",
+   "group": "coercivity",
+   "kind": "cross-check",
+   "script": "code/matB/galrig.py",
+   "args": [
+    "480",
+    "all"
+   ],
+   "env": {},
+   "stdout": "data/matB/galrig_N480.log",
+   "delete_first": [],
+   "inputs": [
+    "data/matB/ycand.json",
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/matB/gal_N480_all.npz",
+    "data/matB/galrig_N480.log"
+   ],
+   "seconds": 1.7,
+   "megabytes": 44.7,
+   "quick": false,
+   "code": [
+    "code/matB/galrig.py",
+    "code/matB/yrig.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py"
+   ]
+  },
+  {
+   "id": "matB.galphi480",
+   "group": "coercivity",
+   "kind": "cross-check",
+   "script": "code/matB/galphi.py",
+   "args": [
+    "480"
+   ],
+   "env": {},
+   "stdout": "data/matB/galphi_N480.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/matB/phi_N480.npz",
+    "data/matB/phi_N480.json",
+    "data/matB/galphi_N480.log"
+   ],
+   "seconds": 0.4,
+   "megabytes": 45.2,
+   "quick": false,
+   "code": [
+    "code/matB/galphi.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py"
+   ]
+  },
+  {
+   "id": "matB.crude480",
+   "group": "coercivity",
+   "kind": "cross-check",
+   "script": "code/matB/crude.py",
+   "args": [
+    "480"
+   ],
+   "env": {},
+   "stdout": "data/matB/crude_N480.log",
+   "delete_first": [],
+   "inputs": [
+    "data/matB/ycand.json",
+    "data/matB/yrig.json",
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/matB/crude_N480.json",
+    "data/matB/crude_N480.log"
+   ],
+   "seconds": 0.3,
+   "megabytes": 33.8,
+   "quick": false,
+   "code": [
+    "code/matB/crude.py",
+    "code/matB/yrig.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py"
+   ]
+  },
+  {
+   "id": "matB.assemble480",
+   "group": "coercivity",
+   "kind": "cross-check",
+   "script": "code/matB/assemble.py",
+   "args": [
+    "480",
+    "0,1,2,3"
+   ],
+   "env": {},
+   "stdout": "data/matB/assemble_N480.log",
+   "delete_first": [],
+   "inputs": [
+    "data/matB/crude_N480.json",
+    "data/matB/gal_N480_all.npz",
+    "data/matB/phi_N480.json",
+    "data/matB/phi_N480.npz",
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/matB/cert_N480.json",
+    "data/matB/assemble_N480.log"
+   ],
+   "seconds": 19.9,
+   "megabytes": 422.0,
+   "quick": false,
+   "code": [
+    "code/matB/assemble.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/matrix_binary.py"
+   ]
+  },
+  {
+   "id": "matB.galrig360",
+   "group": "coercivity",
+   "kind": "cross-check",
+   "script": "code/matB/galrig.py",
+   "args": [
+    "360",
+    "all"
+   ],
+   "env": {},
+   "stdout": "data/matB/galrig_N360.log",
+   "delete_first": [],
+   "inputs": [
+    "data/matB/ycand.json",
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/matB/gal_N360_all.npz",
+    "data/matB/galrig_N360.log"
+   ],
+   "seconds": 1.3,
+   "megabytes": 46.5,
+   "quick": false,
+   "code": [
+    "code/matB/galrig.py",
+    "code/matB/yrig.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py"
+   ]
+  },
+  {
+   "id": "matB.galphi360",
+   "group": "coercivity",
+   "kind": "cross-check",
+   "script": "code/matB/galphi.py",
+   "args": [
+    "360"
+   ],
+   "env": {},
+   "stdout": "data/matB/galphi_N360.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/matB/phi_N360.npz",
+    "data/matB/phi_N360.json",
+    "data/matB/galphi_N360.log"
+   ],
+   "seconds": 0.3,
+   "megabytes": 45.3,
+   "quick": false,
+   "code": [
+    "code/matB/galphi.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py"
+   ]
+  },
+  {
+   "id": "matB.crude360",
+   "group": "coercivity",
+   "kind": "cross-check",
+   "script": "code/matB/crude.py",
+   "args": [
+    "360"
+   ],
+   "env": {},
+   "stdout": "data/matB/crude_N360.log",
+   "delete_first": [],
+   "inputs": [
+    "data/matB/ycand.json",
+    "data/matB/yrig.json",
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/matB/crude_N360.json",
+    "data/matB/crude_N360.log"
+   ],
+   "seconds": 0.3,
+   "megabytes": 33.8,
+   "quick": false,
+   "code": [
+    "code/matB/crude.py",
+    "code/matB/yrig.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py"
+   ]
+  },
+  {
+   "id": "matB.assemble360",
+   "group": "coercivity",
+   "kind": "cross-check",
+   "script": "code/matB/assemble.py",
+   "args": [
+    "360",
+    "0,1,2,3"
+   ],
+   "env": {},
+   "stdout": "data/matB/assemble_N360.log",
+   "delete_first": [],
+   "inputs": [
+    "data/matB/crude_N360.json",
+    "data/matB/gal_N360_all.npz",
+    "data/matB/phi_N360.json",
+    "data/matB/phi_N360.npz",
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/matB/cert_N360.json",
+    "data/matB/assemble_N360.log"
+   ],
+   "seconds": 9.1,
+   "megabytes": 301.6,
+   "quick": false,
+   "code": [
+    "code/matB/assemble.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/matrix_binary.py"
+   ]
+  },
+  {
+   "id": "filtA.A",
+   "group": "kernels-legendre",
+   "kind": "decisive",
+   "script": "code/filtA/certify.py",
+   "args": [
+    "A",
+    "data/main/f9_t0.95_c13.27_e0.0024.npy",
+    "13.27",
+    "1.122e-5",
+    "1.63e-5"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/main/f9_t0.95_c13.27_e0.0024.npy"
+   ],
+   "outputs": [
+    "data/filtA/cert_A.json",
+    "data/filtA/cert_A.log"
+   ],
+   "seconds": 3.1,
+   "megabytes": 680,
+   "quick": true,
+   "code": [
+    "code/filtA/certify.py",
+    "code/filtA/exact.py",
+    "code/filtA/leak.py",
+    "code/refaudit/binary64.py",
+    "code/refaudit/reductions.py"
+   ]
+  },
+  {
+   "id": "filtA.B",
+   "group": "kernels-legendre",
+   "kind": "decisive",
+   "script": "code/filtA/certify.py",
+   "args": [
+    "B",
+    "data/main/f9_t0.95_c16_e0.0016.npy",
+    "16",
+    "6.51e-6",
+    "1.1225e-5"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/main/f9_t0.95_c16_e0.0016.npy"
+   ],
+   "outputs": [
+    "data/filtA/cert_B.json",
+    "data/filtA/cert_B.log"
+   ],
+   "seconds": 1.2,
+   "megabytes": 680,
+   "quick": true,
+   "code": [
+    "code/filtA/certify.py",
+    "code/filtA/exact.py",
+    "code/filtA/leak.py",
+    "code/refaudit/binary64.py",
+    "code/refaudit/reductions.py"
+   ]
+  },
+  {
+   "id": "filtA.C",
+   "group": "kernels-legendre",
+   "kind": "decisive",
+   "script": "code/filtA/certify.py",
+   "args": [
+    "C",
+    "data/main/f9_t0.95_c21_e0.0009.npy",
+    "21",
+    "1.5e-6",
+    "6.5164e-6"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/main/f9_t0.95_c21_e0.0009.npy"
+   ],
+   "outputs": [
+    "data/filtA/cert_C.json",
+    "data/filtA/cert_C.log"
+   ],
+   "seconds": 6.9,
+   "megabytes": 680,
+   "quick": true,
+   "code": [
+    "code/filtA/certify.py",
+    "code/filtA/exact.py",
+    "code/filtA/leak.py",
+    "code/refaudit/binary64.py",
+    "code/refaudit/reductions.py"
+   ]
+  },
+  {
+   "id": "filtA.G43",
+   "group": "kernels-legendre",
+   "kind": "decisive",
+   "script": "code/filtA/certify.py",
+   "args": [
+    "G43",
+    "data/filtA/design/s435_e2.5e-4.npy",
+    "43.5",
+    "1.15e-7",
+    "1.5186e-6"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/filtA/design/s435_e2.5e-4.npy"
+   ],
+   "outputs": [
+    "data/filtA/cert_G43.json",
+    "data/filtA/cert_G43.log"
+   ],
+   "seconds": 15.0,
+   "megabytes": 680,
+   "quick": true,
+   "code": [
+    "code/filtA/certify.py",
+    "code/filtA/exact.py",
+    "code/filtA/leak.py",
+    "code/refaudit/binary64.py",
+    "code/refaudit/reductions.py"
+   ]
+  },
+  {
+   "id": "filtA.G80c",
+   "group": "kernels-legendre",
+   "kind": "decisive",
+   "script": "code/filtA/certify.py",
+   "args": [
+    "G80c",
+    "data/filtA/design/s80_e4e-5_k5e-5.npy",
+    "80",
+    "2.9e-9",
+    "4.49e-7"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/filtA/design/s80_e4e-5_k5e-5.npy"
+   ],
+   "outputs": [
+    "data/filtA/cert_G80c.json",
+    "data/filtA/cert_G80c.log"
+   ],
+   "seconds": 44.0,
+   "megabytes": 680,
+   "quick": true,
+   "code": [
+    "code/filtA/certify.py",
+    "code/filtA/exact.py",
+    "code/filtA/leak.py",
+    "code/refaudit/binary64.py",
+    "code/refaudit/reductions.py"
+   ]
+  },
+  {
+   "id": "filtB.cert",
+   "group": "kernels-mixture",
+   "kind": "decisive",
+   "script": "code/filtB/run_cert.py",
+   "args": [
+    "0",
+    "33"
+   ],
+   "env": {},
+   "stdout": "data/filtB/cert_all.log",
+   "delete_first": [],
+   "inputs": [],
+   "outputs": [
+    "data/filtB/cert_all.jsonl",
+    "data/filtB/cert_all.log"
+   ],
+   "seconds": 528.2,
+   "megabytes": 1800,
+   "quick": false,
+   "code": [
+    "code/filtB/bl.py",
+    "code/filtB/cert.py",
+    "code/filtB/run_cert.py",
+    "code/refaudit/binary64.py",
+    "code/refaudit/reductions.py"
+   ]
+  },
+  {
+   "id": "asym.consts",
+   "group": "kernels-uniform",
+   "kind": "decisive",
+   "script": "code/asym/consts.py",
+   "args": [
+    "100",
+    "300",
+    "1/32"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [],
+   "outputs": [
+    "data/asym/consts.json"
+   ],
+   "seconds": 0.5,
+   "megabytes": 31.4,
+   "quick": true,
+   "code": [
+    "code/asym/consts.py",
+    "code/asym/core.py"
+   ]
+  },
+  {
+   "id": "asym.regionA",
+   "group": "kernels-uniform",
+   "kind": "decisive",
+   "script": "code/asym/regionA.py",
+   "args": [
+    "20000",
+    "400",
+    "1/8",
+    "800"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/asym/consts.json"
+   ],
+   "outputs": [
+    "data/asym/regionA_c20000.json",
+    "data/asym/regionA_c20000.npz"
+   ],
+   "seconds": 2.2,
+   "megabytes": 680,
+   "quick": true,
+   "code": [
+    "code/asym/core.py",
+    "code/asym/regionA.py",
+    "code/refaudit/binary64.py",
+    "code/refaudit/reductions.py"
+   ]
+  },
+  {
+   "id": "asym.regionB",
+   "group": "kernels-uniform",
+   "kind": "decisive",
+   "script": "code/asym/regionB.py",
+   "args": [
+    "20000",
+    "0.6"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/asym/consts.json"
+   ],
+   "outputs": [
+    "data/asym/regionB_c20000.json"
+   ],
+   "seconds": 0.3,
+   "megabytes": 680,
+   "quick": true,
+   "code": [
+    "code/asym/core.py",
+    "code/asym/regionA.py",
+    "code/asym/regionB.py",
+    "code/refaudit/binary64.py",
+    "code/refaudit/reductions.py"
+   ]
+  },
+  {
+   "id": "asym.family",
+   "group": "kernels-uniform",
+   "kind": "decisive",
+   "script": "code/asym/family.py",
+   "args": [
+    "20000"
+   ],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/asym/consts.json"
+   ],
+   "outputs": [
+    "data/asym/family_c20000.json"
+   ],
+   "seconds": 2.0,
+   "megabytes": 680,
+   "quick": true,
+   "code": [
+    "code/asym/core.py",
+    "code/asym/family.py",
+    "code/asym/regionA.py",
+    "code/asym/sharp.py",
+    "code/refaudit/binary64.py",
+    "code/refaudit/reductions.py"
+   ]
+  },
+  {
+   "id": "asym.shapes",
+   "group": "kernels-mixture",
+   "kind": "decisive",
+   "script": "code/asym/shapes.py",
+   "args": [],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/asym/consts.json",
+    "data/filtB/cert_all.jsonl"
+   ],
+   "outputs": [
+    "data/asym/shapes.json"
+   ],
+   "seconds": 6.6,
+   "megabytes": 32.6,
+   "quick": true,
+   "code": [
+    "code/asym/core.py",
+    "code/asym/shapes.py",
+    "code/asym/sharp.py"
+   ]
+  },
+  {
+   "id": "asym.interface",
+   "group": "kernels-uniform",
+   "kind": "decisive",
+   "script": "code/asym/interface.py",
+   "args": [],
+   "env": {},
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/asym/family_c20000.json",
+    "data/asym/shapes.json"
+   ],
+   "outputs": [
+    "data/asym/interface.json"
+   ],
+   "seconds": 0.1,
+   "megabytes": 17.7,
+   "quick": true,
+   "code": [
+    "code/asym/interface.py"
+   ]
+  },
+  {
+   "id": "core.onevar",
+   "group": "cluster",
+   "kind": "decisive",
+   "script": "code/core/onevar.py",
+   "args": [],
+   "env": {
+    "ERDOS170_REUSE": "core.onevar"
+   },
+   "stdout": "data/core/onevar.log",
+   "delete_first": [],
+   "inputs": [
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/core/onevar.json",
+    "data/core/onevar.log"
+   ],
+   "seconds": 115.1,
+   "megabytes": 315.0,
+   "quick": true,
+   "code": [
+    "code/core/common.py",
+    "code/core/onevar.py",
+    "code/ref2/base.py",
+    "code/ref2/q1cert.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "core.coupling",
+   "group": "cluster",
+   "kind": "decisive",
+   "script": "code/core/coupling.py",
+   "args": [
+    "2100"
+   ],
+   "env": {
+    "ERDOS170_REUSE": "core.coupling"
+   },
+   "stdout": "data/core/coupling.log",
+   "delete_first": [],
+   "inputs": [
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/core/coupling.json",
+    "data/core/coupling.log"
+   ],
+   "seconds": 10.9,
+   "megabytes": 186.4,
+   "quick": true,
+   "code": [
+    "code/core/common.py",
+    "code/core/coupling.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "core.filters",
+   "group": "cluster",
+   "kind": "decisive",
+   "script": "code/core/filters.py",
+   "args": [],
+   "env": {
+    "ERDOS170_REUSE": "core.filters"
+   },
+   "stdout": "data/core/filters.log",
+   "delete_first": [],
+   "inputs": [
+    "data/core/onevar.json",
+    "data/filtA/cert_A.json",
+    "data/filtA/cert_B.json",
+    "data/filtA/cert_C.json",
+    "data/filtA/cert_G43.json",
+    "data/filtA/cert_G80c.json",
+    "data/filtA/design/s435_e2.5e-4.npy",
+    "data/filtA/design/s80_e4e-5_k5e-5.npy",
+    "data/filtB/cert_all.jsonl",
+    "data/filtB/leak_budget.json",
+    "data/main/f9_t0.95_c13.27_e0.0024.npy",
+    "data/main/f9_t0.95_c16_e0.0016.npy",
+    "data/main/f9_t0.95_c21_e0.0009.npy",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/core/filters.json",
+    "data/core/filters.log"
+   ],
+   "seconds": 1.9,
+   "megabytes": 44.6,
+   "quick": true,
+   "code": [
+    "code/core/common.py",
+    "code/core/filters.py",
+    "code/filtA/exact.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "core.assemble",
+   "group": "cluster",
+   "kind": "decisive",
+   "script": "code/core/assemble.py",
+   "args": [
+    "8",
+    "4"
+   ],
+   "env": {
+    "ERDOS170_REUSE": "core.assemble"
+   },
+   "stdout": "data/core/assembly.log",
+   "delete_first": [],
+   "inputs": [
+    "data/core/coupling.json",
+    "data/core/onevar.json",
+    "data/filtA/cert_A.json",
+    "data/filtA/cert_B.json",
+    "data/filtA/cert_C.json",
+    "data/filtA/cert_G43.json",
+    "data/filtA/cert_G80c.json",
+    "data/filtA/design/s435_e2.5e-4.npy",
+    "data/filtA/design/s80_e4e-5_k5e-5.npy",
+    "data/filtB/cert_all.jsonl",
+    "data/filtB/leak_budget.json",
+    "data/main/f9_t0.95_c13.27_e0.0024.npy",
+    "data/main/f9_t0.95_c16_e0.0016.npy",
+    "data/main/f9_t0.95_c21_e0.0009.npy",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/core/assembly.json",
+    "data/core/assembly.log"
+   ],
+   "seconds": 4.7,
+   "megabytes": 48.9,
+   "quick": true,
+   "code": [
+    "code/core/assemble.py",
+    "code/core/common.py",
+    "code/core/filters.py",
+    "code/filtA/exact.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "lat5.core_map",
+   "group": "cluster",
+   "kind": "cross-check",
+   "script": "code/lat5/core_map.py",
+   "args": [],
+   "env": {
+    "ERDOS170_REUSE": "lat5.core_map"
+   },
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/core/assembly.json",
+    "data/core/coupling.json",
+    "data/core/filters.json",
+    "data/core/onevar.json",
+    "data/filtA/cert_A.json",
+    "data/filtA/cert_B.json",
+    "data/filtA/cert_C.json",
+    "data/filtA/cert_G43.json",
+    "data/filtA/cert_G80c.json",
+    "data/filtA/design/s435_e2.5e-4.npy",
+    "data/filtA/design/s80_e4e-5_k5e-5.npy",
+    "data/main/f9_t0.95_c13.27_e0.0024.npy",
+    "data/main/f9_t0.95_c16_e0.0016.npy",
+    "data/main/f9_t0.95_c21_e0.0009.npy",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/lat5/core_map.txt",
+    "data/lat5/core_map.json"
+   ],
+   "seconds": 4.5,
+   "megabytes": 680,
+   "quick": true,
+   "code": [
+    "code/core/assemble.py",
+    "code/core/common.py",
+    "code/core/coupling.py",
+    "code/core/filters.py",
+    "code/core/onevar.py",
+    "code/filtA/exact.py",
+    "code/lat5/core_map.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/binary64.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/reductions.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "fix3g.grid.A",
+   "group": "gap-excess-large",
+   "kind": "decisive",
+   "script": "code/fix3g/rungrid.py",
+   "args": [
+    "A"
+   ],
+   "env": {
+    "ERDOS170_REUSE": "fix3g.grid.A"
+   },
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/main/f9_t0.95_c13.27_e0.0024.npy",
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/fix3g/pd_A_45604.json",
+    "data/fix3g/pd_A_47884.json",
+    "data/fix3g/pd_A_50278.json",
+    "data/fix3g/pd_A_52791.json",
+    "data/fix3g/pd_A_54968.json"
+   ],
+   "seconds": 354.8,
+   "megabytes": 195.1,
+   "quick": false,
+   "code": [
+    "code/e2run/g/assemble.py",
+    "code/e2run/g/bounds.py",
+    "code/e2run/g/common.py",
+    "code/e2run/g/couplings.py",
+    "code/e2run/g/filters.py",
+    "code/e2run/g/perdelta.py",
+    "code/e2run/g/scalars.py",
+    "code/filtA/exact.py",
+    "code/fix3g/rungrid.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "fix3g.grid.B",
+   "group": "gap-excess-large",
+   "kind": "decisive",
+   "script": "code/fix3g/rungrid.py",
+   "args": [
+    "B"
+   ],
+   "env": {
+    "ERDOS170_REUSE": "fix3g.grid.B"
+   },
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/main/f9_t0.95_c16_e0.0016.npy",
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/fix3g/pd_B_41884.json",
+    "data/fix3g/pd_B_43978.json",
+    "data/fix3g/pd_B_46176.json",
+    "data/fix3g/pd_B_48484.json",
+    "data/fix3g/pd_B_50908.json",
+    "data/fix3g/pd_B_53453.json",
+    "data/fix3g/pd_B_54987.json"
+   ],
+   "seconds": 382.6,
+   "megabytes": 182.7,
+   "quick": false,
+   "code": [
+    "code/e2run/g/assemble.py",
+    "code/e2run/g/bounds.py",
+    "code/e2run/g/common.py",
+    "code/e2run/g/couplings.py",
+    "code/e2run/g/filters.py",
+    "code/e2run/g/perdelta.py",
+    "code/e2run/g/scalars.py",
+    "code/filtA/exact.py",
+    "code/fix3g/rungrid.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "fix3g.grid.C",
+   "group": "gap-excess-large",
+   "kind": "decisive",
+   "script": "code/fix3g/rungrid.py",
+   "args": [
+    "C"
+   ],
+   "env": {
+    "ERDOS170_REUSE": "fix3g.grid.C"
+   },
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/main/f9_t0.95_c21_e0.0009.npy",
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/fix3g/pd_C_26387.json",
+    "data/fix3g/pd_C_27706.json",
+    "data/fix3g/pd_C_29091.json",
+    "data/fix3g/pd_C_30545.json",
+    "data/fix3g/pd_C_32072.json",
+    "data/fix3g/pd_C_33675.json",
+    "data/fix3g/pd_C_35358.json",
+    "data/fix3g/pd_C_37125.json",
+    "data/fix3g/pd_C_38981.json",
+    "data/fix3g/pd_C_40930.json",
+    "data/fix3g/pd_C_42976.json",
+    "data/fix3g/pd_C_45124.json",
+    "data/fix3g/pd_C_47380.json",
+    "data/fix3g/pd_C_49749.json",
+    "data/fix3g/pd_C_52236.json",
+    "data/fix3g/pd_C_54847.json",
+    "data/fix3g/pd_C_54973.json"
+   ],
+   "seconds": 918.4,
+   "megabytes": 179.7,
+   "quick": false,
+   "code": [
+    "code/e2run/g/assemble.py",
+    "code/e2run/g/bounds.py",
+    "code/e2run/g/common.py",
+    "code/e2run/g/couplings.py",
+    "code/e2run/g/filters.py",
+    "code/e2run/g/perdelta.py",
+    "code/e2run/g/scalars.py",
+    "code/filtA/exact.py",
+    "code/fix3g/rungrid.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "fix3g.grid.G43",
+   "group": "gap-excess-large",
+   "kind": "decisive",
+   "script": "code/fix3g/rungrid.py",
+   "args": [
+    "G43"
+   ],
+   "env": {
+    "ERDOS170_REUSE": "fix3g.grid.G43"
+   },
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/filtA/design/s435_e2.5e-4.npy",
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/fix3g/pd_G43_29905.json",
+    "data/fix3g/pd_G43_31400.json",
+    "data/fix3g/pd_G43_32970.json",
+    "data/fix3g/pd_G43_34618.json",
+    "data/fix3g/pd_G43_36348.json",
+    "data/fix3g/pd_G43_38165.json",
+    "data/fix3g/pd_G43_40073.json",
+    "data/fix3g/pd_G43_42076.json",
+    "data/fix3g/pd_G43_44179.json",
+    "data/fix3g/pd_G43_46387.json",
+    "data/fix3g/pd_G43_48706.json",
+    "data/fix3g/pd_G43_51141.json",
+    "data/fix3g/pd_G43_53698.json",
+    "data/fix3g/pd_G43_54661.json"
+   ],
+   "seconds": 1074.2,
+   "megabytes": 189.7,
+   "quick": false,
+   "code": [
+    "code/e2run/g/assemble.py",
+    "code/e2run/g/bounds.py",
+    "code/e2run/g/common.py",
+    "code/e2run/g/couplings.py",
+    "code/e2run/g/filters.py",
+    "code/e2run/g/perdelta.py",
+    "code/e2run/g/scalars.py",
+    "code/filtA/exact.py",
+    "code/fix3g/rungrid.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "fix3g.grid.G80c",
+   "group": "gap-excess-large",
+   "kind": "decisive",
+   "script": "code/fix3g/rungrid.py",
+   "args": [
+    "G80c"
+   ],
+   "env": {
+    "ERDOS170_REUSE": "fix3g.grid.G80c"
+   },
+   "stdout": null,
+   "delete_first": [],
+   "inputs": [
+    "data/filtA/design/s80_e4e-5_k5e-5.npy",
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/fix3g/pd_G80c_12290.json",
+    "data/fix3g/pd_G80c_12904.json",
+    "data/fix3g/pd_G80c_13549.json",
+    "data/fix3g/pd_G80c_14226.json",
+    "data/fix3g/pd_G80c_14937.json",
+    "data/fix3g/pd_G80c_15683.json",
+    "data/fix3g/pd_G80c_16467.json",
+    "data/fix3g/pd_G80c_17290.json",
+    "data/fix3g/pd_G80c_18154.json",
+    "data/fix3g/pd_G80c_19061.json",
+    "data/fix3g/pd_G80c_20014.json",
+    "data/fix3g/pd_G80c_21014.json",
+    "data/fix3g/pd_G80c_22064.json",
+    "data/fix3g/pd_G80c_23167.json",
+    "data/fix3g/pd_G80c_24325.json",
+    "data/fix3g/pd_G80c_25541.json",
+    "data/fix3g/pd_G80c_26818.json",
+    "data/fix3g/pd_G80c_28158.json",
+    "data/fix3g/pd_G80c_29565.json",
+    "data/fix3g/pd_G80c_31043.json",
+    "data/fix3g/pd_G80c_32595.json",
+    "data/fix3g/pd_G80c_34224.json",
+    "data/fix3g/pd_G80c_35935.json",
+    "data/fix3g/pd_G80c_37731.json",
+    "data/fix3g/pd_G80c_39617.json",
+    "data/fix3g/pd_G80c_41597.json",
+    "data/fix3g/pd_G80c_43676.json",
+    "data/fix3g/pd_G80c_45859.json",
+    "data/fix3g/pd_G80c_48151.json",
+    "data/fix3g/pd_G80c_50558.json",
+    "data/fix3g/pd_G80c_53085.json",
+    "data/fix3g/pd_G80c_54999.json"
+   ],
+   "seconds": 3540.7,
+   "megabytes": 182.8,
+   "quick": false,
+   "code": [
+    "code/e2run/g/assemble.py",
+    "code/e2run/g/bounds.py",
+    "code/e2run/g/common.py",
+    "code/e2run/g/couplings.py",
+    "code/e2run/g/filters.py",
+    "code/e2run/g/perdelta.py",
+    "code/e2run/g/scalars.py",
+    "code/filtA/exact.py",
+    "code/fix3g/rungrid.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "fix3g.jumps",
+   "group": "gap-excess-large",
+   "kind": "cross-check",
+   "script": "code/fix3g/jumps.py",
+   "args": [],
+   "env": {
+    "ERDOS170_REUSE": "fix3g.jumps"
+   },
+   "stdout": "data/fix3g/jumps.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/fix3g/jumps.txt"
+   ],
+   "seconds": 3.9,
+   "megabytes": 178.3,
+   "quick": false,
+   "code": [
+    "code/e2run/g/bounds.py",
+    "code/e2run/g/common.py",
+    "code/e2run/g/filters.py",
+    "code/filtA/exact.py",
+    "code/fix3g/jumps.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "e2run.asm.A",
+   "group": "gap-excess-large",
+   "kind": "decisive",
+   "script": "code/e2run/g/assemble.py",
+   "args": [
+    "A"
+   ],
+   "env": {
+    "ERDOS170_REUSE": "e2run.asm.A"
+   },
+   "stdout": "data/e2run/log_assemble_A.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/fix3g/pd_A_45604.json",
+    "data/fix3g/pd_A_47884.json",
+    "data/fix3g/pd_A_50278.json",
+    "data/fix3g/pd_A_52791.json",
+    "data/fix3g/pd_A_54968.json",
+    "data/main/f9_t0.95_c13.27_e0.0024.npy",
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/e2run/assembly_A.json",
+    "data/e2run/log_assemble_A.txt"
+   ],
+   "seconds": 8.0,
+   "megabytes": 174.8,
+   "quick": true,
+   "code": [
+    "code/e2run/g/assemble.py",
+    "code/e2run/g/bounds.py",
+    "code/e2run/g/common.py",
+    "code/e2run/g/couplings.py",
+    "code/e2run/g/filters.py",
+    "code/e2run/g/perdelta.py",
+    "code/e2run/g/scalars.py",
+    "code/filtA/exact.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "e2run.asm.B",
+   "group": "gap-excess-large",
+   "kind": "decisive",
+   "script": "code/e2run/g/assemble.py",
+   "args": [
+    "B"
+   ],
+   "env": {
+    "ERDOS170_REUSE": "e2run.asm.B"
+   },
+   "stdout": "data/e2run/log_assemble_B.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/fix3g/pd_B_41884.json",
+    "data/fix3g/pd_B_43978.json",
+    "data/fix3g/pd_B_46176.json",
+    "data/fix3g/pd_B_48484.json",
+    "data/fix3g/pd_B_50908.json",
+    "data/fix3g/pd_B_53453.json",
+    "data/fix3g/pd_B_54987.json",
+    "data/main/f9_t0.95_c16_e0.0016.npy",
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/e2run/assembly_B.json",
+    "data/e2run/log_assemble_B.txt"
+   ],
+   "seconds": 8.5,
+   "megabytes": 175.1,
+   "quick": true,
+   "code": [
+    "code/e2run/g/assemble.py",
+    "code/e2run/g/bounds.py",
+    "code/e2run/g/common.py",
+    "code/e2run/g/couplings.py",
+    "code/e2run/g/filters.py",
+    "code/e2run/g/perdelta.py",
+    "code/e2run/g/scalars.py",
+    "code/filtA/exact.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "e2run.asm.C",
+   "group": "gap-excess-large",
+   "kind": "decisive",
+   "script": "code/e2run/g/assemble.py",
+   "args": [
+    "C"
+   ],
+   "env": {
+    "ERDOS170_REUSE": "e2run.asm.C"
+   },
+   "stdout": "data/e2run/log_assemble_C.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/fix3g/pd_C_26387.json",
+    "data/fix3g/pd_C_27706.json",
+    "data/fix3g/pd_C_29091.json",
+    "data/fix3g/pd_C_30545.json",
+    "data/fix3g/pd_C_32072.json",
+    "data/fix3g/pd_C_33675.json",
+    "data/fix3g/pd_C_35358.json",
+    "data/fix3g/pd_C_37125.json",
+    "data/fix3g/pd_C_38981.json",
+    "data/fix3g/pd_C_40930.json",
+    "data/fix3g/pd_C_42976.json",
+    "data/fix3g/pd_C_45124.json",
+    "data/fix3g/pd_C_47380.json",
+    "data/fix3g/pd_C_49749.json",
+    "data/fix3g/pd_C_52236.json",
+    "data/fix3g/pd_C_54847.json",
+    "data/fix3g/pd_C_54973.json",
+    "data/main/f9_t0.95_c21_e0.0009.npy",
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/e2run/assembly_C.json",
+    "data/e2run/log_assemble_C.txt"
+   ],
+   "seconds": 14.1,
+   "megabytes": 175.2,
+   "quick": true,
+   "code": [
+    "code/e2run/g/assemble.py",
+    "code/e2run/g/bounds.py",
+    "code/e2run/g/common.py",
+    "code/e2run/g/couplings.py",
+    "code/e2run/g/filters.py",
+    "code/e2run/g/perdelta.py",
+    "code/e2run/g/scalars.py",
+    "code/filtA/exact.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "e2run.asm.G43",
+   "group": "gap-excess-large",
+   "kind": "decisive",
+   "script": "code/e2run/g/assemble.py",
+   "args": [
+    "G43"
+   ],
+   "env": {
+    "ERDOS170_REUSE": "e2run.asm.G43"
+   },
+   "stdout": "data/e2run/log_assemble_G43.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/filtA/design/s435_e2.5e-4.npy",
+    "data/fix3g/pd_G43_29905.json",
+    "data/fix3g/pd_G43_31400.json",
+    "data/fix3g/pd_G43_32970.json",
+    "data/fix3g/pd_G43_34618.json",
+    "data/fix3g/pd_G43_36348.json",
+    "data/fix3g/pd_G43_38165.json",
+    "data/fix3g/pd_G43_40073.json",
+    "data/fix3g/pd_G43_42076.json",
+    "data/fix3g/pd_G43_44179.json",
+    "data/fix3g/pd_G43_46387.json",
+    "data/fix3g/pd_G43_48706.json",
+    "data/fix3g/pd_G43_51141.json",
+    "data/fix3g/pd_G43_53698.json",
+    "data/fix3g/pd_G43_54661.json",
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/e2run/assembly_G43.json",
+    "data/e2run/log_assemble_G43.txt"
+   ],
+   "seconds": 15.8,
+   "megabytes": 180.9,
+   "quick": true,
+   "code": [
+    "code/e2run/g/assemble.py",
+    "code/e2run/g/bounds.py",
+    "code/e2run/g/common.py",
+    "code/e2run/g/couplings.py",
+    "code/e2run/g/filters.py",
+    "code/e2run/g/perdelta.py",
+    "code/e2run/g/scalars.py",
+    "code/filtA/exact.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "e2run.asm.G80c",
+   "group": "gap-excess-large",
+   "kind": "decisive",
+   "script": "code/e2run/g/assemble.py",
+   "args": [
+    "G80c"
+   ],
+   "env": {
+    "ERDOS170_REUSE": "e2run.asm.G80c"
+   },
+   "stdout": "data/e2run/log_assemble_G80c.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/filtA/design/s80_e4e-5_k5e-5.npy",
+    "data/fix3g/pd_G80c_12290.json",
+    "data/fix3g/pd_G80c_12904.json",
+    "data/fix3g/pd_G80c_13549.json",
+    "data/fix3g/pd_G80c_14226.json",
+    "data/fix3g/pd_G80c_14937.json",
+    "data/fix3g/pd_G80c_15683.json",
+    "data/fix3g/pd_G80c_16467.json",
+    "data/fix3g/pd_G80c_17290.json",
+    "data/fix3g/pd_G80c_18154.json",
+    "data/fix3g/pd_G80c_19061.json",
+    "data/fix3g/pd_G80c_20014.json",
+    "data/fix3g/pd_G80c_21014.json",
+    "data/fix3g/pd_G80c_22064.json",
+    "data/fix3g/pd_G80c_23167.json",
+    "data/fix3g/pd_G80c_24325.json",
+    "data/fix3g/pd_G80c_25541.json",
+    "data/fix3g/pd_G80c_26818.json",
+    "data/fix3g/pd_G80c_28158.json",
+    "data/fix3g/pd_G80c_29565.json",
+    "data/fix3g/pd_G80c_31043.json",
+    "data/fix3g/pd_G80c_32595.json",
+    "data/fix3g/pd_G80c_34224.json",
+    "data/fix3g/pd_G80c_35935.json",
+    "data/fix3g/pd_G80c_37731.json",
+    "data/fix3g/pd_G80c_39617.json",
+    "data/fix3g/pd_G80c_41597.json",
+    "data/fix3g/pd_G80c_43676.json",
+    "data/fix3g/pd_G80c_45859.json",
+    "data/fix3g/pd_G80c_48151.json",
+    "data/fix3g/pd_G80c_50558.json",
+    "data/fix3g/pd_G80c_53085.json",
+    "data/fix3g/pd_G80c_54999.json",
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/e2run/assembly_G80c.json",
+    "data/e2run/log_assemble_G80c.txt"
+   ],
+   "seconds": 34.4,
+   "megabytes": 255.3,
+   "quick": true,
+   "code": [
+    "code/e2run/g/assemble.py",
+    "code/e2run/g/bounds.py",
+    "code/e2run/g/common.py",
+    "code/e2run/g/couplings.py",
+    "code/e2run/g/filters.py",
+    "code/e2run/g/perdelta.py",
+    "code/e2run/g/scalars.py",
+    "code/filtA/exact.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "e2run.checks",
+   "group": "gap-excess-large",
+   "kind": "decisive",
+   "script": "code/e2run/g/checks.py",
+   "args": [],
+   "env": {
+    "ERDOS170_REUSE": "e2run.checks"
+   },
+   "stdout": "data/e2run/checks_g.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/filtA/design/s435_e2.5e-4.npy",
+    "data/filtA/design/s80_e4e-5_k5e-5.npy",
+    "data/main/f9_t0.95_c13.27_e0.0024.npy",
+    "data/main/f9_t0.95_c16_e0.0016.npy",
+    "data/main/f9_t0.95_c21_e0.0009.npy",
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/e2run/checks_g.txt"
+   ],
+   "seconds": 8.7,
+   "megabytes": 182.1,
+   "quick": true,
+   "code": [
+    "code/e2run/g/bounds.py",
+    "code/e2run/g/checks.py",
+    "code/e2run/g/common.py",
+    "code/e2run/g/couplings.py",
+    "code/e2run/g/filters.py",
+    "code/e2run/g/perdelta.py",
+    "code/e2run/g/scalars.py",
+    "code/filtA/exact.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "fix3s.coup_gap",
+   "group": "gap-excess-small",
+   "kind": "decisive",
+   "script": "code/fix3s/coup.py",
+   "args": [
+    "gap"
+   ],
+   "env": {
+    "ERDOS170_REUSE": "fix3s.coup_gap"
+   },
+   "stdout": "data/fix3s/coup_gap.log",
+   "delete_first": [],
+   "inputs": [
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/fix3s/coup_gap.jsonl",
+    "data/fix3s/coup_gap_header.json",
+    "data/fix3s/coup_gap.log"
+   ],
+   "seconds": 360.2,
+   "megabytes": 171.7,
+   "quick": false,
+   "code": [
+    "code/fix3s/coup.py",
+    "code/fix3s/svbase.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "fix3s.coup_exc",
+   "group": "gap-excess-small",
+   "kind": "decisive",
+   "script": "code/fix3s/coup.py",
+   "args": [
+    "exc"
+   ],
+   "env": {
+    "ERDOS170_REUSE": "fix3s.coup_exc"
+   },
+   "stdout": "data/fix3s/coup_exc.log",
+   "delete_first": [],
+   "inputs": [
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/fix3s/coup_exc.jsonl",
+    "data/fix3s/coup_exc_header.json",
+    "data/fix3s/coup_exc.log"
+   ],
+   "seconds": 499.6,
+   "megabytes": 164.7,
+   "quick": false,
+   "code": [
+    "code/fix3s/coup.py",
+    "code/fix3s/svbase.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "fix3s.funcs",
+   "group": "gap-excess-small",
+   "kind": "decisive",
+   "script": "code/fix3s/funcs.py",
+   "args": [],
+   "env": {
+    "ERDOS170_REUSE": "fix3s.funcs"
+   },
+   "stdout": "data/fix3s/funcs.log",
+   "delete_first": [],
+   "inputs": [
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/fix3s/funcs.json",
+    "data/fix3s/funcs.log"
+   ],
+   "seconds": 4.9,
+   "megabytes": 177.8,
+   "quick": true,
+   "code": [
+    "code/fix3s/coup.py",
+    "code/fix3s/funcs.py",
+    "code/fix3s/svbase.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "fix3s.filt",
+   "group": "gap-excess-small",
+   "kind": "decisive",
+   "script": "code/fix3s/filt.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/fix3s/filt.log",
+   "delete_first": [],
+   "inputs": [],
+   "outputs": [
+    "data/fix3s/filt.json",
+    "data/fix3s/filt.log"
+   ],
+   "seconds": 0.1,
+   "megabytes": 30.1,
+   "quick": true,
+   "code": [
+    "code/fix3s/filt.py"
+   ]
+  },
+  {
+   "id": "fix3s.transfer",
+   "group": "gap-excess-small",
+   "kind": "decisive",
+   "script": "code/fix3s/transfer.py",
+   "args": [],
+   "env": {
+    "ERDOS170_REUSE": "fix3s.transfer"
+   },
+   "stdout": "data/fix3s/transfer.log",
+   "delete_first": [],
+   "inputs": [
+    "data/fix3s/coup_gap_header.json",
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/fix3s/transfer.json",
+    "data/fix3s/transfer.log"
+   ],
+   "seconds": 3.1,
+   "megabytes": 171.0,
+   "quick": true,
+   "code": [
+    "code/fix3s/svbase.py",
+    "code/fix3s/transfer.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "e2run.final",
+   "group": "gap-excess-small",
+   "kind": "decisive",
+   "script": "code/e2run/s/final_x.py",
+   "args": [],
+   "env": {
+    "E2RUN_E2": "new",
+    "ERDOS170_REUSE": "e2run.final"
+   },
+   "stdout": "data/e2run/log_fix3s_finalx.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/fix3s/coup_exc.jsonl",
+    "data/fix3s/coup_exc_header.json",
+    "data/fix3s/coup_gap.jsonl",
+    "data/fix3s/coup_gap_header.json",
+    "data/fix3s/filt.json",
+    "data/fix3s/funcs.json",
+    "data/fix3s/transfer.json"
+   ],
+   "outputs": [
+    "data/e2run/fix3s_finalx.json",
+    "data/e2run/log_fix3s_finalx.txt"
+   ],
+   "seconds": 54.0,
+   "megabytes": 118.6,
+   "quick": true,
+   "code": [
+    "code/e2run/s/final_x.py",
+    "code/fix3s/svbase.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "e2run.final_yfac2",
+   "group": "gap-excess-small",
+   "kind": "cross-check",
+   "script": "code/e2run/s/final_x.py",
+   "args": [],
+   "env": {
+    "E2RUN_E2": "new",
+    "FIX3S_YFAC": "2",
+    "ERDOS170_REUSE": "e2run.final_yfac2"
+   },
+   "stdout": "data/e2run/log_fix3s_finalx_yfac2.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/fix3s/coup_exc.jsonl",
+    "data/fix3s/coup_exc_header.json",
+    "data/fix3s/coup_gap.jsonl",
+    "data/fix3s/coup_gap_header.json",
+    "data/fix3s/filt.json",
+    "data/fix3s/funcs.json",
+    "data/fix3s/transfer.json"
+   ],
+   "outputs": [
+    "data/e2run/fix3s_finalx_yfac2.json",
+    "data/e2run/log_fix3s_finalx_yfac2.txt"
+   ],
+   "seconds": 54.9,
+   "megabytes": 117.3,
+   "quick": false,
+   "code": [
+    "code/e2run/s/final_x.py",
+    "code/fix3s/svbase.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "e2run.final_sens",
+   "group": "gap-excess-small",
+   "kind": "cross-check",
+   "script": "code/e2run/s/final_x.py",
+   "args": [],
+   "env": {
+    "E2RUN_E2": "new",
+    "FIX3S_H": "1.2,3e-3,3e-5",
+    "ERDOS170_REUSE": "e2run.final_sens"
+   },
+   "stdout": "data/e2run/log_fix3s_finalx_sens.txt",
+   "delete_first": [],
+   "inputs": [
+    "data/fix3s/coup_exc.jsonl",
+    "data/fix3s/coup_exc_header.json",
+    "data/fix3s/coup_gap.jsonl",
+    "data/fix3s/coup_gap_header.json",
+    "data/fix3s/filt.json",
+    "data/fix3s/funcs.json",
+    "data/fix3s/transfer.json"
+   ],
+   "outputs": [
+    "data/e2run/fix3s_finalx_sens.json",
+    "data/e2run/log_fix3s_finalx_sens.txt"
+   ],
+   "seconds": 66.4,
+   "megabytes": 117.2,
+   "quick": false,
+   "code": [
+    "code/e2run/s/final_x.py",
+    "code/fix3s/svbase.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "e2run.data",
+   "group": "data",
+   "kind": "decisive",
+   "script": "code/e2run/data_exact.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/e2run/data_exact.log",
+   "delete_first": [],
+   "inputs": [
+    "data/l1fin/table_K80.npz"
+   ],
+   "outputs": [
+    "data/e2run/data_exact.json",
+    "data/e2run/data_exact.log"
+   ],
+   "seconds": 0.2,
+   "megabytes": 39.2,
+   "quick": true,
+   "code": [
+    "code/e2run/data_exact.py",
+    "code/lib/dataio.py"
+   ]
+  },
+  {
+   "id": "coreT4.items",
+   "group": "transfer",
+   "kind": "decisive",
+   "script": "code/coreT4/transfer_items.py",
+   "args": [],
+   "env": {
+    "ERDOS170_REUSE": "coreT4.items"
+   },
+   "stdout": "data/coreT4/transfer_items.log",
+   "delete_first": [],
+   "inputs": [
+    "data/core/onevar.json",
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/coreT4/transfer_items.json",
+    "data/coreT4/transfer_items.log"
+   ],
+   "seconds": 8.8,
+   "megabytes": 200.5,
+   "quick": true,
+   "code": [
+    "code/core/common.py",
+    "code/coreT4/transfer_items.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "coreT4.filters",
+   "group": "assembly",
+   "kind": "decisive",
+   "script": "code/coreT4/filter_norm.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/coreT4/filter_norm.log",
+   "delete_first": [],
+   "inputs": [
+    "data/asym/family_c20000.json",
+    "data/asym/shapes.json",
+    "data/core/filters.json",
+    "data/filtA/cert_A.json",
+    "data/filtA/cert_B.json",
+    "data/filtA/cert_C.json",
+    "data/filtA/cert_G43.json",
+    "data/filtA/cert_G80c.json",
+    "data/filtA/design/s435_e2.5e-4.npy",
+    "data/filtA/design/s80_e4e-5_k5e-5.npy",
+    "data/filtB/cert_all.jsonl",
+    "data/fix3s/filt.json",
+    "data/main/f9_t0.95_c13.27_e0.0024.npy",
+    "data/main/f9_t0.95_c16_e0.0016.npy",
+    "data/main/f9_t0.95_c21_e0.0009.npy"
+   ],
+   "outputs": [
+    "data/coreT4/filter_norm.json",
+    "data/coreT4/filter_norm.log"
+   ],
+   "seconds": 2.1,
+   "megabytes": 44.5,
+   "quick": true,
+   "code": [
+    "code/coreT4/filter_norm.py"
+   ]
+  },
+  {
+   "id": "xfer4.xfer",
+   "group": "transfer",
+   "kind": "decisive",
+   "script": "code/xfer4/xfer.py",
+   "args": [],
+   "env": {
+    "ERDOS170_REUSE": "xfer4.xfer"
+   },
+   "stdout": "data/xfer4/xfer.log",
+   "delete_first": [],
+   "inputs": [
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/xfer4/xfer.json",
+    "data/xfer4/xfer.log"
+   ],
+   "seconds": 5.1,
+   "megabytes": 172.7,
+   "quick": true,
+   "code": [
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py",
+    "code/xfer4/xfer.py"
+   ]
+  },
+  {
+   "id": "xfer4.slack",
+   "group": "transfer",
+   "kind": "decisive",
+   "script": "code/xfer4/slack.py",
+   "args": [],
+   "env": {
+    "ERDOS170_REUSE": "xfer4.slack"
+   },
+   "stdout": "data/xfer4/slack.log",
+   "delete_first": [],
+   "inputs": [
+    "data/e2run/assembly_A.json",
+    "data/e2run/assembly_B.json",
+    "data/e2run/assembly_C.json",
+    "data/e2run/assembly_G43.json",
+    "data/e2run/assembly_G80c.json",
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json",
+    "data/xfer4/xfer.json"
+   ],
+   "outputs": [
+    "data/xfer4/slack.json",
+    "data/xfer4/slack.log"
+   ],
+   "seconds": 4.6,
+   "megabytes": 175.4,
+   "quick": true,
+   "code": [
+    "code/e2run/g/assemble.py",
+    "code/e2run/g/common.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py",
+    "code/xfer4/slack.py",
+    "code/xfer4/xfer.py"
+   ]
+  },
+  {
+   "id": "xfer4.extra",
+   "group": "transfer",
+   "kind": "cross-check",
+   "script": "code/xfer4/extra.py",
+   "args": [],
+   "env": {
+    "ERDOS170_REUSE": "xfer4.extra"
+   },
+   "stdout": "data/xfer4/extra.log",
+   "delete_first": [],
+   "inputs": [
+    "data/coreT4/transfer_items.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json",
+    "data/xfer4/xfer.json"
+   ],
+   "outputs": [
+    "data/xfer4/extra.json",
+    "data/xfer4/extra.log"
+   ],
+   "seconds": 3.4,
+   "megabytes": 197.6,
+   "quick": true,
+   "code": [
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py",
+    "code/xfer4/extra.py",
+    "code/xfer4/xfer.py"
+   ]
+  },
+  {
+   "id": "xfer4.check_ident",
+   "group": "transfer",
+   "kind": "cross-check",
+   "script": "code/xfer4/check_ident.py",
+   "args": [],
+   "env": {
+    "ERDOS170_REUSE": "xfer4.check_ident"
+   },
+   "stdout": "data/xfer4/check_ident.log",
+   "delete_first": [],
+   "inputs": [
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/xfer4/check_ident.json",
+    "data/xfer4/check_ident.log"
+   ],
+   "seconds": 6.1,
+   "megabytes": 201.3,
+   "quick": true,
+   "code": [
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py",
+    "code/xfer4/check_ident.py",
+    "code/xfer4/xfer.py"
+   ]
+  },
+  {
+   "id": "loose5.vmono",
+   "group": "transfer",
+   "kind": "decisive",
+   "script": "code/loose5/vmono.py",
+   "args": [],
+   "env": {
+    "ERDOS170_REUSE": "loose5.vmono"
+   },
+   "stdout": "data/loose5/vmono.log",
+   "delete_first": [],
+   "inputs": [
+    "data/fix3s/coup_exc_header.json",
+    "data/fix3s/coup_gap_header.json",
+    "data/fix3s/filt.json",
+    "data/fix3s/funcs.json",
+    "data/fix3s/transfer.json",
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/loose5/vmono.json",
+    "data/loose5/vmono.log"
+   ],
+   "seconds": 7.7,
+   "megabytes": 271.4,
+   "quick": true,
+   "code": [
+    "code/e2run/s/final_x.py",
+    "code/fix3s/coup.py",
+    "code/fix3s/funcs.py",
+    "code/fix3s/svbase.py",
+    "code/loose5/vmono.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "loose5.breaks",
+   "group": "transfer",
+   "kind": "cross-check",
+   "script": "code/loose5/breaks.py",
+   "args": [],
+   "env": {
+    "ERDOS170_REUSE": "loose5.breaks"
+   },
+   "stdout": "data/loose5/breaks.log",
+   "delete_first": [],
+   "inputs": [
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/loose5/breaks.json",
+    "data/loose5/breaks.log"
+   ],
+   "seconds": 4.1,
+   "megabytes": 194.5,
+   "quick": true,
+   "code": [
+    "code/loose5/breaks.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "loose5.wfour",
+   "group": "transfer",
+   "kind": "decisive",
+   "script": "code/loose5/wfour.py",
+   "args": [],
+   "env": {
+    "ERDOS170_REUSE": "loose5.wfour"
+   },
+   "stdout": "data/loose5/wfour.log",
+   "delete_first": [],
+   "inputs": [
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/loose5/wfour.json",
+    "data/loose5/wfour.log"
+   ],
+   "seconds": 5.5,
+   "megabytes": 208.1,
+   "quick": true,
+   "code": [
+    "code/loose5/breaks.py",
+    "code/loose5/wfour.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "referee2.book",
+   "group": "assembly",
+   "kind": "decisive",
+   "script": "code/referee2/bookkeeping.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/referee2/bookkeeping.log",
+   "delete_first": [],
+   "inputs": [
+    "data/core/assembly.json",
+    "data/e2run/fix3s_finalx.json"
+   ],
+   "outputs": [
+    "data/referee2/bookkeeping.log"
+   ],
+   "seconds": 0.2,
+   "megabytes": 31.5,
+   "quick": true,
+   "code": [
+    "code/referee2/bookkeeping.py"
+   ]
+  },
+  {
+   "id": "v-core.family",
+   "group": "cluster",
+   "kind": "decisive",
+   "script": "code/v-core/family_row.py",
+   "args": [],
+   "env": {
+    "ERDOS170_REUSE": "v-core.family"
+   },
+   "stdout": "data/v-core/family_row.log",
+   "delete_first": [],
+   "inputs": [
+    "data/core/coupling.json",
+    "data/core/onevar.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/v-core/family_row.json",
+    "data/v-core/family_row.log"
+   ],
+   "seconds": 0.2,
+   "megabytes": 44.0,
+   "quick": true,
+   "code": [
+    "code/core/assemble.py",
+    "code/core/common.py",
+    "code/core/filters.py",
+    "code/filtA/exact.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py",
+    "code/v-core/family_row.py"
+   ]
+  },
+  {
+   "id": "filtB.sample",
+   "group": "kernels-mixture",
+   "kind": "cross-check",
+   "script": "code/filtB/run_cert.py",
+   "args": [
+    "7",
+    "10",
+    "data/filtB/cert_sample.jsonl"
+   ],
+   "env": {},
+   "stdout": "data/filtB/cert_sample.log",
+   "delete_first": [],
+   "inputs": [],
+   "outputs": [
+    "data/filtB/cert_sample.jsonl",
+    "data/filtB/cert_sample.log"
+   ],
+   "seconds": 1.6,
+   "megabytes": 680,
+   "quick": true,
+   "code": [
+    "code/filtB/bl.py",
+    "code/filtB/cert.py",
+    "code/filtB/run_cert.py",
+    "code/refaudit/binary64.py",
+    "code/refaudit/reductions.py"
+   ]
+  },
+  {
+   "id": "ref.criterion",
+   "group": "reference",
+   "kind": "decisive",
+   "script": "code/refaudit/criterion.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/refaudit/criterion.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/refaudit/criterion.json",
+    "data/refaudit/criterion.log"
+   ],
+   "seconds": 2.7,
+   "megabytes": 198.2,
+   "quick": true,
+   "code": [
+    "code/refaudit/core.py",
+    "code/refaudit/criterion.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py"
+   ]
+  },
+  {
+   "id": "ref.window",
+   "group": "reference",
+   "kind": "decisive",
+   "script": "code/refaudit/window.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/refaudit/window.log",
+   "delete_first": [],
+   "inputs": [
+    "data/refaudit/approx.json"
+   ],
+   "outputs": [
+    "data/refaudit/window.json",
+    "data/refaudit/window.log"
+   ],
+   "seconds": 0.1,
+   "megabytes": 31.5,
+   "quick": true,
+   "code": [
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/window.py"
+   ]
+  },
+  {
+   "id": "ref2.negcontrol",
+   "group": "auxiliary",
+   "kind": "cross-check",
+   "script": "code/ref2/negcontrol.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/ref2/negcontrol.log",
+   "delete_first": [],
+   "inputs": [
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/ref2/negcontrol.json",
+    "data/ref2/negcontrol.log"
+   ],
+   "seconds": 4.4,
+   "megabytes": 198.0,
+   "quick": true,
+   "code": [
+    "code/ref2/base.py",
+    "code/ref2/negcontrol.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ],
+   "after": [
+    "ref.negcontrol"
+   ]
+  },
+  {
+   "id": "ident.table17",
+   "group": "identity",
+   "kind": "cross-check",
+   "script": "code/ident/table17.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/ident/table17.log",
+   "delete_first": [],
+   "inputs": [],
+   "outputs": [
+    "data/ident/table17.log"
+   ],
+   "seconds": 2.5,
+   "megabytes": 21.5,
+   "quick": true,
+   "code": [
+    "code/ident/table17.py"
+   ]
+  },
+  {
+   "id": "matA.cert_loops",
+   "group": "coercivity",
+   "kind": "cross-check",
+   "script": "code/matA/mA_cert.py",
+   "args": [
+    "1252"
+   ],
+   "env": {
+    "MATA_PRODUCTS": "loops"
+   },
+   "stdout": "data/matA/cert_1252_loops.log",
+   "delete_first": [],
+   "inputs": [
+    "data/matA/Y.json",
+    "data/matA/gal_1252.json",
+    "data/matA/hs_1252.json",
+    "data/matA/phi_1252.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/ref.json"
+   ],
+   "outputs": [
+    "data/matA/cert_1252_R0.0410_m1.000_0.250_loops.json",
+    "data/matA/cert_1252_loops.log"
+   ],
+   "seconds": 63.8,
+   "megabytes": 524.2,
+   "quick": false,
+   "code": [
+    "code/matA/mA_Ks.py",
+    "code/matA/mA_arb.py",
+    "code/matA/mA_cert.py",
+    "code/matA/mA_load.py",
+    "code/matA/mA_mm.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/matrix_binary.py"
+   ]
+  },
+  {
+   "id": "core.coupling84",
+   "group": "cluster",
+   "kind": "cross-check",
+   "script": "code/core/coupling.py",
+   "args": [
+    "84"
+   ],
+   "env": {
+    "ERDOS170_REUSE": "core.coupling84"
+   },
+   "stdout": "data/core/coupling_84.log",
+   "delete_first": [],
+   "inputs": [
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/core/coupling_84.json",
+    "data/core/coupling_84.log"
+   ],
+   "seconds": 4.8,
+   "megabytes": 174.7,
+   "quick": true,
+   "code": [
+    "code/core/common.py",
+    "code/core/coupling.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "core.coupling840",
+   "group": "cluster",
+   "kind": "cross-check",
+   "script": "code/core/coupling.py",
+   "args": [
+    "840"
+   ],
+   "env": {
+    "ERDOS170_REUSE": "core.coupling840"
+   },
+   "stdout": "data/core/coupling_840.log",
+   "delete_first": [],
+   "inputs": [
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/core/coupling_840.json",
+    "data/core/coupling_840.log"
+   ],
+   "seconds": 5.1,
+   "megabytes": 172.4,
+   "quick": true,
+   "code": [
+    "code/core/common.py",
+    "code/core/coupling.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "core.printed_formula",
+   "group": "cluster",
+   "kind": "cross-check",
+   "script": "code/core/printed_formula.py",
+   "args": [],
+   "env": {},
+   "stdout": "data/core/printed_formula.log",
+   "delete_first": [],
+   "inputs": [
+    "data/core/assembly.json",
+    "data/core/filters.json"
+   ],
+   "outputs": [
+    "data/core/printed_formula.json",
+    "data/core/printed_formula.log"
+   ],
+   "seconds": 0.1,
+   "megabytes": 31.0,
+   "quick": true,
+   "code": [
+    "code/core/printed_formula.py"
+   ]
+  },
+  {
+   "id": "coreT4.second",
+   "group": "transfer",
+   "kind": "cross-check",
+   "script": "code/coreT4/second_estimate.py",
+   "args": [],
+   "env": {
+    "ERDOS170_REUSE": "coreT4.second"
+   },
+   "stdout": "data/coreT4/second_estimate.log",
+   "delete_first": [],
+   "inputs": [
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/coreT4/second_estimate.json",
+    "data/coreT4/second_estimate.log"
+   ],
+   "seconds": 7.6,
+   "megabytes": 163.4,
+   "quick": true,
+   "code": [
+    "code/core/common.py",
+    "code/coreT4/second_estimate.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  },
+  {
+   "id": "e2run.xi_cell",
+   "group": "gap-excess-large",
+   "kind": "cross-check",
+   "script": "code/e2run/xi_cell.py",
+   "args": [],
+   "env": {
+    "ERDOS170_REUSE": "e2run.xi_cell"
+   },
+   "stdout": "data/e2run/xi_cell.log",
+   "delete_first": [],
+   "inputs": [
+    "data/e2run/assembly_A.json",
+    "data/main/f9_t0.95_c13.27_e0.0024.npy",
+    "data/ref2/Ytilde.json",
+    "data/refaudit/approx.json",
+    "data/refaudit/table.json"
+   ],
+   "outputs": [
+    "data/e2run/xi_cell.log"
+   ],
+   "seconds": 6.1,
+   "megabytes": 161.4,
+   "quick": true,
+   "code": [
+    "code/e2run/g/bounds.py",
+    "code/e2run/g/common.py",
+    "code/e2run/g/filters.py",
+    "code/e2run/xi_cell.py",
+    "code/filtA/exact.py",
+    "code/ref2/base.py",
+    "code/ref2/ycert.py",
+    "code/ref2/ysolve.py",
+    "code/refaudit/certify.py",
+    "code/refaudit/core.py",
+    "code/refaudit/data.py",
+    "code/refaudit/opnorm.py",
+    "code/refaudit/wext.py"
+   ]
+  }
+ ]
+}

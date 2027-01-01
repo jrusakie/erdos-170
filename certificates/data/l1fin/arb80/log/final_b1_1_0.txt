@@ -1,0 +1,1 @@
+final b1_1_0 {'final:S': (1, 'min slack 1.04e-05', 'below -1e-9: 0'), 'final:mu': (71, 'min slack 3e-09', 'below -1e-9: 0'), 'final:sb': (19, 'min slack 8.69e-06', 'below -1e-9: 0'), 'final:p2': (25, 'min slack 6.09e-07', 'below -1e-9: 0'), 'final:steps': (120, 'min slack 3e-09', 'below -1e-9: 0')} time 54

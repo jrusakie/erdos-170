@@ -1,0 +1,256 @@
+% Consequences of the main result. No input to its proof.
+\section{Near-minimal rulers and their long distances}\label{app:rulers}
+
+There is a discrete consequence of the equality case. Near-minimal rulers
+have to concentrate a specified fraction of their marks near one end.
+Moreover, almost every integer distance from $\lceil\bref N\rceil$ to $N$
+is realized by just one pair. Here we give a finite version of both
+statements. The constants are chosen for ease of checking.
+
+\subsection{An endpoint correction}\label{app:rulers-correction}
+
+\begin{prop}\label{prop:rulers-correction}
+For a restricted ruler $A$ of span $N\ge1$ put $\ell=1/(N+1)$.
+There exists an absolutely continuous feasible measure $\mu$ of mass
+$M=(\abs A+2/\pi)\sqrt\ell$ on $[0,1]$. It respects reflection of the ruler.
+Consequently
+\[
+             F(N)>c\sqrt{N+1}-2/\pi .
+\]
+\status{paper}
+\end{prop}
+\begin{proof}
+Use coordinates on $[0,N+1]$ before scaling. Start with one unit cell
+$[j,j+1]$ of density $1$ for each $j\in A$. Both end cells occur
+since the distance $N$ occurs. Add
+\[
+ E(x)+E(N+1-x),\qquad E(x)=\max\{0,(\pi x)^{-1/2}-1\}
+ \quad(x>0).
+\]
+Values at the endpoints are immaterial. The integral of each increment
+is $1/\pi$. Let $f$ be this new density, zero outside $[0,N+1]$.
+
+By the triangle argument in Step~2 of Section~\ref{sec:reduction-outline},
+$(f\ac f)(t)\ge1$ for $0\le t\le N$. For $N<t<N+1$ put $r=N+1-t$.
+On $0<x<r$ the product $f(x)f(t+x)$ is at least
+$1/(\pi\sqrt{x(r-x)})$, because both points are in end cells.
+Its integral is at least $1$, by $x=r\sin^2 v$. Symmetry covers
+negative lags. The density $\ell^{-1/2}f(x/\ell)$ therefore gives
+the stated measure, since its autocorrelation density is
+$(f\ac f)(t/\ell)$. Proposition~\ref{prop:reduction} gives $M\ge c$.
+Equality is impossible by Corollary~\ref{cor:rigidity}, since both
+minimizers have an atom.
+\end{proof}
+
+\paragraph{Comparison with the formal finite bound.}
+For the numerical inequality in Proposition~\ref{prop:rulers-correction}
+there is a slightly stronger conclusion in Lean.
+The theorem \id{Erdos170.erdos170.strict_finite} gives
+\[
+   F(N)>c\sqrt{N+1}-(1-\exp(-1))\qquad (N\ge0).
+\]
+Indeed $1-\exp(-1)<2/\pi$. The series for $\exp(1)$ gives
+$\exp(1)\le 1+1+1/2+(1/6)/(1-1/4)<11/4$, and polynomial division gives
+\[
+   \frac{22}{7}-\pi=\int_0^1\frac{x^4(1-x)^4}{1+x^2}\dd x>0.
+\]
+Thus $\exp(-1)+2/\pi>4/11+7/11=1$.
+The construction in Proposition~\ref{prop:rulers-correction} also
+provides a feasible measure for each ruler. We use that measure below.
+
+\subsection{What remains after completing the squares}\label{app:rulers-reserve}
+
+Let $\mu$ be any feasible measure of mass $M$ with $M^2\le\Mbound$.
+Orient it by Theorem~\ref{thm:localization}. Throughout this appendix put
+\[
+ s=\sqrt{(M^2-c^2)/(2c)},\qquad z=\mass e,\qquad
+ q=\norm{\fL}^2,\qquad d=\int x\dd\eta(x).
+\]
+Thus $s^2=J+J^2/(2c)$ and $s<3\cdot10^{-5}$ by
+\eqref{eq:reference-enclosures}. Use the notation of
+\eqref{eq:identity-cluster}--\eqref{eq:identity-Dt} for the oriented measure.
+
+\begin{lem}\label{lem:rulers-reserve}
+We have
+\[
+ V\le5s^2,\quad \sqrt q\le36s,\quad z\le80s^2,\quad
+ \gamma\le7200s^2,\quad \abs{\alpha'}\le3s .
+\]
+\status{paper}
+\end{lem}
+\begin{proof}
+Retain three terms discarded in Section~\ref{sec:asm-local}.
+For the gap, the last four coefficient bounds of
+Section~\ref{app:translation}, paragraph~9, leave at least $0.00014$
+in $\nk(x)-\gamma\Qg(L_x^{(i)})$ on $[0.02,\bref)$.
+The second bound there is for the polynomial multiplied by
+$(0.16019-x)^2\le0.11019^2$, and $0.000009775>0.00014\cdot0.11019^2$.
+For the excess, \eqref{eq:translation-e} leaves at least
+$0.058-0.0453=0.0127$. Integrating as in paragraph~10 of that section
+keeps $0.00014\,G([0.02,\bref))$ and $0.0127z$, respectively.
+
+For $V>0$ take $B=c_2^\pm$ and
+$u_0=V(c_1^\pm)_-/(2B)$ with the appropriate sign for $\alpha'$.
+At the end of Section~\ref{app:cluster-assembly}, writing $u=\abs{\alpha'}$,
+we may keep
+\[
+ B u^2+V c_1^\pm u\ge B(u-u_0)^2-Bu_0^2.
+\]
+The term $-Bu_0^2$ is already allowed for by the last term of
+$V\bcl(V)$ in \eqref{eq:cluster-beta}. All subtractions in that
+formula are nonnegative, so
+$Bu_0^2\le(2.1528-0.2086)V$ by Theorem~\ref{thm:cluster}(b).
+At $V=0$ set $B=1.906$, $u_0=0$ and use \eqref{eq:cluster-zero}.
+In either case $B\ge1.594$ and \eqref{eq:asm-sum} strengthens to
+\begin{equation}\label{eq:rulers-reserve}
+ s^2\ge0.20735V+0.000774q+0.0127 z+
+           0.00014\,G([0.02,\bref))+B(u-u_0)^2.
+\end{equation}
+This proves the first three bounds. For the fourth add
+$G((0,0.02))\le5.70V$ from (D10). For the last, weighted
+Cauchy--Schwarz gives
+\[
+ Bu^2\le\left(1+\frac{1.9442}{0.20735}\right)
+   \left(B(u-u_0)^2+\frac{0.20735}{1.9442}Bu_0^2\right)
+   \le\left(1+\frac{1.9442}{0.20735}\right)s^2<9B s^2
+\]
+when $s>0$. When $s=0$, $V=u_0=u=0$.
+\end{proof}
+
+\subsection{Returning to the original measure}\label{app:rulers-undo}
+
+\begin{thm}\label{thm:rulers-stability}
+For the above orientation we have
+\begin{align}
+ \abs{a_1-\aref}&\le4s,\qquad d\le16s,\qquad
+     \int_{[0,\cutp)} x^2\dd\mu(x)\le165s^2,\label{eq:rulers-first}\\
+ \mu([\cutp,\bref))&\le7200s^2,\qquad
+ \sup_{\cutp\le t\le1}\abs{\mu([t,1])-\muref([t,1])}\le300s .
+ \label{eq:rulers-last}
+\end{align}
+\status{paper}
+\end{thm}
+\begin{proof}
+First, $\abs{a_1-\aref}\le\abs{\alpha'}+\gamma\le4s$ by
+Lemma~\ref{lem:rulers-reserve}. If $d>0$, apply Lemma~\ref{lem:endpoint-masses}
+at $r=d/2$. By Chebyshev's inequality,
+$\mu([0,r))\le4a_1 V/d^2$. A point of law $\eta$ lies in $[0,2d]$
+with probability at least $1/2$ by Markov's inequality. Subtracting
+such a point from any point of $(1-r,1]$ gives a point of
+$(1-5d/2,1]\subset[\bref,1]$. Hence
+\[
+ \tfrac12\mu((1-r,1])\le\hb((1-5d/2,1])\le\frac{5d}{2a_1}+z .
+\]
+If $d\ge z$ this yields $d^2\le8(5+2a_1)V\le51V\le255s^2$.
+Otherwise $d<z\le80s^2$. Thus $d\le16s$, also when $d=0$.
+Use $a_1\le0.630288$ to bound $a_1(V+d^2)\le165s^2$.
+Further, subtracting any $y\in[0,\cutp)$ from $x\in[\cutp,\bref)$
+gives $0<x-y<\bref$, so $\mu([\cutp,\bref))\le\gamma$.
+
+It remains to control the tails of $\tau$. Write $H_t=[t,\infty)$.
+The law $K$ of $S$ is nonnegative, even though its individual factors
+$M_i$ need not be. By Theorem~\ref{thm:kernels},
+$\EE\abs S\le\sqrt{11.6V/0.95}\le8s$. Since
+$\norm{\Dt}_\infty\le 1/a_1+1/\aref+0.006212\cdot5.283<4$,
+\begin{equation}\label{eq:rulers-shift}
+ \left|\int_{H_t}\Dt-\int_{H_t}K\conv\Dt\right|
+ \le 4\,\EE\abs S\le32s .
+\end{equation}
+Indeed, translating a half-line by $S$ changes it on a set of length
+$\abs S$. Also
+\[
+ \int_{\bref-0.055}^{1.055}\Lambda(x)^{-1}\dd x
+ \le\ee^{0.22}/(4\cdot0.055)<6 .
+\]
+For $f_i=M_i\conv\Dt$, Cauchy--Schwarz in $x$ and then in the
+component weights gives
+\[
+ \norm{K\conv\Dt}_1
+ \le\sum_i\eta_i\norm{M_i}_1\norm{f_i}_1
+ \le 1.08\sqrt{6q}\le98s.
+\]
+Here the component norms are total variations, including $M=\delta_0$
+at $V=0$. Since $\hb=G+(h+\alpha'p+\Dt)\dd x+e$,
+$\int\abs p<3$ and $\gamma+z\le7280s^2$, for $t\ge\cutp$ we obtain
+\[
+ \abs{\hb(H_t)-\muref(H_t)}
+ \le\gamma+z+9s+32s+98s\le140s .
+\]
+
+Finally, $\hb$ moves each point $x$ of $\tau$ to $x-y$ for an
+independent $y$ of law $\eta$. For $y\ge0$, at least half the pairs
+with $x\in[t,t+y)$ are moved, using a fresh independent shift, into
+$[t-2d,t+y)$. This interval has $\hb$-mass at most
+$\gamma+z+(y+2d)/a_1$ by the split. Thus
+\[
+ 0\le\tau(H_t)-\hb(H_t)=\int\tau([t,t+y))\dd\eta(y)
+ \le2(\gamma+z)+6d/a_1\le156s ,
+\]
+using $a_1\ge0.621922$. This proves \eqref{eq:rulers-last} since
+$\mu(H_t)=\tau(H_t)$ for $t\ge\cutp$.
+\end{proof}
+
+\subsection{Integer distances realized only once}\label{app:rulers-long}
+
+For a restricted ruler $A$ of span $N\ge1$ put
+\[
+ \nu_A=\sqrt\ell\sum_{j\in A}\delta_{j/N},\qquad
+ r_A(j)=\#\{a\in A:a+j\in A\}.
+\]
+Thus $r_A(j)\ge1$ for $1\le j\le N$.
+
+\begin{cor}\label{cor:rulers-long}
+Suppose $M=(\abs A+2/\pi)/\sqrt{N+1}$ satisfies $M^2\le\Mbound$,
+and take $s=\sqrt{(M^2-c^2)/(2c)}$. After possibly reflecting $A$ in
+the midpoint of $[0,N]$,
+\begin{align}
+ \sup_{\cutp\le t\le1}\abs{\nu_A([t,1])-\muref([t,1])}
+    &\le300s+2\sqrt\ell ,\label{eq:rulers-count}\\
+ \ell\sum_{j=\lceil\bref N\rceil}^{N}(r_A(j)-1)
+    &\le1000s+8\sqrt\ell .\label{eq:rulers-repeats}
+\end{align}
+In particular, if $\abs{A_N}/\sqrt N\to c$, then the oriented measures
+$\nu_{A_N}$ converge weakly to $\muref$. The number of integers
+$j\in[\bref N,N]$ with more than one representation is $o(N)$.
+\status{paper}
+\end{cor}
+\begin{proof}
+Use Proposition~\ref{prop:rulers-correction} and
+Theorem~\ref{thm:rulers-stability}. Each $j/N$ lies in its own scaled cell
+$[j\ell,(j+1)\ell]$. Replacing cell mass by a point changes a tail by
+at most $\sqrt\ell$, since only the cell cut by its boundary can
+contribute an error. Removing the two added densities costs at most
+$(2/\pi)\sqrt\ell$. This proves \eqref{eq:rulers-count}. For $x\ge\cutp$,
+take the complementary open tail, using continuity of measures along
+monotone sequences. Since $\mass{\nu_A}\le M$ and $M-c\le s^2$, we get
+\[
+ \nu_A([0,x])-\muref([0,x])\le301s+2\sqrt\ell .
+\]
+For $0\le x<\cutp$ this upper bound still holds by monotonicity,
+because $\muref([0,x])=\muref([0,\cutp])$. For $r\ge\bref$, first
+replace the upper mark in each pair using \eqref{eq:rulers-count},
+then the lower mark using this last bound. More explicitly,
+\begin{align*}
+  (\nu_A\ac\nu_A)([r,1])
+  &=\int\nu_A([x+r,1])\dd\nu_A(x)\\
+  &\le \int_{[r,1]}\nu_A([0,y-r])\dd\muref(y)
+                      +M(300s+2\sqrt\ell)\\
+  &\le (\muref\ac\muref)([r,1])+(M+c)(301s+2\sqrt\ell).
+\end{align*}
+At $r=\bref$ the first term on the last line is $1-\bref$ by
+\eqref{eq:reference-E1}. The left side is
+$\ell\sum_{j=\lceil\bref N\rceil}^N r_A(j)$. The contribution of one pair per
+required lag is at least $1-\bref-\ell$. Now $M+c<3.2$, proving
+\eqref{eq:rulers-repeats}.
+
+Under the limit hypothesis the cutoff holds eventually and $s\to0$.
+In the continuous embeddings the initial part $a_1\eta$ tends weakly
+to $\aref\delta_0$ by \eqref{eq:rulers-first}. The rest tends to
+$h\dd x$ by \eqref{eq:rulers-last}, since the tails determine weak
+convergence there. Testing against any continuous function, passage to
+$\nu_A$ costs at most $M$ times its modulus of continuity at $\ell$,
+plus $(2/\pi)\sqrt\ell$ times its supremum norm. The last assertion
+follows from \eqref{eq:rulers-repeats}, since each repeated lag contributes
+at least one to the sum.
+\end{proof}
+

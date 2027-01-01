@@ -1,0 +1,20 @@
+ diagnostic (rounded) Re s>=-1.0: 1 pairs of zeros, min M estimate 0.1547 on the line (boxes 99), L2 estimate 0.1370 (tail 0.050, boxes 5290), legacy C estimate 0.5277 on 1.0
+ directed majorant 1.0 0.5175416371885802 over 6025 intervals
+ diagnostic (rounded) Re s>=-1.4: 1 pairs of zeros, min M estimate 0.0363 on the line (boxes 173), L2 estimate 0.1624 (tail 0.069, boxes 6152), legacy C estimate 0.8612 on 1.4
+ directed majorant 1.4 0.8442154090724276 over 6155 intervals
+ diagnostic (rounded) Re s>=-1.7: 2 pairs of zeros, min M estimate 0.0892 on the line (boxes 219), L2 estimate 0.1833 (tail 0.092, boxes 6248), legacy C estimate 1.2417 on 1.7
+ directed majorant 1.7 1.2217338673378786 over 6912 intervals
+ diagnostic (rounded) Re s>=-2.1: 3 pairs of zeros, min M estimate 0.0651 on the line (boxes 353), L2 estimate 0.2277 (tail 0.140, boxes 6838), legacy C estimate 2.1501 on 2.1
+ directed majorant 2.1 2.114007017493136 over 8327 intervals
+ diagnostic (rounded) Re s>=-3.12: 9 pairs of zeros, min M estimate 0.0209 on the line (boxes 1023), L2 estimate 0.4255 (tail 0.559, boxes 8510), legacy C estimate 9.6175 on 3.12
+ directed majorant 3.12 9.588879510673499 over 12781 intervals
+  s_1 = -0.039876237234061982 4.4952689069355348 i   c_1 = 0.529630450415342 0.00153755521259661 i   2|c|=1.0592654
+  s_2 = -1.4939357251198632 10.851195365733931 i   c_2 = 0.00738278898561857 -0.00427085356084294 i   2|c|=0.017058225
+  s_3 = -1.9483995559046172 17.170832747939703 i   c_3 = -0.0117124531576475 -0.00531376135085445 i   2|c|=0.025722956
+  s_4 = -2.2391580098136871 23.473672076528350 i   c_4 = -0.0211902104482292 -0.00152353192037912 i   2|c|=0.042489818
+  s_5 = -2.4598580827533291 29.766817611907390 i   c_5 = -0.0163229322161474 0.00370159334159028 i   2|c|=0.033474761
+  s_6 = -2.6453242228890300 36.055429551712642 i   c_6 = -0.00233384873886144 0.00587330125797050 i   2|c|=0.012640019
+  s_7 = -2.8081672938158797 42.343293944434937 i   c_7 = 0.00951988122234513 0.00336250961330419 i   2|c|=0.020192534
+  s_8 = -2.9513564817243451 48.632053458846961 i   c_8 = 0.0113149025127242 -0.00139202583282014 i   2|c|=0.022800417
+  s_9 = -3.0756771495386891 54.921346375214976 i   c_9 = 0.00390429935900050 -0.00437739564518510 i   2|c|=0.011731180
+time 220.3

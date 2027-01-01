@@ -1,0 +1,180 @@
+loaded Ref + ybuild (17.3 s)
+--- refaudit transfer constants: exact re-evaluation vs table.json (4 digits)
+  refaudit Aerr                                              8.4730262e-34   table.json 8.474e-34 (stored >= exact)
+  refaudit Berr                                              1.4622420e-33   table.json 1.463e-33 (stored >= exact)
+  refaudit Herr                                              4.4786303e-33   table.json 4.479e-33 (stored >= exact)
+  refaudit Werr                                              9.4079655e-32   table.json 9.408e-32 (stored >= exact)
+  refaudit E1h                                               5.0300828e-32   table.json 5.031e-32 (stored >= exact)
+  refaudit E2h                                               8.3067453e-31   table.json 8.307e-31 (stored >= exact)
+  refaudit E1w                                               1.0701104e-29   table.json 1.071e-29 (stored >= exact)
+  refaudit E2w                                               3.2537201e-26   table.json 3.254e-26 (stored >= exact)
+  refaudit EW                                                2.9720847e-27   table.json 2.973e-27 (stored >= exact)
+  refaudit EW1                                               2.2709358e-26   table.json 2.271e-26 (stored >= exact)
+  refaudit EW2                                               2.1590730e-25   table.json 2.160e-25 (stored >= exact)
+  refaudit E1phi                                             2.8591693e-32   table.json 2.860e-32 (stored >= exact)
+  refaudit E2phi                                             5.1304681e-31   table.json 5.131e-31 (stored >= exact)
+  refaudit EF                                                9.4434912e-32   table.json 9.444e-32 (stored >= exact)
+  refaudit EF1                                               5.7247241e-31   table.json 5.725e-31 (stored >= exact)
+  refaudit EF2                                               5.4725459e-29   table.json 5.473e-29 (stored >= exact)
+  Ep (ref2 formula, exact inputs)                            8.2625376e-31   ref2 stored 8.2660e-31
+  Ep1 (ref2 formula, exact inputs)                           1.1383912e-29   ref2 stored 1.1389e-29
+  EY (ref2 formula, exact inputs)                            4.5349258e-26   ref2 4.5363e-26
+  EYx1 (ref2 formula, exact inputs)                          8.3889173e-26   ref2 8.3915e-26
+  EYx2 (ref2 formula, exact inputs)                          1.4136174e-25   ref2 1.4141e-25
+  EYa (ref2 formula, exact inputs)                           1.4136174e-25   ref2 1.4141e-25
+  EY1 (ref2 formula, exact inputs)                           1.2105738e-24   ref2 1.2109e-24
+  ER1 (ref2 formula, exact inputs)                           5.5148361e-26   ref2 5.5150e-26
+  ER2 (ref2, no seam terms) (ref2 formula, exact inputs)     5.2522591e-25   ref2 5.2545e-25
+--- approximants: sups, L1 norms, jumps (exact PW)
+  approx sup|h~'|                                            3.4543087
+  approx sup|h~''|                                           8.7979056
+  approx sup|h~'''|                                          38.106047
+  approx sup|p~|                                             5.2829044
+  approx sup|p~'|                                            24.289078
+  approx sup|p~''|                                           92.626439
+  approx sup|p~'''|                                          519.98875
+  approx sup|Y~|                                             5.8958248
+  approx sup|Y~'|                                            36.368698
+  approx sup|Y~''|                                           152.08937
+  approx sup|Y~'''|                                          746.76427
+  approx sup|W~| [b,1.32]                                    1.2982750
+  approx sup|W~'| [b,1.32]                                   2.9209794
+  approx sup|W~''| [b,1.32]                                  12.944993
+  approx sup|W~'''| [b,1.32]                                 57.928341
+  approx int|h~'|                                            1.6020322
+  approx int|h~''|                                           3.8648572
+  approx int|p~|                                             2.3834314
+  approx int|Y~|                                             3.3575033
+  approx int|We~'| on [-1.04,1.04]                           4.0164891
+  approx int|We~''| on [-1.04,1.04]                          13.039813
+  e4'' = sup|r4''|, r4 = a~p~ + S_h~ p~ + h~ (new)           5.6687059e-36
+  er'' = sup|residual''| of Y~ on [b,1] (ref2's er2)         1.6624917e-23
+  e4 (ref2)                                                  2.4411749e-43
+  e4' (ref2)                                                 1.6999032e-39
+  er (ref2)                                                  2.5742761e-30
+  er' (ref2)                                                 3.8839833e-27
+  sum |value jumps| of h~ (seams, b~ excl.)                  9.4363540e-91
+  sum |jumps of h~'| (b~ excl.)                              2.8358824e-43
+  h~(b~+) = eps2                                             7.7007669e-152
+  sum |value jumps| of p~ (seams)                            5.2246603e-43
+  sum |jumps of p~'| (seams)                                 3.0341878e-39
+  sum |value jumps| of Y~ (seams)                            6.7014600e-31
+  sum |value jumps| of We~ (seams)                           3.5436663e-33
+  sum |jumps of We~'| (seams)                                4.0987785e-30
+  defect of jump of W~' at 1-b~ vs -w(b)/a^2                 9.7835387e-30
+  defect of jump of W~' at 1+b~ vs +w(b)/a^2                 1.2666055e-44
+  defect of jump of p~' at 1-b~ vs -p(b+)/a^2                3.6279511e-43
+  |h~'(1-b~-)|                                               5.5122325e-151
+--- genuine a-priori bounds for the exact functions (identities of note 2.2; no approximant sup is used as a stand-in)
+  crude genuine sup|h*^(0)|                                  1.5959125
+  crude genuine sup|h*^(1)|                                  8.1303342
+  crude genuine sup|h*^(2)|                                  62.127221
+  crude genuine sup|h*^(3)|                                  474.73959
+  crude genuine sup|p*^(0)|                                  5.2829044
+  crude genuine sup|p*^(1)|                                  80.257760
+  crude genuine sup|p*^(2)|                                  1688.5710
+  crude genuine sup|p*^(3)|                                  21294.371
+  crude genuine sup|W*^(0)|                                  13.870213
+  crude genuine sup|W*^(1)|                                  105.98799
+  crude genuine sup|W*^(2)|                                  1604.8338
+  crude genuine sup|W*^(3)|                                  16121.444
+  crude genuine sup|Wp*^(0)|                                 61.536561
+  crude genuine sup|Wp*^(1)|                                 1043.4636
+  crude genuine sup|Wp*^(2)|                                 21798.576
+  crude genuine sup|Wp*^(3)|                                 317381.76
+  crude genuine sup|R*^(0)|                                  75.406774
+  crude genuine sup|R*^(1)|                                  1149.4516
+  crude genuine sup|R*^(2)|                                  23403.410
+  crude genuine sup|R*^(3)|                                  333503.20
+  crude genuine sup|Y*^(0)|                                  1045.9080
+  crude genuine sup|Y*^(1)|                                  15154.988
+  crude genuine sup|Y*^(2)|                                  263696.97
+  crude genuine sup|Y*^(3)|                                  3007994.6
+  crude genuine sup|phi*^(0)|                                1.4912478
+  crude genuine sup|phi*^(1)|                                7.6414104
+  crude genuine sup|phi*^(2)|                                38.928965
+  crude genuine sup|zeta*^(0)|                               2016.1651
+  crude genuine sup|zeta*^(1)|                               9390.1389
+  crude genuine sup|zeta*^(2)|                               163627.89
+  check: K |h*| (alternative bound of sup|p*|)               10.395328
+  Ep1' (own derivation, note 3.3)                            1.8774979e-29
+  Ep1 used = max(ref2 formula, own)                          1.8774979e-29
+  Delta(W*p)' (own, with W~ seam terms)                      5.4137663e-26   ref2 ER1 5.5148e-26
+  Delta R' (own)                                             7.6847020e-26
+  EY1' (own derivation, note 3.3)                            1.2117287e-24
+  EY1 used = max(ref2 formula, own)                          1.2117287e-24
+--- Ep2: |p*'' - p~''| on (b,1) off the strips at b, 1-b
+    Ep2 term e4''                                            5.6687059e-36
+    Ep2 term Ea sup|p~''|                                    7.8482624e-32
+    Ep2 term Eh2 (h'')                                       8.3067453e-31
+    Ep2 term T2+T3 (correlations)                            1.4238954e-28
+    Ep2 term T4 (p(b+) h'(b+t))                              9.5604138e-30
+    Ep2 term T5 (h'(1-t)/a^2)                                1.5190645e-31
+    Ep2 term T6 (p'(1-t)/a)                                  3.0015640e-29
+    Ep2 term tau (seams of h~, p~)                           3.6095179e-42
+  Ep2 >= |p*''-p~''| on (b,1) off strips                     2.9209454e-28
+  tight genuine sup|p*''| (inside strips too)                92.626439
+  strip constant for p'' (ref2 1.2 style): Ep2 + 16Eb (S3 + sup|p~'''| ext) 8.0277763e-28
+--- Delta R'' and EY2: |Y*'' - Y~''| on (b,1.2) off the strips at b, 2b, 1-2b, 1-b, 1+b
+    Delta R'' term W*''-W~''                                 2.1590730e-25
+    Delta R'' term int (We*''-We~'') p*                      5.1461944e-25
+    Delta R'' term int We~'' (p*-p~)                         1.3974150e-29
+    Delta R'' term jumps of We' x p                          2.4614768e-28
+    Delta R'' term w(b) x p'                                 1.8693821e-29
+    Delta R'' term W~ seams                                  2.1739527e-29
+  Delta(W*p)'' >= |(W*p)*''-(W*p)~''| off strips (with seams) 5.1492000e-25   ref2 ER2 (no seam terms) 5.2523e-25
+  Delta R'' >= |R*''-R~''| off strips                        7.3082730e-25
+    EY2 term Delta R''                                       7.3082730e-25
+    EY2 term er''                                            1.6624917e-23
+    EY2 term Y*h'' and Y o h'' (each)                        5.4635300e-25
+    EY2 term h'(b+) Y(x-b)                                   4.3293160e-25
+    EY2 term Y'(x-1)/a, Y'(1-x)/a                            1.9338131e-24
+    EY2 term h~ seams                                        3.3439732e-42
+    EY2 term Ea sup|Y~''|                                    1.2886572e-31
+  EY2 >= |Y*''-Y~''| on (b,1.2) off strips                   3.3219230e-23
+  tight genuine sup|Y*''| (inside strips too)                152.08937
+  strip constant for Y'' (ref2 1.2 style): EY2 + 16Eb (S3 + sup|Y~'''| ext) 3.3289624e-23
+--- tight genuine sups of the exact functions (approximant sup + transfer + 16 Eb x crude next derivative)
+  tight genuine sup|h*^(0)|                                  1.5959125
+  tight genuine sup|h*^(1)|                                  3.4543087
+  tight genuine sup|h*^(2)|                                  8.7979056
+  tight genuine sup|p*^(0)|                                  5.2829044
+  tight genuine sup|p*^(1)|                                  24.289078
+  tight genuine sup|p*^(2)|                                  92.626439
+  tight genuine sup|W [b,1.32]*^(0)|                         1.2982750
+  tight genuine sup|W [b,1.32]*^(1)|                         2.9209794
+  tight genuine sup|W [b,1.32]*^(2)|                         12.944993
+  tight genuine sup|Y*^(0)|                                  5.8958248
+  tight genuine sup|Y*^(1)|                                  36.368698
+  tight genuine sup|Y*^(2)|                                  152.08937
+  fix3s DEL1 check W value: E + 16Eb x genuine sup           2.9721531e-27   genuine sup 2.92098 <= fix3s stand-in 1002.92
+  fix3s DEL1 check Y value: E + 16Eb x genuine sup           1.4136259e-25   genuine sup 36.3687 <= fix3s stand-in 1036.37
+  fix3s DEL1 check h value: E + 16Eb x genuine sup           8.5295198e-32   genuine sup 3.45431 <= fix3s stand-in 1003.45
+  fix3s DEL1 check p value: E + 16Eb x genuine sup           1.3945179e-30   genuine sup 24.2891 <= fix3s stand-in 1024.29
+  fix3s DEL1 check W': E + 16Eb x genuine sup                2.2720362e-26   genuine sup 12.945 <= fix3s stand-in 1012.94
+  fix3s DEL1 check Y': E + 16Eb x genuine sup                1.2117323e-24   genuine sup 152.089 <= fix3s stand-in 1152.09
+  fix3s DEL1 check h': E + 16Eb x genuine sup                2.5613551e-31   genuine sup 8.79791 <= fix3s stand-in 1008.8
+  fix3s DEL1 check p': E + 16Eb x genuine sup                2.0942055e-29   genuine sup 92.6264 <= fix3s stand-in 1092.63
+  fix3s: max over the sup constants (must be < DEL1 = 1e-20) 1.2117323e-24
+  Ez0 (ref2 formula, exact inputs, own Delta R)              9.1549610e-26   ref2-01: 9.15e-26
+  EzF (ref2 formula, exact inputs, own Delta R)              2.7139946e-25   ref2-01: 2.714e-25
+  Ez1 (ref2 formula, exact inputs, own Delta R)              7.3094241e-25   ref2-01: 7.319e-25
+  Ez2 with ref2 EY1 (ref2 formula, exact inputs, own Delta R) 4.9687374e-24   ref2-01: 4.979e-24
+  Ez2 with EY1 used (ref2 formula, exact inputs, own Delta R) 4.9705806e-24   ref2-01: 4.979e-24
+  core-01 M* check: tight genuine sup h                      1.5959125   <= 91.67
+  core-01 M* check: tight genuine sup h'                     3.4543087   <= 91.67
+  core-01 M* check: tight genuine sup h''                    8.7979056   <= 91.67
+  core-01 M* check: tight genuine sup W                      1.2982750   <= 91.67
+  core-01 M* check: tight genuine sup W'                     2.9209794   <= 91.67
+  core-01 M* check: tight genuine sup W''                    12.944993   <= 91.67
+  core-01 M* check: tight genuine sup p                      5.2829044   <= 91.67
+  core-01 M* check: tight genuine sup p'                     24.289078   <= 91.67
+  core-01 M* check: tight genuine sup Y                      5.8958248   <= 91.67
+  core-01 M* check: tight genuine sup Y'                     36.368698   <= 91.67
+  core-01 M* check: tight genuine sup phi                    1.2582966   <= 91.67
+  core-01 M* check: tight genuine sup phi'                   2.1644725   <= 91.67
+  core-01 M* check: tight genuine sup phi''                  5.5127745   <= 91.67
+  core-01 M* check: tight genuine sup zeta^                  4.6081506   <= 91.67
+  core-01 M* check: tight genuine sup zeta^'                 20.323866   <= 91.67
+  core-01 M* check: tight genuine sup zeta^''                82.832823   <= 91.67
+done 23.5 s

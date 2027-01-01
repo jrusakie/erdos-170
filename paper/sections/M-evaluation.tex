@@ -1,0 +1,579 @@
+% Alternative proof interface. All test inputs here have fixed domains.
+\section{From fixed tables to an approximation at every order}\label{app:evaluation}
+
+This appendix describes a second way to check the part of the proof that
+selects and evaluates the stationary mass. It also specifies the boundary
+between the Lean theorems and the external calculations. The implication
+proved here has two uses. A bound on the stationary mass gives an upper
+bound for the ruler constant as soon as the profile is feasible. Equality
+requires the lower bound against all competitors in
+Sections~\ref{sec:localization}--\ref{sec:assembly}.
+
+Use the namespace \id{Ruler170.Stationary} unless indicated otherwise.
+The predicate \id{Value} refers only to the window and the three equations
+of Section~\ref{sec:reference}. The real \id{number} is selected from this
+predicate by classical choice. All uses of it below follow the proof of
+existence and uniqueness. In particular there is no selection by the
+digits of the answer, by the minimum over measures or by a limit of rulers.
+
+\subsection{The interface}\label{app:fixed}
+
+Write $I=[0.160103,0.160297]$, $a_0=\ta$, $b_0=\tb$ and
+$(H,V,P)=(\tih,\tw,\tp)$ from Appendix~\ref{app:reference}. In this
+appendix $H,V,P$ denote functions. Extend all three by zero off $[b_0,1]$.
+Their values at the interior knots are taken from the right, and their
+values at $1$ are taken from the left. Thus each is a bounded Borel function.
+The matrix and strip tests will only involve these fixed trial functions.
+In the source they are arguments called \id{h}, \id{v} and \id{p}.
+
+\begin{thm}[Implications of the fixed tests]\label{thm:fixed-evaluation}
+Suppose the tests \id{Tables} of Sections~\ref{app:fixed-rows}
+and~\ref{app:fixed-strip} hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The equations select a unique mass in the window. It satisfies
+the two central error estimates of Theorem~\ref{thm:reference} for
+$\mref$ and $\mref^2$.
+\item With the two additional one-variable tests in
+Section~\ref{app:fixed-series}, the finite formula there has error
+less than $2^{-n}$ in $\mref$ for every $n\ge0$.
+\item With the separate test \id{Hundred} of
+Section~\ref{app:fixed-hundred}, the four decimal intervals of
+Theorem~\ref{thm:digits} hold.
+\end{enumerate}
+\status{Lean implications + rational input checks}
+\end{thm}
+
+The Lean endpoints are \id{Tables.select}, \id{Arc.enclosure} after
+\id{Tables.arc}, \id{Series.Narrow.accuracy} and
+\id{Hundred.enclosure}. The finite input checks are in
+\file{checks/reference.py} and \file{checks/precision.py}. They use
+the coefficient lists and the rational operations of
+Section~\ref{app:reference-exact}. The kernel does not execute these
+programs. A proof of the implications follows, with details of the
+additional tests.
+
+\subsection{Two row-sum tests for the inverse}\label{app:fixed-rows}
+
+Use the centres $y_i$, length $\ell$ and matrices $M,M'$ of
+\eqref{eq:reference-matrix} with $n=400$. Write $A$ for either matrix.
+For a finite matrix let $\|\cdot\|_\infty$ be the maximum absolute row
+sum. The two tests ask for a matrix $W$ such that
+\begin{equation}\label{eq:fixed-test}
+ \|W\|_\infty\le w,\qquad
+ \|A-W(a_0 I+A)\|_\infty\le10^{-6}.
+\end{equation}
+Use $(w,Q)=(2.769,6.02)$ for $M$ and $(1.6385,4.22)$ for $M'$.
+In both cases $1+w\le(a_0-10^{-6})Q$.
+
+\paragraph{Finite verification.}
+In the notation of the integer calculation of
+Section~\ref{app:reference-exact}, let $A_d$ denote the dyadic version
+of $A$ and $X$ the dyadic proposal for the inverse, after division by
+the scale. Use $W=A_d X$. The exact identity
+\[
+ A-W(a_0I+A)=(A-A_d)+A_d[I-X(a_0I+A)]
+\]
+covers the rounding of the data as well as that of the proposed inverse.
+The row sums of $W$ are below $2.768987$ and $1.638485$. The defect norms
+are below $1.16\cdot10^{-14}$ and $4.32\cdot10^{-15}$, respectively.
+The function \id{inverses} checks both inequalities by integer products
+and rational bounds. Any proposal passing the tests will do.
+
+\paragraph{From a matrix to functions.}
+If $(a_0 I+A)x=y$, then
+$\|Ax\|_\infty\le w\|y\|_\infty+10^{-6}\|x\|_\infty$.
+Consequently $\|x\|_\infty\le Q\|y\|_\infty$, giving injectivity and then
+surjectivity by finite dimension. For $s\in I$ let $J_i$ be the equal
+cells of $[s,1]$, closed on the left and open on the right, with $1$ in the
+last cell. Put $\ell_s=(1-s)/400$, and let $\bar f$ denote the vector
+of means. On $J_i$ write
+\[
+ Bf=a_0 f+(A\bar f)_i,\qquad
+ B^{-1}F=\frac{F-(A(a_0 I+A)^{-1}\bar F)_i}{a_0}.
+\]
+Taking means verifies the formula and gives
+$\|B^{-1}\|\le(1+w+10^{-6}Q)/a_0\le Q$. This is a pointwise
+bound, including the endpoint used later in the bordered solve.
+See \id{Rows.solve}, \id{Cells.resolvent} and \id{Cells.invert_spec}.
+
+\paragraph{Oscillations.}
+Let $K_f(t,y)$ be $f(y-t)+f(t+y)$ in the primal case and
+$f(t-y)+f(t+y)$ in the transpose case. For $d=0$ and $d=10^{-4}$
+the test asks for numbers $E_{ij}$ with
+\begin{align}
+ |K_H(t,y)-K_H(y_i,y_j)|&\le E_{ij}
+ \quad\text{if } |t-y_i|,|y-y_j|\le\ell/2+d,\label{eq:fixed-osc}\\
+ \max_i\sum_j E_{ij}&\le U.
+\end{align}
+The routine \id{cell_tests} bounds the change in each summand separately.
+For a sample argument $z$, split $[z-\ell-2d,z+\ell+2d]$ at every
+knot including the support endpoints. Subtract $H(z)$ and map each
+piece affinely to $[-1,1]$. The sum of absolute power coefficients
+bounds the result on its closure. Also test the two outer endpoints
+themselves. Take the maximum and round up to a multiple of $10^{-9}$.
+The shift for nonpositive differences cannot reach $b_0$. Thus only
+the positive differences and sums of sample centres need to be tabulated.
+Adding the resulting bounds gives
+\[
+\begin{array}{c|ccc}
+ d&\text{primal}&\text{transpose}&U\ \text{used}\\\hline
+ 0&5.856455&4.683182&5.86\\
+ 10^{-4}&6.111278&4.825707&6.12
+\end{array}
+\]
+where the displayed maxima have been rounded upwards. Only the primal
+test is needed in the first row.
+
+\paragraph{Perturbation.}
+If $|s-b_0|\le d$, then all points of $J_i$ satisfy
+$|t-y_i|\le\ell/2+d$ by affine interpolation of the displacement of
+the endpoints. Suppose $|a-a_0|\le u$ and $\|f-H\|\le z$.
+Use $L=a+S_f$ or $L=a+S_f^T$ on $[s,1]$. Since $\ell_s\le0.0021$,
+$\|H\|\le1.6$ and $400|\ell_s-\ell|\le d$, integration over the
+cells gives
+\begin{equation}\label{eq:fixed-perturb}
+ \|L-B\|\le u+0.0021(U+800z)+3.2d.
+\end{equation}
+Indeed, on each $J_j$ the error of the kernel is at most $E_{ij}+2z$
+before paying $3.2|\ell_s-\ell|$ for the difference in cell length.
+This accounts also for the jump at $1$, without a differentiability
+assumption. The results are \id{Mesh.close}, \id{Cells.quadrature}
+and \id{Mesh.nearby}.
+
+At the centre take $d=u=z=0$, giving a bound below $0.01236$.
+Throughout $I$ take $d=10^{-4}$, $u=0.00036$ and $z=0.00381$,
+giving a bound below $0.0201$. If this bound is $\delta$, the map
+$x\mapsto B^{-1}(F-(L-B)x)$ contracts by $Q\delta<1$ and preserves the
+ball of radius $R\|F\|$ when $Q(1+\delta R)\le R$. Every solution satisfies
+the same estimate. We obtain the inverse bounds $6.514$ at the centre
+and $7.726$, $4.984$ on the whole band for the primal and transpose,
+respectively. This proves the three conclusions of \id{Mesh.Tests}
+by \id{Resolvent.move}.
+
+\subsection{Three residuals on a fixed strip}\label{app:fixed-strip}
+
+Use $\Phi(f)=f\ac f$. Along with \eqref{eq:fixed-test} and
+\eqref{eq:fixed-osc}, the following are the hypotheses on the trial
+functions. The bounds on $[b_0,1]$ use both end points.
+\begin{align*}
+ \|H\|&\le1.6,\quad \|H-f^0\|_{[0,1]}\le0.00044,\quad |H(b_0)|\le3.115\cdot10^{-44},\\
+ \|a_0 H+\Phi(H)-1\|_{[b_0,1]}&\le2.225\cdot10^{-44},
+ \qquad |a_0+\textstyle\int H-m_0|\le2\cdot10^{-45},\\
+ \|(a_0+S_H)P+H\|_{[b_0,1]}&\le2.63\cdot10^{-43},
+ \qquad |1+\textstyle\int P+7.02333\cdot10^{-40}|\le10^{-45},\\
+ \|P\|&\le5.283,\quad \|P\|_1\le2.43,\quad P(b_0)\ge5.2829,\\
+ \|(a_0+S_H^T)V-1\|_{[b_0,1]}&\le10^{-32},\qquad 0.16\le V\le1.3\quad(b_0\le t\le1),\\
+ -\textstyle\int V[P+\Phi(P)]&\ge2.301,\qquad
+ \sup_{t\in I}(V\ac H)(t)\le0.899 .
+\end{align*}
+Here $m_0=1.56101782110329920343813586785035540358191931$.
+Check $|H|\le0.000307$ and $P\ge5.28$ on $[b_0,0.160297]$.
+These tests use the exact coefficients, with the same scaling as in
+Appendix~\ref{app:reference}. The moment involving $P$ is signed.
+
+On $0.160103\le t<b_0$ we need just
+\begin{align*}
+ |\Phi(H)(t)-1|&\le0.000181,\\
+ |a_0 P(b_0)+S_H P(t)|&\le0.00084,\\
+ |a_0 V(b_0)+S_H^T V(t)-1|&\le0.00012.
+\end{align*}
+The routine \id{short_strip} gives upper bounds $0.000180681$,
+$0.000831095$ and $0.000114655$, respectively, by integrating the
+original trial polynomials and bounding each result on the closed
+strip. Only the point-evaluation terms in the last two lines use
+the boundary values. The convolution integrals still use zero
+extensions. The same routine bounds the last cross term in the first
+display by $0.898651$ on $I$.
+
+\paragraph{Moving the endpoint.}
+For each $s\in I$ let $g$ be $H$ restricted to $[s,1]$. Form $P_s,V_s$
+by first extending $P,V$ to the left by their values at $b_0$, then
+restricting to $[s,1]$. All three functions are zero off $[s,1]$.
+The change is supported on the strip between $s$ and $b_0$, of length
+at most $10^{-4}$. It follows that
+\[
+ \|g-H\|_1\le3.07\cdot10^{-8},\quad
+ \|P_s-P\|_1\le5.283\cdot10^{-4},\quad
+ \|V_s-V\|_1\le1.3\cdot10^{-4}.
+\]
+Each mixed integral is bounded by the sup norm of one factor times
+the integral norm of the other. Thus on $[s,1]$
+\begin{align*}
+ |a_0g+\Phi(g)-1|&\le0.000181+3.2(3.07\cdot10^{-8})<0.000192,\\
+ |(a_0+S_H)P_s+H|&\le0.00084+3.2(5.283\cdot10^{-4})<0.00254,\\
+ |(a_0+S_H^T)V_s-1|&\le0.00012+3.2(1.3\cdot10^{-4})<0.00084 .
+\end{align*}
+For the second bound we can replace $H$ by $g$ at cost at most
+$2(5.283)(3.07\cdot10^{-8})$ since $H=g$ on $[s,1]$.
+This gives a residual below $0.00255$. These comparisons and the
+admissibility of all shifted trial functions are the content of
+\file{Padding.lean}, \file{Tables.lean} and \file{Selection.lean}.
+
+\paragraph{From the tests to a single value.}
+Here is a guide to the remaining implications in part (i). They use
+slightly weaker constants than Appendix~\ref{app:reference} and work
+directly with increments. The equation for the primal correction
+$(\xi,f)$ has linear part
+$((a_0+S_g)f+\xi g,f(s))$. If the two residuals are bounded by $E$ and $D$
+then the linear solve satisfies
+\[
+  5.24|\xi|\le D+7.726E,\qquad
+  \|f\|\le7.726E+5.32|\xi|.
+\]
+Indeed the response to $-g$ is within $7.726(0.00255)$ of $P_s$.
+The nonlinear part on a ball of radius $r$ in the maximum norm
+is bounded by $1.68r^2$ and has Lipschitz constant $3.36r$, by the
+length of overlap at an active lag. With $r=0.018$ the map sends
+the ball into radius $0.012$ and contracts by at most $0.942$.
+All candidates in the original window lie in the larger ball.
+The fixed point gives a candidate in the original window. The
+pointwise completeness argument is \id{Box.solve}; see also
+\id{Trial.branch} and \id{Family.full}. The latter improves the
+bounds to $|a_s-a_0|\le0.00036$ and $\|f_s-H\|\le0.00381$,
+which justifies using the transpose inverse in that neighbourhood.
+
+Write $w_s$ for the resulting multiplier, $m(s)=a_s+\int f_s$ and
+$N_s=1-\int w_s f_s$. The comparison with $V_s$ gives $w_s>0$ on
+$[s,1]$, $\|w_s\|\le1.35$ and $\|w_s-V\|_1\le0.043$.
+For $s\le r$ the secant estimates in \id{Responses.ordered} give
+\[
+ (r-s)/3\le a_s-a_r\le r-s,\qquad
+ \|(f_r-f_s)-(a_r-a_s)P\|_1\le0.222|a_r-a_s|.
+\]
+Expanding the mass against $w_s$ and retaining both strips where
+the equations have different domains gives, with $x=a_r-a_s$,
+\begin{equation}\label{eq:fixed-support}
+ 0.45 x^2\le m(r)-m(s)-N_s x\le260 x^2 .
+\end{equation}
+This holds in either order. The three terms are estimated in
+\id{Arc.lower}, \id{Arc.primal} and \id{Arc.dual_slack}, then combined in
+\id{Arc.support}. Applying the estimate in both orders proves
+$0.3(r-s)\le N_s-N_r\le520(r-s)$ for $s\le r$.
+The signed moment of $P$ and transposition give
+$-7.06\cdot10^{-40}\le N_{b_0}\le-6.99\cdot10^{-40}$.
+Continuity and the endpoint inequalities now give a unique zero.
+The deductions in \id{Arc.locate} even give
+\[
+ 0<\aref-a_0<8\cdot10^{-40},\qquad
+ 0<b_0-\bref<2.36\cdot10^{-39},\qquad
+ |\mref-m_0|<3.07\cdot10^{-43}.
+\]
+The guard digit in $m_0$ is retained before squaring.
+
+\subsection{A finite residual proof at arbitrary precision}\label{app:fixed-series}
+
+For part (ii) the structure \id{Series.Narrow} adds
+\[
+  |H(t)|\le4\cdot10^{-6}\quad(b_0\le t\le b_0+10^{-6}),
+  \qquad
+  |\Phi(H)(t)-1|\le2\cdot10^{-6}\quad(b_0-10^{-6}\le t<b_0).
+\]
+The second estimate from \id{short_strip} is $1.918970\cdot10^{-6}$.
+For $|s-b_0|\le10^{-6}$ use the wide row bound $U=6.12$ on the
+smaller rectangles with $d=10^{-6}$. In \eqref{eq:fixed-perturb}
+we have $u=0$, $z=4\cdot10^{-6}$ and hence $\|E\|<0.013$ in the
+notation of Section~\ref{sec:polynomial}. The primal residual,
+including $g(s)$, is at most $4\cdot10^{-6}$.
+
+\paragraph{The exact linear solve.}
+Let $B$ be the primal cell operator including $a_0$. With $q=B^{-1}(-g)$,
+the solution of $D(x,f)=(F,c)$ is
+\[
+ u=B^{-1}F,\qquad x=(c-u(s))/q(s),\qquad f=u+xq .
+\]
+In fact $q(s)\ge4.8$ and $\|q\|\le5.75$. To check this, compare $q$ with
+a trial response of residual $e$, value at $s$ at least $5.24+7.726e$,
+and norm at most $5.32-7.726e$, as proved above using $P_s$.
+The new error is at most $6.02[e+0.013(5.32-7.726e)]$.
+Consequently $|x|\le1.5\max\{\|F\|,|c|\}$ and
+$\|f\|\le(6.02+1.5\cdot5.75)\max\{\|F\|,|c|\}$. This proves
+$\|D^{-1}\|\le15$ with the explicit formula
+\id{Series.solve}. The code stores the boundary scalar first.
+
+\paragraph{The discarded orders.}
+Use \eqref{eq:digits-recurrence} with $X_0=0$ and let $r_0=0$,
+\[
+ r_{k+1}=15\left(4\cdot10^{-6}{\bf1}_{k=0}+0.013r_k+
+    \sum_{i+j=k}2 r_i r_j\right).
+\]
+Then $\|X_k\|\le r_k$. Put $T_N=\sum_{i=0}^N2^ir_i$.
+The rectangular product gives
+$T_{N+1}\le30(4\cdot10^{-6}+0.013T_N+2T_N^2)$, so
+$T_N\le0.001$ and $\sum_{i=0}^N r_i\le0.0005$.
+For $N\ge1$ insert the sum of orders through $N$ into the equation.
+The boundary component vanishes. All terms of lower degree cancel,
+leaving the function component of
+\[
+ E X_N+\sum_{\substack{0\le i,j\le N\\i+j\ge N}} B(X_i,X_j),
+\]
+where $B(X_i,X_j)$ now denotes the bilinear term of
+Section~\ref{sec:polynomial}. The residual is bounded by
+$2^{-N}(0.013T_N+2T_N^2)\le0.000015\cdot2^{-N}$.
+These are finite identities, proved in \file{Grades.lean},
+\file{Weights.lean}, \file{Terms.lean} and \file{Truncated.lean}.
+
+\paragraph{Turning a residual into a value.}
+For a pair $(u,G)$ at $s$ with
+$|u-0.6266|,\|G-f^0\|_{[0,1]}\le0.001$, assume $G$ is bounded Borel,
+supported on $[s,1]$, and
+\begin{equation}\label{eq:fixed-point}
+ |G(s)|\le e,\qquad \|uG+\Phi(G)-1\|_{[s,1]}\le e .
+\end{equation}
+By the same bordered estimate and contraction as above, the maximum
+error $D_0$ in $(u,G)$ satisfies $D_0\le16.7e+0.942D_0$.
+Thus $D_0\le300e$ and the error in $u+\int G$ is at most $552e$.
+
+For an evaluation at order $k$ use $N=k+8$. The preceding estimates put
+the partial sum in this smaller box with $e=10^{-7}2^{-k}$.
+Use ten times the mass in the trisection comparisons. Indeed, by
+\eqref{eq:fixed-support} and $|a_s-a_r|\ge|s-r|/3$, ten times
+the mass satisfies the separation constant $1/2$ of
+\eqref{eq:digits-thirds}. Its evaluation error is at most
+$5520e<0.001\cdot2^{-k}$. Also
+$0\le m(s)-\mref\le260(s-\bref)^2$. This supplies the estimate
+$10|m(s)-\mref|\le7|s-\bref|$ on the narrow interval.
+The update rule of Section~\ref{sec:polynomial}, with the final
+mass taken without the factor ten, now proves (ii).
+The formula \id{Series.algorithm} takes just $H$ and $n$.
+The proof of \id{Series.Narrow.accuracy} includes the construction
+of its evaluator. The source works over real numbers. Rational
+closure and the polynomial bit cost follow from the argument in
+Section~\ref{sec:polynomial}, since the extra eight orders and the
+scaling by ten do not change that argument.
+
+\subsection{An independent test of the decimal claims}\label{app:fixed-hundred}
+
+For part (iii), use a second pair $G,Q$ of bounded Borel functions
+supported on $[s,1]$. Require \eqref{eq:fixed-point} with the same small
+box, $s\in I$, $\|Q\|\le1.4$, and
+\[
+ \|(u+S_G^T)Q-1\|_{[s,1]}\le e,\qquad
+ \left|1-\int QG\right|\le e .
+\]
+Transposing the residual and using the comparison of the two operators
+gives $\|w_s-Q\|\le5700e$ and $|N_s|\le9000e$.
+Define the corrected mass and the two errors by
+\[
+ m_c=u+\int G-\int Q\,[uG+\Phi(G)-1],\qquad
+ z=a_s-u,\qquad D=f_s-G.
+\]
+Expansion and Fubini give the exact identity
+\begin{equation}\label{eq:fixed-correction}
+\begin{aligned}
+ m(s)-m_c={}&z\left(1-\int QG\right)-\int D\,[(u+S_G^T)Q-1]\\
+            &{}-z\int QD-\int Q\,\Phi(D).
+\end{aligned}
+\end{equation}
+Every term is quadratic in the errors. With $|z|,\|D\|\le300e$,
+$\|D\|_1\le252e$ and $\int_0^1|\Phi(D)|\le\|D\|_1^2/2$,
+we obtain $|m(s)-m_c|\le160000 e^2$. The secant bound on the defect
+gives $|a_s-\aref|\le10000e$ and $|s-\bref|\le30000e$.
+Using \eqref{eq:fixed-support} at $s$ and completing the square gives
+\[
+ |\mref-m_c|\le46000000 e^2,\qquad |\aref-u|\le10300e .
+\]
+The formal results are \id{correction_identity},
+\id{DualPoint.second_order} and \id{DualPoint.near_root}.
+
+The file \file{checks/candidates/hundred.json} contains integers on
+a scale of $10^{75}$ for two polynomials of degree at most $27$ on
+each of 21 pieces, with the parameters and knots. The candidates were
+obtained from the numerical iteration in \file{constant.py}. The checker
+\file{checks/precision.py} uses only the candidate numbers and rational
+arithmetic. It bounds the primal residual on 32 pieces by
+$9.329\cdot10^{-66}$ and the transpose residual on 39 pieces by
+$7.233\cdot10^{-65}$. The normalization residual is below
+$1.013\cdot10^{-58}$. It also checks the endpoint, the window and the
+bound on $Q$. Thus one can take $e=10^{-57}$.
+
+Finally it checks $|m_c-(M_{100}+3.72\cdot10^{-101})|\le10^{-104}$.
+The two trial parameters are strictly inside the intervals
+\eqref{eq:digits-ab}, at distance greater than $10^{-52}$ from either
+end. The resulting membership tests, including the square computed
+from both endpoints of the mass interval, are proved in
+\id{Hundred.enclosure}. This completes the three implications in
+Theorem~\ref{thm:fixed-evaluation}.
+
+\paragraph{Where minimality enters.}
+In the namespace \id{Erdos170.erdos170} the two upper bounds
+\id{equation_upper} and \id{hundred_upper} use feasibility alone for
+the comparison. In the opposite direction, \id{by_equations} uses
+the two analytic hypotheses in Appendix~\ref{app:blocks}. With
+these hypotheses the results \id{hundred} and
+\id{algorithm} concern the answer to the original ruler problem. This separates
+the global comparison from the error analysis and from the
+unconditional limit and minimum theorems. In the separate formal
+proof, \id{restricted_lower} establishes optimality directly, and
+\id{integral_limit} uses the resulting identity without the tests of
+Appendix~\ref{app:blocks}.
+
+\subsection{A signed series with polynomially computable terms}\label{app:signed}
+
+The series of Section~\ref{sec:reduction} permits an integer
+description independent of the equations. Here is a different expansion.
+Its digit rule uses just the rational trial $H$ and a precision index.
+In particular, there is no need to test whether the unknown limit lies
+on a rounding boundary.
+
+Let $A_H(n)$ denote \id{Series.algorithm} from
+Section~\ref{app:fixed-series}. Put
+\[
+ v_n=\left\lfloor 2^n A_H(n+32)+\frac12\right\rfloor,\qquad
+ e_n=v_{n+1}-2v_n,\qquad \rho=\frac12+2^{-32}.
+\]
+\begin{thm}\label{thm:equation-series}
+For the fixed rational trial of Appendix~\ref{app:reference},
+$e_n\in\{-1,0,1\}$, and
+\[
+ c=2+\sum_{j=0}^\infty \frac{e_j}{2^{j+1}},\qquad
+ \left|2+\sum_{j=0}^{n-1}\frac{e_j}{2^{j+1}}-c\right|<\rho\,2^{-n}.
+\]
+Computing $e_n$ takes a number of bit operations polynomial in $n$.
+\end{thm}
+
+\begin{proof}
+Work first with $\mref$. The fixed tests give
+$|2^n A_H(n+32)-2^n\mref|<2^{-32}$. Thus
+$|v_n-2^n\mref|<\rho$. The coarse enclosure of Theorem~\ref{thm:reference}
+forces $v_0=2$, and $|e_n|<3\rho<2$. The partial sum with its initial
+integer telescopes to $v_n/2^n$. This proves the error bound and the
+claim about the integers. Absolute convergence also follows at once.
+Theorem~\ref{thm:main} identifies $\mref$ with $c$.
+Computing two rational evaluations with a fixed number of guard bits,
+rounding and subtracting preserves the polynomial bound proved in
+Section~\ref{sec:polynomial}.
+\end{proof}
+
+\paragraph{A check of the actual digits.}
+Given $A\le\mref\le B$, we can certify $v_n=k$ by the two inequalities
+\[
+ k-\tfrac12+2^{-32}\le 2^n A,\qquad
+ 2^n B\le k+\tfrac12-2^{-32}.
+\]
+An inconclusive test here has no bearing on the definition of $v_n$.
+The interval with radius $3.2\cdot10^{-43}$ certifies all $v_n$ up
+to $n=138$. The interval $[M_{100},M_{100}+10^{-100}]$ gives all of
+them up to $n=331$. The least slack among both sets of comparisons
+is greater than $0.0005826$ and occurs at $n=106$.
+The first sixteen digits, in order with signs standing for $\pm1$, are
+\[
+ \mathtt{-00+0000-0+000-+}.
+\]
+The file \file{checks/expansion.py}, run by \file{checks/precision.py},
+prints both words and checks their overlap by integer and rational
+arithmetic. The two enclosures serve only to verify these finite
+prefixes. The digit rule does not read them.
+
+The generic cell test and the sum are \id{Series.Narrow.cell} and
+\id{Series.Narrow.series}. The theorem
+\id{Erdos170.erdos170.series_by_equations} identifies the sum with the
+answer given the fixed and global tests. It uses no fine table. The
+bit bound, as before, is on paper. This series and the earlier integer
+series need not have the same digits, since signed expansions are not unique.
+
+
+\subsection{Computing the earlier series in blocks of one or two terms}\label{app:regroup}
+
+We can evaluate the series in the review of
+\hyperref[sec:changed]{frwc5c} itself.
+Keep $u_n,d_n$ for the integers of Proposition~\ref{prop:prefix}, and
+$v_n,e_n$ for Theorem~\ref{thm:equation-series}.
+We know that $u_0=v_0=2$ and
+\[
+ |u_n-2^nc|\le5/8,\qquad |v_n-2^nc|<1/2+2^{-32}.
+\]
+The two digit rules need not agree term by term. The next argument
+requires no information about how the $u_n$ were computed.
+
+\begin{thm}\label{thm:regroup}
+Let $A(k)$ be any rational approximation with
+$|A(k)-c|<2^{-k}$. There is an algorithm using one call to $A$
+per step which produces pairs $(j_i,k_i)$ with
+\[
+ (j_0,k_0)=(0,2),\qquad 1\le j_{i+1}-j_i\le2,\qquad
+ k_i=u_{j_i}=v_{j_i}.
+\]
+For $D_i=k_{i+1}2^{-j_{i+1}}-k_i2^{-j_i}$ one has
+\[
+ D_i=\sum_{j=j_i}^{j_{i+1}-1}d_j\,2^{-j-1}
+    =\sum_{j=j_i}^{j_{i+1}-1}e_j\,2^{-j-1},\qquad
+ \left|2+\sum_{s=0}^{i-1}D_s-c\right|\le (5/8)2^{-i}.
+\]
+In particular $c=2+\sum_{i\ge0}D_i$ absolutely. For $A=A_H$,
+the bit cost through block $i$ is polynomial in $i$.
+\end{thm}
+\begin{proof}
+At step $i$ let $n=j_i+1$, $x=2^n A(n+6)$, $m=\lfloor x\rfloor$
+and $z=x-m$. Choose
+\[
+ (j_{i+1},k_{i+1})=
+ \begin{cases}
+ (n,m) & 3z\le1,\\
+ (n,m+1) & 3z\ge2,\\
+ (n+1,2m+1) & 1<3z<2.
+ \end{cases}
+\]
+In the first two cases $x$ is within $1/3$ of the indicated
+integer. In the third case $2x$ is within $1/3$ of $2m+1$.
+For $(j,k)$ equal to the returned pair,
+\[
+ |k-2^jc|<1/3+1/32=35/96<3/8.
+\]
+Thus $|k-u_j|<1$ and $|k-v_j|<1$. Integrality gives both equalities,
+even if $x$ falls exactly at a third. The sum formulas telescope.
+For absolute convergence group the absolute values of the earlier
+series. Since $i\le j_i\le 2i$, the largest requested precision
+through step $i$ is at most $2i+7$. Theorem~\ref{thm:digits-computable}
+gives the bit bound. No composition of $t^4$ into $t^3$ parts is
+enumerated at any step.
+\end{proof}
+
+\paragraph{Finite inputs.}
+If a single rational $q$ is within $2^{-L-6}$ of $c$, the constant
+input $A(k)=q$ suffices up to every returned index $j\le L$.
+The table gives the computed block counts. A double block is one
+exact sum of two terms. It does not specify the two signs separately.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$q$ & $L$ & one term & two terms & last index\\
+\midrule
+$1.56075$ & $5$ & $3$ & $1$ & $5$\\
+centre in Theorem~\ref{thm:reference} & $135$ & $47$ & $44$ & $135$\\
+$M_{100}+5\cdot10^{-101}$ & $327$ & $113$ & $107$ & $327$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first line use $1.56027794204<c<1.5612$ from
+Propositions~\ref{prop:prefix} and~\ref{prop:circle-quintic}.
+The pairs are $(0,2),(1,3),(2,6),(4,25),(5,50)$. In particular
+$2d_2+d_3=1$. The last two lines use Theorem~\ref{thm:main}.
+The precision claims follow from
+$3.2\cdot10^{-43}<2^{-141}$ and $5\cdot10^{-101}<2^{-333}$.
+For an independent check of one large numerator, the proposed value
+\[
+ u_{135}=67991915388261982330580679735393136622117
+\]
+differs from both endpoints of the first analytic enclosure, scaled
+by $2^{135}$, by less than $3/8$. The same test applies to $u_{327}$,
+printed in \file{checks/candidates/ReadPairs.expected}.
+
+\paragraph{Exact scope.}
+The definitions of $u$ and $\delta$ in \file{Arithmetic.lean} are
+those of the reviewed edition. Theorems \id{u_eq} and \id{delta_eq}
+identify them with \id{numerator} and \id{digit}. In the namespace
+\id{Ruler170.Regroup}, \id{old} proves the assertion for the earlier
+series given any approximations of the stated quality. The selection
+rule \id{state} can be run on rationals, and \id{state_cast} proves
+agreement with the formulation over the reals.
+The theorem \id{Erdos170.erdos170.regroup} applies the algorithm
+$A_H$ under exactly the hypotheses of the new series.
+Theorems \id{read135} and \id{read327} in the same namespace as
+\id{regroup} give the finite assertions, including the two terminal
+integers verified directly. The first uses the fixed trial tests
+and global estimates, the second also the finer trial.
+Neither needs the two additional tests for arbitrary precision.
+The numerical outputs of \file{checks/regroup.py} and the Lean runner
+\file{lean/checks/ReadPairs.lean} agree at all $318$ states including
+the three starting pairs. These output checks are separate from
+the proofs of the integer equalities.

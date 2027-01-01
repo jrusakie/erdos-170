@@ -1,0 +1,7 @@
+h     pieces  13  seams  10: max value jump 1.7e-120, max derivative jump 2.6e-43 | true break points: (0.3204: 1.26e-120, 1.06e-59) (0.8398: 9.44e-91, 6.98e-121)
+p     pieces  13  seams  10: max value jump 4.1e-43, max derivative jump 2.7e-39 | true break points: (0.3204: 1.59e-60, 2.82e-49) (0.8398: 6.87e-44, 13.5)
+W     pieces  18  seams  13: max value jump 3.1e-34, max derivative jump 2.0e-30 | true break points: (0.3204: 2.01e-61, 8.66e-51) (0.8398: 1.47e-33, 0.412) (1.0000: 3.59e-44, 9.36e-41) (1.1602: 8.19e-49, 0.412)
+Y     pieces  20  seams  15: max value jump 4.8e-31, max derivative jump 6.2e-27 | true break points: (0.3204: 5.3e-58, 1.37) (0.8398: 1.89e-31, 13.7) (1.0000: 5.73e-44, 1.24e-32) (1.1602: 1.31e-48, 13.7)
+F     pieces  10  seams   8: max value jump 9.9e-119, max derivative jump 4.9e-34 | true break points: (0.0000: 8.09e-119, 5.73e-44)
+Fh    pieces  20  seams  15: max value jump 1.9e-34, max derivative jump 1.3e-30 | true break points: (0.1602: 3.12e-44, 2.34e-33) (0.3204: 1.26e-61, 5.42e-51) (0.8398: 9.18e-34, 0.258) (1.0000: 2.25e-44, 5.86e-41)
+zeta  pieces  34  seams  29: max value jump 7.2e-118, max derivative jump 1.6e-33 | true break points: (0.1602: 5.68e-118, 2.98e-31) (0.3204: 4.39e-118, 0.855) (0.8398: 3.18e-118, 9) (1.0000: 4.69e-118, 7.74e-33)

@@ -1,0 +1,277 @@
+% Reader's note for the full manuscript, same revision and proof boundary.
+\documentclass[a4paper,11pt]{article}
+\input{preamble}
+\hypersetup{
+ pdftitle={An exact characterization of the restricted sparse-ruler constant (Erd\H{o}s problem 170). Short note},
+ pdfsubject={Erdos problem 170. Preprint, 1 January 2027. Short note. Independent Researcher, Spain. juan@rusakiewicz.com. ORCID 0009-0005-3830-8689}}
+\renewcommand{\reviewline}{Preprint\enspace\(\cdot\)\enspace Short note}
+\fancyhead[R]{\small\itshape The restricted sparse-ruler constant\enspace\(\cdot\)\enspace Short note}
+\newcommand{\btitle}[1]{\par\noindent{\color{ink}\fontsize{16}{20}\selectfont\bfseries #1\par}\medskip}
+\newcommand{\bhead}[1]{\par\medskip\noindent{\bfseries #1}\enspace}
+\newcommand{\bsrc}[1]{{\bfseries#1}}
+\newcommand{\btag}[2]{\par\vfill\noindent{\color{ink}\rule{\textwidth}{0.45pt}}\par
+ \noindent\begin{minipage}{\textwidth}\small\textbf{#1}\enspace #2\end{minipage}}
+\setlength{\parskip}{3pt plus .6pt}
+\setlength{\parindent}{0pt}
+\begin{document}
+\articlefront{18}{21}
+
+\bhead{The question.} For integers $N\ge0$, let $F(N)$ be the minimum size of a non-empty set
+$A\subseteq\{0,\ldots,N\}$ with $\{1,\ldots,N\}\subseteq A-A$.
+For example, $\{0,1,4,6\}$ measures all six distances and three marks
+give only three pairs. Thus $F(6)=4$. The Erd\H os--G\'al theorem
+gives the existence of the limit below. Problem~170 asks for its value.
+
+\bhead{Proposed answer.}
+The equations below specify the parameters $a,b,h$ without reference
+to rulers. The main theorem, also proved in Lean, gives
+\[
+ \setlength{\fboxsep}{6pt}
+ \boxed{\quad\begin{gathered}
+ c=\lim_{N\to\infty}\frac{F(N)}{\sqrt N}=m:=a+\int_b^1 h(t)\dd t\\[2pt]
+ c=1.561017821103299203438135867850355403581919\ldots
+ \end{gathered}\quad}
+\]
+The corresponding squared ratio tends to $2.43677663780209183593\ldots$.
+
+\bhead{An exact definition.}
+Let $h\ge0$ be continuous on $[b,1]$, with \mbox{$h(b)=0$}, and extend it by zero.
+Require a bounded Borel function $w$ on $[b,1]$ such that
+\begin{align*}
+ a h(t)+\int_b^{1-t} h(x)h(x+t)\dd x &=1 && (b\le t\le1),\\
+ a w(x)+\int_b^1 w(t)\,[h(x-t)+h(x+t)]\dd t &=1 && (b\le x\le1),\\
+ \int_b^1 w(t)h(t)\dd t &=1 .
+\end{align*}
+An empty integral in the first equation is zero. There is exactly one
+solution in the window below (Theorem~3.1 of \file{constant.pdf}).
+\[
+ |a-0.6266|\le0.017,\qquad 0.160103\le b\le0.160297,\qquad
+ \sup_{[0,1]}|h-f^0|\le0.017 .
+\]
+On $[0.1602,0.8398]$, with $u=3t-3/2$, put
+\[
+ f^0(t)=1.11+0.928u-0.352u^2-0.149u^3+0.05u^4+0.009u^5 .
+\]
+To the left of this interval $f^0=0$ and to the right $f^0=1.5959$.
+
+\bhead{Precision.} The parameters are $a=0.62660077361009\ldots$ and
+$b=0.16019716051723\ldots$. By Theorem~3.1,
+\[
+ |m-1.5610178211032992034381358678503554035819193|<3.2\cdot10^{-43}.
+\]
+As a first check, \file{python3 -IB checks/quintic.py} uses only the numbers
+on this page to prove \mbox{$c^2<2.4373$} by a rescaling of $f^0$ (Appendix K).
+
+\btag{\href{https://erdosproblemaday.com/submission/frwc5c}{The earlier signed series}.}
+{Lean proves the first seven signs of the earlier series unconditionally
+(Appendix S). We sum the first $327$ terms in $220$ blocks
+(Appendix M). The standalone \file{python3 constant.py} encloses $m$
+to 40 places in seconds. Pages 2 and 3 explain optimality.}
+\newpage
+
+\btitle{From distances to mass}
+For measures write $\nu\ac\rho$ for the image of $\nu\otimes\rho$ under
+$(x,y)\mapsto y-x$. A finite positive Borel measure $\mu$ supported on
+$[0,1]$ is \emph{feasible} if $\mu\ac\mu$ dominates ordinary length on
+$[-1,1]$ on every Borel set. Write $|\mu|$ for total mass and $c$ for the ruler limit.
+
+\bhead{The discrete input.}
+Proposition~2.6 gives $c=\min\{|\mu|:\mu\text{ feasible}\}$.
+For one direction take a weak limit of
+$N^{-1/2}\sum_{x\in A_N}\delta_{x/N}$ along optimal rulers.
+The autocorrelation dominates $N^{-1}\sum_{1\le |j|\le N}\delta_{j/N}$.
+The product measures converge weakly by uniform approximation with sums
+of products of continuous functions, so the limiting measure is feasible.
+Its mass is $c$.
+
+There is also a finite check on this direction. Replace each mark
+$j$ by unit density on $[j,j+1]$. At lags between $0$ and $N$ the
+autocorrelation linearly interpolates representation counts, hence is
+at least $1$. Add $(1/\sqrt{\pi x}-1)_+$ at the left endpoint and
+its reflection at the right endpoint $N+1$, at total cost $2/\pi$.
+For the remaining lag $N+1-r$, $0<r<1$, the two end cells contribute
+at least $\int_0^r\dd x/(\pi\sqrt{x(r-x)})=1$. Rescaling to $[0,1]$
+gives a feasible measure of mass $(|A|+2/\pi)/\sqrt{N+1}$ (Appendix L).
+
+\bhead{Transfer.} The reverse direction needs a construction. For each feasible $\mu$,
+$\epsilon>0$ and $L$, the transfer theorem produces a span $N>L$
+and a complete ruler with $|A|^2/N\le|\mu|^2+\epsilon$.
+The construction uses finite profiles with a margin, then finite
+incidence systems, then digits with controlled carries.
+A separate argument covers all sufficiently large spans to prove convergence.
+Only after convergence is known can one infer $c\le|\mu|$ from this construction.
+The transfer and all-spans proofs are from the anonymous submission
+\href{https://erdosproblemaday.com/submission/v2dery}{v2dery}.
+The package rebuilds them and proves the minimum in Lean.
+
+\bhead{Why the proposed measure works.}
+Put $\mu_*=a\delta_0+h\dd x$ and $\phi(t)=\int h(x)h(x+t)\dd x$.
+For $b\le t\le1$ its autocorrelation density is $ah(t)+\phi(t)=1$.
+For the missing lags we give the finite-difference argument of Lemma~3.4.
+
+First $0\le h\le1/a$. Suppose $h(x)>h(y)$ for $b\le x<y\le1$.
+Let $u,v$ be the first and last points of $[b,y]$ where $h\ge h(x)$.
+Set $r=\min(u-b,y-v)>0$ and choose $0<d\le r$ maximizing $h(b+d)$
+on $[0,r]$ as a function of $d$. This is possible since $h(b)=0$.
+On $[b,1-d]$, $D(p)=h(p+d)-h(p)$ has both signs, at $u-d$ and $v$.
+Let its maximum $P>0$ and minimum $Q<0$ occur at $s,t$.
+The choice of $d$ gives $Q\le H(z):=h(z)-h(z-d)\le P$ also when $z-d<b$
+and $z\in[b,1-b]$. Subtract the equations at $p$ and $p+d$ to obtain
+\[
+ aD(p)=\int_b^{1-b}H(z)h(z+p)\dd z .
+\]
+Divide at $s$ by $P$ and at $t$ by $Q$, then add. According to the sign of
+$H(z)$ one summand of the integrand is nonpositive and the other is at most
+$1/a$. Hence $2a^2\le1-2b$, impossible in the window. Thus $h$ is nondecreasing
+up to $1$, so $\phi(t)\ge\phi(b)=1$ for $0\le t\le b$ by comparing
+$h(y-t)$ with $h(y-b)$ for $y\le1$. This proves feasibility and $c\le m$.
+
+\btag{Where existence enters.}
+{Appendix A constructs a solution for each fixed gap by contraction.
+The derivative of the mass with respect to the atom is $1-\int wh$.
+A strict convexity estimate and a change of sign isolate the zero.
+Stationarity alone would give no global lower bound.}
+\newpage
+
+\btitle{The inequality that decides the value}
+We must exclude every feasible $\mu$ of mass $M<m$, including singular
+measures. We give the last argument with its inputs identified.
+If $M^2>2.43677664$ we are done by Theorem~3.1. Otherwise reflect
+$\mu$ if necessary and use the simultaneous bounds of Section~4.
+
+\bhead{Accounting for atoms.}
+Write $\mu=A\eta+\tau$ where $A\eta$ is the part on $[0,1/20)$
+and $\eta$ is a probability of variance $V$. Put $B=\eta\ac\tau$,
+$G=B|_{(0,b)}$, $\gamma=|G|$, and on $[b,1]$ split $B=u\dd x+e$
+by cutting the density of its absolutely continuous part at $1/A$.
+All singular mass there belongs to $e$. On $(0,1]$ the autocorrelation
+contains $AB$ as a positive summand. Consequently
+\[
+ A e\le\sigma:=\mu\ac\mu-\Leb|_{[-1,1]}
+ \quad\text{on }(0,1],
+\]
+since $Ae$ is the positive part of $AB-\Leb$ on $[b,1]$.
+In particular the atom at $b$, if any, is counted.
+
+\bhead{The difficult estimates.}
+Put $J=M-m$, $z=|e|$ and $\alpha=A+\gamma-a$. Form the discrepancy
+$u-h-\alpha p$, with $p$ the response of $h$ to the atom.
+Let $q\ge0$ denote its squared weighted norm after smoothing, and
+$X,Y\ge0$ its two squared projections, averaged over the components
+as in Section~10. In detail $q$ is the mean of $\int F_i^2$ for
+$F_i=\sqrt{\Lambda}\,[M_i*(u-h-\alpha p)]$,
+$\Lambda(t)=0.055\exp(4(t-b))$. The functions $M_i$ are even kernels,
+possibly signed. The two directions are fixed in Section~7.
+Write $P=k*y$ for the even nonnegative multiplier of Section~10.
+Symmetry gives
+$\frac12\int P\dd\sigma\ge\int_{(0,1]}P\dd\sigma\ge A\int P\dd e$.
+Proposition~5.4 and Lemma~5.6 give
+\[
+ J+J^2/(2m)\ge B_{\rm cl}+B_{\rm gap}+B_{\rm exc}+z^2/(2m).
+\]
+Here the third group includes that payment. The lower bounds for the
+three groups are the rows below, read as linear combinations.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrl@{}}
+\toprule
+Group & Constant term & $q$ & $X$ & $Y$ & Source in full paper\\
+\midrule
+Cluster & $s$ & $0.0252$ & $1$ & $0.25$ & Sections 6--8\\
+Gap & $-5.70\,C V$ & $-0.010-\gamma$ & $-0.5$ & $-0.20$ & Theorem H.16, p.~197\\
+Excess & $0$ & $-0.01001$ & $-0.3$ & $-0.05$ & Theorem H.16, p.~197\\
+\bottomrule
+\end{tabular*}
+\end{center}
+In the three positive variance ranges of Section~10 the pairs
+(lower bound on $s/V$, upper bound on $C$) are
+\[
+ (0.3042,0.00044696),\quad (0.2086,0.00021847),\quad
+ (0.250501,0.00021847).
+\]
+Each pair gives $s-5.70CV\ge0.20735V$. At $V=0$ the unsmoothed
+estimate gives $s\ge1.906\alpha^2$. Since $\gamma\le0.004416$ we get
+\[
+ \frac{M^2-m^2}{2m}\ge
+ 0.20735V+0.000774q+0.2X+0\cdot Y+\frac{z^2}{2m}\ge0 .
+\]
+Thus $M\ge m$. Together with page 2 this proves $c=m$ given the cited results.
+
+\bhead{Equality.} If $M=m$, then $V=q=X=z=0$. At $V=0$, retaining $s\ge1.906\alpha^2$ also gives $\alpha=0$. The initial point mass
+must be at $0$ since feasibility gives
+$\mu([0,r))\mu((1-r,1])\ge r$ for every $0<r\le1$.
+At $V=0$ the kernel is the identity, so $q=0$ gives $u=h$ almost everywhere.
+In particular the mass on $(1-r,1]$ is $r/a$ for \mbox{$0<r\le b$}.
+Letting $r$ decrease to zero gives $\mu(\{0\})\ge a$.
+This accounts for all the mass, giving $\mu=\mu_*$ up to reflection
+(Corollary~10.3).
+
+\btag{Critical point.}
+{The $Y$ column has no room to spare. The three estimates must use the
+same smoothing kernel and the same directions for each competitor.
+Section~10 checks this, including the shared endpoints.}
+\newpage
+
+\btitle{What can be checked independently}
+\bsrc{1\enspace The number.}
+Use the pinned libraries in either archive at \href{https://github.com/jrusakie/erdos-170/releases/tag/certificate-v4.0.0}{\file{github.com/jrusakie/erdos-170}}.
+\begin{quote}\small
+\verb|python3 -IB constant.py --digits 100|\\
+\verb|python3 -IB checks/precision.py --controls|
+\end{quote}
+The first command constructs new approximations, certifies inverse
+and residual bounds, and encloses the mass in an interval of width
+below $10^{-100}$. The second checks a rational candidate and 331 signed
+digits of the new series (Appendix M). Theorem~11.3 gives a polynomial bit bound.
+For the earlier series, \file{python3 -IB checks/regroup.py} reads the
+blocks and $275$ of the first $321$ signs. This application uses
+the lower bound for arbitrary measures.
+
+\medskip
+\bsrc{2\enspace The lower bound.}
+The 18-stage check \file{python3 -IB checks/fast.py} requires the full archive.
+Three steps require particular care.
+\begin{itemize}[leftmargin=1.4em]
+\item Appendix C covers every admissible phase by inequalities valid for
+positive measures. Integer Bernstein tests leave twelve boxes and bound
+the required quantities simultaneously in each one.
+\item Appendix F bounds the quadratic form on a finite subspace and its
+orthogonal complement. The matrix check uses integer Gram products.
+\item Appendix H bounds the gap and excess on whole intervals by translation.
+The small gap next to zero is paid for by $G((0,0.02))\le5.70V$.
+The estimates also allow $V=0$, where no smoothing is needed.
+\end{itemize}
+These checks support the analytic proof, in particular the choice of
+multiplier and the estimates in Appendices D--I. A separate proof in
+Lean obtains the lower bound without external numerical hypotheses.
+
+\medskip
+\bsrc{3\enspace The formal proof.}
+The statement of the finite problem is \id{Ruler170.Question.erdos170}.
+The following names lie in the namespace \id{Erdos170.erdos170}.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Declaration & Conclusion\\
+\midrule
+\id{integral_limit} & The quadruple in the stated window is unique, and its mass is the limit.\\
+\id{restricted_profile} & The stationary measure is feasible and has this mass.\\
+\id{restricted_lower} & Every finite feasible measure has at least this mass.\\
+\id{minimizers} & The minimizing measures are the profile and its reflection.\\
+\id{restricted_value} & The earlier series gives the same number.\\
+\id{determination} & The limit, equality cases and a rational approximation with error less than $2^{-n}$ for each $n\ge0$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The formal bound on the explicit rational \id{Ruler170.Rapid.amount}
+gives $73$ decimal places of both $c$ and $c^2$ by integer comparisons.
+The $100$-place enclosures use the separate calculations in item~1.
+Section~12 of the article and \file{CLAIMS.md} give the scope of each check.
+
+\btag{Provenance.}
+{Juan Rusakiewicz Serna directed the research and specified the checks.
+Anthropic Claude developed the initial analytic argument and certificates.
+OpenAI Codex contributed proofs and computations and drafted this note.
+See Section~12.6 of the article and \href{https://github.com/jrusakie/erdos-170/blob/certificate-v4.0.0/NOTICE}{\file{NOTICE}} for details.
+Section~1 and \file{PRIOR-WORK.md} credit the anonymous transfer, Eriksson's
+reduction, the Chen--Gu relaxation and earlier numerical profiles.}
+\end{document}

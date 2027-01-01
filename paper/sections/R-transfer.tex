@@ -1,0 +1,364 @@
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<12\baselineskip\newpage\fi
+\section{From a measure to every large span}\label{app:all-spans}
+
+This appendix completes Steps 1 and 3 of Section~\ref{sec:reduction-outline}
+on paper. We follow the transfer argument of the anonymous author
+\cite{anon}, also presented in the
+\href{https://github.com/jrusakie/erdos-170/tree/c15fa7e7dda2da1ad4c680d6236b9d93a62da6ac/Ruler170/manuscript}{earlier supplementary study}.
+We give a short averaging argument for carries and keep the last
+integer scale free. This gives a direct bound for \emph{all} large
+spans in Proposition~\ref{prop:all-repair}. The Lean proof works
+instead with the two bounds \eqref{eq:reduction-seed} and
+\eqref{eq:reduction-transfer}.
+
+Write $[n]=\{0,\ldots,n-1\}$. For a finite abelian group $G$ and
+$S\subset[n]\times G$, $n\ge1$, put
+\[
+ m(S)=\frac{\abs S}{\sqrt{n\abs G}},\qquad
+ e(S)=\frac{\abs{([n]\times G)\setminus(S-S)}}{n\abs G}.
+\]
+Differences are taken in $\Z\times G$. In particular, row zero
+requires every label in $G$. For the trivial group write just
+$S\subset[n]$.
+
+\subsection{Integer periods}\label{app:periods}
+
+A cyclic basis of order $b$ is a set $P\subset[b]$ realizing every
+residue by a difference modulo $b$. Its cost is $\abs P/\sqrt b$.
+
+\begin{lem}\label{lem:all-period}
+For every sufficiently large integer $X$ one can choose $b\le X$
+and a cyclic basis of order $b$ with $b/X\to1$ and cost tending
+to one as $X\to\infty$.
+\end{lem}
+\begin{proof}
+For a prime $p$ use the Chinese remainder identification of the
+group of order $p(p-1)$ with $\Z/(p-1)\Z\times\mathbb F_p$.
+The points $(i,g^i)$ with $g$ a generator of $\mathbb F_p^\times$
+give every difference $(h,y)$ with both coordinates nonzero.
+Indeed $g^i(g^h-1)=y$ is soluble. This is the construction of
+Ruzsa~\cite{ruzsa}. On each axis add $[l]$ and $l,2l,\ldots,l^2$
+modulo its order, with $l=\lfloor\sqrt p\rfloor+1$. Every
+representative below $p$ is a multiple of $l$ minus a remainder
+in $[l]$. The cost is $1+O(p^{-1/2})$. The prime number theorem
+now suffices by taking the largest prime up to $\sqrt X$.
+
+Here is also the elementary choice used in \id{CyclicBasis.dense_periods}.
+For arbitrarily large $j$ the interval $[j^8,(j+1)^8)$ contains
+primes $p<q$ with $q-p\ge j^6$. Otherwise the sum of prime
+reciprocals in each such interval would eventually be at most
+$j^{-2}$, contradicting divergence. Fix one such $j$. For
+$u=p(p-1)$ and $v=q(q-1)$ we have
+\[
+ 1+(2j^2)^{-1}\le v/u\le (1+1/j)^{16}/(1-j^{-8}).
+\]
+With $a=16j^2$, the ratio $(v/u)^a$ exceeds $8$. For $X$ large
+in terms of $j$, let $k=\lfloor\sqrt{X/u^a}/2\rfloor$ and take
+a prime $k<r\le2k$ by Bertrand's postulate. Then $r\ge j^8$ and
+$r(r-1)\le X/u^a<8r(r-1)$. Choose the largest member of
+$r(r-1)u^{a-i}v^i$, $0\le i\le a$, below or equal to $X$.
+It is at least $Xu/v$. Bases of orders $b,d$ give a basis of
+order $bd$ by $P+bQ$, since after solving modulo $b$ one can
+divide the remaining difference by $b$ and solve modulo $d$.
+Thus the cost is at most $(1+O(j^{-4}))^{a+1}=1+O(j^{-2})$.
+First choose $j$ for the desired accuracy, then take $X$ large.
+Every cost is at least one by counting pairs.
+\end{proof}
+
+\subsection{The cost of filling missing rows}\label{app:repair}
+
+\begin{lem}\label{lem:all-scalar}
+For fixed $S\subset[n]$ let $J$ count those $d\in[n]$ for which
+$d$ or $d+1$ is absent from $S-S$. Then
+\[
+ \limsup_N\frac{F(N)}{\sqrt N}\le
+ \frac{\abs S+2\sqrt J}{\sqrt n},\qquad 1\le J\le 2n e(S)+1.
+\]
+\end{lem}
+\begin{proof}
+The last row is counted and each missing height spoils at most
+two rows. For $X=\lfloor(N+1)/n\rfloor$ choose $v,P$ by
+Lemma~\ref{lem:all-period}. Take $vS+P\subset[nv]$. In a row
+not counted by $J$ each $vd+r$ with $r\in[v]$ is a difference.
+Indeed, the ordinary digit difference is $r$ or $r-v$ and we
+can request height difference $d$ or $d+1$ accordingly.
+
+Put $l=\lfloor\sqrt{Jv}\rfloor+1\le v$ for sufficiently large $v$.
+Add $[l]$ once. For each of the $J$ other rows add
+\[
+      vd+v-1-il,\qquad 0\le i\le\lfloor(v-1)/l\rfloor .
+\]
+Dividing $v-1-r$ by $l$ gives the required index and the mark
+to subtract. These additions cost at most
+$l+J(v/l+1)\le2\sqrt{Jv}+J+1$. All marks lie in $[nv]$.
+
+There remain $U=N+1-nv=o(N)$ distances. If $U>0$, set
+$h=\lfloor\sqrt U\rfloor+1$ and add $[h]$ and
+$N-ih$ for $0\le i\le\lfloor(U-1)/h\rfloor$.
+For $d\ge nv$ divide $N-d$ by $h$. This costs at most
+$2\sqrt U+2$ marks, all in $[N+1]$. Divide the total by $\sqrt N$
+and use $nv/(N+1)\to1$ with $n,J$ fixed.
+\end{proof}
+
+In particular a ruler $A$ of span $s\ge1$ has $J=1$ at $n=s+1$.
+Thus the limit superior is at most
+$(\abs A+2)/\sqrt{s+1}<(\abs A+7)/\sqrt s$. This proves
+\eqref{eq:reduction-seed}. It even gives
+$c=\inf_{s\ge1}(F(s)+2)/\sqrt{s+1}$, since these upper bounds
+themselves tend to $c$.
+
+\begin{lem}[Choosing the carry first]\label{lem:all-carry}
+Given $\eta>0$ there are arbitrarily large $v$ and sets
+$P\subset[v]$ of cost at most $1+\eta$ such that, outside at most
+$\eta v$ exceptions $r\in[v]$, one bit $c'=c'(r)$ works for
+\emph{both} $a=0,1$ in
+\[
+                    r+a-vc'\in P-P .
+\]
+\end{lem}
+\begin{proof}
+Begin with an even order $b=p(p-1)$ and its cyclic basis.
+For each $r<b/2$ fix cyclic witnesses for $r$ and $r+1$.
+Translate the basis by a uniformly chosen residue. For a witness
+of $w$ the probability of wrapping is exactly $w/b$, since its
+starting point is uniform. At least
+\[
+       \sum_{0\le r<b/2}\left(1-\frac{2r+1}{b}\right)=b/4
+\]
+digits work in expectation for both inputs with output bit zero.
+Take one such translate. For each other digit and input, cyclic
+coverage still gives some output bit, including bit one for $r+a=b$.
+Fix the choices deterministically.
+
+Use all strings of $k$ translated digits in base $b$, so $v=b^k$.
+Process a target from the low end, passing the output bit to the
+next digit. The weighted differences telescope to $r+a-vc'$.
+At the first digit working for both inputs the two carries agree,
+hence so do all subsequent carries. The exceptional fraction is at
+most $(3/4)^k$. Fix $k$ to make this at most $\eta$, then take $p$
+large enough that the $k$-th power of the one-digit cost is at most
+$1+\eta$.
+\end{proof}
+
+It pays to count both signs of a difference. Put
+\[
+  \Gamma(S)=1-\frac{\abs{S-S}}{2n\abs G},\qquad
+  e(S)\le\Gamma(S)=e(S)+\frac{\abs{(S-S)\cap(\{0\}\times G)}}{2n\abs G}
+  \le e(S)+\frac1{2n}.
+\]
+In fact $S-S$ contains equally many positive and negative heights,
+counting their labels. The row at height zero is counted only once.
+
+\begin{prop}[Repair at arbitrary spans]\label{prop:all-repair}
+For a product $G$ of finitely many cyclic groups and any $S$ as above,
+\[
+       \limsup_N\frac{F(N)}{\sqrt N}
+             \le m(S)+2\sqrt{\Gamma(S)}.
+\]
+\status{paper}
+\end{prop}
+\begin{proof}
+Write $G=G'\times\Z/h\Z$ and use the least nonnegative representative
+$z$ of the last coordinate. Replace $(i,g,z)$ by
+\[
+             \bigl(h(vi+p)+z,g\bigr),\qquad p\in P,
+\]
+with $v,P$ from Lemma~\ref{lem:all-carry}, $0<\eta<1$. The new
+set $S'$ lies in $[nvh]\times G'$, with cost at most $(1+\eta)m(S)$.
+
+For each signed difference $(j,g,b\bmod h)\in S-S$, $b\in[h]$,
+and each good $r\in[v]$, claim the difference
+\[
+           \bigl(h(v(j-c'(r))+r)+b,g\bigr)\ \in\ S'-S'.
+\]
+Indeed, for a realizing pair the last ordinary difference is $b-ha$
+for some bit $a$. Choose the digit difference $r+a-vc'(r)$.
+This gives the claim even for $j=1-n$ or $n-1$, since the witnesses
+themselves are in $S'$. To recover the inputs, read first $b$ modulo
+$h$, then $r$ modulo $v$ after removing $b$ and dividing by $h$.
+Now $c'(r)$ is known and so is $j$. Thus the claims are distinct.
+We obtain
+\[
+    \abs{S'-S'}\ge (1-\eta)v\abs{S-S},\qquad
+    \Gamma(S')\le\Gamma(S)+\eta .
+\]
+This is where choosing the output bit before the witnesses matters.
+In particular we have paid no separate cost for the last row.
+
+Repeat for the finitely many coordinates, reaching a scalar set
+$A\subset[L]$. To pay for two consecutive differences at once, use
+one more digit set and take $T=vA+P\subset[Lv]$. For every $j\in A-A$
+and every good $r$ the two integers $d=v(j-c'(r))+r$ and $d+1$
+belong to $T-T$, by the two input bits. Again the $d$ are distinct.
+The set of \emph{all} integers $d$ satisfying the two inclusions has
+the fixed-point-free involution $d\mapsto-1-d$. Exactly half are
+nonnegative, necessarily in $[Lv]$. Therefore the count $J$ in
+Lemma~\ref{lem:all-scalar} for $T$ satisfies
+\[
+             Lv-J\ \ge\ (1-\eta)v\abs{A-A}/2,\qquad
+             J/(Lv)\le\Gamma(A)+\eta .
+\]
+If there were $k$ cyclic coordinates, that lemma now bounds the
+limit superior by
+$(1+\eta)^{k+1}m(S)+2\sqrt{\Gamma(S)+(k+1)\eta}$.
+All digit sets were fixed before sending the span to infinity.
+Let $\eta\downarrow0$.
+\end{proof}
+
+\subsection{One realization for all rows}\label{app:all-transfer}
+
+We now prove the estimates on $B,J$ in Step~3 and the assertion
+about labels. We use the notation of that step, including $D,q,t,k,n$,
+$P=DM/q$, $\Delta=q/(2D^2)$ and $I$. Here $P$ denotes a probability
+bound. For a point $x$ put $b_x=\lfloor kx\rfloor$. For $d\in I$
+the number of times a pair $(x,y)$ occurs in $W_i\times W_{i+d}$ is
+\[
+        (t-\abs{b_y-b_x-d})_+
+           =\sum_{r=0}^{t-1}\one_{\{\abs{b_y-b_x-d}\le r\}} .
+\]
+The two floors make a combined error strictly less than one.
+Thus $\abs{k(y-x)-d}\le r$ suffices for the $r$-th indicator, by
+integrality. Each of these lag intervals lies in $[-1,1]$.
+Integrating against $\mu\otimes\mu$ and using feasibility gives
+at least $\sum_{r=0}^{t-1}2r/k=t(t-1)/k$. Multiplication by
+$(D/q)^2$ gives the promised surplus, since $q^3\ge2D^2$.
+
+Let $Z_d$ count pairs of kept sites at distance $d$, and $C_d$
+count kept triples $(i,i+d,i+2d)$. Delete the first edge of every
+such triple. The remaining $Z_d-C_d$ edges form a matching.
+Each edge meets at most three edges including itself. Disjoint
+edges have independent indicators, and each covariance is at
+most the mean of the first indicator. Thus
+\[
+ \operatorname{Var}Z_d\le3\mathbb E Z_d\le3nP^2,\qquad
+ \mathbb E C_d\le nP^3 .
+\]
+Chebyshev's inequality for $Z_d$ and Markov's inequality for $C_d$,
+both at deviation or threshold $\Delta/2$, give
+\[
+ \Pr(Z_d-C_d\le q)\le 12nP^2/\Delta^2+2nP^3/\Delta .
+\]
+Taking $J$ to be the successful rows and using
+$\mathbb E\abs B=\sum_i p_i=Dq^2 M$, the bound on the combined
+cost in Step~3 follows by averaging. This uses no independence
+between different rows.
+
+\paragraph{Projection.}
+Fix one such outcome. Keep $q+1$ disjoint edges per row in $J$.
+Put $h=\abs J+1$. Make a direct sum over $\mathbb F_q$ with one
+block per row in $J$ and two extra blocks. In the block for $d$,
+give the edges the $q+1$ different lines of a plane $E_d$, one
+line to both endpoints of an edge. Assign each unmatched vertex
+a fresh coordinate axis outside the plane. In each extra block
+give all vertices distinct axes. At vertex $b\in B$ take the sum
+$U_b$ of the assigned lines, of dimension $h+1$.
+
+For an edge $(b,b')$ assigned the line $L$ one has
+$U_b\cap U_{b'}=L$. Indeed a second common line would require the
+same pair in another row, impossible by its distance. Thus
+$\dim(U_b+U_{b'})=2h+1$. Choose a uniform linear map $T$ of the
+whole direct sum to $V=\mathbb F_q^{2h+1}$ and put $G=V^*$.
+At vertex $b$ take all labels in the annihilator of $TU_b$ when
+$T$ is injective on $U_b$, and no labels otherwise. The resulting
+set $S$ has $m(S)\le \abs B/\sqrt{nq}$ for every map, since each
+vertex contributes at most $q^h$ labels.
+
+An edge is regular if $T$ is injective on $U_b+U_{b'}$. On a
+regular edge the difference of the two label sets is the
+annihilator of $TL$, by the sum formula for annihilators.
+Every $g\in G$ kills the image of some line of $E_d$, since $gT$
+restricted to the plane has nontrivial kernel. So any missing
+label in row $d$ belongs to the annihilator of $TL$ for at least
+one irregular edge.
+
+For a fixed edge choose $0\ne w\in L$. A union bound over the
+$(q^{2h+1}-1)/(q-1)$ lines of the sum space gives probability at
+most $1/(q-1)$ of irregularity. Each fixed nonzero vector maps
+uniformly into $V$, as is seen by extending it to a basis. For a
+realized map the fraction of labels charged to the edge is at most
+\[
+ \frac1q\one_{\{\text{irregular}\}}+\one_{\{Tw=0\}} .
+\]
+The second term allows for a collapsed line. This estimate avoids
+assuming that collapse and irregularity are independent. Averaging
+over maps, summing over the $q+1$ edges and treating rows outside
+$J$ as wholly missing gives a map with
+\[
+ e(S)\le1-\frac{\abs J}n+\frac{q+1}{q(q-1)}+\frac{q+1}{q^3}
+ \le3s .
+\]
+Now $m(S)\le M+s$ and $5/n\le s$, so $\Gamma(S)\le4s$.
+Proposition~\ref{prop:all-repair} gives
+\[
+ \limsup_N\frac{F(N)}{\sqrt N}\le M+s+4\sqrt{s}.
+\]
+Letting $s$ decrease to zero proves the desired upper bound for
+every feasible measure. Step~2 gives the reverse inequality for
+the limit inferior. In particular the minimum in
+Proposition~\ref{prop:reduction} follows also by this route and
+the compactness argument of Step~4.
+
+\par\smallskip
+\begingroup\raggedright
+\textit{Lean correspondence.} The two probabilistic steps are
+\id{MatchingSample.select_rows} and \id{Projection.project_matchings}
+in \id{SparseRulers}. The formal elimination of the group uses
+\id{CarryDigits.arbitrarily_large} and \id{Cylinder.fold}. For the
+last repair \id{rulers_of_matchings} uses the factor $6$ with a
+strict margin and supplies arbitrarily large spans.
+\id{Reference.eventually_product} supplies the passage to all spans.
+The proof of Proposition~\ref{prop:all-repair} above gives factor
+$2$ with the symmetric deficit $\Gamma$ directly in the limit superior.\par\endgroup
+
+\subsection{An independent calculation of the repair cost}\label{app:all-check}
+
+We give a second proof of the bound, using the variational identity
+\emph{after} its proof above. It explains the normalization and also
+works for nonintegral weights. For a finite measure $\nu$ supported
+on $[0,1]$ let $\rho$ be the density of the absolutely continuous
+part of $\nu\ac\nu$. Put $d(t)=(1-\rho(t))_+$ for $0<t<1$ and
+$D=\int_0^1d(t)\dd t$. If $a=\nu(\{0\})$, then
+\begin{equation}\label{eq:all-deficit}
+ c\le \mass\nu+
+ \begin{cases}
+     0 & D=0,\\
+     D/a & 0<D\le a^2,\\
+     2\sqrt D-a & D>a^2 .
+ \end{cases}
+\end{equation}
+Indeed, $D=0$ suffices for feasibility since all singular parts
+are positive. Otherwise set $A=\max(a,\sqrt D)$ and add
+$(A-a)\delta_0+A^{-1}d(t)\dd t$ to $\nu$, with $d$ extended by zero.
+Among the additional products at positive lags is the product of
+the atom of mass $A$ with the new density. It contributes exactly
+$d(t)\dd t$. All other additional terms are positive measures. The
+mass increment is $A-a+D/A$. This also proves that the infimum of
+the right side of \eqref{eq:all-deficit} over unrestricted positive
+measures on $[0,1]$ equals $c$, since any feasible measure has $D=0$.
+
+For $S\subset[n]\times G$ take $w_i=\abs{\{g:(i,g)\in S\}}/\sqrt{\abs G}$,
+extended by zero outside $[n]$. Let $\nu$ have density $\sqrt n\,w_i$
+on the $i$-th cell of width $1/n$. Its mass is $m(S)$, and
+\[
+  \rho(t)=\sum_{j\in\Z} u_j\Lambda(nt-j),\qquad
+  u_j=\sum_i w_iw_{i+j},\qquad \Lambda(x)=(1-\abs x)_+ .
+\]
+Here $u_j$ counts ordered pairs at height $j$, divided by $\abs G$.
+It is at least the fraction of labels represented at that height.
+Keep only this latter coefficient at each $j$. The resulting function
+lies between zero and one by the partition of unity, is even and is
+supported on $[-1,1]$. Its integral is $\abs{S-S}/(n\abs G)$.
+Consequently $D\le\Gamma(S)$, as required.
+
+In particular, for a nonempty set $A\subseteq\{0,\ldots,N\}$
+missing $k$ of the $N$ positive distances, the bound reads
+\[
+        c\sqrt{N+1}\le\abs A+2\sqrt{k+1/2}.
+\]
+For $k=0$, Proposition~\ref{prop:rulers-correction} improves the
+constant. For $k=o(N)$ this proves that omitting a vanishing fraction
+of distances does not decrease the asymptotic minimum. More precisely,
+for any sequence $0\le k_N\le N$ with $k_N/N\to0$, minimizing over
+sets that miss \emph{at most} $k_N$ distances still gives the limit $c$
+after division by $\sqrt N$. The other inequality uses ordinary rulers.
+

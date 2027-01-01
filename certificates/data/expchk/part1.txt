@@ -1,0 +1,143 @@
+expchk Part 1 -- exact discrete analogue (fmpq). Residual = LHS - RHS.
+
+== A. budB (3.1) [gap] and (4.1) [excess] on FREE instances (no reference equation; G, e, D~, k signed; Lam arbitrary) ==
+variant                               n seed | gap LHS     res (3.1)        | exc LHS     res (4.1)       
+base (1 comp, Y one-sided)           25    0 | -1.113e-02  OK (exactly 0)   | -1.496e-01  OK (exactly 0)  
+base (1 comp, Y one-sided)           25    1 | 2.160e-02   OK (exactly 0)   | -2.539e-02  OK (exactly 0)  
+base (1 comp, Y one-sided)           25    2 | -2.719e-02  OK (exactly 0)   | 1.651e-02   OK (exactly 0)  
+base (1 comp, Y one-sided)           37    0 | -1.081e-02  OK (exactly 0)   | 1.058e-01   OK (exactly 0)  
+base (1 comp, Y one-sided)           37    1 | -4.792e-01  OK (exactly 0)   | 2.245e+00   OK (exactly 0)  
+base (1 comp, Y one-sided)           37    2 | -2.194e-02  OK (exactly 0)   | -5.565e-02  OK (exactly 0)  
+base (1 comp, Y one-sided)           40    0 | -8.246e-03  OK (exactly 0)   | 1.010e-01   OK (exactly 0)  
+base (1 comp, Y one-sided)           40    1 | 2.813e-03   OK (exactly 0)   | -7.015e-02  OK (exactly 0)  
+base (1 comp, Y one-sided)           40    2 | 1.491e-02   OK (exactly 0)   | -3.385e-02  OK (exactly 0)  
+base (1 comp, Y one-sided)           50    0 | -9.382e-03  OK (exactly 0)   | -4.360e-02  OK (exactly 0)  
+base (1 comp, Y one-sided)           50    1 | 3.141e-03   OK (exactly 0)   | -1.399e-02  OK (exactly 0)  
+base (1 comp, Y one-sided)           50    2 | 5.067e-02   OK (exactly 0)   | 2.575e-02   OK (exactly 0)  
+mixture 3 comps                      25    0 | 1.250e+00   OK (exactly 0)   | -2.839e+00  OK (exactly 0)  
+mixture 3 comps                      25    1 | 4.124e-03   OK (exactly 0)   | -1.685e-02  OK (exactly 0)  
+mixture 3 comps                      25    2 | -4.210e-02  OK (exactly 0)   | -7.096e-02  OK (exactly 0)  
+mixture 3 comps                      37    0 | -1.461e-02  OK (exactly 0)   | 8.321e-02   OK (exactly 0)  
+mixture 3 comps                      37    1 | -8.820e-03  OK (exactly 0)   | 1.887e-02   OK (exactly 0)  
+mixture 3 comps                      37    2 | -3.263e-03  OK (exactly 0)   | -9.268e-02  OK (exactly 0)  
+mixture 3 comps                      40    0 | -1.202e-04  OK (exactly 0)   | 6.252e-02   OK (exactly 0)  
+mixture 3 comps                      40    1 | 2.174e-03   OK (exactly 0)   | -1.826e-02  OK (exactly 0)  
+mixture 3 comps                      40    2 | 3.563e-01   OK (exactly 0)   | -7.053e-01  OK (exactly 0)  
+mixture 3 comps                      50    0 | -3.291e-03  OK (exactly 0)   | -4.595e-02  OK (exactly 0)  
+mixture 3 comps                      50    1 | 1.098e-02   OK (exactly 0)   | -1.710e-02  OK (exactly 0)  
+mixture 3 comps                      50    2 | 3.278e-03   OK (exactly 0)   | 1.559e-02   OK (exactly 0)  
+Y nonzero on [0,b)                   25    0 | -9.009e-03  OK (exactly 0)   | -1.026e-01  OK (exactly 0)  
+Y nonzero on [0,b)                   25    1 | 5.056e-03   OK (exactly 0)   | -1.159e-02  OK (exactly 0)  
+Y nonzero on [0,b)                   25    2 | 1.691e-01   OK (exactly 0)   | -2.474e-02  OK (exactly 0)  
+Y nonzero on [0,b)                   37    0 | -9.180e-03  OK (exactly 0)   | 6.215e-02   OK (exactly 0)  
+Y nonzero on [0,b)                   37    1 | 8.714e-03   OK (exactly 0)   | 1.595e-02   OK (exactly 0)  
+Y nonzero on [0,b)                   37    2 | -2.980e-03  OK (exactly 0)   | -5.123e-02  OK (exactly 0)  
+Y nonzero on [0,b)                   40    0 | -1.674e-02  OK (exactly 0)   | 7.235e-02   OK (exactly 0)  
+Y nonzero on [0,b)                   40    1 | 3.944e+00   OK (exactly 0)   | -1.292e+01  OK (exactly 0)  
+Y nonzero on [0,b)                   40    2 | 8.840e-01   OK (exactly 0)   | 3.927e-01   OK (exactly 0)  
+Y nonzero on [0,b)                   50    0 | 4.560e-03   OK (exactly 0)   | -9.778e-02  OK (exactly 0)  
+Y nonzero on [0,b)                   50    1 | 1.222e-03   OK (exactly 0)   | -4.938e-02  OK (exactly 0)  
+Y nonzero on [0,b)                   50    2 | 1.140e-01   OK (exactly 0)   | -8.365e-02  OK (exactly 0)  
+k = eta o eta >= 0                   25    0 | -6.984e-03  OK (exactly 0)   | -1.496e-01  OK (exactly 0)  
+k = eta o eta >= 0                   25    1 | 3.355e-02   OK (exactly 0)   | -1.161e-02  OK (exactly 0)  
+k = eta o eta >= 0                   25    2 | -9.544e-03  OK (exactly 0)   | 1.651e-02   OK (exactly 0)  
+k = eta o eta >= 0                   37    0 | -1.179e-02  OK (exactly 0)   | 1.206e-01   OK (exactly 0)  
+k = eta o eta >= 0                   37    1 | -3.802e-01  OK (exactly 0)   | 2.245e+00   OK (exactly 0)  
+k = eta o eta >= 0                   37    2 | -8.939e-03  OK (exactly 0)   | -6.240e-02  OK (exactly 0)  
+k = eta o eta >= 0                   40    0 | -1.118e-02  OK (exactly 0)   | 9.756e-02   OK (exactly 0)  
+k = eta o eta >= 0                   40    1 | 3.380e-03   OK (exactly 0)   | -4.524e-02  OK (exactly 0)  
+k = eta o eta >= 0                   40    2 | 1.317e-02   OK (exactly 0)   | -3.385e-02  OK (exactly 0)  
+k = eta o eta >= 0                   50    0 | -3.878e-03  OK (exactly 0)   | -5.860e-02  OK (exactly 0)  
+k = eta o eta >= 0                   50    1 | -1.323e-03  OK (exactly 0)   | -3.709e-02  OK (exactly 0)  
+k = eta o eta >= 0                   50    2 | 1.640e-04   OK (exactly 0)   | -2.084e-02  OK (exactly 0)  
+G, e >= 0                            25    0 | 1.102e-02   OK (exactly 0)   | 5.770e-02   OK (exactly 0)  
+G, e >= 0                            25    1 | 1.704e-03   OK (exactly 0)   | 7.191e-02   OK (exactly 0)  
+G, e >= 0                            25    2 | 1.790e-03   OK (exactly 0)   | 2.908e-01   OK (exactly 0)  
+G, e >= 0                            37    0 | 1.732e-02   OK (exactly 0)   | 3.332e-01   OK (exactly 0)  
+G, e >= 0                            37    1 | -8.894e-01  OK (exactly 0)   | 1.469e+00   OK (exactly 0)  
+G, e >= 0                            37    2 | -3.873e-02  OK (exactly 0)   | 5.625e-02   OK (exactly 0)  
+G, e >= 0                            40    0 | 1.208e-02   OK (exactly 0)   | 4.033e-01   OK (exactly 0)  
+G, e >= 0                            40    1 | -4.235e-03  OK (exactly 0)   | 1.079e-01   OK (exactly 0)  
+G, e >= 0                            40    2 | 3.228e-03   OK (exactly 0)   | 1.011e-01   OK (exactly 0)  
+G, e >= 0                            50    0 | 5.130e-03   OK (exactly 0)   | 2.382e-01   OK (exactly 0)  
+G, e >= 0                            50    1 | 2.197e-02   OK (exactly 0)   | 5.456e-02   OK (exactly 0)  
+G, e >= 0                            50    2 | 3.637e-02   OK (exactly 0)   | 8.978e-01   OK (exactly 0)  
+arbitrary w(b), Y(b), c_1            25    0 | -1.113e-02  OK (exactly 0)   | -1.496e-01  OK (exactly 0)  
+arbitrary w(b), Y(b), c_1            25    1 | 2.160e-02   OK (exactly 0)   | -2.539e-02  OK (exactly 0)  
+arbitrary w(b), Y(b), c_1            25    2 | -2.719e-02  OK (exactly 0)   | 1.651e-02   OK (exactly 0)  
+arbitrary w(b), Y(b), c_1            50    0 | -9.382e-03  OK (exactly 0)   | -4.360e-02  OK (exactly 0)  
+arbitrary w(b), Y(b), c_1            50    1 | 3.141e-03   OK (exactly 0)   | -1.399e-02  OK (exactly 0)  
+arbitrary w(b), Y(b), c_1            50    2 | 5.067e-02   OK (exactly 0)   | 2.575e-02   OK (exactly 0)  
+nonzero residuals in A: 0 (of 132)
+
+terms of Psi_x (n=50, seed 0, x = 4d):  oscKomF -6.105e-02, -alKW 0, a1q 2.423e-03, T4 1.051e-03, T5 -7.387e-03, T6 4.841e-03, T7 -1.866e-04, <L0,F> 1.039e-01, <Delta,F> 3.226e-02, jumpWY 9.787e-03, jumph 4.390e-02, c_f 2.846e-01, S13 -3.658e-01
+terms of the excess integrand (t = 13d):  C 6.736e-01, Et 3.200e-02, refl 3.081e-02, cf -1.922e-01
+
+== A2. simplifications (a) and (b) of budB 3.1 ==
+n=25 seed=0: (a) aux function K2*(1-F) - K*(1-F) - K*(Fh-k*Fh) - a0 q is the ZERO function; q(0) = 0; osc identity at x=1..b-1: all 0;  (b) outer/inner/c_f: all 0
+n=25 seed=1: (a) aux function K2*(1-F) - K*(1-F) - K*(Fh-k*Fh) - a0 q is the ZERO function; q(0) = 0; osc identity at x=1..b-1: all 0;  (b) outer/inner/c_f: all 0
+n=25 seed=2: (a) aux function K2*(1-F) - K*(1-F) - K*(Fh-k*Fh) - a0 q is the ZERO function; q(0) = 0; osc identity at x=1..b-1: all 0;  (b) outer/inner/c_f: all 0
+n=50 seed=0: (a) aux function K2*(1-F) - K*(1-F) - K*(Fh-k*Fh) - a0 q is the ZERO function; q(0) = 0; osc identity at x=1..b-1: all 0;  (b) outer/inner/c_f: all 0
+n=50 seed=1: (a) aux function K2*(1-F) - K*(1-F) - K*(Fh-k*Fh) - a0 q is the ZERO function; q(0) = 0; osc identity at x=1..b-1: all 0;  (b) outer/inner/c_f: all 0
+n=50 seed=2: (a) aux function K2*(1-F) - K*(1-F) - K*(Fh-k*Fh) - a0 q is the ZERO function; q(0) = 0; osc identity at x=1..b-1: all 0;  (b) outer/inner/c_f: all 0
+control sum k = 1 + 1/10 (n=50): aux function = constant 1.000e-01 on its whole range (cL = 1.000e-01, cR = 1.000e-01, explicit part empty), (sum k - 1) int K = 1.000e-01; osc identity: all 0
+
+== B. (4.1) with other forms of E_t (negative controls; budB form = row 1) ==
+n=25 seed=0: budB OK (exactly 0) | smallv coded form 2al'(M*Yev)(t-s): 9.439e-04 | without al'Y: -9.439e-04 | main-05 sec.10 form (u for h^, no al'Y): 2.946e-02
+n=25 seed=1: budB OK (exactly 0) | smallv coded form 2al'(M*Yev)(t-s): -6.554e-03 | without al'Y: 6.554e-03 | main-05 sec.10 form (u for h^, no al'Y): 1.436e-02
+n=50 seed=0: budB OK (exactly 0) | smallv coded form 2al'(M*Yev)(t-s): -5.462e-05 | without al'Y: 5.462e-05 | main-05 sec.10 form (u for h^, no al'Y): -3.877e-03
+n=50 seed=1: budB OK (exactly 0) | smallv coded form 2al'(M*Yev)(t-s): -4.663e-03 | without al'Y: 4.663e-03 | main-05 sec.10 form (u for h^, no al'Y): 1.665e-03
+
+== C. negative controls: one fact made false at a time (n = 50, seeds 0, 1 unless said) ==
+alpha' := a1+gam-a0 + 1/100                (3.1): OK (exactly 0)         OK (exactly 0)         | (4.1): NONZERO 3.040e-04      NONZERO 7.019e-06     
+gamma != G(R) (gamma + 1/100)              (3.1): NONZERO 2.036e-03      NONZERO 3.857e-03      | (4.1): NONZERO -3.040e-04     NONZERO -7.019e-06    
+k not even (k(1) - k(0) shifted 1/50)      (3.1): NONZERO 8.135e-06      NONZERO -8.697e-05     | (4.1): NONZERO -1.974e-04     NONZERO -9.465e-04    
+sum k = 1.1                                (3.1): OK (exactly 0)         OK (exactly 0)         | (4.1): OK (exactly 0)         OK (exactly 0)        
+int M = -1 ((int M)^2 = 1)                 (3.1): OK (exactly 0)         OK (exactly 0)         | (4.1): NONZERO 8.242e-03      NONZERO 2.388e-02     
+int M = 7/3                                (3.1): OK (exactly 0)         OK (exactly 0)         | (4.1): NONZERO -3.611e-01     NONZERO -2.641e-01    
+W not even                                 (3.1): NONZERO 2.120e-04      NONZERO 9.866e-05      | (4.1): OK (exactly 0)         OK (exactly 0)        
+M not even (int M kept)                    (3.1): NONZERO -2.157e-03     NONZERO 6.312e-04      | (4.1): NONZERO 1.345e-03      NONZERO -3.432e-03    
+Y two-sided                                (3.1): OK (exactly 0)         OK (exactly 0)         | (4.1): NONZERO -1.147e-03     NONZERO -1.815e-03    
+Y nonzero on [0,b) (zero below 0)          (3.1): OK (exactly 0)         OK (exactly 0)         | (4.1): OK (exactly 0)         OK (exactly 0)        
+alpha' free (relation dropped)             (3.1): OK (exactly 0)         OK (exactly 0)         | (4.1): NONZERO 3.293e-04      NONZERO -1.164e-03    
+k = eta o eta (probability)                (3.1): OK (exactly 0)         OK (exactly 0)         | (4.1): OK (exactly 0)         OK (exactly 0)        
+(3.1) unused all false: int M=7/3, sum k=1 (3.1): OK (exactly 0)         OK (exactly 0)         | (4.1): NONZERO -2.105e-01     NONZERO -1.120e-01    
+      ((3.1) unused all false: int M=7/3, sum k=1.1, al' free, Y two-sided)
+(4.1) unused all false: W not even, sum k= (3.1): NONZERO -1.867e-04     NONZERO 3.804e-05      | (4.1): OK (exactly 0)         OK (exactly 0)        
+      ((4.1) unused all false: W not even, sum k=1.1, Y on [0,b))
+K := M*M + even zero-mass perturbation     (3.1): NONZERO -2.465e-06     NONZERO -3.130e-05     | (4.1): NONZERO 1.271e-05      NONZERO -2.127e-05    
+n=25 filter ndel+1 (c+2dl = 6 d, b = 4 d)  (3.1): NONZERO -7.139e-04     NONZERO 1.253e-05      | (4.1): OK (exactly 0)         OK (exactly 0)        
+n=25 filter ndel+2 (c+2dl = 8 d, b = 4 d)  (3.1): NONZERO 3.787e-04      NONZERO -6.243e-05     | (4.1): OK (exactly 0)         OK (exactly 0)        
+n=25 filter ndel+3 (c+2dl = 10 d, b = 4 d) (3.1): NONZERO -7.203e-05     NONZERO 6.092e-06      | (4.1): NONZERO 9.461e-04      NONZERO 3.201e-05     
+facts not used and false in the free instance n=50 seed 0: {"min k": -0.125, "min G": -0.018333333333333333, "min e": -0.02, "min K": -0.01906745713827912, "min M": -2.2151898734177213, "u=h^+D~ range": [-1.6725347222222222, 4.480451388888889], "1/a1": 1.5, "Lam geometric": false, "sum p": -0.045, "m-(a0+int h)": -0.2608333333333333, "max|F-1| on [b,1]": 1.2953819444444445, "max|a0 h+phi-1| on [b,1]": 1.71125, "max|Y-eq| on [b,1]": 5.280451388888889}
+
+== D. stress reference (H1-H8 exact): 17 groups, split E_total = E_core + E_gap + E_exc0 + |e|^2/2m, and the chain to Phi ==
+groups: CORE = ['TW', 'KK', 'P1', 'b0', 'psi', 'ell', 'LS', 'A1', 'B', 'Lrho', 'KYD', 'Q'] (+ (int D~)^2/2m); GAP = ['Gmain', 'GD', 'Gg']; EXC = ['e'] (+ |e| int D~/m); J2 = (int D~)^2/2m + |e| int D~/m + |e|^2/2m
+n=25 seed=0  E_total=1.471e+00  |e|=3.719e-01  int D~=-9.362e-01 : E_total-sum17 0; J-(int D~+|e|) 0; J2 split 0; E_total-(core+gap+exc0+|e|^2/2m) 0; (3.1) 0; (4.1) 0; Phi chain 0
+      false facts (not used): max_absF_minus_1_on_b1 1.136e+00, F0 7.059e-01, sum_p -1.000e+00, p_eq 1.655e+01, Y_eq_beyond 3.693e+00, Y_eq_inside 0, H1_band 0
+n=25 seed=1  E_total=9.673e-01  |e|=4.442e-01  int D~=-6.982e-01 : E_total-sum17 0; J-(int D~+|e|) 0; J2 split 0; E_total-(core+gap+exc0+|e|^2/2m) 0; (3.1) 0; (4.1) 0; Phi chain 0
+      false facts (not used): max_absF_minus_1_on_b1 9.617e-01, F0 1.042e+00, sum_p -1.000e+00, p_eq 1.138e+01, Y_eq_beyond 3.146e+00, Y_eq_inside 0, H1_band 0
+n=25 seed=2  E_total=6.321e-01  |e|=5.571e-01  int D~=-7.944e-01 : E_total-sum17 0; J-(int D~+|e|) 0; J2 split 0; E_total-(core+gap+exc0+|e|^2/2m) 0; (3.1) 0; (4.1) 0; Phi chain 0
+      false facts (not used): max_absF_minus_1_on_b1 1.395e+00, F0 1.507e+00, sum_p -1.000e+00, p_eq 1.323e+01, Y_eq_beyond 4.113e+00, Y_eq_inside 0, H1_band 0
+n=50 seed=0  E_total=1.898e-01  |e|=5.516e-01  int D~=-5.807e-01 : E_total-sum17 0; J-(int D~+|e|) 0; J2 split 0; E_total-(core+gap+exc0+|e|^2/2m) 0; (3.1) 0; (4.1) 0; Phi chain 0
+      false facts (not used): max_absF_minus_1_on_b1 1.309e+00, F0 3.182e-01, sum_p -1.000e+00, p_eq 3.163e+01, Y_eq_beyond 3.793e+00, Y_eq_inside 0, H1_band 0
+n=50 seed=1  E_total=-7.634e-01  |e|=6.625e-01  int D~=-3.292e-01 : E_total-sum17 0; J-(int D~+|e|) 0; J2 split 0; E_total-(core+gap+exc0+|e|^2/2m) 0; (3.1) 0; (4.1) 0; Phi chain 0
+      false facts (not used): max_absF_minus_1_on_b1 1.113e+00, F0 9.528e-01, sum_p -1.000e+00, p_eq 4.198e+01, Y_eq_beyond 3.676e+00, Y_eq_inside 0, H1_band 0
+n=50 seed=2  E_total=1.507e-01  |e|=6.175e-01  int D~=-3.754e-01 : E_total-sum17 0; J-(int D~+|e|) 0; J2 split 0; E_total-(core+gap+exc0+|e|^2/2m) 0; (3.1) 0; (4.1) 0; Phi chain 0
+      false facts (not used): max_absF_minus_1_on_b1 1.507e+00, F0 -4.128e-02, sum_p -1.000e+00, p_eq 6.394e+01, Y_eq_beyond 3.947e+00, Y_eq_inside 0, H1_band 0
+control sum p = -1/2 (n=50): ident 0, J NONZERO 1.046e-01, J2 NONZERO -4.289e-03, split NONZERO -4.289e-03, res31 0, res41 0, Phi NONZERO -4.289e-03
+control Y(b+2d) += 1/1000 (inside the range [b, 1+2dl+c) of the Y-equation): ident NONZERO -8.262e-06, J 0, J2 0, split NONZERO -8.262e-06, res31 0, res41 0, Phi NONZERO -8.262e-06
+mixture of 3 filters (n=50): ident 0, J 0, J2 0, split 0, res31 0, res41 0, Phi 0
+
+== E. smallv 3.1: regrouping, expectation forms, and the 2V int Q dnu representations (budB 3.3) ==
+n=25 seed=0: regrouping all 0; T4,T5,T6,Jb as expectations all 0; nu-representations all 0 (V = 3.976e-04)
+n=25 seed=1: regrouping all 0; T4,T5,T6,Jb as expectations all 0; nu-representations all 0 (V = 3.663e-04)
+n=25 seed=2: regrouping all 0; T4,T5,T6,Jb as expectations all 0; nu-representations all 0 (V = 2.560e-04)
+n=50 seed=0: regrouping all 0; T4,T5,T6,Jb as expectations all 0; nu-representations all 0 (V = 5.556e-05)
+n=50 seed=1: regrouping all 0; T4,T5,T6,Jb as expectations all 0; nu-representations all 0 (V = 9.844e-05)
+n=50 seed=2: regrouping all 0; T4,T5,T6,Jb as expectations all 0; nu-representations all 0 (V = 9.600e-05)
+control k not even                                    regrouping residuals: -1.180e-04, -4.509e-04, -2.438e-04, 5.962e-04, -1.447e-03, 6.185e-04, 3.575e-03
+control filter too wide (KW(0) != 0), n=25 ndel+1     regrouping residuals: 2.175e-02, 2.175e-02, 2.175e-02  (a0 KW(0) = 2.175e-02)
+control Y nonzero on [0,b)                            regrouping residuals: 0, 0, 0, 0, 0, 0, 0
+
+Part 1 time 3.3 s

@@ -1,0 +1,72 @@
+b~ = [0.16019716051723549163002297770994089 +/- 3.01e-36] ; Eb = [1.46224e-33 +/- 2.05e-39] (|b*-b~| <= Eb, refaudit certify, exact upper end)
+W~ cut at [1.32039432103 +/- 4.48e-12] = 1+2b~: True
+  h     order 0: S_j = {1}   max|k| = 0   all in the partition of the approximant: True
+  h     order 1: S_j = {b}   max|k| = 1   all in the partition of the approximant: True
+  h     order 2: S_j = {b, 1-b}   max|k| = 1   all in the partition of the approximant: True
+  h     order 3: S_j = {b, 1-b}   max|k| = 1   all in the partition of the approximant: True
+  h     order 4: S_j = {b, 1-2b, 1-b}   max|k| = 2   all in the partition of the approximant: True
+  h     order 5: S_j = {b, 2b, 1-2b, 1-b}   max|k| = 2   all in the partition of the approximant: True
+        partition of h~: 14 points, max|k| = 8, points not of the form m+kb~: []
+        true breaks of order <= 3: b, 1-b, 1 ; min separation 0.160197
+  phi   order 0: S_j = {}   max|k| = 0   all in the partition of the approximant: True
+  phi   order 1: S_j = {0}   max|k| = 0   all in the partition of the approximant: True
+  phi   order 2: S_j = {-1+b, 1-b}   max|k| = 1   all in the partition of the approximant: True
+  phi   order 3: S_j = {-1+b, -b, 0, b, 1-b}   max|k| = 1   all in the partition of the approximant: True
+  phi   order 4: S_j = {-1+b, -1+2b, -b, 0, b, 1-2b, 1-b}   max|k| = 2   all in the partition of the approximant: True
+  phi   order 5: S_j = {-1+b, -1+2b, -2b, -b, 0, b, 2b, 1-2b, 1-b}   max|k| = 2   all in the partition of the approximant: True
+        partition of phi~: 51 points, max|k| = 16, points not of the form m+kb~: []
+        true breaks of order <= 3: -1+b, -b, 0, b, 1-b ; min separation 0.160197
+  W     order 0: S_j = {-b, b}   max|k| = 1   all in the partition of the approximant: True
+  W     order 1: S_j = {-1-b, -1+b, -b, b, 1-b, 1+b}   max|k| = 1   all in the partition of the approximant: True
+  W     order 2: S_j = {-1-b, -1+b, -2b, -b, b, 2b, 1-b, 1+b}   max|k| = 2   all in the partition of the approximant: True
+  W     order 3: S_j = {-1-b, -1, -1+b, -1+2b, -2b, -b, b, 2b, 1-2b, 1-b, 1, 1+b}   max|k| = 2   all in the partition of the approximant: True
+  W     order 4: S_j = {-1-b, -1, -1+b, -1+2b, -3b, -2b, -b, b, 2b, 3b, 1-2b, 1-b, 1, 1+b}   max|k| = 3   all in the partition of the approximant: True
+        partition of W~: 40 points, max|k| = 8, points not of the form m+kb~: []
+        true breaks of order <= 3: -1-b, -1, -1+b, -1+2b, -2b, -b, b, 2b, 1-2b, 1-b, 1, 1+b ; min separation 0.160197
+  p     order 0: S_j = {b, 1}   max|k| = 1   all in the partition of the approximant: True
+  p     order 1: S_j = {b, 1-b}   max|k| = 1   all in the partition of the approximant: True
+  p     order 2: S_j = {b, 1-b}   max|k| = 1   all in the partition of the approximant: True
+  p     order 3: S_j = {b, 1-2b, 1-b}   max|k| = 2   all in the partition of the approximant: True
+  p     order 4: S_j = {b, 2b, 1-2b, 1-b}   max|k| = 2   all in the partition of the approximant: True
+        partition of p~: 14 points, max|k| = 8, points not of the form m+kb~: []
+        true breaks of order <= 3: b, 1-2b, 1-b, 1 ; min separation 0.160197
+  Y     order 0: S_j = {b, 1*1.2}   max|k| = 1   all in the partition of the approximant: True
+  Y     order 1: S_j = {b, 2b, 1-b, 1+b, 1*1.2}   max|k| = 2   all in the partition of the approximant: True
+  Y     order 2: S_j = {b, 2b, 1-2b, 1-b, 1, 1+b, 1*1.2}   max|k| = 2   all in the partition of the approximant: True
+  Y     order 3: S_j = {b, 2b, 3b, 1-2b, 1-b, 1, 1+b, 1*1.2}   max|k| = 3   all in the partition of the approximant: True
+        partition of Y~: 21 points, max|k| = 13, points not of the form m+kb~: [1.2]
+        true breaks of order <= 3: b, 2b, 3b, 1-2b, 1-b, 1, 1+b, 1*1.2 ; min separation 0.039803
+  zeta  order 0: S_j = {}   max|k| = 0   all in the partition of the approximant: True
+  zeta  order 1: S_j = {2b, 1-b, 1+b}   max|k| = 2   all in the partition of the approximant: True
+  zeta  order 2: S_j = {b, 2b, 1-2b, 1-b, 1, 1+b}   max|k| = 2   all in the partition of the approximant: True
+  zeta  order 3: S_j = {b, 2b, 3b, 1-2b, 1-b, 1, 1+b}   max|k| = 3   all in the partition of the approximant: True
+        partition of zeta~: 38 points, max|k| = 16, points not of the form m+kb~: [1.2]
+        true breaks of order <= 3: b, 2b, 3b, 1-2b, 1-b, 1, 1+b ; min separation 0.160197
+orders <= 3 (value, two derivatives, Lipschitz order): max|k| = 3, hence |true break - partition point| <= 3 Eb <= 4.387e-33 ; DEL = 40 Eb = 5.849e-32
+derived correlations of core, orders <= 3, max|k|: {'Fh': 2, 'Shp': 2, 'pop': 2, 'Fp': 2, 'Yphi': 2, 'Wp': 3, 'AXY': 3, 'Gs': 3, 'PP': 3, 'Yp': 3, 'Ypop': 3, 'SpY': 3}  (all <= 40, so within DEL)
+--- control: jumps predicted by the formula from the one-sided values at b (approximant values) versus jumps of the approximants
+  h^(0)     |predicted - approximant| <= 2.8e-150 ; other partition points: |jump| <= 9.4e-91 ; 1: -1.59591
+  h^(1)     |predicted - approximant| <= 9.6e-150 ; other partition points: |jump| <= 2.6e-43 ; b: 3.06251
+  h^(2)     |predicted - approximant| <= 5.4e-43 ; other partition points: |jump| <= 8.6e-40 ; b: 5.37323, 1-b: 7.80002
+  h^(3)     |predicted - approximant| <= 4.8e-42 ; other partition points: |jump| <= 1.9e-36 ; b: -34.9798, 1-b: -13.6853
+  phi^(0)   |predicted - approximant| <= 0.0e+00 ; other partition points: |jump| <= 8.1e-149 ; 
+  phi^(1)   |predicted - approximant| <= 7.1e-148 ; other partition points: |jump| <= 1.5e-90 ; 0: -2.54694
+  phi^(2)   |predicted - approximant| <= 4.7e-149 ; other partition points: |jump| <= 4.1e-43 ; -1+b: 4.8875, 1-b: -4.8875
+  phi^(3)   |predicted - approximant| <= 8.6e-43 ; other partition points: |jump| <= 1.4e-39 ; -1+b: 8.57521, -b: 12.4481, 0: 9.37896, b: 12.4481, 1-b: 8.57521
+  W^(0)     |predicted - approximant| <= 3.8e-151 ; other partition points: |jump| <= 1.5e-33 ; -b: -0.161928, b: 0.161928
+  W^(1)     |predicted - approximant| <= 9.8e-30 ; other partition points: |jump| <= 2.0e-30 ; -1-b: 0.412422, -1+b: -0.412422, -b: 1.94363, b: 1.94363, 1-b: -0.412422, 1+b: 0.412422
+  W^(2)     |predicted - approximant| <= 3.2e-26 ; other partition points: |jump| <= 6.8e-27 ; -1-b: -4.9503, -1+b: -4.9503, -2b: 0.791425, -b: -9.40707, b: 9.40707, 2b: -0.791425, 1-b: 4.9503, 1+b: 4.9503
+  W^(3)     |predicted - approximant| <= 7.1e-23 ; other partition points: |jump| <= 1.5e-23 ; -1-b: 23.9592, -1+b: -23.9592, -1+2b: 4.03142, -2b: -10.888, -b: -38.1377, b: -38.1377, 2b: -10.888, 1-2b: 4.03142, 1-b: -23.9592, 1+b: 23.9592
+  p^(0)     |predicted - approximant| <= 1.0e-149 ; other partition points: |jump| <= 4.1e-43 ; b: 5.2829, 1: 2.54694
+  p^(1)     |predicted - approximant| <= 3.6e-43 ; other partition points: |jump| <= 2.7e-39 ; b: -18.9747, 1-b: -13.4552
+  p^(2)     |predicted - approximant| <= 2.3e-42 ; other partition points: |jump| <= 9.0e-36 ; b: -73.7405, 1-b: -73.2236
+  p^(3)     |predicted - approximant| <= 5.3e-42 ; other partition points: |jump| <= 2.0e-32 ; b: 494.646, 1-2b: 131.525, 1-b: 231.494
+  Y^(0)     |predicted - approximant| <= 9.3e-148 ; other partition points: |jump| <= 4.8e-31 ; b: -5.89582, 1*1.2: 3.50089
+  Y^(1)     |predicted - approximant| <= 2.4e-27 ; other partition points: |jump| <= 6.2e-27 ; b: 17.716, 2b: 1.36523, 1-b: 13.6999, 1+b: -13.6999, 1*1.2: 33.1242
+  Y^(2)     |predicted - approximant| <= 1.0e-23 ; other partition points: |jump| <= 2.7e-23 ; b: 115.061, 2b: 39.0361, 1-2b: 6.9543, 1-b: 60.922, 1: -6.9543, 1+b: 60.922, 1*1.2: -94.4929
+  Y^(3)     |predicted - approximant| <= 2.4e-20 ; other partition points: |jump| <= 6.8e-20 ; b: -684.111, 2b: -69.719, 3b: -13.3451, 1-2b: -185.977, 1-b: -369.527, 1+b: 369.527, 1*1.2: -615.734
+  zeta^(0)  |predicted - approximant| <= 0.0e+00 ; other partition points: |jump| <= 5.5e-148 ; 
+  zeta^(1)  |predicted - approximant| <= 1.9e-43 ; other partition points: |jump| <= 7.7e-31 ; 2b: 0.855453, 1-b: 8.9968, 1+b: -8.9968
+  zeta^(2)  |predicted - approximant| <= 3.9e-27 ; other partition points: |jump| <= 9.9e-27 ; b: 20.8135, 2b: 25.2515, 1-2b: 4.35757, 1-b: 33.2235, 1: -4.35757, 1+b: 33.2235
+  zeta^(3)  |predicted - approximant| <= 1.6e-23 ; other partition points: |jump| <= 4.2e-23 ; b: -109.834, 2b: -32.798, 3b: -8.36204, 1-2b: -120.565, 1-b: -207.587, 1+b: 207.587
+done 18.3 s -> data/loose5/breaks.json

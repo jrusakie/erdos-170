@@ -1,0 +1,385 @@
+SLACK / ADD12: the same five source lines found once each in e2run/g/assemble.py
+loaded xfer.json + fix3g RefObjects (18.0 s)
+--- 0. inputs (xfer.json: exact-input transfer constants and genuine sups of the exact functions; fix3g objects)
+  EL0 = |F*-F~| on (-4,0) (refaudit table.py formula, exact inputs; not in table.json) 4.6395e-27
+  EL1 = |F*'-F~'| on (-4,0) (same; item 3 only)                                  3.5450e-26
+  EL2 = |F*''-F~''| on (-4,0) (same; item 3 only)                                3.3704e-25
+  in: Ea                                                                         8.4730e-34
+  in: Eb                                                                         1.4622e-33
+  in: Eh                                                                         4.4786e-33
+  in: EWm = max(Ew, EW)                                                          2.9721e-27
+  in: Ep                                                                         8.2625e-31
+  in: EYa                                                                        1.4136e-25
+  in: EzF                                                                        2.7140e-25
+  in: EF                                                                         9.4435e-32
+  in: dwb = |w*(b*)-w~(b~)|                                                      2.3076e-31
+  in: dYb = |Y*(b*+)-Y~(b~+)|                                                    1.4136e-25
+  in: |alpha'| max (exact problem)                                               0.0062117
+  in: c_1 max                                                                    1.6078
+  in: w max                                                                      0.011337
+  in: |w*-w~| (a* shift)                                                         6.3130e-35
+  in: |c_1*-c_1~|                                                                4.3588e-33
+  in: |Delta(w(b)-alpha' Y(b))|                                                  8.7835e-28
+  in: Lsh (relative change of Lam)                                               7.3112e-33
+  in: sup Lam on z<=1                                                            1.5822
+  in: sup Lam on z<=b+c                                                          0.067177
+  in: int|p*-p~| (strips incl.)                                                  1.1883e-30
+  in: int|Y*-Y~| (strips incl.)                                                  1.6964e-25
+  in: sup|Delta W*p|                                                             7.0879e-27
+  in: sup|Delta corr(Y,h)|                                                       1.3243e-25
+  in: sup|Delta corr(Y,p)|                                                       3.3694e-25
+  in: sup|Delta S_p^T Y|                                                         6.7388e-25
+  in: sup|Delta zeta| (EzF + strips)                                             2.7140e-25
+  in: sup|Delta(1-F)| off strips                                                 4.6395e-27
+  in: sup|Delta Fh| off strips                                                   1.8623e-27
+--- phi1, phi2 (L1 norms of exact - approximant on [b,1])
+  phi: N1~ (lower end)                                                           5.7253
+  phi: int|g1*-g1~|, g1 = W'E_m + h'E_p                                          4.0835e-29
+  phi: |N1*-N1~|                                                                 2.3964e-28
+  phi: int|phi1*-phi1~|                                                          1.1028e-28
+  phi: <L_b,phi1>~ (upper end of |.|)                                            0.69238
+  phi: int|L_b*-L_b~|                                                            7.4154e-30
+  phi: N2~ (lower end)                                                           0.28852
+  phi: int|psi*-psi~|, psi = L_b - cb phi1                                       7.2460e-27
+  phi: int|phi2*-phi2~|                                                          4.0269e-22
+  in: |1/m* - 1/m (code)|                                                        3.3207e-41
+--- shape A: delta in [0.045604, 0.054969], V <= 1.6301e-05
+  A gap: n0 value transfer Tg                                                    9.7589e-27
+  A gap: n0 value transfer KW                                                    1.9481e-29
+  A gap: n0 value transfer KWp                                                   9.2397e-29
+  A gap: n0 value transfer P6h                                                   1.7264e-27
+  A gap: n0 value transfer P6p                                                   2.7284e-29
+  A gap: n0 value transfer KY                                                    5.8094e-28
+  A gap: n0 value transfer Jh                                                    2.8385e-33
+  A gap: n0 value transfer Jp                                                    3.0956e-33
+  A gap: n0 value transfer Phi1                                                  3.6303e-35
+  A gap: n0 value transfer Phidh                                                 1.3128e-32
+  A gap: n0 value transfer Phidp                                                 5.5145e-33
+  A gap: n0 value transfer Phih                                                  7.3478e-34
+  A gap: n0 value transfer Phip                                                  8.3048e-33
+  A gap: n0 coefficient shifts (a* in alpha', c_1, w; w(b), Y(b))                1.7542e-27
+  A gap: G15 (1-Lipschitz in sup norm)                                           4.0703e-30
+  A gap: law part (2 sum |coef| sup|dT|, value transfers)                        1.2838e-26
+  A gap: law part (alpha' shift)                                                 2.2649e-32
+  A gap: truncation of K_lam series / Taylor of Lam (unused eps of fix3g), n0 + law 5.0864e-31
+  A gap: x-sliver (b~,b*]: Lip_x(n*) x Eb                                        2.1880e-30
+  A exc: C: K*Fh                                                                 1.9664e-27
+  A exc: C: alpha' K*zeta                                                        1.7690e-27
+  A exc: C: alpha'^2 K*S_p^T Y                                                   2.7284e-29
+  A exc: C: alpha' shift                                                         4.4074e-33
+  A exc: crude: gamma max_(t-b,t) KW (value + window end b*)                     1.3852e-29
+  A exc: crude: gamma max_(t-b,t) [Phi- - alpha' KY]_+                           4.0755e-30
+  A exc: crude: (e0/2) max_[0,1] KW                                              9.2599e-31
+  A exc: crude: e2 sup_[b-2delta,1] [Phi- - alpha' KY]_+                         2.2265e-31
+  A exc: t-sliver [b*,b~): Lip_t(C_e*) x Eb                                      9.8228e-31
+  A Q: gap (a) |L*-L~|_2/(2 sqrt r), phi fixed                                   3.2133e-25
+  A Q: gap (b) phi1, phi2: sum_i K_i sup|L*| int|Delta phi_i|                    2.7787e-19
+  A Q: gap (c) moving left end of I: sup_S|L*| sqrt(Eb)/(2 sqrt r)               2.1132e-16
+  A Q: gap (d) x-sliver: Lip_x(L0*) Eb/(2 sqrt r)                                1.7243e-29
+  A Q: gap (e) value seams of the approximants (ignored by lip_gap)              3.6315e-33
+  A Q: excess (a) |E*_t-E~_t|_2/(2 sqrt r_e)                                     1.1940e-25
+  A Q: excess (b) phi1, phi2                                                     6.6890e-20
+  A Q: excess (c) moving left end of I: sup_S|E*_t| sqrt(Eb)/(2 sqrt r_e)        2.1269e-15
+  A Q: excess (d) t-sliver: Lip_t(E*) Eb/(2 sqrt r_e)                            1.3502e-29
+  A Q: excess (e) value seams of the approximants (ignored by lip_exc)           2.4798e-32
+  A aux: K1                                                                      1.0493
+  A aux: supK_phys                                                               36.030
+  A aux: intKp                                                                   361.96
+  A aux: supM_phys                                                               48.570
+  A aux: TVMx                                                                    7.3604
+  A aux: intKt                                                                   1.0748
+  A aux: supKt                                                                   61.988
+  A aux: intKtp                                                                  212.29
+  A aux: Kterr1                                                                  3.3200e-31
+  A aux: eps_lam                                                                 1.4854e-65
+  A aux: Emax                                                                    4.7595
+  A aux: Epmax                                                                   1.4040
+  A aux: lenI                                                                    0.94974
+  A aux: sqrt2V                                                                  0.0057097
+  A aux: Rk                                                                      0.24158
+  A aux: Delta_pointwise                                                         0.90330
+  A aux: Lsup                                                                    31.621
+  A aux: Lleft                                                                   1.1052
+  A aux: Etsup                                                                   14.421
+  A aux: Eleft                                                                   10.518
+  A aux: Lip_x_n                                                                 1496.3
+  A aux: Lip_t_Ce                                                                671.76
+  A TOTAL effect on n                                                            2.6804e-26   SLACK/effect = 3.73e+13
+  A TOTAL effect on C_e                                                          3.7827e-27   SLACK/effect = 2.64e+14
+  A TOTAL effect on sqrt(Q*) gap                                                 2.1160e-16   ADD12/effect = 4.73e+03
+  A TOTAL effect on sqrt(Q*) excess                                              2.1270e-15   ADD12/effect = 470
+--- shape B: delta in [0.041884, 0.054988], V <= 1.1220e-05
+  B gap: n0 value transfer Tg                                                    1.0036e-26
+  B gap: n0 value transfer KW                                                    2.0053e-29
+  B gap: n0 value transfer KWp                                                   9.4955e-29
+  B gap: n0 value transfer P6h                                                   1.7742e-27
+  B gap: n0 value transfer P6p                                                   2.8039e-29
+  B gap: n0 value transfer KY                                                    5.9708e-28
+  B gap: n0 value transfer Jh                                                    2.9171e-33
+  B gap: n0 value transfer Jp                                                    3.1813e-33
+  B gap: n0 value transfer Phi1                                                  3.7309e-35
+  B gap: n0 value transfer Phidh                                                 1.3491e-32
+  B gap: n0 value transfer Phidp                                                 5.6672e-33
+  B gap: n0 value transfer Phih                                                  7.5513e-34
+  B gap: n0 value transfer Phip                                                  1.1084e-32
+  B gap: n0 coefficient shifts (a* in alpha', c_1, w; w(b), Y(b))                1.8027e-27
+  B gap: G15 (1-Lipschitz in sup norm)                                           4.1834e-30
+  B gap: law part (2 sum |coef| sup|dT|, value transfers)                        1.3210e-26
+  B gap: law part (alpha' shift)                                                 2.3276e-32
+  B gap: truncation of K_lam series / Taylor of Lam (unused eps of fix3g), n0 + law 6.3221e-31
+  B gap: x-sliver (b~,b*]: Lip_x(n*) x Eb                                        3.5795e-30
+  B exc: C: K*Fh                                                                 2.0245e-27
+  B exc: C: alpha' K*zeta                                                        1.8179e-27
+  B exc: C: alpha'^2 K*S_p^T Y                                                   2.8039e-29
+  B exc: C: alpha' shift                                                         4.5294e-33
+  B exc: crude: gamma max_(t-b,t) KW (value + window end b*)                     1.4261e-29
+  B exc: crude: gamma max_(t-b,t) [Phi- - alpha' KY]_+                           4.1906e-30
+  B exc: crude: (e0/2) max_[0,1] KW                                              9.5321e-31
+  B exc: crude: e2 sup_[b-2delta,1] [Phi- - alpha' KY]_+                         2.2894e-31
+  B exc: t-sliver [b*,b~): Lip_t(C_e*) x Eb                                      1.6161e-30
+  B Q: gap (a) |L*-L~|_2/(2 sqrt r), phi fixed                                   3.2664e-25
+  B Q: gap (b) phi1, phi2: sum_i K_i sup|L*| int|Delta phi_i|                    2.8150e-19
+  B Q: gap (c) moving left end of I: sup_S|L*| sqrt(Eb)/(2 sqrt r)               2.1100e-16
+  B Q: gap (d) x-sliver: Lip_x(L0*) Eb/(2 sqrt r)                                2.4792e-29
+  B Q: gap (e) value seams of the approximants (ignored by lip_gap)              3.9277e-33
+  B Q: excess (a) |E*_t-E~_t|_2/(2 sqrt r_e)                                     1.2124e-25
+  B Q: excess (b) phi1, phi2                                                     6.7617e-20
+  B Q: excess (c) moving left end of I: sup_S|E*_t| sqrt(Eb)/(2 sqrt r_e)        2.1478e-15
+  B Q: excess (d) t-sliver: Lip_t(E*) Eb/(2 sqrt r_e)                            1.9414e-29
+  B Q: excess (e) value seams of the approximants (ignored by lip_exc)           2.8375e-32
+  B aux: K1                                                                      1.0783
+  B aux: supK_phys                                                               48.123
+  B aux: intKp                                                                   595.79
+  B aux: supM_phys                                                               64.387
+  B aux: TVMx                                                                    9.7193
+  B aux: intKt                                                                   1.1045
+  B aux: supKt                                                                   83.310
+  B aux: intKtp                                                                  307.31
+  B aux: Kterr1                                                                  4.1265e-31
+  B aux: eps_lam                                                                 1.4854e-65
+  B aux: Emax                                                                    4.7597
+  B aux: Epmax                                                                   1.4041
+  B aux: lenI                                                                    0.94978
+  B aux: sqrt2V                                                                  0.0047371
+  B aux: Rk                                                                      0.24394
+  B aux: Delta_pointwise                                                         0.89239
+  B aux: Lsup                                                                    32.034
+  B aux: Lleft                                                                   1.1036
+  B aux: Etsup                                                                   14.577
+  B aux: Eleft                                                                   10.621
+  B aux: Lip_x_n                                                                 2448.0
+  B aux: Lip_t_Ce                                                                1105.2
+  B TOTAL effect on n                                                            2.7572e-26   SLACK/effect = 3.63e+13
+  B TOTAL effect on C_e                                                          3.8918e-27   SLACK/effect = 2.57e+14
+  B TOTAL effect on sqrt(Q*) gap                                                 2.1128e-16   ADD12/effect = 4.73e+03
+  B TOTAL effect on sqrt(Q*) excess                                              2.1479e-15   ADD12/effect = 466
+--- shape C: delta in [0.026387, 0.054974], V <= 6.5100e-06
+  C gap: n0 value transfer Tg                                                    1.0256e-26
+  C gap: n0 value transfer KW                                                    2.0586e-29
+  C gap: n0 value transfer KWp                                                   9.6735e-29
+  C gap: n0 value transfer P6h                                                   1.8074e-27
+  C gap: n0 value transfer P6p                                                   2.8565e-29
+  C gap: n0 value transfer KY                                                    6.0855e-28
+  C gap: n0 value transfer Jh                                                    2.9718e-33
+  C gap: n0 value transfer Jp                                                    3.2410e-33
+  C gap: n0 value transfer Phi1                                                  3.8008e-35
+  C gap: n0 value transfer Phidh                                                 1.3744e-32
+  C gap: n0 value transfer Phidp                                                 5.7734e-33
+  C gap: n0 value transfer Phih                                                  7.6928e-34
+  C gap: n0 value transfer Phip                                                  2.3095e-32
+  C gap: n0 coefficient shifts (a* in alpha', c_1, w; w(b), Y(b))                1.8365e-27
+  C gap: G15 (1-Lipschitz in sup norm)                                           4.2639e-30
+  C gap: law part (2 sum |coef| sup|dT|, value transfers)                        1.3538e-26
+  C gap: law part (alpha' shift)                                                 2.3712e-32
+  C gap: truncation of K_lam series / Taylor of Lam (unused eps of fix3g), n0 + law 8.3543e-31
+  C gap: x-sliver (b~,b*]: Lip_x(n*) x Eb                                        9.8547e-30
+  C exc: C: K*Fh                                                                 2.0801e-27
+  C exc: C: alpha' K*zeta                                                        1.8520e-27
+  C exc: C: alpha'^2 K*S_p^T Y                                                   2.8565e-29
+  C exc: C: alpha' shift                                                         4.6144e-33
+  C exc: crude: gamma max_(t-b,t) KW (value + window end b*)                     1.4649e-29
+  C exc: crude: gamma max_(t-b,t) [Phi- - alpha' KY]_+                           4.2805e-30
+  C exc: crude: (e0/2) max_[0,1] KW                                              9.7853e-31
+  C exc: crude: e2 sup_[b-2delta,1] [Phi- - alpha' KY]_+                         2.3385e-31
+  C exc: t-sliver [b*,b~): Lip_t(C_e*) x Eb                                      4.4745e-30
+  C Q: gap (a) |L*-L~|_2/(2 sqrt r), phi fixed                                   3.3369e-25
+  C Q: gap (b) phi1, phi2: sum_i K_i sup|L*| int|Delta phi_i|                    2.8386e-19
+  C Q: gap (c) moving left end of I: sup_S|L*| sqrt(Eb)/(2 sqrt r)               2.0909e-16
+  C Q: gap (d) x-sliver: Lip_x(L0*) Eb/(2 sqrt r)                                5.9665e-29
+  C Q: gap (e) value seams of the approximants (ignored by lip_gap)              5.2514e-33
+  C Q: excess (a) |E*_t-E~_t|_2/(2 sqrt r_e)                                     1.2323e-25
+  C Q: excess (b) phi1, phi2                                                     6.8114e-20
+  C Q: excess (c) moving left end of I: sup_S|E*_t| sqrt(Eb)/(2 sqrt r_e)        2.1620e-15
+  C Q: excess (d) t-sliver: Lip_t(E*) Eb/(2 sqrt r_e)                            4.6721e-29
+  C Q: excess (e) value seams of the approximants (ignored by lip_exc)           4.0621e-32
+  C aux: K1                                                                      1.0986
+  C aux: supK_phys                                                               100.88
+  C aux: intKp                                                                   1650.3
+  C aux: supM_phys                                                               134.50
+  C aux: TVMx                                                                    14.737
+  C aux: intKt                                                                   1.1252
+  C aux: supKt                                                                   175.64
+  C aux: intKtp                                                                  740.73
+  C aux: Kterr1                                                                  5.4531e-31
+  C aux: eps_lam                                                                 1.4854e-65
+  C aux: Emax                                                                    4.7596
+  C aux: Epmax                                                                   1.4040
+  C aux: lenI                                                                    0.94975
+  C aux: sqrt2V                                                                  0.0036083
+  C aux: Rk                                                                      0.24459
+  C aux: Delta_pointwise                                                         0.87170
+  C aux: Lsup                                                                    32.303
+  C aux: Lleft                                                                   1.0936
+  C aux: Etsup                                                                   14.685
+  C aux: Eleft                                                                   10.692
+  C aux: Lip_x_n                                                                 6739.5
+  C aux: Lip_t_Ce                                                                3060.0
+  C TOTAL effect on n                                                            2.8208e-26   SLACK/effect = 3.55e+13
+  C TOTAL effect on C_e                                                          3.9853e-27   SLACK/effect = 2.51e+14
+  C TOTAL effect on sqrt(Q*) gap                                                 2.0937e-16   ADD12/effect = 4.78e+03
+  C TOTAL effect on sqrt(Q*) excess                                              2.1621e-15   ADD12/effect = 463
+--- shape G43: delta in [0.029905, 0.054662], V <= 1.5000e-06
+  G43 gap: n0 value transfer Tg                                                  1.0513e-26
+  G43 gap: n0 value transfer KW                                                  2.1246e-29
+  G43 gap: n0 value transfer KWp                                                 9.8678e-29
+  G43 gap: n0 value transfer P6h                                                 1.8437e-27
+  G43 gap: n0 value transfer P6p                                                 2.9139e-29
+  G43 gap: n0 value transfer KY                                                  6.2122e-28
+  G43 gap: n0 value transfer Jh                                                  3.0315e-33
+  G43 gap: n0 value transfer Jp                                                  3.3061e-33
+  G43 gap: n0 value transfer Phi1                                                3.8761e-35
+  G43 gap: n0 value transfer Phidh                                               1.4016e-32
+  G43 gap: n0 value transfer Phidp                                               5.8878e-33
+  G43 gap: n0 value transfer Phih                                                7.8452e-34
+  G43 gap: n0 value transfer Phip                                                4.2325e-32
+  G43 gap: n0 coefficient shifts (a* in alpha', c_1, w; w(b), Y(b))              1.8734e-27
+  G43 gap: G15 (1-Lipschitz in sup norm)                                         4.3528e-30
+  G43 gap: law part (2 sum |coef| sup|dT|, value transfers)                      1.3937e-26
+  G43 gap: law part (alpha' shift)                                               2.4189e-32
+  G43 gap: truncation of K_lam series / Taylor of Lam (unused eps of fix3g), n0 + law 1.5558e-30
+  G43 gap: x-sliver (b~,b*]: Lip_x(n*) x Eb                                      3.7034e-29
+  G43 exc: C: K*Fh                                                               2.1496e-27
+  G43 exc: C: alpha' K*zeta                                                      1.8892e-27
+  G43 exc: C: alpha'^2 K*S_p^T Y                                                 2.9139e-29
+  G43 exc: C: alpha' shift                                                       4.7070e-33
+  G43 exc: crude: gamma max_(t-b,t) KW (value + window end b*)                   1.5156e-29
+  G43 exc: crude: gamma max_(t-b,t) [Phi- - alpha' KY]_+                         4.3934e-30
+  G43 exc: crude: (e0/2) max_[0,1] KW                                            1.0099e-30
+  G43 exc: crude: e2 sup_[b-2delta,1] [Phi- - alpha' KY]_+                       2.4002e-31
+  G43 exc: t-sliver [b*,b~): Lip_t(C_e*) x Eb                                    1.6939e-29
+  G43 Q: gap (a) |L*-L~|_2/(2 sqrt r), phi fixed                                 3.4306e-25
+  G43 Q: gap (b) phi1, phi2: sum_i K_i sup|L*| int|Delta phi_i|                  2.8609e-19
+  G43 Q: gap (c) moving left end of I: sup_S|L*| sqrt(Eb)/(2 sqrt r)             2.0465e-16
+  G43 Q: gap (d) x-sliver: Lip_x(L0*) Eb/(2 sqrt r)                              1.5623e-28
+  G43 Q: gap (e) value seams of the approximants (ignored by lip_gap)            5.9860e-33
+  G43 Q: excess (a) |E*_t-E~_t|_2/(2 sqrt r_e)                                   1.2570e-25
+  G43 Q: excess (b) phi1, phi2                                                   6.8611e-20
+  G43 Q: excess (c) moving left end of I: sup_S|E*_t| sqrt(Eb)/(2 sqrt r_e)      2.1762e-15
+  G43 Q: excess (d) t-sliver: Lip_t(E*) Eb/(2 sqrt r_e)                          1.2234e-28
+  G43 Q: excess (e) value seams of the approximants (ignored by lip_exc)         5.3733e-32
+  G43 aux: K1                                                                    1.1206
+  G43 aux: supK_phys                                                             184.57
+  G43 aux: intKp                                                                 6252.9
+  G43 aux: supM_phys                                                             245.57
+  G43 aux: TVMx                                                                  43.773
+  G43 aux: intKt                                                                 1.1475
+  G43 aux: supKt                                                                 323.49
+  G43 aux: intKtp                                                                1938.4
+  G43 aux: Kterr1                                                                1.0155e-30
+  G43 aux: eps_lam                                                               1.4854e-65
+  G43 aux: Emax                                                                  4.7566
+  G43 aux: Epmax                                                                 1.4031
+  G43 aux: lenI                                                                  0.94913
+  G43 aux: sqrt2V                                                                0.0017321
+  G43 aux: Rk                                                                    0.24434
+  G43 aux: Delta_pointwise                                                       0.83130
+  G43 aux: Lsup                                                                  32.556
+  G43 aux: Lleft                                                                 1.0703
+  G43 aux: Etsup                                                                 14.792
+  G43 aux: Eleft                                                                 10.762
+  G43 aux: Lip_x_n                                                               2.5327e+4
+  G43 aux: Lip_t_Ce                                                              1.1584e+4
+  G43 TOTAL effect on n                                                          2.8980e-26   SLACK/effect = 3.45e+13
+  G43 TOTAL effect on C_e                                                        4.1057e-27   SLACK/effect = 2.44e+14
+  G43 TOTAL effect on sqrt(Q*) gap                                               2.0493e-16   ADD12/effect = 4.88e+03
+  G43 TOTAL effect on sqrt(Q*) excess                                            2.1763e-15   ADD12/effect = 460
+--- shape G80c: delta in [0.012290, 0.055000], V <= 4.4901e-07
+  G80c gap: n0 value transfer Tg                                                 1.0974e-26
+  G80c gap: n0 value transfer KW                                                 2.3292e-29
+  G80c gap: n0 value transfer KWp                                                9.9303e-29
+  G80c gap: n0 value transfer P6h                                                1.8554e-27
+  G80c gap: n0 value transfer P6p                                                2.9323e-29
+  G80c gap: n0 value transfer KY                                                 6.2857e-28
+  G80c gap: n0 value transfer Jh                                                 3.0507e-33
+  G80c gap: n0 value transfer Jp                                                 3.3270e-33
+  G80c gap: n0 value transfer Phi1                                               3.9017e-35
+  G80c gap: n0 value transfer Phidh                                              1.4109e-32
+  G80c gap: n0 value transfer Phidp                                              5.9268e-33
+  G80c gap: n0 value transfer Phih                                               7.8972e-34
+  G80c gap: n0 value transfer Phip                                               1.8790e-31
+  G80c gap: n0 coefficient shifts (a* in alpha', c_1, w; w(b), Y(b))             1.8853e-27
+  G80c gap: G15 (1-Lipschitz in sup norm)                                        4.4053e-30
+  G80c gap: law part (2 sum |coef| sup|dT|, value transfers)                     1.5006e-26
+  G80c gap: law part (alpha' shift)                                              2.4342e-32
+  G80c gap: truncation of K_lam series / Taylor of Lam (unused eps of fix3g), n0 + law 3.2272e-30
+  G80c gap: x-sliver (b~,b*]: Lip_x(n*) x Eb                                     2.9767e-28
+  G80c exc: C: K*Fh                                                              2.3782e-27
+  G80c exc: C: alpha' K*zeta                                                     1.9012e-27
+  G80c exc: C: alpha'^2 K*S_p^T Y                                                2.9323e-29
+  G80c exc: C: alpha' shift                                                      4.7368e-33
+  G80c exc: crude: gamma max_(t-b,t) KW (value + window end b*)                  1.6982e-29
+  G80c exc: crude: gamma max_(t-b,t) [Phi- - alpha' KY]_+                        4.6406e-30
+  G80c exc: crude: (e0/2) max_[0,1] KW                                           1.1072e-30
+  G80c exc: crude: e2 sup_[b-2delta,1] [Phi- - alpha' KY]_+                      2.5352e-31
+  G80c exc: t-sliver [b*,b~): Lip_t(C_e*) x Eb                                   1.3670e-28
+  G80c Q: gap (a) |L*-L~|_2/(2 sqrt r), phi fixed                                3.9319e-25
+  G80c Q: gap (b) phi1, phi2: sum_i K_i sup|L*| int|Delta phi_i|                 2.8697e-19
+  G80c Q: gap (c) moving left end of I: sup_S|L*| sqrt(Eb)/(2 sqrt r)            2.0232e-16
+  G80c Q: gap (d) x-sliver: Lip_x(L0*) Eb/(2 sqrt r)                             9.3660e-28
+  G80c Q: gap (e) value seams of the approximants (ignored by lip_gap)           1.1645e-32
+  G80c Q: excess (a) |E*_t-E~_t|_2/(2 sqrt r_e)                                  1.3668e-25
+  G80c Q: excess (b) phi1, phi2                                                  6.8829e-20
+  G80c Q: excess (c) moving left end of I: sup_S|E*_t| sqrt(Eb)/(2 sqrt r_e)     2.1825e-15
+  G80c Q: excess (d) t-sliver: Lip_t(E*) Eb/(2 sqrt r_e)                         7.3341e-28
+  G80c Q: excess (e) value seams of the approximants (ignored by lip_exc)        1.1224e-31
+  G80c aux: K1                                                                   1.1277
+  G80c aux: supK_phys                                                            819.00
+  G80c aux: intKp                                                                5.0485e+4
+  G80c aux: supM_phys                                                            1090.5
+  G80c aux: TVMx                                                                 107.74
+  G80c aux: intKt                                                                1.1551
+  G80c aux: supKt                                                                1443.0
+  G80c aux: intKtp                                                               1.1625e+4
+  G80c aux: Kterr1                                                               2.1065e-30
+  G80c aux: eps_lam                                                              1.4854e-65
+  G80c aux: Emax                                                                 4.7598
+  G80c aux: Epmax                                                                1.4041
+  G80c aux: lenI                                                                 0.94980
+  G80c aux: sqrt2V                                                               0.00094764
+  G80c aux: Rk                                                                   0.24246
+  G80c aux: Delta_pointwise                                                      0.80918
+  G80c aux: Lsup                                                                 32.656
+  G80c aux: Lleft                                                                1.0582
+  G80c aux: Etsup                                                                14.839
+  G80c aux: Eleft                                                                10.793
+  G80c aux: Lip_x_n                                                              2.0357e+5
+  G80c aux: Lip_t_Ce                                                             9.3484e+4
+  G80c TOTAL effect on n                                                         3.0806e-26   SLACK/effect = 3.25e+13
+  G80c TOTAL effect on C_e                                                       4.4684e-27   SLACK/effect = 2.24e+14
+  G80c TOTAL effect on sqrt(Q*) gap                                              2.0261e-16   ADD12/effect = 4.94e+03
+  G80c TOTAL effect on sqrt(Q*) excess                                           2.1826e-15   ADD12/effect = 458
+--- worst over the five shapes (every x- or t-cell, rectangle, alpha'-interval, delta-cell and admissible law)
+  WORST total effect on n                                                        3.0806e-26   SLACK = 1e-12; margin 3.25e+13
+  WORST total effect on C_e                                                      4.4684e-27   SLACK = 1e-12; margin 2.24e+14
+  WORST total effect on sqrt(Q*)                                                 2.1826e-15   ADD12 = 1e-12 (binary); margin 458
+--- item (3): constants used but not provided by refaudit / ref2 tables
+  E0phi = |phi*-phi~| on (0,1) <= Eh (sup|h*| + sup|h~|) (core-01 base function phi, j = 0) 1.4295e-32
+  crude genuine sup|zeta^'''| (only for pointwise use of zeta'' inside strips)   1.8687e+6
+  16 Eb x max crude genuine third derivative (strip effect for second-derivative comparisons) 7.0375e-26
+  16 Eb x max tight genuine sup of orders 1-2 (strip effect for value and first-derivative comparisons) 3.5583e-30
+  fix3s "+1" stand-in: tight genuine sup|h*| <= approximant sup + 1              1.5959   stand-in 2.59591
+  fix3s "+1" stand-in: tight genuine sup|p*| <= approximant sup + 1              5.2829   stand-in 6.2829
+  fix3s "+1" stand-in: tight genuine sup|W*'| <= approximant sup + 1             2.9210   stand-in 3.92098
+  fix3s "+1" stand-in: tight genuine sup|Y*'| <= approximant sup + 1             36.369   stand-in 37.3687
+  fix3s "+1" stand-in: tight genuine sup|p*'| <= approximant sup + 1             24.289   stand-in 25.2891
+done 21.3 s

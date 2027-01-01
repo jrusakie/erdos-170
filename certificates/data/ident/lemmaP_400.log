@@ -1,0 +1,26 @@
+faithful discrete reference n=400: a0=0.62680694, |Y eq|=7.0e-15
+--- bump filter (M>=0): n=400 delta=0.0550 | check K_0 = M*M: 7.1e-15 | min K = 0.000e+00  min K_lam = 0.000e+00
+    (F1) in the discrete analogue: K>=0 and K_lam>=0: True ; kappa := max e^{lam|u|/2}K_lam/K = 1.23368 (main-05 uses kappa=1.3)
+    a1=0.6219 al'=-0.0048: (i) max rel.err 9.3e-16 | (ii) max(g - bound) = +6.94e-18 | min_{t>=0}(y - K*Phi) = -2.78e-16 | supp g within [0.0550, 1.3050] (b-2delta=0.0500, 1.2+delta=1.2550, 1.2+2delta=1.3100)
+        (P1) in the discrete reference: min Phi on [b,1.2] = +0.0212 (at x=0.1600) [Phi=0 on [-2delta,b)] -> min y on |t|<=1.2-2delta = +0.00e+00, min k*y on [-1,1] = +0.00e+00
+    a1=0.6219 al'=+0.0071: (i) max rel.err 8.4e-16 | (ii) max(g - bound) = +1.04e-17 | min_{t>=0}(y - K*Phi) = -3.33e-16 | supp g within [0.0550, 1.3050] (b-2delta=0.0500, 1.2+delta=1.2550, 1.2+2delta=1.3100)
+        (P1) in the discrete reference: min Phi on [b,1.2] = +0.0968 (at x=0.1600) [Phi=0 on [-2delta,b)] -> min y on |t|<=1.2-2delta = +0.00e+00, min k*y on [-1,1] = +0.00e+00
+    a1=0.6303 al'=-0.0048: (i) max rel.err 9.4e-16 | (ii) max(g - bound) = +6.94e-18 | min_{t>=0}(y - K*Phi) = -2.78e-16 | supp g within [0.0550, 1.3050] (b-2delta=0.0500, 1.2+delta=1.2550, 1.2+2delta=1.3100)
+        (P1) in the discrete reference: min Phi on [b,1.2] = +0.0227 (at x=0.1600) [Phi=0 on [-2delta,b)] -> min y on |t|<=1.2-2delta = +0.00e+00, min k*y on [-1,1] = +0.00e+00
+    a1=0.6303 al'=+0.0071: (i) max rel.err 8.6e-16 | (ii) max(g - bound) = +1.04e-17 | min_{t>=0}(y - K*Phi) = -3.33e-16 | supp g within [0.0550, 1.3050] (b-2delta=0.0500, 1.2+delta=1.2550, 1.2+2delta=1.3100)
+        (P1) in the discrete reference: min Phi on [b,1.2] = +0.0982 (at x=0.1600) [Phi=0 on [-2delta,b)] -> min y on |t|<=1.2-2delta = +0.00e+00, min k*y on [-1,1] = +0.00e+00
+--- shape A of main-05 (signed Legendre): n=400 delta=0.0550 | check K_0 = M*M: 2.5e-14 | min K = -3.845e-03  min K_lam = -3.850e-03
+    (F1) in the discrete analogue: K>=0 and K_lam>=0: False ; kappa := max e^{lam|u|/2}K_lam/K = 1.24608 (main-05 uses kappa=1.3)
+    a1=0.6219 al'=-0.0048: (i) max rel.err 1.4e-15 | (ii) max(g - bound) = +1.99e-05 | min_{t>=0}(y - K*Phi) = -1.99e-05 | supp g within [0.0500, 1.3100] (b-2delta=0.0500, 1.2+delta=1.2550, 1.2+2delta=1.3100)
+        (P1) in the discrete reference: min Phi on [b,1.2] = +0.0201 (at x=0.1600) [Phi=0 on [-2delta,b)] -> min y on |t|<=1.2-2delta = +0.00e+00, min k*y on [-1,1] = +0.00e+00
+    a1=0.6219 al'=+0.0071: (i) max rel.err 1.4e-15 | (ii) max(g - bound) = +2.38e-05 | min_{t>=0}(y - K*Phi) = -2.38e-05 | supp g within [0.0500, 1.3100] (b-2delta=0.0500, 1.2+delta=1.2550, 1.2+2delta=1.3100)
+        (P1) in the discrete reference: min Phi on [b,1.2] = +0.0957 (at x=0.1600) [Phi=0 on [-2delta,b)] -> min y on |t|<=1.2-2delta = +0.00e+00, min k*y on [-1,1] = +0.00e+00
+    a1=0.6303 al'=-0.0048: (i) max rel.err 1.4e-15 | (ii) max(g - bound) = +2.26e-05 | min_{t>=0}(y - K*Phi) = -2.26e-05 | supp g within [0.0500, 1.3100] (b-2delta=0.0500, 1.2+delta=1.2550, 1.2+2delta=1.3100)
+        (P1) in the discrete reference: min Phi on [b,1.2] = +0.0216 (at x=0.1600) [Phi=0 on [-2delta,b)] -> min y on |t|<=1.2-2delta = +0.00e+00, min k*y on [-1,1] = +0.00e+00
+    a1=0.6303 al'=+0.0071: (i) max rel.err 1.4e-15 | (ii) max(g - bound) = +5.01e-05 | min_{t>=0}(y - K*Phi) = -5.01e-05 | supp g within [0.0500, 1.3100] (b-2delta=0.0500, 1.2+delta=1.2550, 1.2+2delta=1.3100)
+        (P1) in the discrete reference: min Phi on [b,1.2] = +0.0971 (at x=0.1600) [Phi=0 on [-2delta,b)] -> min y on |t|<=1.2-2delta = -2.11e-07, min k*y on [-1,1] = +0.00e+00
+--- Consequence (feasible discrete mu1: min sigma on [-1,1] = 1.54e-04, J = 0.4878, gamma = 0.0458, |e| = 2.29e-01, al' = +0.0470)
+    identity residual LHS-RHS = -4.4e-15 ; min (sigma - a1 e) on (0,1] = -3.469e-18 (>= 0 required) ; min k*y on [-1,1] = +0.0000
+    J+J^2/2m = 0.56399250 = E_total 0.08780723 + (1/2)<k*y,sigma> 0.47618527 ;  E_total + a1<k*y,e> = 0.20574126 <= J+J^2/2m : True
+    decomposition check: (1/2)<k*y,sigma> - a1<k*y,e> - [(1/2)(k*y)(0)sigma(0) + <k*y,(sigma-a1e)|(0,1]>] = 1.7e-16
+    exact excess coefficient: e-group + a1<k*y,e> - (<C,e> + quad) = 5.6e-17 ; KW-coefficient a1 - al' + gamma - a0 = 0.0e+00 ; C(b) = 0.2056, min C on [b,1] = 0.2056

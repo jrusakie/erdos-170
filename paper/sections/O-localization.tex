@@ -1,0 +1,211 @@
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<12\baselineskip\newpage\fi
+\section{A finite test for the localization hypothesis}\label{app:finite-loc}
+
+A concern about using a tree to exclude measures is that their supports
+can be arbitrary. Here is a way of specifying exactly what the tree
+has to prove. Two lists of at most $1062$ points each suffice. Their
+points and weights are \emph{real}; no discretization of either is
+permitted. The two lists need not come from a ruler, nor need their
+measures be related by convolution. This gives a stronger test than
+checking the same inequalities only for competitors.
+
+\subsection{Quadrature with jumps}\label{app:quadrature}
+
+\begin{lem}\label{lem:borel-list}
+Let $\lambda$ be a finite positive measure carried by a Borel set $E$
+of the real line. For $n$ bounded Borel functions there is a positive
+measure on at most $n+1$ points of $E$ having the same mass and exactly
+the same $n$ integrals. Each test is evaluated with its actual values at
+all jumps. \status{Lean}
+\end{lem}
+
+\begin{proof}
+We first prove a cancellation fact on any finite measure space of
+positive mass. Suppose $f$ is a vector of finitely many integrable
+functions, each with integral zero. Suppose $f$ belongs almost everywhere
+to a set $S$ closed under $px+qy$ for $x,y\in S$, $p>0$, $q\ge0$. Then
+$0\in S$. To see this, eliminate one coordinate $f_i$ at a time,
+intersecting $S$ with the corresponding coordinate hyperplane. If $f_i$
+vanishes almost everywhere there is nothing to do. Otherwise
+$A=\{f_i>0\}$ and $B=\{f_i\le0\}$ both have positive measure. On the
+product of the restrictions to $A$ and $B$ use
+\[
+        f_i(x)f(y)-f_i(y)f(x).
+\]
+Its $i$th component vanishes. It belongs almost everywhere to the
+required intersection. Its integral is zero by Fubini, since
+$\int_B f=-\int_A f$, also in coordinate $i$. Keeping the zero set in
+$B$ is essential for this last equality. The argument preserves all
+previous zero coordinates. At the end, positive mass gives the claim.
+
+The zero measure has the empty representation. Otherwise normalize
+and let $m$ be the vector of means of the tests $T$. In the preceding
+argument take $f=T-m$ and let $S$ consist of \emph{positive} multiples
+of elements of $\operatorname{conv} T(E)-m$. The conclusion is
+$m\in\operatorname{conv} T(E)$, without a closure. Carath\'eodory's
+theorem and rescaling finish the proof. In the namespace
+\id{Ruler170.Quadrature} the four steps are \id{eliminate}, \id{hull},
+\id{finite} and \id{atoms}.
+\end{proof}
+
+\subsection{What the two lists must satisfy}\label{app:two-lists}
+
+Use the namespace \id{Ruler170.Branches}. A \id{Schedule} $p$
+specifies frequencies, end widths, cones $(t,u,v,\chi,B)$ and
+arches $(\omega,g,d,z,A)$. Include $\xi_0/2$ among the frequencies.
+For two finite positive measures $\mu,\nu$ on $[0,1]$ set
+$m=\mass\mu$, $S=\mass\nu$. The conditions \id{Frame} are the following.
+\begin{enumerate}
+\item $m\ge m_0$, $m^2\le\Mbound$, $m^2=2+S$.
+\item At the listed frequencies use \eqref{eq:loc-F}, and at the
+positive ones also \eqref{eq:loc-size}, with $\nu$ in place of
+$\waste$ throughout.
+\item Use the product bound of Lemma~\ref{lem:loc-ends} for the listed
+widths in $(0,1]$. For each listed cone use the conclusions of
+Lemma~\ref{lem:loc-cones} whenever its numerical conditions hold
+and $\nu([1-t-v,1])\le B$.
+\item For each listed arch use \eqref{eq:loc-arch} with $\nu$ whenever
+the geometric conditions hold and $0\le A\le\mu([0,d))$. In this
+form $A_\omega$ is the square root of the positive part of the stated
+radicand, so a nonpositive radicand gives the trivial inequality.
+\end{enumerate}
+For actual competitors these follow in Lean by \id{frame}. In
+particular, $\nu$ is then the image of the slack under absolute value,
+with the mass at zero counted once. The replacement of $[0,d]$ by
+$[0,d)$ only strengthens the premise for applying an arch.
+
+For arbitrary lists satisfying these conditions the required output,
+\id{Outputs}, consists of two implications.
+\begin{enumerate}
+\item If $\fmu(\xi_0/2)$ has an argument in $[-\pi,0]$, then
+$\mu([0,0.1))\ge1/2$ or $\mu((0.9,1])\ge1/2$.
+\item If $\mu([0,0.1))\ge1/2$, the common bounds and one whole row
+in Appendix~\ref{app:block-loc} hold with $\nu$ in place of $\waste$.
+\end{enumerate}
+In particular the second implication has \emph{no phase restriction}.
+This avoids assuming that an intervening reflection preserves the
+half-circle chosen at the first step.
+
+\begin{prop}\label{prop:lists-to-loc}
+Suppose some schedule uses at most $1061$ scalar probes as defined
+below, and the two implications hold for lists of length at most
+$1062$ with nonnegative weights. Then the oriented localization
+input of Appendix~\ref{app:block-loc} holds for every competitor.
+\status{Lean}
+\end{prop}
+\begin{proof}
+Apply Lemma~\ref{lem:borel-list} independently to each measure.
+Use the union of the following probes for both lists. The readout
+consists of the indicators of the two end windows of width $0.1$,
+the indicator of the cluster $[0,1/20)$, its first moment test,
+the $21$ closed windows in \file{Probes.lean}, and the twelve
+quadratic tests on the cluster centred at the tabulated positions.
+For each frequency use the real and imaginary parts of the centred
+exponential and the uncentred cosine. Add the two end windows
+for each end width, the five windows of each cone and the three
+tests of each arch (left window, shifted arch and envelope).
+The mass is preserved separately.
+
+Thus \id{carry} transports all the input conditions to the two lists.
+The phase condition and all the conclusions transport back, by
+\id{extend}. Apply this result both to $\mu$ and to its reflection,
+each with its own folded slack. Conjugation of the coefficient at
+$\xi_0/2$ allows one use of the first implication, even for a zero
+coefficient. The resulting heavy end selects the orientation to
+which we apply the second implication. The theorem is \id{locate}.
+\end{proof}
+
+\subsection{Witness for the schedule}\label{app:loc-witness}
+
+\begin{prop}\label{prop:loc-witness}
+The hypotheses of Proposition~\ref{prop:lists-to-loc} hold. This is
+the assertion called \id{Branches.Certificate} in \id{Ruler170}.
+\status{paper + Certificate~\ref{cert:loc-bernstein}}
+\end{prop}
+
+\begin{proof}
+Take the union of the tests used in the verification of
+Appendix~\ref{app:loc-bernstein}. This is a fixed finite set before
+either list is specified. To print it, append
+{\footnotesize\texttt{-{}-\detokenize{schedule schedule.json}}} to the command of
+Certificate~\ref{cert:loc-bernstein}, choosing a fresh output name.
+The file uses exact fractions, with $\omega/\pi$ in the field
+\id{w_over_pi}. Widths and window ends are multiples of $1/4000$.
+Frequencies and the parameters $\chi,A$ are exact dyadic rationals.
+For a used cone with $\chi>0$ take
+\[
+            B=2\bigl(t/\chi-(t+v-u)\bigr).
+\]
+The preceding window check gives a bound no larger than this $B$.
+For $\chi=0$ the two rows follow from positivity. The frequency at
+the start of stage~0 is checked to be exactly $\xi_0/2$.
+
+There are $110$ frequencies, $25$ end widths, $2740$ cones and
+$1201$ arches. The functions ignore the budgets and multipliers.
+Counting each set of arguments just once gives the following upper
+bounds on the number of probes in \id{Schedule.tests}.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Source & Probes\\
+\midrule
+Readout & $4+21+12=37$\\
+Fourier tests & $3\cdot110=330$\\
+Both ends at all widths, including those of cones and arches & $2\cdot27=54$\\
+Closed windows of cones, including all reflected windows & $442$\\
+Shifted arches $(g,z)$ & $34$\\
+Envelopes $(g,z,d)$ & $164$\\
+\midrule
+Total & $1061$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the closed windows for a cone are $[u,v]$,
+$[1-v,1-u]$ and $[1-t-v,1]$. The representations of these endpoints
+are rational. Membership and equality in this count require no
+decisions about real trigonometric values.
+
+Now consider \emph{any} two lists satisfying \id{Frame}. The first
+three rows of Appendix~\ref{app:loc-inequalities} follow from the
+three mass conditions by \id{Frame.mass}. The disk and the three
+angular cuts use only the Fourier identities and the current modulus
+and angle intervals, by \id{Tone.disk} and \id{Tone.cuts}. The end
+row follows by \id{End.weighted}. The cone and arch rows are precisely
+the last two conditions above, using previously certified window
+bounds as premises. The last row is a previous window bound itself.
+
+For clarity, if the rows have right sides $b_i$ and coefficients
+$(F_i,G_i)$, subtracted with nonnegative weights $w_i$ from a target
+$(f,g)$, the bound in \id{Frame.dual} is
+\[
+ \sum_i w_i b_i+\sqrt{\Mbound}\,l+(\Mbound-2)r
+ \ \le\ \int f\dd\mu+\int g\dd\nu ,
+\]
+where $l,r\le0$ bound the residuals below on the open cells. The
+condition \id{Trace} is simultaneous within each measure. Choose an
+inward side at the two ends and the required side for the target at
+each interior jump. Every premise has value at most its limit from
+\emph{either} available side, since each discontinuous term in a
+premise is a positive multiple of a half-open end window or a negative
+multiple of a closed window. The target takes the selected one-sided
+value. For example, take $f=\one_{[0,x]}-c\one_{[0,0.16]}$ with
+$x=0.18$, $0.20$ or $0.22$. The left traces of the sum at $0.16$
+and $x$ are $1-c$ and $1$, respectively, exactly the values of
+$f$ there. Use these same sides for $-f$. An atom at $0.16$ is thus
+charged $1-c$ in the lower test and $c-1$ in the upper test, even
+if several premises also jump there.
+The lemmas \id{project_bound} and \id{project_arc} give the two
+sign cases and the translates used to contract an angle.
+
+Consequently the calculation of Appendix~\ref{app:loc-bernstein}
+applies with precisely these inputs. At stage~0 it proves the first
+implication. Starting afresh with just the left window, stages~1
+onwards prove the second. All $236$ final tests in a surviving box
+apply to the same pair of lists. The rational comparisons of
+Appendix~\ref{app:block-loc} conclude the proof.
+\end{proof}
+
+The finite calculation, its coverage and the probe count are external
+to Lean. No finiteness hypothesis is imposed on the support of a
+competitor in the resulting lower bound.
+

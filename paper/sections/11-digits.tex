@@ -1,0 +1,387 @@
+% Section 11: certified enclosure of m_*, m_*^2, a_*, b; the program constant.py; cost and convergence.
+\providecommand{\Win}{\mathcal W}              % the explicit window (as in Section 3)
+\providecommand{\Rn}{\mathsf R}                % bound for the inverse of A (as in Appendix A)
+\providecommand{\Rt}{\mathsf R'}
+\providecommand{\cvx}{\mathsf c}
+\providecommand{\defect}{\mathcal N}
+\providecommand{\ta}{\tilde a}\providecommand{\tb}{\tilde b}\providecommand{\tih}{\tilde h}
+\providecommand{\tw}{\tilde w}\providecommand{\tp}{\tilde p}
+\providecommand{\mhat}{\widehat m}             % corrected approximate mass
+\section{Computing the constant}\label{sec:digits}
+
+The number $\mref$ is defined by three equations and a window (Section~\ref{sec:reference}). This section describes the program
+\file{constant.py}. It constructs an approximation from the equations and then proves an enclosure of $\mref$
+in ball arithmetic. It reads no input table and enumerates no rulers. The enclosure concerns $\mref$. That $\mref$ is the
+constant $c$ of the problem is Theorem~\ref{thm:main}; the program does not prove it.
+
+\subsection{The certified values}\label{sec:digits-values}
+
+\begin{thm}[Enclosures]\label{thm:digits}
+Let $M_{100}$ and $S_{100}$ be the decimal numbers
+\begin{align*}
+ M_{100}={}&1.56101\,78211\,03299\,20343\,81358\,67850\,35540\\
+ &\phantom{1.}35819\,19311\,66163\,22848\,21158\,87528\,47767\\
+ &\phantom{1.}70483\,29747\,33100\,17720\,86334\,19958,\\[3pt]
+ S_{100}={}&2.43677\,66378\,02091\,83593\,47398\,46898\,36487\\
+ &\phantom{1.}34513\,19669\,38621\,75510\,55566\,60446\,46892\\
+ &\phantom{1.}10561\,36464\,94239\,39836\,98530\,95452 ,
+\end{align*}
+with $100$ digits after the point. Then
+\begin{equation}\label{eq:digits-main}
+ M_{100}<\mref<M_{100}+10^{-100},\qquad S_{100}<\mref^2<S_{100}+10^{-100}.
+\end{equation}
+Moreover
+\begin{equation}\label{eq:digits-ab}
+\begin{aligned}
+ 0<\aref-0.62660\,07736\,10092\,38625\,51236\,32207\,70380\,07957\,99770\,94593&<10^{-50},\\
+ 0<\bref-0.16019\,71605\,17235\,49163\,00229\,77709\,94088\,69958\,76842\,08436&<10^{-50}.
+\end{aligned}
+\end{equation}
+\status{Certificate~\ref{cert:digits} and independent check in Appendix~\ref{app:fixed-hundred}}
+\end{thm}
+
+\paragraph{The constant and its square.}
+The literature gives bounds sometimes for $c=\lim F(N)/\sqrt N$ and sometimes for $c^2=\lim F(N)^2/N$. In this paper $c=\mref=1.5610\ldots$ and
+$c^2=\mref^2=2.4367\ldots$. Two short forms, each with its own error, are
+\begin{equation}\label{eq:digits-short}
+ 0<\mref-1.561017821103<3.0\cdot10^{-13},\qquad 0<\mref^2-2.436776637802<9.2\cdot10^{-14}.
+\end{equation}
+The second one is not the square of the first: $1.561017821103^2$ differs from $\mref^2$ by about $9.3\cdot10^{-13}$.
+
+\subsection{The command}\label{sec:digits-command}
+
+\begin{center}
+\verb|python3 constant.py --digits 100|
+\end{center}
+The value $D$ of the option \verb|--digits| (default $40$) is the requested accuracy: the exit code is $0$ only if the program has proved an
+interval for $\mref$ of length at most $10^{-D}$. The file needs Python (tested with~3.12), \texttt{python-flint}~0.9.0~\cite{flint} and
+\texttt{numpy}~2.5.5. It reads no data file. It has three parts.
+\begin{enumerate}
+\item \emph{Calculus.} Piecewise polynomials with rational break points and ball coefficients. Correlations and integrals are
+ computed by \eqref{eq:reference-parts}, without quadrature; sup norms are bounded by sums of Chebyshev coefficients.
+\item \emph{Solver.} Newton iteration starts with $a=0.63$ and $h(t)=\min(1.6,\max(0,2.5(t-b)))$.
+ The initial trial values of $b$ are $0.16$ and $0.1604$. Refinement uses the midpoints of residuals computed in ball arithmetic. This part uses floating point and proves nothing. It outputs a \emph{candidate} consisting of exact numbers $\ta,\tb$ and
+ piecewise polynomials $\tih,\tw,\tp$ with exact coefficients.
+\item \emph{Proof.} The function \texttt{certify} receives only the candidate. It verifies the hypotheses of
+ Theorem~\ref{thm:reference-criterion} and of Lemma~\ref{lem:digits-mass} below, and that the solution lies in the window \eqref{eq:reference-window}. If one
+ inequality cannot be verified it stops, and the exit code is $1$.
+\end{enumerate}
+A poor candidate can therefore cause a refusal or a wide interval, but not a wrong interval.
+
+\subsection{Why the interval is correct}\label{sec:digits-proof}
+
+We use the notation of Appendix~\ref{app:reference}. The residuals of the candidate on $[\tb,1]$ are
+\[
+ r_1=\ta\,\tih+\tih\ac\tih-1,\qquad r_3=\ta\,\tw+S_{\tih}^T\tw-1,\qquad r_5=1-\int\tw\,\tih,
+\]
+with $\abs{r_1}\le\varepsilon_1$, $\abs{\tih(\tb)}\le\varepsilon_2$, $\abs{r_3}\le\varepsilon_3$, $\abs{r_5}\le\varepsilon_5$, and $0\le\tw\le W_\infty$. For $\abs{s-\tb}\le d$ let
+$(a_s,h_s)$ be the solution of \eqref{eq:reference-E1} with free boundary $s$, and $m(s)=a_s+\int h_s$. The criterion gives
+radii $r_a^0,r_h^0$ with $\abs{a_{\tb}-\ta}\le r_a^0$ and $\sup\abs{h_{\tb}-\tih}\le r_h^0$, a bound $\defect_0$ for $\abs{1-\int w_{\tb}h_{\tb}}$, and a
+convexity constant $\cvx>0$ such that
+\begin{equation}\label{eq:digits-convex}
+ m(\tb)-\frac{\defect_0^2}{4\cvx}\le\mref\le m(\tb).
+\end{equation}
+
+The mass $\ta+\int\tih$ of the candidate approximates $m(\tb)$ only to first order in the residuals. The next lemma corrects it.
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<6\baselineskip\newpage\fi
+\begin{lem}[Corrected mass]\label{lem:digits-mass}
+Let $(a_{\tb},h_{\tb})$ be a solution of \eqref{eq:reference-E1} with free boundary $\tb$, $\abs{a_{\tb}-\ta}\le r_a^0$ and $\sup_{[\tb,1]}\abs{h_{\tb}-\tih}\le r_h^0$. Put
+\[
+ \mhat:=\ta+\int\tih-\int_{\tb}^1\tw\,r_1 ,\qquad \delta:=(1-\tb)\,r_h^0 .
+\]
+Then
+\begin{equation}\label{eq:digits-second}
+ \abs{m(\tb)-\mhat}\le E_2:=r_a^0\,\varepsilon_5+\varepsilon_3\,\delta+r_a^0\,W_\infty\,\delta+\tfrac12W_\infty\,\delta^2 .
+\end{equation}
+\status{paper}
+\end{lem}
+\begin{proof}
+Let $\xi=a_{\tb}-\ta$ and $\Delta=h_{\tb}-\tih$ on $[\tb,1]$, extended by $0$. Then $\abs\xi\le r_a^0$ and $\int\abs\Delta\le\delta$. On $[\tb,1]$,
+\[
+ 0=a_{\tb}h_{\tb}+h_{\tb}\ac h_{\tb}-1=r_1+\ta\Delta+S_{\tih}\Delta+\xi\,\tih+\xi\Delta+\Delta\ac\Delta .
+\]
+Multiply by $\tw$ and integrate over $[\tb,1]$. By Fubini and the definition of $r_3$, $\int\tw\,(\ta\Delta+S_{\tih}\Delta)=\int(\ta\,\tw+S_{\tih}^T\tw)\Delta=\int\Delta+\int r_3\Delta$. Hence
+\[
+ \int\Delta=-\int\tw r_1-\int r_3\Delta-\xi\int\tw\,\tih-\xi\int\tw\Delta-\int\tw\,(\Delta\ac\Delta).
+\]
+Now $m(\tb)=\ta+\int\tih+\xi+\int\Delta$, so
+\[
+ m(\tb)-\mhat=\xi\,r_5-\int r_3\Delta-\xi\int\tw\Delta-\int\tw\,(\Delta\ac\Delta).
+\]
+The four terms are bounded by the four terms of $E_2$. For the last one use $\int_0^\infty\abs{\Delta\ac\Delta}\le\frac12\bigl(\int\abs\Delta\bigr)^2$
+(Lemma~\ref{lem:reference-correlation}(c)).
+\end{proof}
+
+By \eqref{eq:digits-convex} and \eqref{eq:digits-second},
+\begin{equation}\label{eq:digits-interval}
+ \mhat-E_2-\frac{\defect_0^2}{4\cvx}\ \le\ \mref\ \le\ \mhat+E_2 .
+\end{equation}
+The numbers $r_a^0$, $r_h^0$ and $\defect_0$ are at most a constant times $\varepsilon_1+\varepsilon_2+\varepsilon_3+\varepsilon_5$. So the length of the
+interval \eqref{eq:digits-interval} is \emph{quadratic} in the residuals: residuals of size $10^{-D/2}$ give about $D$ decimals of $\mref$. For
+$\aref$ and $\bref$ the error is linear, and one run gives about half as many decimals. The residual of $\tp$ enters only through constants; double precision
+is enough for $\tp$.
+
+\paragraph{The same number in every run.}
+The window \eqref{eq:reference-window} and the parameters $d=10^{-4}$, $\rho=0.005$ of the criterion are fixed rational numbers in the
+program. They do not depend on $D$. Every run verifies, for its own candidate:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $[0.160103,0.160297]\subset[\tb-d,\tb+d]$;
+\item for each $s$ in this range, \eqref{eq:reference-E1} has at most one solution with $\abs{a-\ta}\le0.0171$ and
+ $\sup_{[s,1]}\abs{f-\tih}\le0.0177$, and the window $\Win$ is contained in this set;
+\item the solution $(a_{s_*},s_*,h_{s_*})$ of the three equations that the criterion gives lies in $\Win$.
+\end{enumerate}
+So each run encloses the numbers defined by the unique solution of Theorem~\ref{thm:reference}. For (b), let $g=\tih\one_{[s,1]}$ and
+write a solution as $(\ta+\xi,g+\Delta)$. It is a fixed point of the map \eqref{eq:reference-fixedpoint}. On $\abs\xi\le r_a$, $\abs\Delta\le r_h$ this map
+is a contraction if the second line of \eqref{eq:reference-newtoncond} holds. The program checks this for $r_a=0.0171$, $r_h=0.0177$.
+The program checks that the smaller and larger Newton rectangles are nested and both lie in this uniqueness rectangle. Thus two fixed points in the set are equal.
+
+\paragraph{Differences from the criterion as stated.}
+The candidate is not required to satisfy $\tih=1/\ta$ and $\tp=-1/\ta^2$ on $[1-\tb,1]$. There it is a polynomial, and its residual is part of $\varepsilon_1$ and $\varepsilon_4$.
+The proof through \eqref{eq:reference-errors} uses the tail value of $\tih$ only in Lemma~\ref{lem:reference-inverse}, as the bound $1/\ta$ near $1$ and in $H\le2/\ta$. The tail value of $\tp$ is unnecessary there. The program uses
+$H\ge\sup\abs{\tih}$ in both places. In step (2) of that proof it maps $[s,1]$ affinely onto $[\tb,1]$ before it compares the kernels. Points move by at most $d$, and the cells have the exact length $\ell$.
+So the program uses
+\[
+ \chi=(1-\tb+d)\bigl(\tfrac32L\ell+2\rho+4Ld+2j\bigr)+(H+\rho)(\ell+4d)+2Hd .
+\]
+The inverse of $\ta+M$ is computed as a ball enclosure of the exact inverse.
+
+\begin{certificate}{constant.py}{Enclosure of $\mref$}\label{cert:digits}
+\certfield{Statement} For the candidate produced with $D=100$, the conditions (C1)--(C6) of Theorem~\ref{thm:reference-criterion} hold with $d=10^{-4}$, $\rho=0.005$; the
+statements (a)--(c) above hold; $\varepsilon_1\le9.4\cdot10^{-66}$, $\varepsilon_2\le3.7\cdot10^{-77}$, $\varepsilon_3\le7.3\cdot10^{-65}$, $\varepsilon_5\le1.1\cdot10^{-58}$;
+$\Rn\le7.24$, $\Rt\le4.78$, $\cvx\ge1.29$; $E_2\le1.30\cdot10^{-123}$ and $\defect_0^2/(4\cvx)\le1.98\cdot10^{-117}$. The interval \eqref{eq:digits-interval} is contained in
+$(M_{100},M_{100}+10^{-100})$. The program also verifies the two facts behind Proposition~\ref{prop:feasible}: $h\ge0$, and $h\ac h$ is decreasing on $(0,\bref]$, with value $1$ at $\bref$.
+\certfield{Arithmetic} Ball arithmetic with $528$ bits ($128$ bits for the operator bounds). A comparison counts as true only if it holds for all
+points of the balls. Printed bounds and intervals are rounded outward.
+\certfield{Success} Exit code $0$, and the last lines give the lower and upper ends of the four intervals. The proved lengths are $1.98\cdot10^{-117}$ for $\mref$, $6.16\cdot10^{-117}$ for
+$\mref^2$, $7.80\cdot10^{-59}$ for $\aref$ and $1.42\cdot10^{-58}$ for $\bref$. The option \verb|--claim M R| makes the program prove in addition that $\abs{\mref-\mathtt M}\le\mathtt R$.
+\certfield{Used in} Theorem~\ref{thm:digits}. Theorem~\ref{thm:main} does not depend on these digits.
+\end{certificate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:digits}]
+Certificate~\ref{cert:digits}, Theorem~\ref{thm:reference-criterion} and Lemma~\ref{lem:digits-mass} give \eqref{eq:digits-interval} for the solution in $\Win$, which is
+the reference by Theorem~\ref{thm:reference}. The interval for $\mref^2$ is the square of the ball for $\mref$. The enclosures of $\aref$ and $\bref$ are the first two bounds in
+\eqref{eq:reference-errors}.
+\end{proof}
+
+\subsection{Cost, and what more digits require}\label{sec:digits-cost}
+
+Table~\ref{tab:digits-cost} records benchmarks from the earlier implementation on one core of a laptop running other programs. For the present implementation see Section~\ref{sec:verification-runs}. The three parameters are
+chosen from $D$ by simple formulas in the program and can be set by hand.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrrllrr@{}}
+\toprule
+$D$ & degree & order & pieces & bits & $\max\varepsilon_i$ & length for $\mref$ & time (s) & memory (MB)\\
+\midrule
+20 & 12 & 9 & 10 & 196 & $6.19\cdot10^{-14}$ & $7.36\cdot10^{-28}$ & $3.7$ & $225$\\
+40 & 14 & 11 & 11 & 272 & $5.39\cdot10^{-25}$ & $3.49\cdot10^{-47}$ & $4.0$ & $211$\\
+60 & 19 & 16 & 13 & 360 & $3.85\cdot10^{-35}$ & $1.91\cdot10^{-67}$ & $4.0$ & $207$\\
+100 & 27 & 25 & 21 & 528 & $1.02\cdot10^{-58}$ & $1.98\cdot10^{-117}$ & $10.2$ & $223$\\
+150 & 38 & 36 & 29 & 742 & $1.23\cdot10^{-83}$ & $2.92\cdot10^{-167}$ & $35.0$ & $219$\\
+200 & 49 & 47 & 37 & 956 & $1.25\cdot10^{-108}$ & $3.00\cdot10^{-217}$ & $99.2$ & $294$\\
+300 & 70 & 70 & 54 & 1380 & $2.02\cdot10^{-155}$ & $7.85\cdot10^{-311}$ & $685$ & $970$\\
+\bottomrule
+\end{tabular}
+\caption{Earlier benchmarks, included only to describe observed costs. $D$: requested decimals. Degree: of the polynomials on each piece. Order: singular points up to this order are break points. Bits:
+working precision. $\max\varepsilon_i$: the largest of $\varepsilon_1,\varepsilon_2,\varepsilon_3,\varepsilon_5$. Length: of the proved interval for $\mref$. The last four columns are rounded up. Time is wall-clock time, memory the largest resident size; both vary from run to run.}
+\label{tab:digits-cost}
+\end{table}
+
+Three parameters limit the accuracy.
+\begin{itemize}
+\item \emph{Break points.} $h$ and $w$ are not smooth. If the derivative of order $p$ of one function jumps at $x$ and the derivative of order $q$ of another one jumps
+ at $y$, then their correlation can have a jump in the derivative of order $p+q+1$ at $y-x$. Starting from the jumps at $\bref$ and $1$, the equations produce a list of singular points
+ $k+l\,\bref$ with integers $k,l$: first $2\bref,\dots,6\bref$ and $1-\bref,\dots,1-5\bref$, then points such as $2-7\bref$, $2-8\bref$ and $8\bref-1$, of higher and higher order. The program puts break
+ points at all points of the list up to a given order.
+\item \emph{Degree.} With the break points fixed, the residuals decrease with the degree until the omitted singular points dominate. With the $21$ pieces
+ of order $25$, the bound for $\max(\varepsilon_1,\varepsilon_3)$ is $2.8\cdot10^{-22}$, $1.3\cdot10^{-31}$, $1.8\cdot10^{-41}$, $1.1\cdot10^{-51}$, $3.5\cdot10^{-62}$, $6.1\cdot10^{-73}$ for the degrees $10,14,18,22,26,30$, about
+ $2.5$ decimals per degree. With degree $28$ and the orders $9,11,17,20,25$ it is $2.4\cdot10^{-25}$, $4.1\cdot10^{-34}$, $1.3\cdot10^{-43}$, $3.5\cdot10^{-52}$, $1.6\cdot10^{-67}$.
+\item \emph{Precision.} The working precision must exceed the requested accuracy, plus the loss in the polynomial arithmetic. The rule in the program is
+ $3.4D+4\cdot\text{degree}+80$ bits, rounded down.
+\end{itemize}
+
+\paragraph{What is proved and what is observed.}
+Proved, for each run separately: the printed intervals. Proved in general: the estimate \eqref{eq:digits-interval}, that is, the error of $\mref$ is quadratic in the residuals. \emph{Observed only}: that the solver converges, the rate of decrease of the residuals with the degree and
+the order, and therefore the cost for a given $D$. Nothing in the proof relies on these observations. If the solver
+fails for some $D$, the program refuses; it does not print an unproved digit.
+
+\subsection{A rational algorithm with a worst-case bound}\label{sec:polynomial}
+
+\begin{thm}[Bit complexity]\label{thm:digits-computable}
+Given $n\ge1$, one can compute a rational within $2^{-n}$ of $\mref$ in a number
+of bit operations polynomial in $n$. The same holds for $\aref$ and $\bref$.
+\status{paper}
+\end{thm}
+The following algorithm uses only the fixed rational data of Appendix~\ref{app:reference}.
+The error bound holds for every $n$. The timings above concern the faster implementation
+\file{constant.py}, whose solver can refuse a request.
+
+\begin{proof}
+\emph{One rational boundary.}
+Fix $d=10^{-6}$ and rational $s\in[\tb-d,\tb+d]$. Use the notation $g,r,A,\widehat p$
+of Lemma~\ref{lem:reference-newton}. Equip both the input pairs $(\xi,f)$ and
+the output pairs $(v,u)$ with the maximum of the scalar absolute value and the
+function sup norm on $[s,1]$. Write
+\[
+ L(\xi,f)=(Af+\xi g,f(s)),\qquad
+ D(\xi,f)=((\ta+K_{400})f+\xi g,f(s)),\qquad E=L-D,
+\]
+where $K_{400}$ is the cell operator of Lemma~\ref{lem:reference-inverse}.
+For $L(\xi,f)=(v,u)$ we have
+$f=A^{-1}v+\xi\widehat p$ and $\xi=(u-(A^{-1}v)(s))/\widehat p(s)$.
+Tables~\ref{tab:reference-data} and~\ref{tab:reference-criterion} and the inverse
+certificate give
+\[
+ \norm{L^{-1}}\le 6.52+5.29(1+6.52)/5.28<15,\qquad
+ \norm E\le\chi<0.013,\qquad
+ \norm{D^{-1}}\le\frac{15}{1-15\cdot0.013}<19 .
+\]
+Indeed $\norm{g-\tih}\le\varrho_{\rm bd}<4\cdot10^{-6}$, so for $\chi$ one can
+use $\rho=80d$, $\ell<0.0021$, $L_{\rm Lip}=3.455$ in place of the derivative
+bound $L$, $1/\ta<1.596$ and $j<10^{-40}$ in \eqref{eq:reference-chi}.
+The last inequality is the Neumann bound. Put
+\[
+ R=(r,g(s)),\qquad
+ B((\xi,f),(\zeta,k))=(\xi k+f\ac k,0).
+\]
+We have $\norm R<4\cdot10^{-6}$ by the residual and boundary estimates of
+Lemma~\ref{lem:reference-newton}, and $\norm{B(X,Y)}\le2\norm X\norm Y$.
+The equation at this boundary, including the zero at $s$, is exactly
+$R+LX+B(X,X)=0$ for the correction $X$ to $(\ta,g)$.
+
+\emph{A geometrically convergent series.}
+Compute the pairs
+\begin{equation}\label{eq:digits-recurrence}
+ X_1=-D^{-1}R,\qquad
+ X_k=-D^{-1}\left(EX_{k-1}+
+    \sum_{\substack{i+j=k-1\\ i,j\ge1}}B(X_i,X_j)\right)\quad(k\ge2).
+\end{equation}
+For $T_N=\sum_{k=1}^N2^k\norm{X_k}$, $T_0=0$, the triangle inequality gives
+\[
+ T_N\le 38\bigl(4\cdot10^{-6}+0.013T_{N-1}+2T_{N-1}^2\bigr)
+       \le 0.001\qquad(N\ge1),
+\]
+where the second inequality follows by induction. Hence $X=\sum X_k$ solves the
+equation by absolute convergence. It agrees with the fixed point in
+Lemma~\ref{lem:reference-newton}. Both have norm below $0.001$ as corrections,
+and \eqref{eq:reference-uniq} holds at $\varrho=0.001$. Truncation after $N$
+terms costs at most $0.001\,2^{-N-1}$ in the pair norm, hence at most
+$0.001\,2^{-N}$ in $m(s)$. Denote this rational approximation by $m_N(s)$.
+
+\emph{Moving the boundary without a sign oracle.}
+By Lemma~\ref{lem:reference-convex}, $a_s$ is strictly decreasing,
+$\defect(\bref)=0$ and $\cvx/\Gamma^2>1/2$. For $u<v$ in the interval this gives
+\begin{equation}\label{eq:digits-thirds}
+ \bref\le u\ \Longrightarrow\ m(v)-m(u)\ge(v-u)^2/2,\qquad
+ \bref\ge v\ \Longrightarrow\ m(u)-m(v)\ge(v-u)^2/2 .
+\end{equation}
+For instance, in the first case $\defect(u)\le0$ by part (iii), so the linear
+term of part (ii) at $u$ is nonnegative. Part (i) bounds the quadratic term.
+For the second case interchange $u,v$ and use $\defect(v)\ge0$.
+
+Start with $[\tb-d,\tb+d]$. At step $j$ starting at zero, take its two trisection
+points $u<v$ and evaluate both masses with $N=40+2j$.
+The error at either point is smaller than $(v-u)^2/16$, since
+$v-u=(2d/3)(2/3)^j$. If $m_N(u)\le m_N(v)$, keep the left two thirds,
+including their endpoints. Otherwise keep the right two thirds. In either
+case \eqref{eq:digits-thirds} keeps $\bref$ in the interval, even in a tie.
+
+The estimates of Steps~2 and~6 of Lemma~\ref{lem:reference-convex} give, for
+$\omega=\abs{s_1-s_2}\le2d$,
+\[
+ \abs{a_1-a_2}\le
+ \frac{c_2+2\Rn C_gd}{\tp(\tb)-dL_p-P_c}\,\omega\le\omega,\qquad
+ \norm{h_1-h_2}\le\max\{c_2,P+P_c+2\Rn C_gd\}\,\omega\le6\omega .
+\]
+Thus $m$ is $7$-Lipschitz. After $2n$ steps take the midpoint $s$ and truncate
+there at $N=n$. Since $\abs{s-\bref}\le d(4/9)^n$, the total error in the mass
+is at most $(7d+0.001)2^{-n}<2^{-n}$. The same midpoint and the scalar
+component of the series added to $\ta$ give the other two approximations.
+
+\emph{Bit cost.}
+Here are details because a geometric error estimate alone would say little
+about the cost. The rational boundary $s$ has $O(n+1)$ bits. Work in global
+monomials on rational intervals, keeping the values at nodes separately if
+necessary. Correlation uses \eqref{eq:reference-parts}, or ordinary polynomial
+integration split at the same nodes. The action of $D^{-1}$ is rational.
+Indeed for $D(\xi,f)=(v,u)$ solve for the $400$ cell means $z$ and $\xi$ by
+\[
+  (\ta I+M)z+\xi\,\overline g=\overline v,\qquad
+  (Mz)_1+\xi g(s)=v(s)-\ta u .
+\]
+Then $f(t)=(v(t)-(Mz)_i-\xi g(t))/\ta$ in cell $i$. This formula reconstructs
+a solution from any solution of the system, so its square matrix is nonsingular
+by invertibility of $D$. It has fixed size, with entries of bit length polynomial
+in the bit length of $s$. Invert it just once for this $s$.
+
+Every initial node, including the cell boundaries, has the form
+$(p+qs)/J$ for a fixed positive integer $J$ and bounded integers $p,q$.
+A correlation of two piecewise polynomials introduces only differences of
+nodes. The other operations take unions with fixed nodes. By induction the nodes
+of $X_k$ therefore have $\abs p+\abs q=O(k)$, using $i+j=k-1$ in the quadratic
+term. There are $O(k^2)$ possible nodes. Degrees are $O(k)$ by the same induction,
+since a correlation raises the sum of degrees by at most one. Thus through
+order $N$ all lists, refinements and arithmetic operation counts have polynomial
+size.
+
+For clarity, fix $N$ before starting a series evaluation. In the monomial
+basis each new coefficient is a sum of polynomially many terms, each a
+rational factor times one earlier coefficient of order $k-1$ or a product of
+two earlier coefficients of orders adding to $k-1$. The first order uses
+constants alone. To see the size of the factors, expand the shifted monomial
+by the binomial theorem and integrate between endpoints of the form $z$ or
+$z-t$. This uses integer binomial coefficients, powers of nodes of degree
+$O(N)$ and division by positive integers of size $O(N)$. Cell averages
+also use the reciprocal cell length. The remaining factors come from the
+fixed data, the inverse matrix above and the same integrations against $g$.
+Consequently all factors have polynomial bit length and admit a single
+common denominator $Q$ of polynomial bit length. For example, take the
+product of the denominators of the polynomially many possible nodes,
+fixed coefficients, inverse entries and reciprocal cell length, multiply by
+$(C N)!$ and raise to $C N$ for a sufficiently large fixed $C$. Binomial
+coefficients and all endpoint powers have polynomial bit length as well.
+Induction now bounds every denominator at order $k$ by divisibility into
+$Q^k$. If $H$ bounds the sum of the absolute factors in any one coefficient
+formula and $H\ge1$, its absolute value is at most $H^k$ by the same induction.
+Here $\log H$ is polynomial. These bounds apply to partial sums too, and
+allow exact arithmetic with polynomially many bits, e.g.\ by scaling at each
+order by $Q^k$. Final integration and comparisons preserve the bound.
+There are $4n+1$ series evaluations of order $O(n+1)$, as required.
+\end{proof}
+
+The scalar estimates are checked in \id{Ruler170.Rate.constants} and
+\id{Ruler170.Rate.majorant}. The theorem \id{Ruler170.Rate.accuracy} covers all
+trisection steps including ties, given the mass separation and evaluation error.
+Appendix~\ref{app:fixed-series} derives the required estimates in Lean from fixed
+trial tests, using eight extra orders and scaling the comparison by ten.
+Its \id{Series.Narrow.accuracy} includes the construction of the evaluator.
+Section~\ref{app:signed} converts these evaluations into signed binary
+digits with an explicit tail bound and checks the first $331$ of them.
+The argument on rational coefficients and the bit-cost proof above are on paper.
+
+\subsection{Negative controls and an independent check}\label{sec:digits-controls}
+
+\verb|python3 constant.py --controls| repeats the proof with deliberate errors. It returns $0$ only if the unchanged candidate is accepted and each falsification is refused for its specified reason. An unrelated exception fails the test. The coefficient and boundary shifts are fixed. The two erroneous claims use the computed width. The controls are calibrated for the default $D=40$. The errors are:
+\begin{itemize}
+\item one coefficient of $\tih$ changed by $10^{-12}$, or $\tb$ moved by $10^{-9}$: an interval is still proved, but its length is of the order $10^{-21}$ or $10^{-14}$, more than $10^{-D}$;
+\item one coefficient of $\tih$ changed by $10^{-2}$: no contraction;
+\item $\tw$ computed from the wrong equation, with $h(\abs{x-t})$ in place of $h(x-t)$: the residual exceeds $1$;
+\item a claim $\abs{\mref-M}\le R$ with $R$ too small, or with a shifted centre: not proved.
+\end{itemize}
+A single control, for example \verb|--control kernel|, ends with exit code~$1$.
+For a request of just $20$ decimals the first perturbation need not invalidate the enclosure. The suite then fails if the modified candidate still meets that request.
+
+We also computed $\mref$ by a second method that shares no code with \file{constant.py} and is \emph{not} rigorous: ordinary multiple-precision floating point with
+the Python library \texttt{mpmath}, collocation at Chebyshev instead of Gauss points, Gauss quadrature for the correlation integral, and, instead of \eqref{eq:reference-E2} and \eqref{eq:reference-E3}, direct minimization of $m(s)$ over $s$.
+It gives
+\[
+ 1.56101\,78211\,03299\,20343\,81358\,67850\,35540\,35819\,19311\,6616
+\]
+which agrees with $M_{100}$ in all $49$ printed decimals. This agreement is evidence against programming errors. It is not part of the proof, and the script of this check is not part of the package.
+
+\subsection{What is not claimed}\label{sec:digits-not}
+
+We do not know an expression of $\mref$ in terms of elementary functions, classical constants, or solutions of a differential equation, and we claim none.
+The constant is given by the three equations of Section~\ref{sec:reference}, in the way in which other constants are given as the root of an equation, and the program computes it from them.

@@ -1,0 +1,183 @@
+transfer constants (upper ends): Ea 8.474e-34, Eb 1.463e-33, Eh 4.479e-33, Eh1 5.031e-32, Eh2 8.307e-31, Ew 9.408e-32, Ew1 1.071e-29, Ew2 3.254e-26, EW 2.973e-27, EW1 2.271e-26, EW2 2.160e-25, Ephi1 2.860e-32, Ephi2 5.131e-31, Ep 8.266e-31, Ep1 1.139e-29, EYa 1.414e-25, EY1 1.211e-24, Ez0 9.158e-26, EzF 2.715e-25, Ez1 7.322e-25, Ez2 4.981e-24, Ephi0 1.000e-26, EWm 2.973e-27, EW1m 2.271e-26, EW2m 2.160e-25
+ref2-01 values: Ez0 9.2e-26, EzF 2.7e-25, Ez1 7.3e-25, Ez2 5.0e-24 (recomputed above); DEL = 40 Eb = 5.852e-32
+approximants built (25.7s); pieces: Fh 38, SpY 49, {'Fp': 18, 'Yphi': 17, 'Ysig': 7, 'Wp': 12, 'AXY': 13, 'Gs': 12, 'PP': 12, 'Yp': 13, 'Ypop': 12}
+a priori: |p*| <= 5.295, |p*'| <= 48.71, |p*''| <= 381.4  (approximant sups 5.295, 24.6, 96.16)
+a priori: |Y*| <= 5.915, |Y*'| <= 84.14, |Y*''| <= 739.4  (approximant sups 5.915, 36.5, 153.7)
+nodes built (39.4s)
+  h      ord 2  breaks  14  TB ['4.48e-33', '5.03e-32', '8.31e-31']  A ['1.6', '3.48', '8.86', '38.6']  S ['1.6', '3.48', '8.86', '38.5']  flat terms (true/all) [(1, 1), (1, 1), (1, 1)]
+  W      ord 2  breaks  40  TB ['2.97e-27', '2.27e-26', '2.16e-25']  A ['1.31', '3.02', '13', '59.8']  S ['1.31', '3.02', '13', '59.8']  flat terms (true/all) [(1, 1), (1, 1), (1, 1)]
+  p      ord 1  breaks  14  TB ['8.27e-31', '1.14e-29']  A ['5.3', '48.7', '381']  S ['5.3', '24.6', '96.2']  flat terms (true/all) [(1, 1), (1, 1)]
+  Y      ord 1  breaks  21  TB ['1.41e-25', '1.21e-24']  A ['5.92', '84.1', '739']  S ['5.92', '36.5', '154']  flat terms (true/all) [(1, 1), (1, 1)]
+  Y-     ord 1  breaks  21  TB ['1.41e-25', '1.21e-24']  A ['5.92', '84.1', '739']  S ['5.92', '36.5', '154']  flat terms (true/all) [(1, 1), (1, 1)]
+  phi    ord 2  breaks  51  TB ['1.00e-26', '2.86e-32', '5.13e-31']  A ['1.6', '5.35', '17.2', '54.5']  S ['1.26', '2.17', '5.52', '23.9']  flat terms (true/all) [(1, 1), (1, 1), (1, 1)]
+  sig    ord 2  breaks   6  TB ['1.00e-26', '2.86e-32', '5.13e-31']  A ['2.6', '5.35', '17.2', '54.5']  S ['0.259', '1.92', '4.57', '9.51']  flat terms (true/all) [(1, 1), (1, 1), (1, 1)]
+  X      ord 1  breaks  14  TB ['5.27e-31', '7.23e-30']  A ['4.92', '34', '248']  S ['3.32', '11.9', '51.4']  flat terms (true/all) [(1, 1), (1, 1)]
+  zeta   ord 2  breaks  38  TB ['2.71e-25', '7.32e-25', '4.98e-24']  A ['4.62', '20.4', '463', '1e+30']  S ['4.62', '20.4', '83.3', '415']  flat terms (true/all) [(1, 1), (1, 1), (1, 1)]
+  Fh     ord 2  breaks  39  TB ['3.00e-27', '1.01e-26', '5.89e-26']  A ['1.31', '4.38', '14.7', '89.6']  S ['1', '1.83', '8.38', '36.4']  flat terms (true/all) [(1, 1), (2, 15), (3, 29)]
+  Shp_a  ord 2  breaks  26  TB ['5.63e-29', '2.47e-28', '1.59e-27']  A ['4.22', '17.6', '39.6', '321']  S ['2.2', '4.52', '27.5', '108']  flat terms (true/all) [(1, 1), (2, 15), (2, 27)]
+  Shp_b  ord 2  breaks  26  TB ['5.63e-29', '2.47e-28', '1.78e-27']  A ['4.22', '17.6', '117', '929']  S ['2.19', '8.45', '39.3', '184']  flat terms (true/all) [(1, 1), (2, 15), (3, 29)]
+  Shp    ord 2  breaks  26  TB ['1.13e-28', '4.94e-28', '3.37e-27']  A ['8.44', '35.3', '157', '1.25e+03']  S ['4.39', '11.8', '49.7', '289']  flat terms (true/all) [(2, 2), (4, 30), (5, 56)]
+  pop    ord 2  breaks  49  TB ['1.88e-28', '2.93e-27', '3.50e-26']  A ['14', '104', '1.34e+03', '1.21e+04']  S ['7.04', '23.4', '90.8', '765']  flat terms (true/all) [(1, 1), (3, 15), (5, 29)]
+  SpY_a  ord 0  breaks  32  TB ['3.74e-25']  A ['15.6', '116']  S ['5.58', '43.7']  flat terms (true/all) [(1, 1)]
+  SpY_b  ord 0  breaks  34  TB ['3.74e-25']  A ['15.6', '116']  S ['9.13', '42.5']  flat terms (true/all) [(1, 1)]
+  SpY    ord 0  breaks  50  TB ['7.47e-25']  A ['31.2', '233']  S ['9.13', '43.7']  flat terms (true/all) [(2, 2)]
+  Fp     ord 2  breaks  19  TB ['8.01e-27', '1.17e-24', '1.31e-23']  A ['3.45', '8.42', '34.6', '291']  S ['0.319', '2.86', '14', '57.6']  flat terms (true/all) [(1, 1), (2, 51), (5, 96)]
+  Yphi   ord 2  breaks  18  TB ['1.69e-25', '3.45e-24', '4.50e-23']  A ['5.45', '15.6', '53.6', '455']  S ['0.404', '2.22', '26.4', '62.1']  flat terms (true/all) [(1, 1), (1, 27), (2, 53)]
+  Ysig   ord 2  breaks   8  TB ['4.27e-26', '7.85e-25', '1.10e-23']  A ['0.16', '3.13', '44.6', '558']  S ['0.104', '1.04', '11.3', '65.9']  flat terms (true/all) [(1, 1), (2, 7), (4, 13)]
+  Wp     ord 2  breaks  13  TB ['7.94e-27', '5.96e-25', '8.72e-24']  A ['3.45', '8.83', '56.9', '441']  S ['1.78', '4.56', '33.6', '107']  flat terms (true/all) [(1, 1), (2, 18), (5, 32)]
+  AXY    ord 2  breaks  14  TB ['1.29e-25', '2.75e-23', '1.46e-22']  A ['5.38', '105', '976', '1.11e+04']  S ['2.77', '16', '62.3', '538']  flat terms (true/all) [(1, 1), (2, 20), (3, 29)]
+  Gs     ord 2  breaks  13  TB ['2.06e-25', '9.64e-25', '6.10e-24']  A ['8.58', '38.8', '228', '5.93e+03']  S ['3.2', '11.7', '88.4', '538']  flat terms (true/all) [(2, 2), (4, 54), (6, 104)]
+  PP     ord 2  breaks  13  TB ['1.24e-26', '2.09e-24', '3.10e-23']  A ['5.2', '16.5', '151', '1.59e+03']  S ['1.29', '4.46', '37.7', '40']  flat terms (true/all) [(1, 1), (3, 25), (11, 385)]
+  Yp     ord 2  breaks  14  TB ['3.74e-25', '3.17e-23', '2.17e-22']  A ['15.6', '155', '1.94e+03', '1.97e+04']  S ['9.13', '39.6', '192', '1.1e+03']  flat terms (true/all) [(1, 1), (2, 20), (4, 29)]
+  Ypop   ord 2  breaks  13  TB ['5.64e-25', '3.34e-24', '1.77e-23']  A ['23.5', '137', '664', '4.9e+04']  S ['6.15', '23.6', '109', '1.01e+03']  flat terms (true/all) [(1, 1), (3, 38), (6, 75)]
+check: every spurious approximant jump (|J| <= 1e-15) is <= 2 TB of its order: True []
+note: core hard-codes Ez1 = 7.3e-25 (onevar.py:167, coupling.py:126); ycert's formula gives [7.32163e-25 +/- 7.69e-32] (upper end); the excess 2.16e-27 is absorbed by T2
+--- sites (bound = itemised transfer bound incl. strips; slack = what core adds; margin = slack/bound, or (slack-E)/(bound-E) when core adds its own base constant E + STRIP)
+  Fp'' range |s|<=.16                                                      onevar.py:57     bound 1.226e-23  slack 1.0e-12  margin 8.155e+10  terms true/all 4/92
+  Yphi'' range |s|<=.16                                                    onevar.py:58     bound 4.300e-23  slack 1.0e-12  margin 2.326e+10  terms true/all 1/51
+  Ysig'' range [0,.01] (Taylor part of the ratio)                          onevar.py:80     bound 2.049e-24  slack 1.0e-12  margin 4.880e+11  terms true/all 2/3
+  Ysig values on [.01,.16] (ratio error T2/s_a^2)                          onevar.py:72,80  bound 4.275e-26  slack 1.0e-12  margin 2.339e+13  terms true/all 1/1
+  Wp'' one-sided range (0,0.16]                                            onevar.py:95     bound 7.415e-24  slack 1.0e-12  margin 1.349e+11  terms true/all 4/27
+  Wp'' one-sided range [-0.16,0)                                           onevar.py:95     bound 8.186e-24  slack 1.0e-12  margin 1.222e+11  terms true/all 4/30
+  AXY'' one-sided range (0,0.16]                                           onevar.py:95     bound 1.362e-22  slack 1.0e-12  margin 7.343e+09  terms true/all 3/28
+  AXY'' one-sided range [-0.16,0)                                          onevar.py:95     bound 1.266e-22  slack 1.0e-12  margin 7.900e+09  terms true/all 3/27
+  Yp'' one-sided range (0,0.16]                                            onevar.py:95     bound 2.030e-22  slack 1.0e-12  margin 4.927e+09  terms true/all 4/28
+  Yp'' one-sided range [-0.16,0)                                           onevar.py:95     bound 1.892e-22  slack 1.0e-12  margin 5.286e+09  terms true/all 4/27
+  Gs'' one-sided range (0,0.11]                                            onevar.py:95     bound 6.102e-24  slack 1.0e-12  margin 1.639e+11  terms true/all 6/104
+  Gs'' one-sided range [-0.11,0)                                           onevar.py:95     bound 6.024e-24  slack 1.0e-12  margin 1.660e+11  terms true/all 6/98
+  PP'' one-sided range (0,0.11]                                            onevar.py:95     bound 3.098e-23  slack 1.0e-12  margin 3.228e+10  terms true/all 11/385
+  PP'' one-sided range [-0.11,0)                                           onevar.py:95     bound 3.098e-23  slack 1.0e-12  margin 3.228e+10  terms true/all 11/385
+  Ypop'' one-sided range (0,0.11]                                          onevar.py:95     bound 1.770e-23  slack 1.0e-12  margin 5.649e+10  terms true/all 6/75
+  Ypop'' one-sided range [-0.11,0)                                         onevar.py:95     bound 1.749e-23  slack 1.0e-12  margin 5.718e+10  terms true/all 6/69
+  <Y,p+pop> = Yp(0) + Ypop(0) (one T2 for the sum)                         onevar.py:109    bound 9.380e-25  slack 1.0e-12  margin 1.066e+12  terms true/all 2/2
+  h' range [b,b+.01] (Hc ratio, Taylor part)                               onevar.py:82     bound 2.125e-30  slack 1.0e-12  margin 4.706e+17  terms true/all 1/1
+  Hc values on [.01,.16] (ratio error T2/s_a^2)                            onevar.py:72,82  bound 5.240e-30  slack 1.0e-12  margin 1.908e+17  terms true/all 2/2
+  p' range [b,b+.01] (Pc ratio, Taylor part)                               onevar.py:84     bound 6.728e-29  slack 1.0e-12  margin 1.486e+16  terms true/all 1/1
+  Pc values on [.01,.16] (ratio error T2/s_a^2; p(b+) handled by the separate 2Ep/s_a) onevar.py:72,84  bound 1.751e-29  slack 1.0e-12  margin 5.711e+16  terms true/all 2/2
+  g_h''/2 near 0 (sup on [0,.02])                                          onevar.py:149    bound 2.190e-29  slack 1.0e-12  margin 4.566e+16  terms true/all 3/3
+  g_p' near 0 (sup on [0,.02])                                             onevar.py:149    bound 1.149e-28  slack 1.0e-12  margin 8.706e+15  terms true/all 2/2
+  gh2 on [.02,.16] (ratio (g_h - gh1 s)/s^2)                               onevar.py:150    bound 1.272e-27  slack 1.0e-12  margin 7.863e+14  terms true/all 1/1
+  gp1 on [.02,.16] (ratio (g_p - gp0)/s)                                   onevar.py:151    bound 4.030e-28  slack 1.0e-12  margin 2.481e+15  terms true/all 1/1
+  (S_h p)' range [b-.11,b]                                                 onevar.py:164    bound 4.803e-28  slack 1.0e-12  margin 2.082e+15  terms true/all 3/26
+  zeta^' range [b-.11,b]                                                   onevar.py:168    bound 7.322e-25  slack 1.0e-12  margin 1.366e+12  terms true/all 1/1
+  max|Y| on [b,.2102] (EY + STRIP)                                         onevar.py:86     bound 4.538e-26  slack 5.5e-26  margin 7.082e+02  terms true/all 1/1
+  min p on [b,.37], pmax (Ep + STRIP)                                      onevar.py:157,160 bound 9.407e-30  slack 1.0e-26  margin 1.165e+03  terms true/all 1/1
+  hmax = max(h + .0071 p) on [b,.2102] (Eh + apl Ep + STRIP)               onevar.py:159    bound 9.404e-30  slack 1.0e-26  margin 1.065e+03  terms true/all 2/2
+  W21 = max w on [b,.2102] (Ew + STRIP)                                    onevar.py:161    bound 8.006e-31  slack 1.0e-26  margin 1.415e+04  terms true/all 1/1
+  H*_ell: |Fh''/sqrt(Lam) - sqrt(Lam) phi''|_L2 (shifts)                   coupling.py:100  bound 5.132e-13  slack 1.0e-09  margin 1.949e+03  terms true/all 4/30
+  H*_A: |zeta^''/sqrt(Lam)|_L2 (shifts)                                    coupling.py:103  bound 1.147e-11  slack 1.0e-09  margin 8.715e+01  terms true/all 1/1
+  H*_r: |sqrt(Lam) (S_h p)''|_L2 on (b,1) (shifts)                         coupling.py:105  bound 9.487e-13  slack 1.0e-09  margin 1.054e+03  terms true/all 4/45
+  P*: n_p + n_pop (2 NORM_ADD)                                             coupling.py:114  bound 1.395e-13  slack 2.0e-09  margin 1.434e+04  terms true/all 2/2
+  Y*: n_Y + n_SpY (2 NORM_ADD)                                             coupling.py:114  bound 9.964e-13  slack 2.0e-09  margin 2.007e+03  terms true/all 3/3
+  kink zeta1'(b+) (Ez1 + T2_)                                              coupling.py:128  bound 7.322e-25  slack 1.0e-12  margin 1.366e+12  terms true/all 1/1
+  kink (S_h p)'(b+) (T2_)                                                  coupling.py:129  bound 4.716e-28  slack 1.0e-12  margin 2.120e+15  terms true/all 3/25
+  I2 corners: int_b^1 Lam max(h^2,(1/a1-h^)^2), h^ = h + al' p (+1e-20)    coupling.py:150  bound 9.335e-29  slack 1.0e-20  margin 1.071e+08  terms true/all 2/2
+max bound among the 29 sites whose slack is exactly T2 = 1e-12: 2.030e-22 (Yp'' one-sided range (0,0.16]) -> margin 4.927e+09
+smallest margin over all sites: 8.715e+01 (H*_A: |zeta^''/sqrt(Lam)|_L2 (shifts))
+sum of all site bounds: 1.407e-11 ; flattened terms: 120 with true breaks only, 1586 with every approximant break point
+sum of the bounds of the 29 T2 sites: 8.396e-22
+flattened terms per distinct derived (function, order) used by core (17 of them): 64 true-break terms, 937 with every approximant break point
+   Fp^(2) 5/96, Yphi^(2) 2/53, Ysig^(2) 4/13, Wp^(2) 5/32, AXY^(2) 3/29, Gs^(2) 6/104, PP^(2) 11/385, Yp^(2) 4/29, Ypop^(2) 6/75, Ysig^(0) 1/1, Yp^(0) 1/1, Ypop^(0) 1/1, Shp^(1) 4/30, Shp^(2) 5/56, Fh^(2) 3/29, pop^(0) 1/1, SpY^(0) 2/2
+--- true-break terms per site (kind, jump factor at its exact break, evaluated factor, |jump|, bound); spurious terms summed
+  Fp'' range |s|<=.16:
+     int  p^(0) x Fh^(2)   bound 1.56e-25 (flat 3/29)
+     bg   [Fh^(1)] at 1-b (|J| 0.258) x p^(0)   bound 1.06e-25 (flat 1/1)
+     + 62 spurious-break terms, total bound 1.20e-23
+  Yphi'' range |s|<=.16:
+     int  phi^(2) x Y^(0)   bound 9.22e-25 (flat 1/1)
+     + 50 spurious-break terms, total bound 4.21e-23
+  Ysig'' range [0,.01] (Taylor part of the ratio):
+     int  sig^(2) x Y^(0)   bound 9.47e-26 (flat 1/1)
+     bf   [sig^(1)] at b (|J| 1.92) x Y^(0)   bound 2.71e-25 (flat 1/1)
+     + 1 spurious-break terms, total bound 1.68e-24
+  Ysig values on [.01,.16] (ratio error T2/s_a^2):
+     int  sig^(0) x Y^(0)   bound 4.27e-26 (flat 1/1)
+     + 0 spurious-break terms, total bound 0.00e+00
+  Wp'' one-sided range (0,0.16]:
+     int  W^(2) x p^(0)   bound 5.71e-25 (flat 1/1)
+     bf   [W^(1)] at b (|J| 1.94) x p^(0)   bound 2.41e-25 (flat 1/1)
+     bf   [W^(1)] at 1-b (|J| 0.412) x p^(0)   bound 2.41e-25 (flat 1/1)
+     bf   [W^(0)] at b (|J| 0.162) x p^(1)   bound 2.90e-25 (flat 1/1)
+     + 23 spurious-break terms, total bound 6.07e-24
+  Wp'' one-sided range [-0.16,0):
+     int  W^(2) x p^(0)   bound 5.71e-25 (flat 1/1)
+     bf   [W^(1)] at b (|J| 1.94) x p^(0)   bound 2.41e-25 (flat 1/1)
+     bf   [W^(1)] at 1-b (|J| 0.412) x p^(0)   bound 2.41e-25 (flat 1/1)
+     bf   [W^(0)] at b (|J| 0.162) x p^(1)   bound 2.90e-25 (flat 1/1)
+     + 26 spurious-break terms, total bound 6.84e-24
+  AXY'' one-sided range (0,0.16]:
+     int  X^(1) x Y^(1)   bound 7.16e-24 (flat 1/1)
+     bf   [X^(0)] at b (|J| 3.31) x Y^(1)   bound 4.01e-24 (flat 1/1)
+     bg   [Y^(0)] at b (|J| 5.9) x X^(1)   bound 9.62e-24 (flat 1/1)
+     + 25 spurious-break terms, total bound 1.15e-22
+  AXY'' one-sided range [-0.16,0):
+     int  X^(1) x Y^(1)   bound 7.16e-24 (flat 1/1)
+     bf   [X^(0)] at b (|J| 3.31) x Y^(1)   bound 4.01e-24 (flat 1/1)
+     bg   [Y^(0)] at b (|J| 5.9) x X^(1)   bound 9.62e-24 (flat 1/1)
+     + 24 spurious-break terms, total bound 1.06e-22
+  Yp'' one-sided range (0,0.16]:
+     int  p^(1) x Y^(1)   bound 1.44e-23 (flat 1/1)
+     bf   [p^(0)] at b (|J| 5.28) x Y^(1)   bound 6.40e-24 (flat 1/1)
+     bf   [p^(0)] at 1 (|J| 2.55) x Y^(1)   bound 3.09e-24 (flat 1/1)
+     bg   [Y^(0)] at b (|J| 5.9) x p^(1)   bound 1.38e-23 (flat 1/1)
+     + 24 spurious-break terms, total bound 1.65e-22
+  Yp'' one-sided range [-0.16,0):
+     int  p^(1) x Y^(1)   bound 1.44e-23 (flat 1/1)
+     bf   [p^(0)] at b (|J| 5.28) x Y^(1)   bound 6.40e-24 (flat 1/1)
+     bf   [p^(0)] at 1 (|J| 2.55) x Y^(1)   bound 3.09e-24 (flat 1/1)
+     bg   [Y^(0)] at b (|J| 5.9) x p^(1)   bound 1.38e-23 (flat 1/1)
+     + 23 spurious-break terms, total bound 1.52e-22
+  Gs'' one-sided range (0,0.11]:
+     int  Shp^(2) x Y^(0)   bound 4.29e-24 (flat 5/56)
+     bf   [Shp^(1)] at 1-b (|J| 8.43) x Y^(0)   bound 1.20e-24 (flat 1/1)
+     + 47 spurious-break terms, total bound 6.18e-25
+  Gs'' one-sided range [-0.11,0):
+     int  Shp^(2) x Y^(0)   bound 4.29e-24 (flat 5/56)
+     bf   [Shp^(1)] at 1-b (|J| 8.43) x Y^(0)   bound 1.20e-24 (flat 1/1)
+     + 41 spurious-break terms, total bound 5.40e-25
+  PP'' one-sided range (0,0.11]:
+     int  pop^(0) x W^(2)   bound 8.66e-25 (flat 1/1)
+     bg   [W^(1)] at -1+b (|J| 0.412) x pop^(0)   bound 6.35e-25 (flat 1/1)
+     bg   [W^(1)] at -b (|J| 1.94) x pop^(0)   bound 6.35e-25 (flat 1/1)
+     bg   [W^(1)] at b (|J| 1.94) x pop^(0)   bound 6.35e-25 (flat 1/1)
+     bg   [W^(1)] at 1-b (|J| 0.412) x pop^(0)   bound 6.35e-25 (flat 1/1)
+     bg   [W^(0)] at -b (|J| 0.162) x pop^(1)   bound 6.20e-25 (flat 3/15)
+     bg   [W^(0)] at b (|J| 0.162) x pop^(1)   bound 6.20e-25 (flat 3/15)
+     + 42 spurious-break terms, total bound 2.63e-23
+  PP'' one-sided range [-0.11,0):
+     int  pop^(0) x W^(2)   bound 8.66e-25 (flat 1/1)
+     bg   [W^(1)] at -1+b (|J| 0.412) x pop^(0)   bound 6.35e-25 (flat 1/1)
+     bg   [W^(1)] at -b (|J| 1.94) x pop^(0)   bound 6.35e-25 (flat 1/1)
+     bg   [W^(1)] at b (|J| 1.94) x pop^(0)   bound 6.35e-25 (flat 1/1)
+     bg   [W^(1)] at 1-b (|J| 0.412) x pop^(0)   bound 6.35e-25 (flat 1/1)
+     bg   [W^(0)] at -b (|J| 0.162) x pop^(1)   bound 6.20e-25 (flat 3/15)
+     bg   [W^(0)] at b (|J| 0.162) x pop^(1)   bound 6.20e-25 (flat 3/15)
+     + 42 spurious-break terms, total bound 2.63e-23
+  Ypop'' one-sided range (0,0.11]:
+     int  pop^(2) x Y^(0)   bound 1.42e-23 (flat 5/29)
+     bf   [pop^(1)] at 1-b (|J| 13.5) x Y^(0)   bound 1.94e-24 (flat 1/1)
+     + 45 spurious-break terms, total bound 1.59e-24
+  Ypop'' one-sided range [-0.11,0):
+     int  pop^(2) x Y^(0)   bound 1.42e-23 (flat 5/29)
+     bf   [pop^(1)] at 1-b (|J| 13.5) x Y^(0)   bound 1.94e-24 (flat 1/1)
+     + 39 spurious-break terms, total bound 1.38e-24
+  <Y,p+pop> = Yp(0) + Ypop(0) (one T2 for the sum):
+     int  p^(0) x Y^(0)   bound 3.74e-25 (flat 1/1)
+     int  pop^(0) x Y^(0)   bound 5.64e-25 (flat 1/1)
+     + 0 spurious-break terms, total bound 0.00e+00
+  (S_h p)' range [b-.11,b]:
+     int  h^(1) x p^(0)   bound 1.22e-28 (flat 1/1)
+     int  p^(0) x h^(1)   bound 1.22e-28 (flat 1/1)
+     bg   [h^(0)] at 1 (|J| 1.6) x p^(0)   bound 1.23e-29 (flat 1/1)
+     + 23 spurious-break terms, total bound 1.99e-28
+  kink (S_h p)'(b+) (T2_):
+     int  h^(1) x p^(0)   bound 1.22e-28 (flat 1/1)
+     int  p^(0) x h^(1)   bound 1.22e-28 (flat 1/1)
+     bg   [h^(0)] at 1 (|J| 1.6) x p^(0)   bound 1.23e-29 (flat 1/1)
+     + 22 spurious-break terms, total bound 1.91e-28
+core: M* = 91.66605061858237, E* = 5.0e-24, per-term 3E*M*^2l^2 = 8.5203e-19, 900E*M*^2l^2 = 2.5560906431e-16 (onevar.json: 2.5560906431e-16)
+core strip term 1e4*Eb*M*^3 = 1.127e-23 (core-01 text says <= 4e-14, which is 1e4*E**M*^3 = 3.851e-14)
+margins vs T2: T2/(900E*M*^2l^2) = 3912.2 ; T2/(900E*M*^2l^2 + 1e4 Eb M*^3) = 3912.2 ; T2/(2.56e-16 + 4e-14) = 24.84
+flattened count with every approximant break: 1586 terms -> N*3E*M*^2l^2 = 1.351e-15 (<= T2/10: True); true-break count 120 -> 1.022e-16
+largest single (unflattened) term bound: 1.436e-23 (Yp'' one-sided range (0,0.16]: p^(1)) vs core per-term bound 8.520e-19
+done (39.5s) -> data/coreT4/transfer_items.json

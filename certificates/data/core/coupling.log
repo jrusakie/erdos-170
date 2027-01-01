@@ -1,0 +1,44 @@
+core objects built (20.9s): pieces h 13, We 39, phie 50, Ye 20, zF 37, Shp 25, pope 48
+functions ready (21.5s); pieces Fh2 35, P2 26, Z2 30, X2 20
+  sanity: jumps of Fh' in [b-.16,1.16] (approximant, > 1e-12): [(0.839803, 0.25842369204648796)]
+  sanity: jumps of phi' in [b-.16,1.16] (approximant, > 1e-12): []
+  sanity: jumps of zeta' in [b-.16,1.16] (approximant, > 1e-12): [(0.320394, 0.8554527084438188), (0.839803, 8.996798881875803)]
+  sanity: jumps of X=-S_hp' in [b-.16,1.16] (approximant, > 1e-12): [(0.839803, -8.431053114927908)]
+  H*_ell = sup_u |H_u|_{L2(I)}                               [13.62998867 +/- 2.38e-9]      budA (45 shifts): 13.626
+  H*_A = sup_u |Z1''(.+u)/sqrt(Lam)|                         [102.1891494 +/- 2.77e-8]      budA: 101.656
+  H*_r = sup_u |sqrt(Lam) X''(.+u)|                          [23.11424121 +/- 6.05e-10]     budA: 23.114
+  sup_v |sqrt(Lam) p(.-v)|, |v|<=.105                        [1.979572666 +/- 4.70e-10]     
+  sup_s |sqrt(Lam) pop(.-s)|, |s|<=.055                      [0.7424506648 +/- 4.26e-12]    
+  P* <= sum                                                  [2.722023333 +/- 2.74e-10]     budA (grid, joint sup): 2.4553
+  sup_v |Y(.-v)/sqrt(Lam)|, |v|<=.105                        [8.982132746 +/- 1.39e-10]     
+  sup_s |S_p^T Y(.-s)/sqrt(Lam)|, |s|<=.055                  [11.04276753 +/- 2.55e-9]      
+  Y* <= sum                                                  [20.02490028 +/- 4.11e-10]     budA (grid, joint sup): 17.0333
+  sanity: |sqrt(Lam)(p+pop)| on [b,1.055]                    [2.173815737 +/- 4.68e-10]     ref2: 2.17381573653
+  sanity: |(Y+S_p^TY)/sqrt(Lam)| on [b,1.055]                [13.62953398 +/- 2.69e-9]      ref2 (S_p^TY on [b,1.055]): 13.6295339827
+  ell kink: |J| = w(b)/a0 at 1-b                             [0.2584236920 +/- 4.65e-11]    
+     weight sup Lam^{-1/2}                                   [1.351208921 +/- 2.37e-10]     
+     check: jump of Fh' at 1-b (approximant)                 [0.2584236920 +/- 4.65e-11]    
+  psi_A kink at 0.160197: |J| (zeta1'(b+))                   [9.157225922 +/- 3.33e-10]     
+     weight psi_A at 0.160197                                [4.759825685 +/- 4.78e-10]     
+  psi_A kink at 0.320394: |J| (w(b)p(b+))                    [0.8554527084 +/- 4.39e-11]    
+     weight psi_A at 0.320394                                [3.818343638 +/- 4.87e-10]     
+  psi_A kink at 0.839803: |J| (-w(b)/a^2 - Y(b+)/a)          [8.996798882 +/- 1.25e-10]     
+     weight psi_A at 0.839803                                [1.351208921 +/- 2.37e-10]     
+     check: jump of zeta' at 0.320394 (approximant)          [0.8554527084 +/- 4.39e-11]    
+     check: jump of zeta' at 0.839803 (approximant)          [8.996798882 +/- 1.25e-10]     
+  rho_r kink at 0.160197: |J| (X'(b+) = -(S_h p)'(b+))       [8.827041129 +/- 8.7e-12]      
+     weight rho_r at 0.160197                                [0.2893231507 +/- 4.85e-11]    
+  rho_r kink at 0.839803: |J| (p(b+)/a0)                     [8.431053115 +/- 7.23e-11]     
+     weight rho_r at 0.839803                                [1.126370269 +/- 3.48e-10]     
+     check: jump of -(S_hp)' at 1-b (approximant)            [-8.431053115 +/- 7.23e-11]    
+  sum |J| w (ell)                                            [0.3491843982 +/- 4.81e-11]    budA .25842*1.3512 = .3492
+  sum |J| w (psi_A)                                          [59.00976647 +/- 2.09e-9]      budA 59.01
+  sum |J| w (rho_r)                                          [12.05035491 +/- 3.32e-9]      budA 12.05
+  c_eps = (2/3)^(1/2) 2^(-1/4)                               [0.6865890480 +/- 3.10e-11]    
+--- I2 = sup_box int_b^1 Lam max(h^2,(1/a1-h^)^2) (corners)
+  I2 corner a1=310961/500000 al'=-4679/1000000               [0.8827796258 +/- 3.11e-11]    segments A/B/U (36, 33, 1)
+  I2 corner a1=310961/500000 al'=1553/250000                 [0.8482036558 +/- 1.03e-11]    segments A/B/U (39, 30, 1)
+  I2 corner a1=39393/62500 al'=-4679/1000000                 [0.8817064672 +/- 1.15e-11]    segments A/B/U (36, 33, 1)
+  I2 corner a1=39393/62500 al'=1553/250000                   [0.8471496834 +/- 1.93e-11]    segments A/B/U (31, 38, 1)
+  I2 (max over corners, upper end used)                      [0.8827796258 +/- 3.11e-11]    budA .8832 on the old box; filtA/filtB used .8829
+coupling done (29.4s)

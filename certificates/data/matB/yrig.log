@@ -1,0 +1,3 @@
+residual |r~| <= 1.4901e-14   (0.6 s)
+sup|Y~| <= 5.91538 ; max jump of Y~ at interior breaks 9.75e-15 (rigorous <= 9.75e-15) ; Y~(b+) = [-5.89582483144428 +/- 2.65e-15]
+|Y - Y~|_inf on [b,1] <= 6.630e-14

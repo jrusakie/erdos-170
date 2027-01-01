@@ -1,0 +1,843 @@
+% Appendix H. Local macros (same as in Section 9; harmless if defined elsewhere with the same meaning).
+\providecommand{\grp}[1]{\textsf{#1}}
+\providecommand{\gD}{g_{D}}
+\providecommand{\Uh}{U_h}
+\providecommand{\Qst}{Q^{*}}
+\providecommand{\Qg}{\Qst_{\mathrm g}}
+\providecommand{\Qe}{\Qst_{\mathrm e}}
+\providecommand{\Wa}{W_{\alpha'}}
+\providecommand{\nk}{n_k}
+\providecommand{\Ce}{C_{\mathrm e}}
+\providecommand{\Dq}{\mathsf D}          % symmetric second difference quotient
+\providecommand{\prf}{\mathsf p}         % Legendre profile on [-1,1]
+\providecommand{\EE}{\mathsf E}          % expectation
+\providecommand{\uM}{\mathsf M}          % kernel in unit coordinates (Section 6)
+\providecommand{\prof}{\mathsf q}        % band profile of the two-component kernels (Section 6)
+
+\section{The gap budget and the excess budget: proofs and certificates}\label{app:gapexcess}
+
+This appendix proves Theorems~\ref{thm:gap} and~\ref{thm:excess}. Sections~\ref{app:gap-conventions}--\ref{app:gap-law} contain the expansions, which hold for all $V\in[0,\Vo]$ and all kernels. Section~\ref{app:gap-large} verifies the pointwise inequalities for $V\in[\Vs,\Vo]$, and Sections~\ref{app:gap-smallV} and~\ref{app:gap-monotone} for $V\in[0,\Vs]$. The passage from the stored approximations to the exact reference functions is the subject of Appendix~\ref{app:transfer}. The last section contains the arithmetic of the assembly.
+
+\subsection{Conventions}\label{app:gap-conventions}
+
+The setting is that of Section~\ref{sec:gapexcess}. The kernel $K=\sum_i\eta_iM_i\conv M_i$ satisfies (K1) and $\int M_i=1$, and lives on $[-2\delta,2\delta]$ with $2\delta\le0.11$. Let $S$ and $Z$ be independent random variables with laws $K$ and $k$, and $T:=S+Z$. They are symmetric, and
+\begin{equation}\label{eq:gap-STbounds}
+ \abs S\le2\delta\le0.11,\qquad\abs Z<\cutp=0.05,\qquad\abs T<0.16<\bref .
+\end{equation}
+We write $\EE$ for expectations. Since the laws are symmetric, $(K\conv\varphi)(y)=\EE\varphi(y+S)$, $(k\conv\varphi)(y)=\EE\varphi(y+Z)$ and $(k\conv K\conv\varphi)(y)=\EE\varphi(y+T)$. If $V=0$, then $S=Z=0$, $M=\delta_0$, and $\Kl=\delta_0$. The notation $\varphi_+$, $[\varphi]_+$ means the positive part.
+
+\paragraph{Reference functions.} $W$ is even, vanishes on $(-\bref,\bref)$ and is piecewise $C^2$ elsewhere. $h$, $p$ vanish outside $[\bref,1]$, $Y$ vanishes outside $[\bref,1.2]$, and all three are piecewise $C^2$ inside. We use the values
+\begin{equation}\label{eq:gap-values}
+\begin{gathered}
+ W(\bref)=0.161928485\ldots,\qquad Y(\bref)=-5.895824831\ldots,\qquad p(\bref)=5.282904404\ldots,\\
+ h(\bref)=0,\qquad h(1)=\frac1{\aref}=1.595912488\ldots,\qquad p(1)=-\frac1{\aref^2}=-2.546936671\ldots
+\end{gathered}
+\end{equation}
+The last two follow from the equations $\aref h+\phi=1$ and $\aref p+S_hp+h=0$ on $[\bref,1]$ at the point $1$, where $\phi$ and $S_hp$ vanish. The other constants that we need are in Table~\ref{tab:gap-window}; they are certified enclosures, valid for the exact functions by Appendix~\ref{app:transfer}. In the terms where we split off the jump of $W$ in
+\eqref{eq:gap-jumpsplit}, its argument lies in
+$[-0.16,1.17]\subset(-\bref,1.2)$.
+In $N_{KW}(G,G)$ we first use evenness to take a nonnegative difference.
+Inside other convolutions, and in the excess expansion, both signs
+of the argument are retained.
+
+\begin{table}[htb]
+\centering\footnotesize
+\begin{tabular}{@{}lll@{\qquad}lll@{}}
+\toprule
+quantity & on & bound & quantity & on & bound\\
+\midrule
+$\min W'$ & $[\bref,\bref+0.12]$ & $\ge1.943627$ & $\sup\abs{W'}$ & $[\bref,1.11]$ & $\le2.920980$\\
+$\max W'$ & $[\bref,\bref+0.12]$ & $\le2.769946$ & $\sup\abs{Y'}$ & $[\bref,1.2]$ & $\le36.368699$\\
+$\max W'$ & $[\bref,\bref+0.17]$ & $\le2.913023$ & $\sup\abs{h'}$ & $[\bref,1]$ & $\le3.454309$\\
+$\sup\abs{Y'}$ & $[\bref,\bref+0.17]$ & $\le28.695632$ & $\sup\abs{p'}$ & $[\bref,1]$ & $\le24.289079$\\
+$\max Y$ & $[\bref,\bref+0.12]$ & $\le-3.146189$ & $\min W,\ \max W$ & $[\bref,1.11]$ & $\ge0.161928$, $\le1.298276$\\
+$\min p,\ \max p$ & $[\bref,\bref+0.17]$ & $\ge1.409749$, $\le5.282905$ & $\sup\abs Y$, $\sup\abs p$ & all & $\le5.895825$, $\le5.282905$\\
+\bottomrule
+\end{tabular}
+\caption{Certified constants of the reference functions. In all windows the value at $\bref$ is the limit from the right.}
+\label{tab:gap-window}
+\end{table}
+
+\begin{lem}\label{lem:gap-signs}
+Let $(a_1,\gamma)\in\mathcal B$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $0.13434\le\Wa(\bref)\le0.19856$, $\ 1.58009\le\hap(1)\le1.60783$, and
+\[
+ 0\le d_1:=\frac1{a_1}-\hap(1)=\frac\gamma{\aref^2}+\frac{\alpha^2}{\aref^2a_1}\le0.011338 .
+\]
+\item $KW$ is nonnegative and nondecreasing on $[0,\bref)$.
+\item $-\Phi_-\le\gD\le\Phi_+$ on $\R$, with $\Phi_\pm$ from \eqref{eq:gap-Phi}, and $g=0$ on $(-\infty,\bref-2\delta)$.
+\item $\int\Kl=\EE\cosh(\lambda S/2)=\sum_i\eta_i\bigl(\int M_i(x)\cosh(\lambda x/2)\dd x\bigr)^2\le1+2\cosh(\lambda\delta)\,\EE S^2$, and $\Phi_-(z)\le\kappa\Lambda(z)\,\EE(\hap)_+(z+S)$ for all $z$.
+\end{enumerate}
+\status{paper; constants from Table~\ref{tab:gap-window}}
+\end{lem}
+
+\begin{proof}
+(i) $\Wa(\bref)=W(\bref)-\alpha'Y(\bref)$ and $\hap(1)=1/\aref-\alpha'/\aref^2$ are affine functions of $\alpha'$ on the interval $[-0.004679,\,0.006212]$; insert \eqref{eq:gap-values}. From $a_1=\aref+\alpha$ we get $1/a_1=1/\aref-\alpha/\aref^2+\alpha^2/(\aref^2a_1)$, and $\alpha'=\alpha+\gamma$ gives the formula for $d_1$.
+
+(ii) For $0\le y<\bref$ we have $y+S\in(-\bref,\bref+0.11)$, where $W$ is $0$ to the left of $\bref$ and $W(z)=W(\bref)+\int_{\bref}^zW'$ to the right. Hence $KW(y)=W(\bref)P(S\ge\bref-y)+\int_{\bref}^{\bref+0.11}W'(z)P(S\ge z-y)\dd z$. Here $W(\bref)>0$, $W'>0$ on the interval, and both probabilities are nondecreasing in $y$. This uses $K\ge0$.
+
+(iii) By \eqref{eq:identity-gDformula}, $\gD(z)=\int\Lambda(\frac{z+r}2)\Kl(z-r)\Dt(r)\dd r$. Since $\Lambda>0$ and $\Kl\ge0$, the pointwise bounds \eqref{eq:gap-pointwise} can be inserted. The support of $g$ was determined in Section~\ref{app:identity-hypotheses}.
+
+(iv) In $\iint M_i(\frac v2-s)M_i(\frac v2+s)\cosh(\lambda s)\dd s\dd v$ substitute $x=\frac v2-s$, $x'=\frac v2+s$, which has Jacobian $1$. We obtain $\iint M_i(x)M_i(x')\cosh(\frac\lambda2(x'-x))\dd x\dd x'$, and because $M_i$ is even this is $(\int M_i\cosh(\lambda x/2))^2$, and it is also $\iint M_i(x)M_i(x')\cosh(\frac\lambda2(x+x'))\dd x\dd x'=\int M_i\conv M_i(v)\cosh(\lambda v/2)\dd v$. Now sum over $i$. As $\lambda\abs S/2\le\lambda\delta$, we have $\cosh(\lambda S/2)\le1+\frac{\lambda^2}8S^2\cosh(\lambda\delta)$, and $\lambda=4$. For the last claim, $\Lambda(\frac{z+r}2)\le\Lambda(z)\ee^{\lambda\abs{z-r}/2}$ and $\ee^{\lambda\abs{z-r}/2}\Kl(z-r)\le\kappa K(z-r)$ by (K1).
+\end{proof}
+
+\subsection{The gap expansion}\label{app:gap-expansion}
+
+Let $w^c_{\alpha'}=w_c-\alpha'y_c$ and $h^c_{\alpha'}$ be as in \eqref{eq:gap-cont}. On $(-\bref,1.2]$ and on $\R$, respectively,
+\begin{equation}\label{eq:gap-jumpsplit}
+ \Wa=w^c_{\alpha'}+\Wa(\bref)\one_{[\bref,\infty)},\qquad \hap=h^c_{\alpha'}-\hap(1)\one_{(1,\infty)} .
+\end{equation}
+The function $h^c_{\alpha'}$ is continuous except for the possible jump $\alpha'p(\bref)$ at $\bref$, and $w^c_{\alpha'}$ is continuous.
+
+\begin{lem}[Exact form]\leavevmode\label{lem:gap-exact}\ignorespaces
+Let $\Psi_k$ be the sum of the first two lines of \eqref{eq:gap-n}, and for $x\ge0$ let
+\begin{equation}\label{eq:gap-cf}
+ c_f(x):=\sum_i\eta_i\int\Lambda(s)f_i(s)f_i(s+x)\dd s .
+\end{equation}
+Then, with $\beta_x$ from Section~\ref{sec:gap-integrand} and $L^{(i)}_x$ from \eqref{eq:gap-L},
+\begin{equation}\label{eq:gap-exact}
+\begin{aligned}
+ \Egap=\int_{(0,\bref)}\Bigl[&\Psi_k(x)+\sum_i\eta_i\ip{L_x^{(i)}}{F_i}+\Wa(\bref)\int\beta_x\Dt-\hap(1)\int_{1-x}^1\gD\\
+ &+a_1(k\conv\gD)(x)+c_f(x)\Bigr]\dd G(x)-\tfrac12N_{KW}(G,G)+\ip g{G\ac G}.
+\end{aligned}
+\end{equation}
+\status{paper}
+\end{lem}
+
+\begin{proof}
+Start from Lemma~\ref{lem:identity-forms}(i) and insert $g=\gD+\alpha'KY$ and $R_G=G\ac\hap-\gamma k\conv\hap+G\ac\Dt+a_1k\conv G+G\ac G$. A term that carries the factor $\gamma$ is written as an integral over $x$ with $\gamma=\int\dd G$.
+
+\emph{Terms without $\Dt$.} The first four terms of Lemma~\ref{lem:identity-forms}(i) and $-\gamma\ip q\hap$ give the first line of \eqref{eq:gap-n}. Next, $\ip{KY}{G\ac\hap}=\int(KY\ac\hap)(x)\dd G(x)$, and $\ip{KY}{k\conv\hap}=\iint KY(z)\hap(z-\xi)\dd k(\xi)\dd z=(k\conv(KY\ac\hap))(0)$ since $k$ is even. Finally $\ip{KY}{k\conv G}=\int k\conv KY\dd G$. This is the second line.
+
+\emph{Terms with $\gD$ that are quadratic in $\Dt$ or contain $k$.} Because $M_i$ is even, $\int\gD(y-x)\Dt(y)\dd y=\sum_i\eta_i\iint M_i(y-x-s)\Lambda(s)f_i(s)\Dt(y)\dd s\dd y=c_f(x)$; this is $\ip{\gD}{G\ac\Dt}=\int c_f\dd G$. Moreover $\ip{\gD}{a_1k\conv G}=a_1\int k\conv\gD\dd G$.
+
+\emph{Terms linear in $\Dt$.} What is left is
+\begin{align*}
+ \int\Bigl[&-(KW\conv\Dt)(x)+\ip{K_2W}\Dt+\alpha'\Bigl(\int KY(y-x)\Dt(y)\dd y-\ip{k\conv KY}{\Dt}\Bigr)\\
+ &+\ip{\gD}{\hap(\cdot+x)-k\conv\hap}\Bigr]\dd G(x).
+\end{align*}
+In the support of $\Dt$, for $0\le x<\bref$, the arguments of $W$ and $Y$ in $KW(y-x)$, $KY(y-x)$, $K_2W(y)$, $k\conv KY(y)$ are larger than $\bref-\bref-0.11>-\bref$, so that $-W+\alpha'Y=-\Wa$ with $\Wa=0$ on $(-\bref,\bref)$. Write $K=\sum\eta_iM_i\conv M_i$ and move one factor $M_i$ to $\Dt$. Similarly $\ip{\gD}\xi=\sum_i\eta_i\ip{\Lambda f_i}{M_i\conv\xi}$. The bracket is $\sum_i\eta_i\int f_i(s)B^{(i)}_x(s)\dd s$ with
+\begin{align*}
+ B^{(i)}_x(s)={}&-(M_i\conv\Wa)(s-x)+(k\conv M_i\conv\Wa)(s)\\
+ &+\Lambda(s)\bigl[(M_i\conv\hap)(s+x)-(k\conv M_i\conv\hap)(s)\bigr]\\
+ ={}&-(M_i\conv\Wa)(s-x)+(M_i\conv\Wa)(s)+\sqrt{\Lambda(s)}\,\Xi_i(s)\\
+ &+\Lambda(s)\bigl[(M_i\conv\hap)(s+x)-(M_i\conv\hap)(s)\bigr].
+\end{align*}
+Insert \eqref{eq:gap-jumpsplit} in the second expression. The remaining parts, including the possible jump of
+$h^c_{\alpha'}$ at $\bref$, and $\sqrt\Lambda\,\Xi_i$ give $\sqrt\Lambda L^{(i)}_x$. The jump of $\Wa$ gives, after moving $M_i$ back and summing over $i$,
+\[
+ -\Wa(\bref)\int\Dt(r)\bigl[(K\conv\one_{[\bref,\infty)})(r-x)-(K\conv\one_{[\bref,\infty)})(r)\bigr]\dd r=\Wa(\bref)\int\beta_x\Dt,
+\]
+because $(K\conv\one_{[\bref,\infty)})(r)=P(S\le r-\bref)$. The jump of $\hap$ at $1$ gives
+\[
+ -\hap(1)\int\gD(z)\bigl[\one_{(1,\infty)}(z+x)-\one_{(1,\infty)}(z)\bigr]\dd z=-\hap(1)\int_{1-x}^1\gD .
+\]
+The remaining terms $-\frac12N_{KW}(G,G)$ and $\ip g{G\ac G}$ are unchanged.
+\end{proof}
+
+\begin{prop}\label{prop:gap-expansion}
+Statement \textup{(i)} of Theorem~\ref{thm:gap} holds:
+$\Egap\ge\int[\nk(x)+\sum_i\eta_i\ip{L_x^{(i)}}{F_i}]\dd G(x)-\gamma\norm{\fL}^2$.
+\status{paper}
+\end{prop}
+
+\begin{proof}
+We bound the six terms of \eqref{eq:gap-exact} that are not in $\Psi_k$ or in the coupling.
+
+\emph{Step 1.} $\Wa(\bref)>0$, $\beta_x\ge0$ and $\Dt\ge-\hap$ on $[\bref,1]$, $\Dt=\hap=0$ elsewhere. So $\Wa(\bref)\int\beta_x\Dt\ge-\Wa(\bref)\int\beta_x\hap$.
+
+\emph{Step 2.} $\hap(1)>0$ and $\gD\le\Phi_+$ by Lemma~\ref{lem:gap-signs}(iii). So $-\hap(1)\int_{1-x}^1\gD\ge-\hap(1)\int_{1-x}^1\Phi_+$.
+
+\emph{Step 3.} $\gD\ge-\Phi_-$ and $k\ge0$, so $a_1(k\conv\gD)(x)\ge-a_1(k\conv\Phi_-)(x)$.
+
+\emph{Step 4.} $\Lambda(s)=\ee^{-\lambda x/2}\sqrt{\Lambda(s)\Lambda(s+x)}$. By the Cauchy--Schwarz inequality $\abs{c_f(x)}\le\ee^{-\lambda x/2}\sum_i\eta_i\norm{F_i}^2\le\norm{\fL}^2$, and $\int c_f\dd G\ge-\gamma\norm{\fL}^2$.
+
+\emph{Step 5.} For $x,y\in(0,\bref)$ we have $\abs{y-x}\le\max(x,y)$. As $KW$ is even, nonnegative and nondecreasing on $[0,\bref)$, $KW(y-x)\le KW(\max(x,y))\le KW(x)+KW(y)$. Hence $-\frac12N_{KW}(G,G)\ge-\gamma\int KW\dd G$.
+
+\emph{Step 6.} $\ip g{G\ac G}=\iint g(y-x)\dd G(x)\dd G(y)$, and $g=0$ on $(-\infty,\cutp]$. For $0<x<y$ we have $0<y-x<y$ and $g(y-x)\ge-[\Phi_--\alpha'KY]_+(y-x)\ge-m_y$. Hence $\ip g{G\ac G}\ge-\gamma\int m_y\dd G(y)$.
+
+The bounds of steps 1, 2, 3, 5, 6 form the last line of \eqref{eq:gap-n}, and step 4 gives $-\gamma\norm{\fL}^2$.
+\end{proof}
+
+\subsection{The excess expansion}\label{app:gap-excess}
+
+\begin{prop}\label{prop:gap-excexpansion}
+Statement \textup{(i)} of Theorem~\ref{thm:excess} holds:
+$\Eexc+a_1\int k\conv y\dd e\ge\int[\Ce(t)+\sum_i\eta_i\ip{E_t^{(i)}}{F_i}]\dd e(t)-0.00107\norm{\fL}^2$.
+\status{paper}
+\end{prop}
+
+\begin{proof}
+\emph{(a) The exact form.} By \eqref{eq:identity-Egap} and Lemma~\ref{lem:identity-forms}(ii), the left side is
+\begin{equation}\label{eq:gap-excexact}
+\begin{aligned}
+ &\Bigl\langle C-KW\conv\Dt+\alpha'S^T_{\Dt}(KY)+S_u^T\gD+\frac1{\mref}\int\Dt,\ e\Bigr\rangle\\
+ &\qquad{}+\ip{G\conv(g-KW)}e-\tfrac12N_{KW}(e,e)+\ip g{e\ac e},
+\end{aligned}
+\end{equation}
+with $C$ from \eqref{eq:gap-C}. We expand the terms with $\Dt$ at $t\in[\bref,1]$. First, $(KW\conv\Dt)(t)=\sum\eta_i\int(M_i\conv W)(t-s)f_i(s)\dd s$, and $S^T_{\Dt}(KY)(t)=\int\Dt(r)[KY(t-r)+KY(r-t)]\dd r=\sum\eta_i\int f_i(s)[(M_i\conv Y)(t-s)+(M_i\conv Y)(s-t)]\dd s$. Since $\int M_i=1$, $\int\Dt=\sum_i\eta_i\int f_i$; this is the place where the normalization $\int M_i=+1$ of each component is used. With $u=\hap+\Dt$,
+\[
+ S_{\hap}^T\gD(t)=\int\gD(z)[\hap(t-z)+\hap(t+z)]\dd z=\sum_i\eta_i\!\int\!\Lambda f_i(s)\bigl[(M_i\conv\hap)(t-s)+(M_i\conv\hap)(t+s)\bigr]\dd s .
+\]
+Together these are $\sum\eta_i\ip{E_t^{(i)}}{F_i}$, with $E_t^{(i)}$ from \eqref{eq:gap-Et}. The last term is $S_{\Dt}^T\gD(t)=\int\gD(z)[\Dt(t-z)+\Dt(t+z)]\dd z=\varrho_f(t)+c_f(t)$ with $c_f$ from \eqref{eq:gap-cf} and
+\[
+ \varrho_f(t):=\sum_i\eta_i\int\Lambda(s)f_i(s)f_i(t-s)\dd s .
+\]
+
+\emph{(b) The quadratic terms.} As in step 4 above, $\abs{c_f(t)}\le\ee^{-\lambda t/2}\norm{\fL}^2\le\ee^{-2\bref}\norm{\fL}^2$. In $\varrho_f$ both $s$ and $t-s$ lie in $[\bref-\delta,1+\delta]$. So $\varrho_f(t)=0$ if $t<2\bref-2\delta$. Moreover $\Lambda(s)=\sqrt{\Lambda(s)\Lambda(t-s)}\,\ee^{\lambda(s-t/2)}$; symmetrizing in $s\leftrightarrow t-s$ replaces the exponential by $\cosh(\lambda(s-t/2))$, and $\abs{s-\frac t2}\le\frac t2-\bref+\delta$. This proves \eqref{eq:gap-cubic}. Since $2\bref-2\delta\ge0.21039>0.2$, the second bound is integrated only over $[0.2,1]$, where $e$ has mass at most $e_2$, and it is largest at $t=1$, $\delta=0.055$. Hence
+\[
+ \int(c_f+\varrho_f)\dd e\ge-\bigl[\ee^{-2\bref}e_0+\cosh(4(\tfrac12-\bref+0.055))e_2\bigr]\norm{\fL}^2 .
+\]
+Here $\ee^{-2\bref}\le0.725863$ and the hyperbolic cosine is at most $2.528634$, and the bracket is at most $4.28645\cdot10^{-4}+6.10033\cdot10^{-4}\le1.03868\cdot10^{-3}<0.00107$.
+
+\emph{(c) The interaction with $G$.} $\ip{G\conv(g-KW)}e=\iint(g-KW)(t-x)\dd G(x)\dd e(t)$ with $t-x\in(t-\bref,t)$, and $g\ge-[\Phi_--\alpha'KY]_+$. So this term is at least
+$-\gamma\int\bigl(\sup_{(t-\bref,t)}KW+\sup_{(t-\bref,t)}[\Phi_--\alpha'KY]_+\bigr)\dd e(t)$.
+
+\emph{(d) The interaction of $e$ with itself.} Two points of $[\bref,1]$ have distance at most $1-\bref$. So $-\frac12N_{KW}(e,e)\ge-\frac12\mass e\sup_{[0,1]}KW\,\int\dd e$, and $\mass e\le e_0$. (The supremum is nonnegative because $KW(0)=0$.) In $\ip g{e\ac e}=\iint g(t'-t)\dd e(t)\dd e(t')$ only pairs with $t'-t\ge\bref-2\delta$ matter; then $t'\ge2\bref-2\delta>0.2$, and $e([0.2,1])\le e_2$. So this term is at least $-e_2\sup_{[\bref-2\delta,1]}[\Phi_--\alpha'KY]_+\int\dd e$.
+
+The terms of (c) and (d) are those subtracted in \eqref{eq:gap-Ce}.
+\end{proof}
+
+\begin{rem}
+The functions $x\mapsto L^{(i)}_x$, $[0,\bref]\to L^2(I_\delta)$, and $t\mapsto E_t^{(i)}$, $[\bref,1]\to L^2(I_\delta)$, are continuous, because translation is continuous in $L^2$ on bounded functions with compact support. They are bounded, and so are $\nk$ and $\Ce$. This includes $V=0$, with $M=\delta_0$. For translations of a
+noncompact factor we may first cut it off beyond the bounded window
+being used. The suprema in \eqref{eq:gap-Ce} over $(t-\bref,t)$
+are lower semicontinuous in $t$, since a strict superlevel set
+is a union of open intervals. The function $m_x$ is nondecreasing.
+All these terms are therefore Borel even at $V=0$.
+Hence Lemma~\ref{lem:coercivity-shares} can be applied as in Section~\ref{sec:gap-results}.
+\end{rem}
+
+\subsection{The worst cluster laws}\label{app:gap-law}
+
+\begin{proof}[Proof of Lemma~\ref{lem:gap-law}]
+Put $\varphi(z)=z^{-2}-1/(2V)$. A probability measure $\nu$ on $(0,\cutp)$ belongs to $\mathcal N_V$ if and only if $\int\varphi\dd\nu\le0$. The listed measures belong to $\mathcal N_V$: for the point masses $\varphi(z)\le0$, for the two-point measures $\int\varphi=0$. We show that every $\nu\in\mathcal N_V$ is an average of listed measures; then a supporting affine functional gives the lower bound by
+the infimum over the list.
+
+Let $A_1=(0,\sqrt{2V})$, $A_2=[\sqrt{2V},\cutp)$, $a=\int_{A_1}\varphi\dd\nu\ge0$ and $\beta=\int_{A_2}\abs\varphi\dd\nu\ge a$. If $a=0$, then $\nu(A_1)=0$ and $\nu=\int\delta_z\dd\nu(z)$ is an average of point masses. Let $a>0$; then $\beta>0$. Write $\nu=\rho_1+\rho_2+(1-\frac a\beta)\nu|_{A_2}$ with $\rho_1=\nu|_{A_1}$, $\rho_2=\frac a\beta\nu|_{A_2}$. The last part is an integral of point masses $\delta_z$, $z\in A_2$. For $z_1\in A_1$, $z_2\in A_2$ let
+\[
+ \nu_{z_1,z_2}=\frac{\abs{\varphi(z_2)}\,\delta_{z_1}+\varphi(z_1)\,\delta_{z_2}}{\varphi(z_1)+\abs{\varphi(z_2)}},\qquad
+ \dd\pi(z_1,z_2)=\frac{\varphi(z_1)+\abs{\varphi(z_2)}}a\dd\rho_1(z_1)\dd\rho_2(z_2).
+\]
+Each $\nu_{z_1,z_2}$ is on the list (it is $\delta_{\sqrt{2V}}$ if $z_2=\sqrt{2V}$). Since $\int\varphi\dd\rho_1=a=\int\abs\varphi\dd\rho_2$, we get $\int\nu_{z_1,z_2}\dd\pi=\rho_1+\rho_2$. So $\nu$ is an average of listed measures, and the total weight is $\nu((0,\cutp))=1$. It remains to justify the concavity argument at this barycentre.
+Both integrals in the statement exist for each law by the inverse
+second moment assumption. Let $\ell$ be a continuous affine supporting
+minorant of $q$ at $\int B\dd\nu$. Such a minorant exists by the
+supporting hyperplane theorem for a continuous convex function on
+the whole space. For the quadratic cost one can simply use its tangent
+there. On every law in the decomposition the functional
+$\int A-\ell(\int B)$, with both integrals against that law,
+is at least $\Psi$, hence at least the infimum over the list.
+The affine functional averages exactly to $\Psi(\nu)$, since the
+moment bound justifies Fubini, including Bochner integration for $B$.
+This proves the lemma without a boundedness hypothesis on difference
+quotients at the origin.
+\end{proof}
+
+For the application to $\nk(x)-\gamma\Qg(L_x^{(i)})$, translations
+of each bounded factor over the windows in use are uniformly bounded
+in $L^2$. Thus the difference quotients in \eqref{eq:gap-Q} are at
+worst $O(z^{-2})$ in the appropriate norm. In fact
+Lemma~\ref{lem:gap-Xi} below contains a term of order $z^{-1/2}$
+from the ends of the Legendre profiles. The proof of the budget uses
+the moment bound directly and does not require the extremal reduction.
+
+\subsection{The regime \texorpdfstring{$\Vs\le V\le\Vo$}{Vs <= V <= V0}}\label{app:gap-large}
+
+Here the kernel is one of the five Legendre kernels, $M(x)=\delta^{-1}\prf(x/\delta)$ with a fixed even polynomial $\prf$ on $[-1,1]$, $\int\prf=1$, and $\delta=\Delta\sqrt{V/\theta}$ with the shape parameter $\Delta$ of Table~\ref{tab:kernels}. The function $K(u)=\delta^{-1}(\prf\conv\prf)(u/\delta)$ is Lipschitz, and so are $\Kl$ and
+\begin{equation}\label{eq:gap-Ktilde}
+ \widetilde K(u):=\ee^{-\lambda u/2}\Kl(u),\qquad\text{for which}\qquad
+ \int\Lambda\bigl(\tfrac{z+r}2\bigr)\Kl(z-r)\varphi(r)\dd r=\Lambda(z)\,(\widetilde K\conv\varphi)(z).
+\end{equation}
+
+\paragraph{1. The integrand in terms of the size-biased law.}
+Let $\Psi_5:=KW\ac\hap$ and $\Psi_6:=KY\ac\hap$. Then $-\ip q\hap=(k\conv\Psi_5)(0)-\Psi_5(0)$, and \eqref{eq:gap-Q} gives $\nk(x)=n_0(x)+2V\int N_x(z)\dd\nu(z)$ with
+\begin{align}
+ n_0(x):={}&\osc(K\conv(1-\U))(x)-\alpha'KW(x)-\alpha'\osc(KW\conv p)(x)+\alpha'\osc\Psi_6(x)+a_1\alpha'KY(x)\notag\\
+ &-\Wa(\bref)\int\beta_x\hap-\hap(1)\int_{1-x}^1\Phi_+-a_1\Phi_-(x)-\gamma m_x,\label{eq:gap-large-n0}\\
+ N_x(z):={}&-a_1\Dq^{KW}_x(z)+\Dq^{\Psi_5}_0(z)-\alpha'\Dq^{\Psi_6}_0(z)+a_1\alpha'\Dq^{KY}_x(z)-a_1\Dq^{\Phi_-}_x(z).\label{eq:gap-large-N}
+\end{align}
+The terms $-\alpha KW-\gamma KW$ have been combined to $-\alpha'KW$. All functions in \eqref{eq:gap-large-N} are $C^1$ with Lipschitz derivative, because $K$ and $\widetilde K$ are Lipschitz and the reference functions are piecewise $C^2$ with jumps. For such $\Phi$,
+\begin{equation}\label{eq:gap-Qint}
+ \Dq^\Phi_y(z)=\frac12\int_{-1}^1(1-\abs s)\,\Phi''(y+sz)\dd s .
+\end{equation}
+
+\paragraph{2. Dependence on $(a_1,\gamma)$.}
+The box $\mathcal B$ is covered by $20$ rectangles $[a',a'']\times[\gamma',\gamma'']$: the bands $[0.621922,0.6262]$ and $[0.6262,0.6283965]$ of $a_1$ with $0\le\gamma\le0.004416$, and the eight equal parts of $[0.6283965,0.630288]$ with $0\le\gamma\le\frac{81}{128}-a'$; each is halved in $\gamma$. Fix a rectangle and $x$. In $\hap(1)\int_{1-x}^1\Phi_+$ write $1/a_1-\hap=d_1+(\hap(1)-\hap)$. The coefficient $\hap(1)\int_{1-x}^1\Lambda\,\widetilde K\conv\one_{[\bref,1]}$ of $d_1$ is nonnegative, so $d_1$ may be replaced by its maximum over the rectangle. Then $n_0+\gamma m_x$ becomes a polynomial of degree two in $(a_1,\gamma)$ with $\alpha'=a_1+\gamma-\aref$. The products are $\alpha'^2$, with coefficient
+\[
+ c_2=\osc(KY\ac p)(x)+Y(\bref)\int\beta_xp+\aref^{-2}\int_{1-x}^1\Lambda\,\widetilde K\conv[(p(1)-p)\one_{[\bref,1]}],
+\]
+and $a_1\alpha'$, with coefficient $c_{11}=KY(x)-\Lambda(x)(\widetilde K\conv p)(x)$. For a polynomial $P$ of degree two on a rectangle with sides $\Delta_1,\Delta_2$,
+\begin{equation}\label{eq:gap-vertex}
+ P\ \ge\ \min_{\text{vertices}}P-\tfrac18\bigl[(\partial_1^2P)_+\Delta_1^2+(\partial_2^2P)_+\Delta_2^2\bigr].
+\end{equation}
+(Apply $P\ge\min(\text{end values})-\frac18(P'')_+\Delta^2$ first in one variable and then in the other.) Here $\partial_\gamma^2P=2c_2$ and $\partial_{a_1}^2P=2(c_2+c_{11})$.
+
+\paragraph{3. The law.}
+By \eqref{eq:gap-Qint}, for $x$ in a cell $[x_1,x_2]$ and all $z\in(0,\cutp)$, $\Dq_x^\Phi(z)$ lies between half the infimum and half the supremum of $\Phi''$ on $[x_1-\cutp,x_2+\cutp]$. With interval arithmetic for the coefficients this gives a number $\underline N$ with $N_x(z)\ge\underline N$. As $\nu$ is a probability measure,
+\begin{equation}\label{eq:gap-lawbound}
+ 2V\int N_x\dd\nu\ \ge\ 2V\min(0,\underline N).
+\end{equation}
+
+\paragraph{4. The term $m_x$.}
+If $x\le\bref-2\delta$, then $m_x=0$. Otherwise, by Lemma~\ref{lem:gap-signs}, for $x\le x_2$,
+\begin{equation}\label{eq:gap-mx}
+\begin{gathered}
+ m_x\le\Lambda(x_2+\delta)\,\sigma_\lambda\,\sup_{[\bref,\,x_2+2\delta]}\bigl(h+\abs{\alpha'p}\bigr)+\abs{\alpha'}\sup_{[\bref,\,x_2+2\delta]}\abs Y,\\
+ \sigma_\lambda:=\bigl(1+\norm\prf_1(\cosh\tfrac{\lambda\delta}2-1)\bigr)^2\ge\int\Kl .
+\end{gathered}
+\end{equation}
+
+\paragraph{5. Interpolation in $\delta$.}
+The interval of $\delta$ that belongs to the range of $V$ is covered by cells $[\delta_j,\delta_{j+1}]$ with $\delta_{j+1}\le1.05\,\delta_j$.
+
+\begin{lem}[Interpolation]\label{lem:gap-interpolation}
+Fix $x$, $(a_1,\gamma)$, a number $V_1>0$ and $\nu\in\mathcal N_{V_1}$. For $\delta\in[\delta_j,\delta_{j+1}]$ let $f(\delta)$ be the number $n_0(x)+\gamma m_x+2V_1\int N_x\dd\nu$ formed with the kernel of half-width $\delta$. Then $f$ is $C^1$ with Lipschitz derivative and
+\[
+ f(\delta)\ge\min\{f(\delta_j),f(\delta_{j+1})\}-\tfrac18(\delta_{j+1}-\delta_j)^2\sup\abs{f''} .
+\]
+Every term $T$ of $n_0+\gamma m_x$ after cancellation of $m_x$ contributes $\sup\abs{\partial_\delta^2T}$ to the bound of $\sup\abs{f''}$, and every term $c\,\Dq_y^{T}$ of $N_x$ contributes $2\abs c\sup\abs{\partial_\delta^2T}$, the supremum taken over $[y-\cutp,y+\cutp]$. Suppose $T(y)=\int G_\beta(v)\Phi(y-\delta v)\dd v$,
+$\beta=\lambda\delta$, where $G_\beta$ and its first two
+$\beta$ derivatives are supported on $[-2,2]$ and uniformly
+Lipschitz in $v$, and $G_\beta$ is twice continuously differentiable in
+$\beta$. For $\Phi$ piecewise $C^2$ with jumps $J_p$ and jumps $j_p$ of the derivative one has almost everywhere
+\begin{equation}\label{eq:gap-D2}
+\begin{aligned}
+ \abs{\partial_\delta^2T}\le{}&\lambda^2\norm{\partial_\beta^2G}_1\sup\abs\Phi+2\lambda\Bigl(\norm{v\partial_\beta G}_1\sup\abs{\Phi'}+\sum_p\frac{\abs{J_p}}\delta\sup\abs{v\partial_\beta G}\Bigr)\\
+ &+\norm{v^2G}_1\sup\abs{\Phi''}+\sum_p\frac{\abs{j_p}}\delta\sup\abs{v^2G}+\sum_p\frac{\abs{J_p}}{\delta^2}\sup\abs{(v^2G)'},
+\end{aligned}
+\end{equation}
+where the suprema of $\Phi$ and the sums extend over $[y-2\delta,y+2\delta]$.
+\status{paper}
+\end{lem}
+
+\begin{proof}
+Put $D=\mathop{\rm ess\,sup}\abs{f''}$. Then $f''\le D$
+almost everywhere, so $f(\delta)-D\delta^2/2$ lies above its chord.
+The error is at most
+$D(\delta-\delta_j)(\delta_{j+1}-\delta)/2$. In the law terms $V_1$ and $\nu$ are fixed, $\abs{\partial_\delta^2\Dq_y^T(z)}\le2\sup\abs{\partial_\delta^2T}/z^2$, and $2V_1\int z^{-2}\dd\nu\le1$. For \eqref{eq:gap-D2} differentiate under the integral: $\partial_\delta^2T=\int[\lambda^2\partial_\beta^2G\,\Phi-2\lambda v\,\partial_\beta G\,\Phi'+v^2G\,\Phi''](y-\delta v)\dd v$, where $\Phi'$ and $\Phi''$ are distributions. A point mass at $p$ in $\Phi'$ or $\Phi''$ gives the value of the kernel at $v=(y-p)/\delta$ divided by $\delta$. A derivative of a point mass in $\Phi''$ gives the derivative of $v^2G$ there, divided by $\delta^2$.
+
+For a direct justification, subtract the jumps times step functions
+and the derivative jumps times $(\,\cdot-p)_+$. The remainder has
+Lipschitz derivative, so the two differentiations above hold in the
+weak sense with bounded second derivative. For a step, integrate the
+kernel up to $(y-p)/\delta$ and use the ordinary first derivative
+and the almost everywhere second derivative of that primitive.
+For a ramp, its first derivative gives the step calculation.
+The extensions by zero of the kernels are Lipschitz, including at the
+ends of their support. Indeed the tilted kernel and its first two
+parameter derivatives are convolutions of bounded, compactly supported
+functions of bounded variation with uniformly bounded variation on
+$0\le\beta\le0.23$. Use the $L^1$ translation bound for either
+factor and the sup norm of the other. The ordinary kernel has the same
+property. This also proves the claimed regularity at a knot.
+Finally the bounds for a term with the second difference quotient
+and for both its first and weak second derivatives are at most a
+constant times $z^{-2}$ on the cell. Integrate first in $\delta$ and
+use Fubini with $2V_1\int z^{-2}\dd\nu\le1$. This gives the Lipschitz
+derivative for the integral, even when $\nu$ charges a point of
+nondifferentiability of an integrand.
+\end{proof}
+
+The lemma is applied with $V_1=V$ and the given law $\nu$. At the grid values $\delta_j$ the bounds of paragraphs 2 and 3 hold for every $\nu\in\mathcal N_V$, so that for all $V$ with $\delta\in[\delta_j,\delta_{j+1}]$
+\begin{equation}\label{eq:gap-large-nlow}
+ \nk(x)\ \ge\ \min_{l=j,j+1}n_0^{\mathrm{low}}(\delta_l)+2V_{j+1}\min\bigl(0,\min_{l=j,j+1}\underline N(\delta_l)\bigr)-\frac{(\delta_{j+1}-\delta_j)^2}8D_2-\gamma''\,\overline m-10^{-12},
+\end{equation}
+with $V_{j+1}=\theta(\delta_{j+1}/\Delta)^2$, $D_2$ the bound of the lemma, and $\overline m$ from \eqref{eq:gap-mx}. For the terms with $K$ the kernel is $G=\prf\conv\prf$ and does not depend on $\beta$. For those with $\widetilde K$ it is the family $G_\beta(v)=\ee^{-\beta v/2}\int\prf(\frac v2-s)\prf(\frac v2+s)\cosh(\beta s)\dd s$; the factor $\Lambda$ in \eqref{eq:gap-Ktilde} does not depend on $\delta$. The number $10^{-12}$ covers the difference between exact and stored reference functions (Theorem~\ref{thm:transfer-large}).
+
+\paragraph{6. The couplings.}
+Let $\Qst$ be the cost for a share $(r,r_1,r_2)$. For an interval $I\supset[\bref,1]$ write $\Qst_I(L)=\Qst(L\one_I)$.
+
+\begin{lem}\label{lem:gap-domain}\leavevmode
+\begin{enumerate}[beginpenalty=10000,label=\textup{(\roman*)}]
+\item $\sqrt{\Qst}$ is a norm on $L^2$ and $\sqrt{\Qst(L)}\le\norm L/(2\sqrt r)$.
+\item If $[\bref,1]\subset I\subset I'$, then $\Qst_I(L)\le\Qst_{I'}(L)$ for every $L\in L^2(I')$.
+\end{enumerate}
+\status{paper}
+\end{lem}
+
+\begin{proof}
+(i) By \eqref{eq:coercivity-Qstar}, $\Qst(L)$ is a positive definite quadratic form in $L$, and it is at most $\norm L^2/(4r)$. (ii) $\omega_1,\omega_2$ vanish outside $[\bref,1]$, so the numbers $c_i$ are the same for $I$ and $I'$, while $\norm{L-c_1\omega_1-c_2\omega_2}^2$ does not decrease.
+\end{proof}
+
+Let $L^0_x$ be the function $L_x-\Xi$ of \eqref{eq:gap-L}; it is affine in $\alpha'$. For $\delta\in[\delta_j,\delta_{j+1}]$ and $x$ in a cell with end points $x_1,x_2$, let $\underline x$ be the nearer end point. Formula \eqref{eq:gap-L} makes sense for $s$ in the larger interval $I_{\delta_{j+1}}$. By Lemma~\ref{lem:gap-domain}, with norms in $L^2(I_{\delta_{j+1}})$ for the differences of the first term,
+\begin{equation}\label{eq:gap-large-Q}
+ \sqrt{\Qg(L_x)}\le\sqrt{\Qg\bigl(L^0_{\underline x}(\delta_{j+1})\bigr)}+\frac1{2\sqrt r}\Bigl[\tfrac12(x_2-x_1)\,\ell_x+(\delta_{j+1}-\delta_j)\,\ell_\delta+\norm\Xi\Bigr],
+\end{equation}
+where $\ell_x$, $\ell_\delta$ are Lipschitz constants of $L^0$ in $x$ and $\delta$. The first term is the norm of an affine function, equivalently
+the square root of a nonnegative convex quadratic polynomial in $\alpha'$, so its maximum over an interval of $\alpha'$ is attained at an end point. Its coefficients are the numbers $\norm A^2$, $\ip AB$, $\norm B^2$, $\ip A{\omega_l}$, $\ip B{\omega_l}$ for $L^0_{\underline x}=A+\alpha'B$; they are computed at the $82$ nodes.
+
+\begin{lem}[Lipschitz constants]\label{lem:gap-lipschitz}
+Let $n_-:=\norm{\Lambda^{-1/2}}$, $n_+:=\norm{\Lambda^{1/2}}$ in $L^2(I_{\delta_{j+1}})$, $s_o:=\sup\abs{W'}+\abs{\alpha'}\sup\abs{Y'}$ and $s_i:=\sup\abs{h'}+\abs{\alpha'}\sup\abs{p'}$. For $\delta\in[\delta_j,\delta_{j+1}]$ one may take
+\begin{align*}
+ \ell_x&=\norm\prf_1(s_on_-+s_in_+)+\abs{\alpha'}p(\bref)\Lambda(\bref+\delta_{j+1})^{1/2}\delta_j^{-1/2}\norm\prf_2,\\
+ \ell_\delta&=2\norm{v\prf}_1(s_on_-+s_in_+)+2\abs{\alpha'}p(\bref)\Lambda(\bref+\delta_{j+1})^{1/2}\delta_j^{-1/2}\norm{v\prf}_2 .
+\end{align*}
+For $E_t$ the corresponding constants are
+\[
+ \ell_t=\norm\prf_1(s_on_-+2s_in_+)+\delta_j^{-1/2}\norm\prf_2J_*,\qquad
+ \ell_\delta^{\mathrm e}=\norm{v\prf}_1(s_on_-+2s_in_+)+\delta_j^{-1/2}\norm{v\prf}_2J_* .
+\]
+Here $J_*$ is the sum, over the jumps of $W$ at $\pm\bref$, of $\alpha'Y$ at $\bref$, of $\hap$ at $\bref$ and at $1$, for each of the shifted functions in \eqref{eq:gap-Et}, of the size of the jump times the maximum of the weight $\Lambda^{\mp1/2}$ over the part of $I_{\delta_{j+1}}$ within distance $\delta_{j+1}$ of the jump.
+\status{paper}
+\end{lem}
+
+\begin{proof}
+The derivative of $x\mapsto(M\conv\varphi)(s\mp x)$ is $\mp M\conv\varphi'$, where $\varphi'$ is the sum of the piecewise derivative and of point masses at the jumps. For the piecewise part use $\norm{\Lambda^{\mp1/2}(M\conv\varphi')}\le\norm M_1\sup\abs{\varphi'}n_\mp$ and $\norm M_1=\norm\prf_1$; for a jump $J$ at $p$ use $\norm{M(\cdot-p)}_2=\delta^{-1/2}\norm\prf_2$ and the largest weight on its support. In $L^0_x$ only $h^c_{\alpha'}$ jumps, at $\bref$. In $\delta$, $\partial_\delta(M\conv\varphi)(s)=-\int v\prf(v)\varphi'(s-\delta v)\dd v$, and the same estimates hold with $v\prf$; there are two terms, shifted and unshifted, which gives the factor $2$. In $E_t$, for fixed $s$ at most one of $Y(t-s)$ and $Y(s-t)$ is different from $0$ near the point in question, so that $Y'$ counts once, while $\hap$ occurs twice. (The program counts $Y'$ twice; this makes its constants larger.)
+\end{proof}
+
+\begin{lem}[Effect of the cluster width]\leavevmode\label{lem:gap-Xi}\ignorespaces
+For every $\nu\in\mathcal N_V$, $\ \norm\Xi_{L^2(I_\delta)}\le2V\bigl(A+B\,(2V)^{-1/4}\bigr)$ with
+\begin{align*}
+ A&=\tfrac12\ee^{\lambda\cutp/2}\Bigl[\ee^{\lambda\delta/2}\norm\prf_1(N_o+N_i)+\delta^{-1/2}\norm\prf_2\,\Sigma_1+\delta^{-3/2}\norm{\prf'}_2\,\Sigma_0\Bigr],\qquad
+ B=\sqrt{\tfrac23}\,\frac{\abs{\prf(1)}}\delta\,\Sigma_0,\\
+ N_o&=\norm{\Lambda^{-1/2}W''}_{L^2[\bref,1.17]}+\abs{\alpha'}\norm{\Lambda^{-1/2}Y''}_{L^2[\bref,1.17]}\le15.2291+170.0395\,\abs{\alpha'},\\
+ N_i&=\norm{\Lambda^{1/2}h''}_{L^2[\bref,1]}+\abs{\alpha'}\norm{\Lambda^{1/2}p''}_{L^2[\bref,1]}\le3.3682+35.2591\,\abs{\alpha'} .
+\end{align*}
+$\Sigma_0$ is the sum of the jumps and $\Sigma_1$ the sum of the jumps of the first derivative of $\Wa$ and $\hap$, in absolute value, each multiplied by the maximum of $\Lambda^{-1/2}$ (for $\Wa$) or $\Lambda^{1/2}$ (for $\hap$) over the points of $I_\delta$ within distance $\delta+\cutp$ of the jump. The jumps are $\Wa(\bref)$ at $\bref$, $\alpha'p(\bref)$ at $\bref$ and $\hap(1)$ at $1$. The first derivatives jump at the following points, by at most
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & at $\bref$ & at $2\bref$ & at $1-\bref$\\
+\midrule
+$\Wa'$ & $1.943628+17.715991\,\abs{\alpha'}$ & $1.365228\,\abs{\alpha'}$ & $0.412422+13.699915\,\abs{\alpha'}$\\
+$\hap'$ & $3.062510+18.974682\,\abs{\alpha'}$ & $0$ & $13.455223\,\abs{\alpha'}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The left derivative of $\hap$ at $1$ is $0$.
+\status{paper}
+\end{lem}
+
+\begin{proof}
+By \eqref{eq:gap-Q}, $\Xi(s)=2V\int\bigl[\Lambda(s)^{-1/2}\Dq_s^{M\conv\Wa}(z)-\Lambda(s)^{1/2}\Dq_s^{M\conv\hap}(z)\bigr]\dd\nu(z)$. By Minkowski's inequality it suffices to bound the $L^2$ norm in $s$ of each term, for fixed $z\in(0,\cutp)$. Formula \eqref{eq:gap-Qint} holds with $\Phi''$ a measure. For $\Phi=M\conv\varphi$,
+\[
+ \Phi''=M\conv\varphi''_{\mathrm{pc}}+\sum_pj_pM(\cdot-p)+\sum_pJ_pM'(\cdot-p),
+\]
+where $\varphi''_{\mathrm{pc}}$ is the piecewise second derivative, and $M'$ consists of the density $\delta^{-2}\prf'(\cdot/\delta)$ and the point masses $\pm\delta^{-1}\prf(1)$ at $\mp\delta$. The factor $\frac12(1-\abs{s'})$ has integral $\frac12$, and a shift by $s'z$ changes the weight at most by the factor $\ee^{\lambda\cutp/2}$; in the first term the convolution with $M$ costs another factor $\ee^{\lambda\delta/2}\norm\prf_1$. The terms with a jump at $p$ vanish at $s+s'z$ if $\abs{s-p}>\delta+\cutp$, and only $s\in I_\delta$ matters; so the weight is at most the maximum in the definition of $\Sigma_0,\Sigma_1$, and for these terms the factor $\ee^{\lambda\cutp/2}$ is not even needed. Further $\norm{M(\cdot-p)}_2=\delta^{-1/2}\norm\prf_2$ and $\norm{\delta^{-2}\prf'(\cdot/\delta)}_2=\delta^{-3/2}\norm{\prf'}_2$. This gives $A$. A point mass $a\delta_{p'}$ in $\Phi''$ contributes $\frac a{2z}(1-\abs{s-p'}/z)_+$ to $\Dq_s^\Phi(z)$, whose $L^2$ norm is $\abs a/\sqrt{6z}$. There are two point masses for every jump, and $2/\sqrt6=\sqrt{2/3}$. Finally $\int z^{-1/2}\dd\nu\le(\int z^{-2}\dd\nu)^{1/4}\le(2V)^{-1/4}$ by Jensen's inequality. The jumps at $-\bref$ and at $1+\bref$ are not reached, because $s\pm(\delta+\cutp)$ lies between $\bref-2\delta-\cutp>0$ and $1+2\delta+\cutp\le1.16<1+\bref$ for $s\in I_\delta$.
+\end{proof}
+
+\paragraph{Use on a whole cell.}
+Lemmas~\ref{lem:gap-interpolation} and~\ref{lem:gap-Xi} are used for all $\delta\in[\delta_j,\delta_{j+1}]$ at once. The bound of Lemma~\ref{lem:gap-Xi} is $2VA+(2V)^{3/4}B$. The half-width $\delta$ occurs in it in the negative powers $\delta^{-1/2}$, $\delta^{-3/2}$, $\delta^{-1}$, which are largest at $\delta_j$, in the exponent $\lambda\delta/2$, and in the sets over which the maxima of the weights are taken, which grow with $\delta$. The bound is nondecreasing in $V$ and in the sizes of the jumps. The program therefore takes $\delta=\delta_j$ in the three negative powers, $\delta=\delta_{j+1}$ everywhere else, also in $I_\delta$ and in the distance $\delta+\cutp$, further $V=V_{j+1}$, and for $\abs{\alpha'}$ its maximum over the rectangle. It bounds the three jumps by the triangle inequality: $W(\bref)+\abs{\alpha'Y(\bref)}$, $\abs{\alpha'}p(\bref)$ and $1/\aref+\abs{\alpha'}/\aref^2$. In \eqref{eq:gap-D2} the denominators are formed with $\delta_j$ and the windows with $\delta_{j+1}$, and in \eqref{eq:gap-mx} one takes $\delta=\delta_{j+1}$.
+
+\paragraph{7. The excess.}
+For each grid value of $\delta$, $C(t)$ is a quadratic polynomial in $\alpha'$ with leading coefficient $(K\conv S_p^TY)(t)$. The interval $[0.621922-\aref,\frac{81}{128}-\aref]$ of $\alpha'$ is divided into eight equal parts; on each part $C(t)$ is at least the smaller of its end values minus $\frac14(K\conv S_p^TY)_+(\Delta\alpha')^2$, and $\gamma\le\min(0.004416,\alpha'-0.621922+\aref)$. Lemma~\ref{lem:gap-interpolation} is used for the three functions in \eqref{eq:gap-C}. The four costs in \eqref{eq:gap-Ce} are bounded by means of $K\ge0$, $\int K=1$ and \eqref{eq:gap-mx}; the multiplier of $e_2$ is at most $3.29336$. The couplings are treated as in \eqref{eq:gap-large-Q}, without $\Xi$.
+
+\begin{table}[htb]
+\centering\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & A & B & C & G43 & G80c\\
+\midrule
+$\norm\prf_1$ & $1.02437$ & $1.03845$ & $1.04814$ & $1.05861$ & $1.06196$\\
+$\norm{v\prf}_1$ & $0.149421$ & $0.129096$ & $0.102488$ & $0.0524967$ & $0.0296099$\\
+$\norm\prf_2$ & $1.28185$ & $1.41972$ & $1.63157$ & $2.34936$ & $3.17263$\\
+$\norm{\prf'}_2$ & $5.12255$ & $6.85370$ & $10.3863$ & $30.9457$ & $76.1791$\\
+$\norm{v\prf}_2$ & $0.165635$ & $0.151614$ & $0.132919$ & $0.0928002$ & $0.0685964$\\
+$\abs{\prf(1)}$ & $0.0580165$ & $0.0133772$ & $0.0241245$ & $0.00467456$ & $0.000958971$\\
+$\sigma_\lambda$, $\lambda\delta\le0.23$ & $1.01362$ & $1.01381$ & $1.01394$ & $1.01408$ & $1.01412$\\
+\midrule
+$G=\prf\conv\prf$:\quad $\int v^2G$ & $0.0573162$ & $0.0402368$ & $0.0235985$ & $0.00569222$ & $0.00163077$\\
+$\sup v^2G$ & $0.0731392$ & $0.0595444$ & $0.0451359$ & $0.0218251$ & $0.0120015$\\
+$\sup\abs{(v^2G)'}$ & $0.342090$ & $0.342952$ & $0.343395$ & $0.343868$ & $0.344122$\\
+\midrule
+$G_\beta$, $\beta\le0.23$:\quad $\norm{\partial_\beta^2G}_1$ & $0.0374122$ & $0.0265171$ & $0.0155703$ & $0.00380972$ & $0.00112514$\\
+$\norm{v\partial_\beta G}_1$ & $0.0374556$ & $0.0264279$ & $0.0155454$ & $0.00382138$ & $0.00113568$\\
+$\sup\abs{v\partial_\beta G}$ & $0.0470040$ & $0.0381207$ & $0.0287725$ & $0.0138202$ & $0.00757791$\\
+$\norm{v^2G}_1$ & $0.0731807$ & $0.0515762$ & $0.0304286$ & $0.00752903$ & $0.00225361$\\
+$\sup v^2G$ & $0.0920886$ & $0.0749823$ & $0.0568275$ & $0.0274739$ & $0.0151057$\\
+$\sup\abs{(v^2G)'}$ & $0.441306$ & $0.440480$ & $0.438851$ & $0.435993$ & $0.434859$\\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds for the constants of the Legendre profiles $\prf$ on $[-1,1]$ used in Section~\ref{app:gap-large}.}
+\label{tab:gap-unit}
+\end{table}
+
+\begin{certificate}{gap-excess-large}{Gap and excess integrands for $V\in[\Vs,\Vo]$}\label{cert:gapexcess-large}
+\certfield{Statement} Let $V\in[\Vs,\Vo]$, let $M$ be the Legendre kernel of Table~\ref{tab:kernels} for $V$ (at a common end point of two ranges, either of them), let $(a_1,\gamma)\in\mathcal B$, and let $k$ be any even probability measure on $(-\cutp,\cutp)$ with $\int z^2\dd k=2V$. Then
+\begin{align*}
+ &\nk(x)\ge8.5318\cdot10^{-4},\quad \gamma\,\Qg(L_x)\le0.58779\,\nk(x)&&(0.02\le x<\bref),\\
+ &\gamma\,\Qg(L_x)-\nk(x)\le4.4696\cdot10^{-4}&&(0<x\le0.02),\\
+ &\Ce(t)\ge0.081493,\quad e_0\,\Qe(E_t)\le0.14622\,\Ce(t)&&(\bref\le t\le1).
+\end{align*}
+The bounds for each kernel are in Table~\ref{tab:gap-results}.
+\certfield{Arithmetic} Grid values of $\delta$ are rational with denominator $10^6$. There are $5+7+17+14+32=75$ of them, forming $4+6+16+13+31=70$ closed cells; the first and the last grid value of each kernel are rounded outward, so that the cells cover the range of $V$. All cells of $x$ ($81$ cells: length $0.002$ on $[0,0.16]$ and $[0.16,\bref]$), of $t$ ($140$ cells: $[\bref,0.162]$, length $0.002$ up to $0.30$, length $0.01$ up to $1$), of $(a_1,\gamma)$ and of $\alpha'$ are closed, and their coverage is checked with exact rationals. The reference functions are replaced by piecewise polynomials with rational break points; the kernels are exact. Convolutions and scalar products of such functions are computed exactly piece by piece in ball arithmetic with $400$ bits, the exponential in \eqref{eq:gap-Ktilde} is replaced by a Taylor polynomial of degree $34$. Every lower bound is lowered by $10^{-12}$ and every value of $\sqrt{\Qst}$ is raised by $10^{-12}$, which covers the truncation of the series and the passage to the exact functions (Theorem~\ref{thm:transfer-large}).
+\certfield{Success} There are $113\,400$ triples ($\delta$-cell, rectangle, $x$-cell) and $78\,400$ triples ($\delta$-cell, $\alpha'$-interval, $t$-cell). For every triple of the first kind with $x\ge0.02$ the lower bound \eqref{eq:gap-large-nlow} is positive, and for every triple of the second kind the lower bound of $\Ce$ is positive; the program prints the number of failures, which must be $0$, and the extreme values per kernel. The worst ratio for the gap is $0.5877880$ (rounded up), for kernel A, $\delta\in[0.050278,0.052791]$, $x\in[0.02,0.022]$, $a_1\in[0.6262,0.6283965]$, $\gamma\in[0.002208,0.004416]$. There \eqref{eq:gap-large-nlow} is at least $8.5739\cdot10^{-4}$, composed of $n_0^{\mathrm{low}}\ge1.01572\cdot10^{-3}$, a law term $\ge-1.25813\cdot10^{-4}$ and an interpolation term $\le3.2527\cdot10^{-5}$; the upper bound of $\Qg$ is $0.114123$, with $\norm\Xi\le0.026875$, $\ell_x\le10.151$, $\ell_\delta\le2.9598$. With more digits, the four terms on the right of \eqref{eq:gap-large-Q} are at most $0.1155041$, $0.0507547$, $0.0371892$ and $0.1343719$. The last one comes from Lemma~\ref{lem:gap-Xi}, used as described after its proof with $\abs{\alpha'}\le0.0062118$ and $V_{j+1}\le1.5034935\cdot10^{-5}$: there $\Sigma_0\le3.20342$, $\Sigma_1\le11.4434$, $A\le852.974$ and $B\le3.018141$. The largest $C_0$ occurs for the same kernel, $\delta$-cell and rectangle and $x\in[0.004,0.006]$. The largest excess ratio occurs for G80c, $\delta\in[0.053085,0.054999]$, $t\in[\bref,0.162]$ and the lowest interval of $\alpha'$.
+\certfield{Used in} Theorem~\ref{thm:gap}(ii), (iii) and Theorem~\ref{thm:excess}(ii) for $V\in[\Vs,\Vo]$.
+\end{certificate}
+
+\subsection{The regime \texorpdfstring{$0\le V\le\Vs$}{0 <= V <= Vs}: comparison with \texorpdfstring{$V=0$}{V=0}}\label{app:gap-smallV}
+
+Recall $\Vs=\theta(0.055/358)^2\le2.2422444\cdot10^{-8}$. Now the kernel is any mixture $(\eta_i,M_i)$ with the following properties; $M_i$ may also be $\delta_0$.
+\begin{enumerate}[label=\textup{(H\arabic*)},leftmargin=3.2em]
+\item[\textup{(H0)}] $M_i$ is even, vanishes outside $[-\delta,\delta]$, $\delta\le0.055$, $\int M_i=1$; (K1) holds; and $s_S^2:=\EE S^2\le11.6\,V/\theta$.
+\item $A_1:=\int\abs{M_i}\le1.08$.
+\item $A_2:=\int\abs{x}\abs{M_i(x)}\dd x\le7\cdot10^{-4}$.
+\item $B_3:=\int x^2\abs{M_i(x)}\dd x\le3\cdot10^{-6}$.
+\end{enumerate}
+These are conditions (K1), (K2) and \eqref{eq:kernels-H}. Nothing else about the kernel is used. For $V=0$ and $M=\delta_0$ they hold with $A_1=1$, $A_2=B_3=s_S=0$.
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<6\baselineskip\newpage\fi
+\begin{lem}\label{lem:gap-moments}
+For real $\Delta\ge358$ and $\delta\le0.055$, the kernels \eqref{eq:kernels-two} satisfy conditions \textup{(H1)--(H3)}. In fact, for each of the two components one has
+\[
+ \int\abs{M_i}\le1.0767,\qquad\int\abs x\abs{M_i}\le6.36\cdot10^{-4},\qquad\int x^2\abs{M_i}\le2.89\cdot10^{-6}.
+\]
+\status{paper + \eqref{eq:kernels-Cj}, checked in \file{checks/band.py}}
+\end{lem}
+
+\begin{proof}
+Use the notation of \eqref{eq:kernels-r}--\eqref{eq:kernels-two}
+and put $c=\Delta\ge358$. \emph{First component.}
+The window is $(1-t^2)^3_+$ with $t=2x/c$. Since
+$0\le1-(1-t^2)^3_+\le3t^2$ on the entire real line and
+$\int\mathsf m=\prof(0)=1$, \eqref{eq:kernels-Cj} gives
+\[
+ Z_1\ge1-12\mathsf C_2/c^2\ge0.99856,\qquad
+ \int\abs x^j\abs{M_1(x)}\dd x\le
+ \frac{\mathsf C_j}{0.99856}\left(\frac{0.055}c\right)^j .
+\]
+For $j=0,1,2$ these upper bounds are at most $1.058$,
+$3.73\cdot10^{-4}$ and $3.62\cdot10^{-7}$, respectively.
+This uses the stronger moments already needed in Appendix~\ref{app:kernels},
+so the separate moment computation in part (c) below is a cross-check.
+
+\emph{Second component.} $\uM_2\ge0$, so $\int\abs{\uM_2}=1$. Since $(1-t^2)^2\ge1-2t^2$ and $\int\mathsf j=1$, and $\abs{\int_c^\infty x^{-2}\cos x\dd x}\le2c^{-2}$ by one integration by parts,
+\[
+ Z_2\ge1-\frac2{c^2}\int_{-c}^c\frac{1-\cos x}\pi\dd x-\frac2\pi\int_c^\infty\frac{1-\cos x}{x^2}\dd x\ge1-\frac{6c+8}{\pi c^2}\ge0.99464 .
+\]
+Next $\int\abs x\uM_2\le\frac2{\pi Z_2}\int_0^c\frac{1-\cos x}x\dd x\le\frac2{\pi Z_2}\bigl(0.584+\log c+\frac1c\bigr)$.
+Here the two alternating sums at $20$ used in Appendix~\ref{app:kernels},
+with $-\log20+2/20^2$ included, have sum less than $0.583444$.
+Also
+\[
+ \int x^2\uM_2=\frac2{\pi Z_2}\int_0^c(1-\cos x)\Bigl(1-\frac{x^2}{c^2}\Bigr)^2\dd x\le\frac2{\pi Z_2}\Bigl(\frac{8c}{15}+\frac{3.1}c\Bigr),
+\]
+by two integrations by parts, since the total variation of the derivative
+of $(1-t^2)^2$ on $[0,1]$ is $16/(3\sqrt3)<3.1$. After multiplication by $0.055/c$ and $(0.055/c)^2$ both bounds are decreasing functions of $c$ for $c\ge358$, and at $c=358$ they are at most $6.36\cdot10^{-4}$ and $2.89\cdot10^{-6}$.
+\end{proof}
+
+\paragraph{1. Perturbation of expectations.}
+
+\begin{lem}[Perturbation]\label{lem:gap-perturbation}\leavevmode
+\begin{enumerate}[beginpenalty=10000,label=\textup{(\roman*)}]
+\item Let $X$ be symmetric with $\EE X^2=s^2$ and let $\xi>0$. Then $P(X\ge\xi)\le\min(\frac12,\frac{s^2}{2\xi^2})$ and $\EE(X-\xi)_+\le\min(\frac s2,\frac{s^2}{8\xi})$.
+\item Let $\varphi$ be piecewise $C^2$ on an interval that contains $y+\supp X$, with jumps $J_l$ and jumps $j_l$ of the first derivative. Then
+\[
+ \abs{\EE\varphi(y+X)-\varphi(y)}\le\tfrac12s^2\sup\abs{\varphi''}+\tfrac s2\sum_l\abs{j_l}+\tfrac12\sum_l\abs{J_l},
+\]
+where at a jump $\varphi(y)$ is understood as the mean of the one-sided limits.
+At every jump assume that any value used in the expectation is between
+the one-sided limits. Isolated changes outside these limits would
+require a separate term for any atoms of the law.
+\end{enumerate}
+\status{paper}
+\end{lem}
+
+\begin{proof}
+(i) By symmetry $P(X\ge\xi)=\frac12P(\abs X\ge\xi)$; Chebyshev. For $x>0$, $(x-\xi)_+\le x^2/(4\xi)$ and $(x-\xi)_+\le x$; take the expectation over $X>0$, where $\EE X_+^2=s^2/2$ and $\EE X_+\le s/2$. (ii) Subtract from $\varphi$ the functions $j_l(\cdot-y_l)_+$ and the step functions; the rest is $C^1$ with second derivative $\varphi''$, and its error is at most $\frac12s^2\sup\abs{\varphi''}$ because $\EE X=0$. For $(\cdot-y_l)_+$ the error is $\EE(X-\abs{y-y_l})_+\le s/2$. For a step it is at most $\frac12$.
+\end{proof}
+
+We apply the lemma to $X=S$ and $X=T$, with
+\begin{equation}\label{eq:gap-sSsT}
+\begin{gathered}
+ s_S^2\le11.6\,\frac{\Vs}\theta\le2.737899\cdot10^{-7},\qquad s_T^2=s_S^2+2V,\\
+ s_S\le5.23250\cdot10^{-4},\qquad s_T\le5.64478\cdot10^{-4},
+\end{gathered}
+\end{equation}
+and write, for $X\in\{S,T\}$ and $\xi>0$, $P_X(\xi):=\min(\frac12,\frac{s_X^2}{2\xi^2})$, $R_X(\xi):=\min(\frac{s_X}2,\frac{s_X^2}{8\xi})$. For a function $\varphi$ with the constants of Table~\ref{tab:gap-c2} let
+\[
+ \epsilon(\varphi;s,s'):=\tfrac12(s^2+s'^2)\sup\abs{\varphi''}+\tfrac12(s+s')\sum\abs{j_l}.
+\]
+
+\begin{table}[htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{\quad}llll@{}}
+\toprule
+$\varphi$ & window & $\sup\abs{\varphi''}$ & $\sum\abs{j_l}$ & $\varphi$ & window & $\sup\abs{\varphi''}$ & $\sum\abs{j_l}$\\
+\midrule
+$\Uh$ & $[-0.11,\bref+0.11]$ & $8.35920$ & $0$ & $\Uh$ & $[\bref-0.11,1.11]$ & $8.11135$ & $0.258424$\\
+$W\conv p$ & $[-0.11,\bref+0.11]$ & $33.49683$ & $0.855453$ & $\zeta$ & $[\bref-0.11,1.11]$ & $82.83283$ & $9.852252$\\
+$Y\ac h$ & $[-0.16,\bref+0.11]$ & $65.04010$ & $0$ & $S_p^TY$ & $[\bref-0.11,1.11]$ & $230.05697$ & $46.163372$\\
+$Y\ac p$ & $[-0.16,\bref+0.11]$ & $191.53303$ & $31.147079$ & $w_c$ & $(-\infty,1.16]$ & $12.94500$ & $2.356050$\\
+$W\ac h$ & $[-0.16,0.16]$ & $8.35920$ & $0$ & $y_c$ & $(-\infty,1.16]$ & $152.08937$ & $32.781134$\\
+$W\ac p$ & $[-0.16,0.16]$ & $33.49683$ & $0.855453$ & $h_c$ & $\R$ & $8.79791$ & $3.062510$\\
+ & & & & $p_c$ & $\R$ & $92.62644$ & $32.429905$\\
+\bottomrule
+\end{tabular}
+\caption{Second derivatives and jumps of the first derivative. The functions are continuous on the windows shown, except $p_c$, which jumps by $p(\bref)$ at $\bref$. The functions $w_c$, $y_c$ are needed only for arguments up to $1+2\delta+\cutp\le1.16$; the jumps of $w_c'$ and $y_c'$ at $1+\bref=1.1601\ldots$ lie outside this window and are not counted. An entry $0$ in the columns $\sum\abs{j_l}$ means that the function is $C^1$; the stored approximation has jumps below $1.1\cdot10^{-30}$, which are included in the computation.}
+\label{tab:gap-c2}
+\end{table}
+
+The entries of the table were computed for the stored approximations. Theorem~\ref{thm:transfer-small} shows that the propositions below hold for the exact functions with these constants, if the numbers $\epsilon_n,\epsilon_C,\epsilon_L,\epsilon_E$ are increased by less than $2\cdot10^{-15}$. This increase is contained in the numerical bounds that we state for them.
+
+\paragraph{2. The gap integrand.}
+
+\begin{prop}\label{prop:gap-smallV-n}
+Let $0\le V\le\Vs$ and let the kernel satisfy \textup{(H0)--(H3)}. For $0<x<\bref$ and $\xi:=\bref-x$,
+\[
+ \nk(x)\ge n^0(x)-J(\xi)-\epsilon_n,
+\]
+where $n^0$ is the function \eqref{eq:gap-n0},
+\begin{equation}\label{eq:gap-Jcost}
+\begin{aligned}
+ J(\xi):={}&a_1\bigl[\Wa(\bref)P_T+l_1R_T\bigr]+a_1\kappa\Lambda(\bref)\ee^{\lambda\cutp}\bigl[\alpha'_+P_*P_T+l_2R_T\bigr]\\
+ &+\gamma\bigl[W(\bref)P_S+l_3R_S\bigr]+\gamma\bigl[(\kappa\Lambda(\bref)\alpha'_+P_*+\alpha'_+Y_*)P_S+\kappa\Lambda(\bref)l_2R_S\bigr]
+\end{aligned}
+\end{equation}
+with $P_T=P_T(\xi)$ etc., $l_1=2.913023+28.695632\abs{\alpha'}$, $l_2=3.454309$, $l_3=2.769946$, $P_*=5.282905$, $Y_*=5.895825$, and
+\begin{equation}\label{eq:gap-epsn}
+\begin{aligned}
+ \epsilon_n:={}&\epsilon(\Uh;s_S,s_S)+\abs{\alpha'}\epsilon(W\conv p;s_S,s_S)+\epsilon(W\ac h;s_T,s_S)+\abs{\alpha'}\epsilon(W\ac p;s_T,s_S)\\
+ &+\abs{\alpha'}\bigl[\epsilon(Y\ac h;s_S,s_T)+\abs{\alpha'}\epsilon(Y\ac p;s_S,s_T)\bigr]\\
+ &+\Wa(\bref)\bigl[(\sup\abs{h'}+\abs{\alpha'}\sup\abs{p'})s_S^2+\abs{\alpha'}p(\bref)s_S\bigr]\\
+ &+\hap(1)\bigl[2\cosh(\lambda\delta)\,X_0\,s_S^2+\tfrac12\kappa X_*s_S^2+\tfrac12\kappa\Lambda(1)d_1s_S\bigr]\ \le\ 2.66\cdot10^{-5} .
+\end{aligned}
+\end{equation}
+Here $h'$ and $p'$ are taken on the smooth pieces. With $\phi_*:=\sup_{[0.72,1]}\abs{1/a_1-\hap}$,
+\begin{gather*}
+ X_0:=d_1\int_{1-\bref}^1\Lambda,\qquad
+ X_*:=\ee^{\lambda\delta}\Lambda(1)\Bigl[\bigl(\tfrac{\lambda^2}4\bref+4\lambda\bigr)\phi_*+2\sup_{[0.72,1]}\abs{h'}+2\abs{\alpha'}\sup_{[0.72,1]}\abs{p'}\Bigr].
+\end{gather*}
+\status{paper; constants from Tables~\ref{tab:gap-window}, \ref{tab:gap-c2}}
+\end{prop}
+
+\begin{proof}
+\emph{(a) Regrouping.} From $\U=\aref W+\Uh$ and $KW(0)=0$, the terms with $KW$ in the first two lines of \eqref{eq:gap-n} are
+\[
+\begin{aligned}
+ &\osc(K\conv(1-\U))(x)-\alpha KW(x)+a_1q(x)+a_1\alpha'(k\conv KY)(x)\\
+ &\qquad=\osc(K\conv(1-\Uh))(x)-a_1\EE\,\Wa(x+T),
+\end{aligned}
+\]
+because the coefficients of $KW(x)$ add up to $-\aref-\alpha+a_1=0$. This regrouping matters: a separate bound of $a_1q$ would lose a fixed amount near $x=\bref$. The other terms of \eqref{eq:gap-n} are expectations of fixed functions as well:
+\begin{align*}
+ &-\alpha'\osc(KW\conv p)(x)=-\alpha'\bigl[\EE(W\conv p)(x+S)-\EE(W\conv p)(S)\bigr],\\
+ &-\ip q\hap=\EE(W\ac\hap)(T)-\EE(W\ac\hap)(S),\\
+ &\alpha'\bigl[(KY\ac\hap)(x)-(k\conv(KY\ac\hap))(0)\bigr]=\alpha'\bigl[\EE(Y\ac\hap)(x+S)-\EE(Y\ac\hap)(T)\bigr],\\
+ &-\Wa(\bref)\int\beta_x\hap=-\Wa(\bref)\,\EE H_x(S),\qquad H_x(s):=\int_{\bref+s}^{\bref+s+x}\hap,\\
+ &-\hap(1)\int_{1-x}^1\Phi_+=-\hap(1)\int\Kl(v)\ee^{\lambda v/2}X_x(v)\dd v,\\
+ &\qquad X_x(v):=\int_{[1-x-v,\,1-v]\cap[\bref,1]}\Lambda(r)\Bigl(\frac1{a_1}-\hap(r)\Bigr)\dd r .
+\end{align*}
+For the last one substitute $v=z-r$ and use $\Lambda(\frac{z+r}2)=\Lambda(r)\ee^{\lambda v/2}$. If $S=Z=0$, these expressions have the sum $n^0(x)$: the expectations $\EE\Wa(x+T)$ and all terms with $\Phi_-$, $\gamma KW$, $m_x$ vanish for $x<\bref$, and $\hap=\hap(1)$ on $[1-\bref,1]$, because $h(r)=1/\aref$ and $p(r)=-1/\aref^2$ there.
+
+\emph{(b) Smooth differences.} Lemma~\ref{lem:gap-perturbation} applied to $\Uh$, $W\conv p$, $W\ac\hap$, $Y\ac\hap$ gives the first five terms of \eqref{eq:gap-epsn}; each of them compares two expectations with their values at $x$ and $0$. These expectations use continuous correlations, so the convention
+at a jump in Lemma~\ref{lem:gap-perturbation} is immaterial. The
+discontinuous terms are estimated separately in part (d), with
+the event of equality included. The function $H_x$ is continuous,
+and off its break points $H_x'(s)=\hap(\bref+s+x)-\hap(\bref+s)$, $\abs{H_x''}\le2(\sup\abs{h'}+\abs{\alpha'}\sup\abs{p'})$, and $H_x'$ jumps by at most $\abs{\alpha'}p(\bref)$ at $s=0$ and at $s=-x$. This is the sixth term.
+
+\emph{(c) The jump at $1$.} Since $\Kl$ is even, $\ee^{\lambda v/2}X_x(v)$ may be replaced by its even part $X^{\mathrm s}(v)$. Let $\vartheta(r):=\Lambda(r)(1/a_1-\hap(r))$, so that $\vartheta=\Lambda d_1\ge0$ on $[1-\bref,1]$. For $0<v\le0.11$ we have $X_x(v)=\int_{1-x-v}^{1-v}\vartheta$, for $-x\le v<0$ we have $X_x(v)=\int_{1-x-v}^1\vartheta$, and $X_x(v)=0$ for $v<-x$. Therefore $X_x'$ jumps by $-\vartheta(1)=-\Lambda(1)d_1$ at $0$ and by $+\Lambda(1)d_1$ at $-x$, and elsewhere $\abs{X_x}\le\bref\Lambda(1)\phi_*$, $\abs{X_x'}\le2\Lambda(1)\phi_*$, $\abs{X_x''}\le2\sup\abs{\vartheta'}$, where all arguments are larger than $1-\bref-0.11>0.72$. So $X^{\mathrm s}$ is even, its derivative has a nonpositive jump at $0$ and jumps at $\pm x$ of size at most $\frac12\Lambda(1)d_1$, and $\abs{(X^{\mathrm s})''}\le X_*$ otherwise. It follows that
+\[
+ X^{\mathrm s}(v)\le X^{\mathrm s}(0)+\tfrac12X_*v^2+\tfrac12\Lambda(1)d_1\abs v .
+\]
+Integrate against $\Kl\ge0$ and use $\int\Kl\le1+2\cosh(\lambda\delta)s_S^2$ (Lemma~\ref{lem:gap-signs}), $\int\Kl v^2\le\kappa s_S^2$, $\int\Kl\abs v\le\kappa s_S$ (by (K1)) and $X^{\mathrm s}(0)=d_1\int_{1-x}^1\Lambda\le X_0$. This is the last line of \eqref{eq:gap-epsn}.
+
+\emph{(d) Terms that see the jump at $\bref$.} For $\abs{T}<0.16$ the point $x+T$ lies in $(-\bref,\bref+0.16)$, and there $\Wa(y)\le[\Wa(\bref)+l_1(y-\bref)]\one_{y\ge\bref}$. So $a_1\EE\Wa(x+T)\le a_1[\Wa(\bref)P(T\ge\xi)+l_1\EE(T-\xi)_+]$, the first bracket in \eqref{eq:gap-Jcost}. Next, by Lemma~\ref{lem:gap-signs}(iv), $\Phi_-(y)\le\kappa\Lambda(y)\EE(\hap)_+(y+S)$, and $\Lambda(x+Z)\le\Lambda(\bref)\ee^{\lambda\cutp}$, so that $a_1(k\conv\Phi_-)(x)\le a_1\kappa\Lambda(\bref)\ee^{\lambda\cutp}\EE(\hap)_+(x+T)$. On $[\bref,\bref+0.17]$ one has $0<p\le P_*$ and $h(y)\le l_2(y-\bref)$, hence $(\hap)_+(y)\le\alpha'_+P_*+l_2(y-\bref)$. This is the second bracket. The third bracket bounds $\gamma KW(x)=\gamma\EE W(x+S)$. Finally, for $z\le x$, $\Phi_-(z)-\alpha'KY(z)\le\kappa\Lambda(\bref)\EE(\hap)_+(z+S)+\alpha'_+\EE\abs{Y(z+S)}$, since $-Y_*\le Y<0$ on $[\bref,\bref+0.12]$. Use the increasing majorants $\one_{z+S\ge\bref}$ and
+$(z+S-\bref)_+$ as for the preceding terms. Thus the bound obtained
+with $z=x$ also bounds $m_x$. This is the fourth bracket.
+
+The numerical bound of $\epsilon_n$ holds over $\mathcal B$ at $V=\Vs$, $\delta=0.055$. The calculation and the extension to smaller values are given in Section~\ref{app:gap-monotone}.
+\end{proof}
+
+The function $J$ is large only close to $\bref$: $J(0)\le0.0644$, $J(0.001)\le0.0204$ and $J(0.005)\le8.30\cdot10^{-4}$. This does no harm, since $n^0(x)$ tends to about $0.09$ as $x\to\bref$ (for $\alpha'=\gamma=0$ the limit is $0.09466674\ldots$).
+
+\paragraph{3. The coupling of the gap.}
+
+\begin{prop}\label{prop:gap-smallV-L}
+Under the hypotheses of Proposition~\ref{prop:gap-smallV-n}, $\norm{L_x^{(i)}-L_x^0}_{L^2(I_\delta)}\le\epsilon_L:=\epsilon_M+\epsilon_\Xi$ for all $x\in(0,\bref)$ and all $i$, with $L^0_x$ from \eqref{eq:gap-L0}. Put
+\begin{equation}\label{eq:gap-Efactors}
+\begin{gathered}
+ \mathcal E_J^2:=A_1\bigl(\tfrac12A_2+\ee^{\lambda\delta}B_3\bigr),\quad \mathcal E_\kappa^2:=A_2B_3\ee^{\lambda\delta},\quad A_{\mathrm e}:=A_1+2\ee^{2\delta}A_2,\\
+ \mathcal E_1^2:=2\Bigl[\mu_*V+\int_0^{\cutp}\bigl(\tfrac14\ee^{\lambda y}-\mu_*y\bigr)_+\dd y\Bigr],\quad \mu_*:=(32\Vs)^{-1/2},\qquad
+ \mathcal E_2^2:=\ee^{\lambda\cutp}V\sqrt{V/2},
+\end{gathered}
+\end{equation}
+$w_1:=\Lambda(1.16)^{1/2}$, $w_2:=\Lambda(\bref-0.16)^{-1/2}$, and let $n_\mp$, $n'_\mp$ be the norms of $\Lambda^{\mp1/2}$ in $L^2$ of $[\bref-\delta,1+\delta]$ and $[\bref-2\delta,1+2\delta]$. With $\sup$ and $\sum\abs j$ from Table~\ref{tab:gap-c2},
+\begin{align*}
+ \epsilon_M:={}&2\Bigl\{\mathcal E_Jw_1\abs{\alpha'}p(\bref)
+ +\mathcal E_\kappa\Bigl[\Lambda(\bref)^{-1/2}\bigl(\textstyle\sum\abs{j_{w_c}}+\abs{\alpha'}\sum\abs{j_{y_c}}\bigr)+w_1\bigl(\sum\abs{j_{h_c}}+\abs{\alpha'}\sum\abs{j_{p_c}}\bigr)\Bigr]\\
+ &\quad+\tfrac12B_3\Bigl[\bigl(\sup\abs{w_c''}+\abs{\alpha'}\sup\abs{y_c''}\bigr)n_-+\bigl(\sup\abs{h_c''}+\abs{\alpha'}\sup\abs{p_c''}\bigr)n_+\Bigr]\Bigr\},\\
+ \epsilon_\Xi:={}&A_{\mathrm e}\Bigl\{\mathcal E_1\Bigl[\bigl(\Wa(\bref)\Lambda(\bref)^{-1/2}+\abs{\alpha'}p(\bref)\Lambda(\bref)^{1/2}\bigr)^2+\hap(1)^2\Lambda(1)\Bigr]^{1/2}\\
+ &\quad+\mathcal E_2\Bigl[w_2\bigl(\textstyle\sum\abs{j_{w_c}}+\abs{\alpha'}\sum\abs{j_{y_c}}\bigr)+w_1\bigl(\sum\abs{j_{h_c}}+\abs{\alpha'}\sum\abs{j_{p_c}}\bigr)\Bigr]\\
+ &\quad+V\Bigl[\bigl(\sup\abs{w_c''}+\abs{\alpha'}\sup\abs{y_c''}\bigr)n'_-+\bigl(\sup\abs{h_c''}+\abs{\alpha'}\sup\abs{p_c''}\bigr)n'_+\Bigr]\Bigr\}.
+\end{align*}
+At $V=\Vs$, $\delta=0.055$ and the extreme values in \textup{(H1)--(H3)}: $\epsilon_M\le0.0040348$, $\epsilon_\Xi\le0.0241206$, $\epsilon_L\le0.0281554$.
+\status{paper; constants from Table~\ref{tab:gap-c2}}
+\end{prop}
+
+\begin{proof}
+\emph{(a) Smoothing by $M=M_i$.} The first part of \eqref{eq:gap-L} minus $L^0_x$ consists of the differences $M\conv\varphi-\varphi$ for $\varphi\in\{w_c,\alpha'y_c\}$ with weight $\Lambda^{-1/2}$ and $\varphi\in\{h_c,\alpha'p_c\}$ with weight $\Lambda^{1/2}$, each once shifted by $x$ and once unshifted. This is the factor $2$. Split $\varphi$ into a step at each jump, a multiple of $(\cdot-y_l)_+$ at each jump of $\varphi'$, and a $C^1$ function.
+
+For the step, $e_M:=\one_{[0,\infty)}-M\conv\one_{[0,\infty)}$ satisfies $\abs{e_M(y)}\le\frac12\int_{\abs v\ge\abs y}\abs{M(v)}\dd v\le\frac12A_1$, because $M$ is even with integral $1$. Hence
+\[
+ \int\ee^{\lambda\abs y}e_M^2\dd y\le\frac{A_1}2\int\abs{M(v)}\,\frac{\ee^{\lambda\abs v}-1}\lambda\dd v\le\frac{A_1}2\Bigl(A_2+\frac\lambda2\ee^{\lambda\delta}B_3\Bigr)=\mathcal E_J^2 .
+\]
+The weight at distance $y$ from the jump exceeds the weight at the jump by at most the factor $\ee^{\lambda\abs y/2}$. For $(\cdot)_+$ the difference is $\frac12\int M(v)(\abs v-\abs y)_+\dd v$, which is at most $\frac12A_2$ and has integral at most $\frac12B_3$ in absolute value; so its weighted square integral is at most $\frac14\ee^{\lambda\delta}A_2B_3\le\mathcal E_\kappa^2$. For the $C^1$ part, $\abs{M\conv\varphi-\varphi}\le\frac12B_3\sup\abs{\varphi''}$. The singular points are at or to the right of $\bref$ for the outer functions, and the relevant points of the inner functions lie to the left of $1.16$; this gives the weights. The only jump is that of $\alpha'p_c$ at $\bref$.
+
+\emph{(b) Smoothing by $k$.} In $\Xi_i$ the convolution with $M_i$ stands outside. Since $\Lambda^{\mp1/2}(s)=\Lambda^{\mp1/2}(s-v)\ee^{\mp\lambda v/2}$ and $\ee^{\lambda\abs v/2}=\ee^{2\abs v}\le1+2\abs v\ee^{2\delta}$ on the support of $M_i$,
+\[
+ \norm{\Xi_i}_{L^2(I_\delta)}\le A_{\mathrm e}\,\bigl\lVert\Lambda^{-1/2}\abs{\Wa-k\conv\Wa}+\Lambda^{1/2}\abs{\hap-k\conv\hap}\bigr\rVert_{L^2([\bref-2\delta,1+2\delta])} .
+\]
+Now $\Wa$ jumps by $\Wa(\bref)$ at $\bref$, and $\hap$ by $\alpha'p(\bref)$ at $\bref$ and by $-\hap(1)$ at $1$. Let $e_k:=\one_{[0,\infty)}-k\conv\one_{[0,\infty)}$. It vanishes outside $(-\cutp,\cutp)$, so the contributions of the two points are orthogonal, and they give the first line of $\epsilon_\Xi$ if $\int\ee^{\lambda\abs y}e_k^2\dd y\le\mathcal E_1^2$. To see this, let $\bar G(y)=P(Z>y)$ for $y\ge0$; then $\abs{e_k(y)}=\bar G(\abs y)$ for almost every $y$, $0\le\bar G\le\frac12$, $\bar G=0$ on $[\cutp,\infty)$ and $\int_0^{\cutp}2y\bar G(y)\dd y=\EE Z_+^2=V$. For every $\mu\ge0$ the function $\bar G\mapsto\ee^{\lambda y}\bar G^2-2\mu y\bar G$ is convex, so on $[0,\frac12]$ it is at most $(\frac14\ee^{\lambda y}-\mu y)_+$. Hence
+\[
+ \int\ee^{\lambda\abs y}e_k^2\dd y=2\mu V+2\int_0^{\cutp}\bigl(\ee^{\lambda y}\bar G^2-2\mu y\bar G\bigr)\dd y\le2\mu V+2\int_0^{\cutp}\bigl(\tfrac14\ee^{\lambda y}-\mu y\bigr)_+\dd y .
+\]
+Take $\mu=\mu_*$. For $(\cdot)_+$ the difference is $\EE(Z-\abs y)_+$; it is at most $\frac12\EE\abs Z\le\frac12\sqrt{2V}=\sqrt{V/2}$ and has integral $\EE Z_+^2=V$, so its weighted square integral is at most $\ee^{\lambda\cutp}V\sqrt{V/2}=\mathcal E_2^2$. The $C^1$ part contributes $\frac12\EE Z^2\sup\abs{\varphi''}=V\sup\abs{\varphi''}$.
+
+The numbers at $V=\Vs$ are $\mathcal E_J\le0.0195458$, $\mathcal E_\kappa\le5.1155\cdot10^{-5}$, $A_{\mathrm e}\le1.081563$, $\mathcal E_1\le0.0102922$, $\mathcal E_2\le1.70289\cdot10^{-6}$.
+\end{proof}
+
+\paragraph{4. The excess.}
+
+\begin{prop}\label{prop:gap-smallV-e}
+Let the kernel satisfy \textup{(H0)--(H3)}, and let $C^0$, $E^0_t$ be the functions \eqref{eq:gap-C}, \eqref{eq:gap-Et} for $M_i=\delta_0$. For $t\in[\bref,1]$,
+\begin{align*}
+ \Ce(t)\ge{}&C^0(t)-\epsilon_C-\gamma\sup_{[\bref,t+0.11]}W-\gamma\Bigl[\kappa\Lambda(t)\sup_{[\bref,t+0.11]}(h+\abs{\alpha'p})+\abs{\alpha'}\sup_{[\bref,t+0.11]}\abs Y\Bigr]\\
+ &-\frac{e_0}2\sup_{[\bref,1.11]}W-e_2\Bigl[\kappa\Lambda(1)\sup(h+\abs{\alpha'p})+\abs{\alpha'}\sup\abs Y\Bigr],
+\end{align*}
+$\epsilon_C:=\frac12\epsilon(\Uh;s_S,s_S)+\frac12\abs{\alpha'}\epsilon(\zeta;s_S,s_S)+\frac12\alpha'^2\epsilon(S_p^TY;s_S,s_S)\le8.53\cdot10^{-5}$ with the windows $[\bref-0.11,1.11]$ of Table~\ref{tab:gap-c2}, and
+\begin{equation}\label{eq:gap-epsE}
+\begin{aligned}
+ &\norm{E_t^{(i)}-E_t^0}_{L^2(I_\delta)}\le\epsilon_E,\\
+ &\epsilon_E:=\sqrt{\tfrac12A_1A_2}\,\bigl[w_4(0.323857+11.791650\abs{\alpha'})+2w_3(1.595913+7.829842\abs{\alpha'})\bigr]\\
+ &\quad+\sqrt{A_2B_3}\,\bigl[w_4(4.712099+65.562267\abs{\alpha'})+2w_3(3.062510+32.429905\abs{\alpha'})\bigr]\\
+ &\quad+\tfrac12B_3\bigl[(12.94500+152.08937\abs{\alpha'})n_-+2(8.79791+92.62644\abs{\alpha'})n_+\bigr]
+\end{aligned}
+\end{equation}
+with $w_4=\Lambda(\bref-0.055)^{-1/2}\le4.759826$, $w_3=\Lambda(1.055)^{1/2}\le1.404098$. At the extreme values in \textup{(H1)--(H3)}, $\epsilon_E\le0.128143$.
+\status{paper; constants from Table~\ref{tab:gap-c2}}
+\end{prop}
+
+\begin{proof}
+$C(t)-C^0(t)$ is bounded by Lemma~\ref{lem:gap-perturbation} with $X=S$. For the costs in \eqref{eq:gap-Ce} use that $KW(z)=\EE W(z+S)$, $KY(z)=\EE Y(z+S)$ are averages and that $\Phi_-(z)\le\kappa\Lambda(z)\EE(\hap)_+(z+S)$; $W=Y=\hap=0$ on $(-\bref,\bref)$ and $W>0$ on $[\bref,1.11]$. For the couplings argue as in part (a) of the last proof. Here the position of the jumps relative to $I_\delta$ depends on $t$, so the weights are replaced by their maxima on $I_{0.055}$, and no factor $\ee^{\lambda\abs y}$ is needed. The jumps are: $W$ at $\pm\bref$ ($2W(\bref)\le0.323857$), $Y(t-s)$ and $Y(s-t)$ at $\bref$ ($2\abs{Y(\bref)}$ together), $h$ at $1$ and $p$ at $\bref$ and $1$ ($p(\bref)+\aref^{-2}\le7.829842$), the last two for $t-s$ and for $t+s$. The jumps of the first derivatives are counted in the same way.
+\end{proof}
+
+\paragraph{5. Evaluation at $V=0$.}
+The functions $n^0(x)$ and $C^0(t)$ are quadratic polynomials in $\alpha'$ up to the term $-\hap(1)d_1\int_{1-x}^1\Lambda$ in $n^0$; their coefficients are piecewise polynomials that are enclosed on every cell. The couplings $L^0_x=A_x+\alpha'B_x$ are computed at the grid points $x_j=j/4000$, $0\le j\le640$, and $x=\bref$; $E^0_t$ at $\bref$ and at $t_j=j/2000$, $321\le j\le2000$. For each grid point seven numbers are stored: $\norm A^2$, $\ip AB$, $\norm B^2$ on $I_{0.055}$, and the products of $A$ and $B$ with $f_1$ and $L_{\bref}$ on $[\bref,1]$; with \eqref{eq:coercivity-omega} they determine $\Qst$. By Lemma~\ref{lem:gap-domain}(ii) the interval $I_{0.055}$ is allowed for every $\delta\le0.055$. Between grid points, at distance $d$ from the nearest one,
+\begin{equation}\label{eq:gap-holder}
+\begin{gathered}
+ \norm{L^0_x-L^0_{x_j}}\le l_Ld+m_L\sqrt d,\qquad \norm{E^0_t-E^0_{t_j}}\le l_Ed+m_E\sqrt d,\\
+ l_L=s_on_-+s_in_+,\quad m_L=\abs{\alpha'}p(\bref)\Lambda(\bref)^{1/2},\quad l_E=s_on_-+2s_in_+,\\
+ m_E=w_4(0.323857+11.791650\abs{\alpha'})+2w_3(1.595913+7.829842\abs{\alpha'}),
+\end{gathered}
+\end{equation}
+with $s_o$, $s_i$ from Lemma~\ref{lem:gap-lipschitz}. The proof is that of Lemma~\ref{lem:gap-lipschitz} with $M=\delta_0$: the piecewise derivative gives the Lipschitz term, and a step of height $J$, displaced by $d$, has a difference of $L^2$ norm $\abs J\sqrt d$. Consequently, for all $V\in[0,\Vs]$, all admissible kernels and laws and all $x$ in a cell with end points $x_j,x_{j+1}$,
+\begin{equation}\label{eq:gap-smallV-Q}
+ \sqrt{\Qg(L_x^{(i)})}\le\max_{l=j,j+1}\sqrt{\Qg(L^0_{x_l})}+\frac{l_Ld+m_L\sqrt d+\epsilon_L}{2\sqrt r},\qquad d=\tfrac12(x_{j+1}-x_j),
+\end{equation}
+and in the same way for $E_t^{(i)}$ with $\epsilon_E$. The square of the right side is convex in $\alpha'$, because $L^0_x$ is affine and $\epsilon_L$, $l_L$, $m_L$ are convex in $\alpha'$; hence its maximum on an interval of $\alpha'$ is attained at an end point.
+
+\subsection{All \texorpdfstring{$V\le\Vs$}{V <= Vs} at once}\label{app:gap-monotone}
+
+The numbers $J(\xi)$, $\epsilon_n$, $\epsilon_C$, $\epsilon_L$, $\epsilon_E$ depend on $V$, $\delta$ and on the moments of the kernel. They are evaluated once. This is justified by monotonicity.
+
+\begin{lem}[Monotonicity]\label{lem:gap-monotone}
+Let $\bar J(\xi),\bar\epsilon_n,\bar\epsilon_C,\bar\epsilon_L,\bar\epsilon_E$ be the numbers defined in Propositions~\ref{prop:gap-smallV-n}, \ref{prop:gap-smallV-L}, \ref{prop:gap-smallV-e} with $V=\Vs$, $\delta=0.055$, $s_S^2=11.6\,\Vs/\theta$, $A_1=1.08$, $A_2=7\cdot10^{-4}$, $B_3=3\cdot10^{-6}$. Then for every $V\in[0,\Vs]$, every kernel with \textup{(H0)--(H3)}, every even $k$ on $(-\cutp,\cutp)$ with $\EE Z^2=2V$ and every $(a_1,\gamma)\in\mathcal B$ the conclusions of these propositions hold with $\bar J,\bar\epsilon_n,\bar\epsilon_C,\bar\epsilon_L,\bar\epsilon_E$. The bound for $\gamma\Qg$ in terms of $\nk$ on $[0.02,\bref)$, the upper bound for $\gamma\Qg-\nk$, and the corresponding bounds for the excess obtained from \eqref{eq:gap-smallV-Q} are therefore valid for all these parameters. \status{paper}
+\end{lem}
+
+\begin{proof}
+In each proposition the bound holds with the actual values of the parameters. It is a sum of products of nonnegative factors. Each factor is either independent of $(V,\delta,s_S,A_1,A_2,B_3)$ or a nondecreasing function of each of these variables on $[0,\Vs]\times[0,0.055]\times\dots$:
+\begin{itemize}
+\item $s_S^2\le11.6\,V/\theta$ and $s_T^2=s_S^2+2V$ are at most their values at $\Vs$; $P_X(\xi)$ and $R_X(\xi)$ are nondecreasing in $s_X$, and nonincreasing in $\xi$. In a cell of $x$ one uses the smallest $\xi$; for $\xi\to0$ the values $\frac12$ and $\frac12s_X$ are used, which bound $P(X\ge\xi)$, $\EE(X-\xi)_+$ for every $\xi>0$.
+\item $\mathcal E_J$, $\mathcal E_\kappa$, $A_{\mathrm e}$, $\sqrt{A_1A_2/2}$, $\sqrt{A_2B_3}$, $B_3$, $\cosh(\lambda\delta)$, $\ee^{\lambda\delta}$ are nondecreasing in $\delta,A_1,A_2,B_3$.
+\item $\mathcal E_1^2$ is nondecreasing in $V$ because $\mu_*$ is a fixed number; the bound for $\int\ee^{\lambda\abs y}e_k^2$ was proved for every $\mu\ge0$, so that the choice $\mu_*=(32\Vs)^{-1/2}$ is allowed for all $V$. $\mathcal E_2^2$ and the smooth term are multiples of $V^{3/2}$ and $V$.
+\item The norms $n_\mp,n'_\mp$ and the maxima of the weights increase with the interval, hence with $\delta$; suprema and sums over windows increase with the window, and the windows in Table~\ref{tab:gap-c2} are those for $\delta=0.055$ and $\abs Z<\cutp$.
+\end{itemize}
+The functions $n^0$, $C^0$, the couplings $L^0_x$, $E^0_t$ and the constants in \eqref{eq:gap-holder}, taken on $I_{0.055}$, do not depend on $V$, $k$ or the kernel. In the final inequalities the quantities enter in the right direction: the lower bounds of $\nk$ and $\Ce$ decrease when $J,\epsilon_n,\epsilon_C$ grow, and the upper bounds \eqref{eq:gap-smallV-Q} increase when $\epsilon_L$, $\epsilon_E$ grow. At $V=0$ the original perturbations vanish. The overestimates with
+the fixed $\mu_*$ and the upper bounds for the moments need not vanish.
+\end{proof}
+
+A second calculation in \file{checks/gap_inputs.py} obtains these
+constants directly from the reference polynomials. Here are details
+for checking the rounding. For the weighted norms in
+Lemma~\ref{lem:gap-Xi}, integrate the squared ordinary second derivatives
+piecewise, using the degree $72$ exponential and the uniform remainder
+$2(4.04)^{73}/73!$. The four upper bounds before rounding to the values
+in that lemma are $15.229001$, $170.039390$, $3.368126$ and $35.258999$.
+The jumps of the first derivatives are evaluated from the two traces,
+including the trace against zero at $\bref$. For the two-sided terms of
+\eqref{eq:gap-epsE} the sum of derivative jumps is doubled
+\emph{before} rounding. The resulting bounds for $W$ and $Y$ are
+$4.712099$ and $65.562267$. This avoids multiplying two already
+rounded entries of Table~\ref{tab:gap-c2}. For the norm constants one
+can check $\alpha'=0$ and the two extreme values of $\alpha'$. Indeed,
+on each side of zero the vector inside the norm in $\epsilon_\Xi$
+is affine, and the other terms are convex. For $\mathcal E_1^2$ the
+function $\ee^{4y}/4-\mu_*y$ is strictly decreasing on $[0,\cutp]$.
+Bisect to bracket its zero, use the primitive up to the left endpoint
+and bound the remaining integral by the width times the left value.
+
+For \eqref{eq:gap-epsn}, the terminal window $[0.72,1]$ gives
+\[
+ 1.536804<h<1.595913,\quad |p|<3.580700,\quad
+ |h'|<1.006153,\quad |p'|<13.455223.
+\]
+Use the following two rows. On the second row
+$a_1\ge\aref+0.00575-0.004416$, so the bound for $d_1$ improves.
+\[
+\begin{array}{c|ccc}
+\alpha'&d_1\le&\phi_*\le&10^5\epsilon_n\le\\\hline
+[-0.004679,0.00575]&0.011338&0.094&2.60640\\
+{[0.00575,0.006212]}&0.01131&0.079&2.64993
+\end{array}
+\]
+To reproduce the three bounds for $J$ use $\abs{\alpha'}\le
+81/128-\aref$ also in $\Wa(\bref)\le W(\bref)+
+(81/128-\aref)\abs{Y(\bref)}$. The remaining expression is linear in
+$(a_1,\gamma)$ with positive coefficients. Test both ends of the segment
+$a_1+\gamma=81/128$ in $\mathcal B$.
+
+
+\begin{table}[htb]
+\centering\footnotesize
+\begin{tabular}{@{}lcc@{\qquad\qquad}lcc@{}}
+\toprule
+$x$ in & $\gamma\Qg/\nk\le$ & $\nk\ge$ & $t$ in & $e_0\Qe/\Ce\le$ & $\Ce\ge$\\
+\midrule
+$[0.02,0.05)$ & $0.327200$ & $8.5889\cdot10^{-4}$ & $[\bref,0.2]$ & $0.215573$ & $0.081938$\\
+$[0.05,0.1)$ & $0.100567$ & $0.0076326$ & $[0.2,0.3]$ & $0.127046$ & $0.136741$\\
+$[0.1,0.15)$ & $0.0527754$ & $0.0328343$ & $[0.3,0.5]$ & $0.0479265$ & $0.305921$\\
+$[0.15,0.159)$ & $0.0413409$ & $0.0688384$ & $[0.5,0.8]$ & $0.0187201$ & $0.647751$\\
+$[0.159,\bref)$ & $0.144044$ & $0.0199107$ & $[0.8,1]$ & $0.0230815$ & $0.466625$\\
+\bottomrule
+\end{tabular}
+\caption{Certified bounds for $V\in[0,\Vs]$ by region, uniform in the kernel, the law and $(a_1,\gamma)\in\mathcal B$.}
+\label{tab:gap-regions}
+\end{table}
+
+\begin{certificate}{gap-excess-small}{Gap and excess integrands for $V\in[0,\Vs]$}\label{cert:gapexcess-small}
+\certfield{Statement} (a) For every $V\in[0,\Vs]$, every kernel with \textup{(H0)--(H3)}, every component $i$, every even probability measure $k$ on $(-\cutp,\cutp)$ with $\int z^2\dd k=2V$ and every $(a_1,\gamma)\in\mathcal B$:
+\begin{align*}
+ &\nk(x)\ge8.5889\cdot10^{-4},\quad\gamma\,\Qg(L_x^{(i)})\le0.32720\,\nk(x)&&(0.02\le x<\bref),\\
+ &\gamma\,\Qg(L_x^{(i)})-\nk(x)\le2.1847\cdot10^{-4}&&(0<x\le0.02),\\
+ &\Ce(t)\ge0.081938,\quad e_0\,\Qe(E_t^{(i)})\le0.21558\,\Ce(t)&&(\bref\le t\le1).
+\end{align*}
+(b) The constants of Tables~\ref{tab:gap-window} and~\ref{tab:gap-c2}. (c) $\int_{-100}^{100}\abs{\mathsf m}\le1.0741$ and $\int_{-100}^{100}x^2\abs{\mathsf m}\le14.406$ for the function $\mathsf m$ of \eqref{eq:kernels-mj}.
+\certfield{Arithmetic} Ball arithmetic. The closed cells are: $641$ cells of $x$ (length $1/4000$ up to $0.16$, then $[0.16,\bref]$); $1680$ cells of $t$ ($[\bref,0.1605]$, then length $1/2000$); $1879$ cells for the parameters ($\alpha'$ in intervals of length $10^{-4}$ covering $[-0.00467878,0.00621173]$, $\gamma$ in intervals of length $2\cdot10^{-4}$, and for each pair the interval of all $a_1=\aref+\alpha'-\gamma$ in $[0.621922,0.630288]$). The first cell of $t$ and the last cell of $x$ are enlarged by $2\cdot10^{-33}$ beyond the stored approximation of $\bref$, which contains the exact $\bref$. The passage to the exact reference functions is made by the individual bounds of Theorem~\ref{thm:transfer-small}, which are added before the comparison. For (c) the interval is divided into cells of length $1/8$; on each cell $\abs{\mathsf m}$ is bounded by a Taylor expansion with remainder.
+\certfield{Success} The program stops if a lower bound of $\nk$ on $[0.02,\bref)$ or of $\Ce$ on $[\bref,1]$ is not positive. It prints $\max\gamma\Qg/\nk\le0.3271999808$ (attained for $x\in[0.02,0.02025]$, $\alpha'\in[0.0061212,0.0062118]$, $\gamma=0.004416$, with $\Qg\le0.0636390$ and $\nk\ge8.5889\cdot10^{-4}$), $C_0\le2.1846718\cdot10^{-4}$ ($x\in[0.005,0.00525]$), $\max e_0\Qe/\Ce\le0.2155722786$ ($t\in[0.1605,0.161]$, the lowest $\alpha'$, $\Qe\le30.0511$, $\Ce\ge0.0823205$) and $\min\Ce\ge0.0819388885$ (at $t=\bref$). Table~\ref{tab:gap-regions} contains the values by region.
+\certfield{Used in} Lemma~\ref{lem:gap-moments}; Theorem~\ref{thm:gap}(ii), (iii) and Theorem~\ref{thm:excess}(ii) for $V\in[0,\Vs]$.
+\end{certificate}
+
+The certificate is not sensitive to the constants in (H1)--(H3): with $1.2$, $3\cdot10^{-3}$, $3\cdot10^{-5}$ instead, the same computation gives $\gamma\Qg/\nk\le0.56614$ and $C_0\le3.6818\cdot10^{-4}$, which would also suffice.
+
+\input{sections/H-translation}
+
+\subsection{The arithmetic of the assembly}\label{app:gap-assembly}
+
+\begin{certificate}{assembly}{Constants of Section~\ref{sec:assembly}}\label{cert:assembly}
+\certfield{Statement} (a) $0.041-0.0158-0.010-0.004416-0.00894-0.00107=\frac{387}{500000}$, $1-0.5-0.3=0.2$, $0.25-0.20-0.05=0$.
+(b) $\ee^{-2\bref}e_0+\cosh(4(\frac12-\bref+0.055))e_2\le1.0386765\cdot10^{-3}$ and $\ee^{0.22}\le1.2461<\kappa$.
+(c) With the certified values of $\bcl$ and $C_0$ for each range of $V$,
+\begin{align*}
+ \bcl-5.70\,C_0&\ge0.301695&&\text{on }[\Vs,\Vo],\\
+ \bcl-5.70\,C_0&\ge0.207420&&\text{on }[\Vm,\Vs],\\
+ \bcl-5.70\,C_0&\ge0.249256&&\text{on }(0,7.184375\cdot10^{-12}] .
+\end{align*}
+(d) The closed ranges of $V$ used in Theorems~\ref{thm:kernels}, \ref{thm:cluster}, \ref{thm:gap}, \ref{thm:excess} cover $[0,\Vo]$; in particular $\Vm=\theta(0.055/41002)^2<\theta(0.055/20000)^2=7.184375\cdot10^{-12}$, and the two-component range starts exactly at $\Vm$.
+\certfield{Arithmetic} Exact rational arithmetic for (a), (d) and for the subtraction in (c); the inputs of (c) are the stored lower bounds of $\bcl$ and upper bounds of $C_0$, read as exact dyadic numbers. Ball arithmetic for (b).
+\certfield{Success} All comparisons return true. The printed values of (c) are $0.3016954\ldots$, $0.2074207\ldots$, $0.2492564\ldots$
+\certfield{Used in} Section~\ref{sec:assembly}.
+\end{certificate}

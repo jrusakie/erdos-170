@@ -1,82 +1,408 @@
 name: Verify Erdős 170
+run-name: 'Erdős 170 · reproducible verification'
 on:
   push:
-    branches: [review-r2]
-  workflow_dispatch:
-permissions:
-  contents: read
+    branches:
+      - verification/edition-4
+permissions: {}
 jobs:
-  verify:
-    name: Short170 on Linux and both package inventories
+  source:
+    name: GitHub · source inventory
+    if: github.repository == 'jrusakie/erdos-170' && github.actor == 'jrusakie' && github.triggering_actor == 'jrusakie' && github.ref == 'refs/heads/verification/edition-4'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    permissions:
+      contents: read
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check Git blobs, source manifest, toolchain and proof inventory
+        run: |
+          set -euo pipefail
+          python3 -IB review/source.py "$GITHUB_SHA"
+          python3 -IB verify.py integrity
+          python3 -IB checks/fast.py --inputs
+          python3 -IB review/seven.py --inputs
+          python3 -IB review/supplement/decimals.py --project lean --sections paper/sections
+
+  lean:
+    name: Verification server · Clean build and module replay
+    needs: [source]
+    if: github.actor == 'jrusakie' && github.triggering_actor == 'jrusakie' && github.repository == 'jrusakie/erdos-170'
+    runs-on: ${{ format('e170-v4-lean-{0}-{1}', github.run_id, github.run_attempt) }}
+    timeout-minutes: 700
+    permissions: {}
+    env:
+      STAGE: lean
     defaults:
       run:
         shell: bash
-        working-directory: Short170
-    env:
-      PYTHONDONTWRITEBYTECODE: "1"
-      MATHLIB_NO_CACHE_ON_UPDATE: "1"
-      LEAN_ABORT_ON_PANIC: "1"
-      LEAN_NUM_THREADS: "2"
-      GIT_TERMINAL_PROMPT: "0"
+    outputs:
+      hash: ${{ steps.collect.outputs.hash }}
     steps:
-      - name: Fetch the exact revision
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Authorize one invocation of review/run.py lean
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' '7bfbf63c33a62b9cfc360fbf7eeb1e3fe7a5bd066a636fb99d9eea56ad388235' "$ERDOS170_RELAY/relay.sh" | shasum -a 256 -c -
+          bash "$ERDOS170_RELAY/relay.sh" start
+      - name: Observe Clean build and module replay · window 1
+        timeout-minutes: 235
+        run: bash "$ERDOS170_RELAY/relay.sh" observe
+      - name: Observe Clean build and module replay · window 2
+        timeout-minutes: 235
+        run: bash "$ERDOS170_RELAY/relay.sh" observe
+      - name: Observe Clean build and module replay · window 3
+        timeout-minutes: 235
+        run: bash "$ERDOS170_RELAY/relay.sh" observe
+      - name: Check the recorded digest
+        id: collect
+        run: bash "$ERDOS170_RELAY/relay.sh" collect
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: record-lean
+          path: record/erdos170-lean.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
+
+  audit_lean:
+    name: GitHub · audit and attest lean
+    needs: lean
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+      attestations: write
+      id-token: write
+      artifact-metadata: write
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Check both inventories, prior records and the 512 profile tests
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: record-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/records
+      - name: Read the archive against the exact checkout and its prerequisites
+        shell: bash
+        env:
+          HASH: ${{ needs.lean.outputs.hash }}
         run: |
-          echo "Commit $GITHUB_SHA"
-          df -h .
-          python3 -B checks/records.py
-          (cd ../Ruler170 && python3 -B verify_receipts.py)
-      - name: Install Lean 4.36.0 from its verified release archive
+          set -euo pipefail
+          [[ "$HASH" =~ ^[0-9a-f]{64}$ ]]
+          printf '%s  %s\n' "$HASH" "$RUNNER_TEMP/records/erdos170-lean.tar.gz" | sha256sum --strict -c -
+          python3 -IBu review/audit.py --folder "$RUNNER_TEMP/records" --stage lean --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID"
+          printf '### Clean build and module replay\n\nChecked the exported record against commit %s.\n\nSHA-256 %s\n\nThe attestation identifies this record and the audit workflow. The computation ran on an isolated self-hosted worker.\n' "$GITHUB_SHA" "$HASH" >> "$GITHUB_STEP_SUMMARY"
+      - name: Attest the audited record
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: ${{ runner.temp }}/records/erdos170-lean.tar.gz
+
+  independent:
+    name: Verification server · Independent kernel and graph coverage
+    needs: [audit_lean]
+    if: github.actor == 'jrusakie' && github.triggering_actor == 'jrusakie' && github.repository == 'jrusakie/erdos-170'
+    runs-on: ${{ format('e170-v4-independent-{0}-{1}', github.run_id, github.run_attempt) }}
+    timeout-minutes: 700
+    permissions: {}
+    env:
+      STAGE: independent
+    defaults:
+      run:
+        shell: bash
+    outputs:
+      hash: ${{ steps.collect.outputs.hash }}
+    steps:
+      - name: Authorize one invocation of review/run.py independent
         run: |
-          cd "$RUNNER_TEMP"
-          curl -fLsS --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
-          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  lean.tar.zst" | sha256sum -c -
-          tar --zstd -xf lean.tar.zst
-          rm lean.tar.zst
-          echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
-      - name: Fetch all 11 pinned dependencies and the public Mathlib cache
+          set -euo pipefail
+          printf '%s  %s\n' '7bfbf63c33a62b9cfc360fbf7eeb1e3fe7a5bd066a636fb99d9eea56ad388235' "$ERDOS170_RELAY/relay.sh" | shasum -a 256 -c -
+          bash "$ERDOS170_RELAY/relay.sh" start
+      - name: Observe Independent kernel and graph coverage · window 1
+        timeout-minutes: 235
+        run: bash "$ERDOS170_RELAY/relay.sh" observe
+      - name: Observe Independent kernel and graph coverage · window 2
+        timeout-minutes: 235
+        run: bash "$ERDOS170_RELAY/relay.sh" observe
+      - name: Observe Independent kernel and graph coverage · window 3
+        timeout-minutes: 235
+        run: bash "$ERDOS170_RELAY/relay.sh" observe
+      - name: Check the recorded digest
+        id: collect
+        run: bash "$ERDOS170_RELAY/relay.sh" collect
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: record-independent
+          path: record/erdos170-independent.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
+
+  audit_independent:
+    name: GitHub · audit and attest independent
+    needs: independent
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+      attestations: write
+      id-token: write
+      artifact-metadata: write
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: record-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/records
+      - name: Read the archive against the exact checkout and its prerequisites
+        shell: bash
+        env:
+          HASH: ${{ needs.independent.outputs.hash }}
         run: |
-          lean --version
-          lake --version
-          python3 -B checks/fetch.py .
-          lake exe cache get Mathlib
-          df -h .
-      - name: Build the Google utilities and all 27 Short170 modules
+          set -euo pipefail
+          [[ "$HASH" =~ ^[0-9a-f]{64}$ ]]
+          printf '%s  %s\n' "$HASH" "$RUNNER_TEMP/records/erdos170-independent.tar.gz" | sha256sum --strict -c -
+          python3 -IBu review/audit.py --folder "$RUNNER_TEMP/records" --stage independent --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID"
+          printf '### Independent kernel and graph coverage\n\nChecked the exported record against commit %s.\n\nSHA-256 %s\n\nThe attestation identifies this record and the audit workflow. The computation ran on an isolated self-hosted worker.\n' "$GITHUB_SHA" "$HASH" >> "$GITHUB_STEP_SUMMARY"
+      - name: Attest the audited record
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: ${{ runner.temp }}/records/erdos170-independent.tar.gz
+
+  arithmetic:
+    name: Verification server · Numerical certificates and regeneration
+    needs: [source]
+    if: github.actor == 'jrusakie' && github.triggering_actor == 'jrusakie' && github.repository == 'jrusakie/erdos-170'
+    runs-on: ${{ format('e170-v4-arithmetic-{0}-{1}', github.run_id, github.run_attempt) }}
+    timeout-minutes: 700
+    permissions: {}
+    env:
+      STAGE: arithmetic
+    defaults:
+      run:
+        shell: bash
+    outputs:
+      hash: ${{ steps.collect.outputs.hash }}
+    steps:
+      - name: Authorize one invocation of review/run.py arithmetic
         run: |
-          lake build +FormalConjecturesUtil
-          lake build Short170
-          lake --no-build build Short170
-          python3 -B -u checks/verify.py "$RUNNER_TEMP/run" --phase seal
-      - name: Check nine identities and reject four altered statements
-        run: python3 -B -u checks/verify.py "$RUNNER_TEMP/run" --phase compare
-      - name: Replay the proof at trust level zero and check the axioms
-        run: python3 -B -u checks/verify.py "$RUNNER_TEMP/run" --phase kernel
-      - name: Build Nanoda from the pinned source with its locked dependencies
+          set -euo pipefail
+          printf '%s  %s\n' '7bfbf63c33a62b9cfc360fbf7eeb1e3fe7a5bd066a636fb99d9eea56ad388235' "$ERDOS170_RELAY/relay.sh" | shasum -a 256 -c -
+          bash "$ERDOS170_RELAY/relay.sh" start
+      - name: Observe Numerical certificates and regeneration · window 1
+        timeout-minutes: 235
+        run: bash "$ERDOS170_RELAY/relay.sh" observe
+      - name: Observe Numerical certificates and regeneration · window 2
+        timeout-minutes: 235
+        run: bash "$ERDOS170_RELAY/relay.sh" observe
+      - name: Observe Numerical certificates and regeneration · window 3
+        timeout-minutes: 235
+        run: bash "$ERDOS170_RELAY/relay.sh" observe
+      - name: Check the recorded digest
+        id: collect
+        run: bash "$ERDOS170_RELAY/relay.sh" collect
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: record-arithmetic
+          path: record/erdos170-arithmetic.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
+
+  audit_arithmetic:
+    name: GitHub · audit and attest arithmetic
+    needs: arithmetic
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+      attestations: write
+      id-token: write
+      artifact-metadata: write
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: record-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/records
+      - name: Read the archive against the exact checkout and its prerequisites
+        shell: bash
+        env:
+          HASH: ${{ needs.arithmetic.outputs.hash }}
         run: |
-          W="$RUNNER_TEMP/nanoda"
-          rev=7aa17cf6d5aca6a298db935f5a317076db2d1e25
-          git init -q "$W"
-          git -C "$W" fetch --no-tags --depth=1 https://github.com/ammkrn/nanoda_lib.git "$rev"
-          git -C "$W" checkout -q --detach "$rev"
-          test "$(git -C "$W" rev-parse HEAD)" = "$rev"
-          echo "b5e760944612c80f23247460dbbdfc76974274644e15aed2689652877f4ee8f2  $W/Cargo.lock" | sha256sum -c -
-          rustc --version
-          cargo --version
-          cargo build --manifest-path "$W/Cargo.toml" --locked --release --jobs 2
-      - name: Export, reject corrupted type and proof, check full export with Nanoda
+          set -euo pipefail
+          [[ "$HASH" =~ ^[0-9a-f]{64}$ ]]
+          printf '%s  %s\n' "$HASH" "$RUNNER_TEMP/records/erdos170-arithmetic.tar.gz" | sha256sum --strict -c -
+          python3 -IBu review/audit.py --folder "$RUNNER_TEMP/records" --stage arithmetic --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID"
+          printf '### Numerical certificates and regeneration\n\nChecked the exported record against commit %s.\n\nSHA-256 %s\n\nThe attestation identifies this record and the audit workflow. The computation ran on an isolated self-hosted worker.\n' "$GITHUB_SHA" "$HASH" >> "$GITHUB_STEP_SUMMARY"
+      - name: Attest the audited record
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: ${{ runner.temp }}/records/erdos170-arithmetic.tar.gz
+
+  fresh:
+    name: Verification server · Full fresh kernel replay
+    needs: [audit_lean, audit_independent, audit_arithmetic]
+    if: github.actor == 'jrusakie' && github.triggering_actor == 'jrusakie' && github.repository == 'jrusakie/erdos-170'
+    runs-on: ${{ format('e170-v4-fresh-{0}-{1}', github.run_id, github.run_attempt) }}
+    timeout-minutes: 1460
+    permissions: {}
+    env:
+      STAGE: fresh
+    defaults:
+      run:
+        shell: bash
+    outputs:
+      hash: ${{ steps.collect.outputs.hash }}
+    steps:
+      - name: Authorize one invocation of review/run.py fresh
         run: |
-          python3 -B -u checks/verify.py "$RUNNER_TEMP/run" --phase external --nanoda "$RUNNER_TEMP/nanoda/target/release/nanoda_bin"
-          git diff --exit-code HEAD -- .
-          echo "Short170 verification passed on $GITHUB_SHA. The Ruler170 check covers stored evidence only." >> "$GITHUB_STEP_SUMMARY"
-      - name: Locate a failure
-        if: failure()
+          set -euo pipefail
+          printf '%s  %s\n' '7bfbf63c33a62b9cfc360fbf7eeb1e3fe7a5bd066a636fb99d9eea56ad388235' "$ERDOS170_RELAY/relay.sh" | shasum -a 256 -c -
+          bash "$ERDOS170_RELAY/relay.sh" start
+      - name: Observe Full fresh kernel replay · window 1
+        timeout-minutes: 235
+        run: bash "$ERDOS170_RELAY/relay.sh" observe
+      - name: Observe Full fresh kernel replay · window 2
+        timeout-minutes: 235
+        run: bash "$ERDOS170_RELAY/relay.sh" observe
+      - name: Observe Full fresh kernel replay · window 3
+        timeout-minutes: 235
+        run: bash "$ERDOS170_RELAY/relay.sh" observe
+      - name: Observe Full fresh kernel replay · window 4
+        timeout-minutes: 235
+        run: bash "$ERDOS170_RELAY/relay.sh" observe
+      - name: Observe Full fresh kernel replay · window 5
+        timeout-minutes: 235
+        run: bash "$ERDOS170_RELAY/relay.sh" observe
+      - name: Observe Full fresh kernel replay · window 6
+        timeout-minutes: 235
+        run: bash "$ERDOS170_RELAY/relay.sh" observe
+      - name: Observe Full fresh kernel replay · window 7
+        timeout-minutes: 235
+        run: bash "$ERDOS170_RELAY/relay.sh" observe
+      - name: Check the recorded digest
+        id: collect
+        run: bash "$ERDOS170_RELAY/relay.sh" collect
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: record-fresh
+          path: record/erdos170-fresh.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
+
+  audit_fresh:
+    name: GitHub · audit and attest fresh
+    needs: fresh
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+      attestations: write
+      id-token: write
+      artifact-metadata: write
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: record-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/records
+      - name: Read the archive against the exact checkout and its prerequisites
+        shell: bash
+        env:
+          HASH: ${{ needs.fresh.outputs.hash }}
         run: |
-          df -h .
-          if test -d "$RUNNER_TEMP/run"; then
-            find "$RUNNER_TEMP/run" -type f \( -name '*.log' -o -name '*.err' \) -print -exec tail -n 10 {} \;
-          fi
+          set -euo pipefail
+          [[ "$HASH" =~ ^[0-9a-f]{64}$ ]]
+          printf '%s  %s\n' "$HASH" "$RUNNER_TEMP/records/erdos170-fresh.tar.gz" | sha256sum --strict -c -
+          python3 -IBu review/audit.py --folder "$RUNNER_TEMP/records" --stage fresh --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID"
+          printf '### Full fresh kernel replay\n\nChecked the exported record against commit %s.\n\nSHA-256 %s\n\nThe attestation identifies this record and the audit workflow. The computation ran on an isolated self-hosted worker.\n' "$GITHUB_SHA" "$HASH" >> "$GITHUB_STEP_SUMMARY"
+      - name: Attest the audited record
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: ${{ runner.temp }}/records/erdos170-fresh.tar.gz
+
+  close:
+    name: Verification server · Final cross-check
+    needs: [audit_lean, audit_independent, audit_arithmetic, audit_fresh]
+    if: github.actor == 'jrusakie' && github.triggering_actor == 'jrusakie' && github.repository == 'jrusakie/erdos-170'
+    runs-on: ${{ format('e170-v4-close-{0}-{1}', github.run_id, github.run_attempt) }}
+    timeout-minutes: 230
+    permissions: {}
+    env:
+      STAGE: close
+    defaults:
+      run:
+        shell: bash
+    outputs:
+      hash: ${{ steps.collect.outputs.hash }}
+    steps:
+      - name: Authorize one invocation of review/run.py close
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' '7bfbf63c33a62b9cfc360fbf7eeb1e3fe7a5bd066a636fb99d9eea56ad388235' "$ERDOS170_RELAY/relay.sh" | shasum -a 256 -c -
+          bash "$ERDOS170_RELAY/relay.sh" start
+      - name: Observe Final cross-check · window 1
+        timeout-minutes: 235
+        run: bash "$ERDOS170_RELAY/relay.sh" observe
+      - name: Check the recorded digest
+        id: collect
+        run: bash "$ERDOS170_RELAY/relay.sh" collect
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: record-close
+          path: record/erdos170-close.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
+
+  audit_close:
+    name: GitHub · audit and attest close
+    needs: close
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+      attestations: write
+      id-token: write
+      artifact-metadata: write
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: record-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/records
+      - name: Read the archive against the exact checkout and its prerequisites
+        shell: bash
+        env:
+          HASH: ${{ needs.close.outputs.hash }}
+        run: |
+          set -euo pipefail
+          [[ "$HASH" =~ ^[0-9a-f]{64}$ ]]
+          printf '%s  %s\n' "$HASH" "$RUNNER_TEMP/records/erdos170-close.tar.gz" | sha256sum --strict -c -
+          python3 -IBu review/audit.py --folder "$RUNNER_TEMP/records" --stage close --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID"
+          printf '### Final cross-check\n\nChecked the exported record against commit %s.\n\nSHA-256 %s\n\nThe attestation identifies this record and the audit workflow. The computation ran on an isolated self-hosted worker.\n' "$GITHUB_SHA" "$HASH" >> "$GITHUB_STEP_SUMMARY"
+      - name: Attest the audited record
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: ${{ runner.temp }}/records/erdos170-close.tar.gz

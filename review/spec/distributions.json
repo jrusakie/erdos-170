@@ -1,0 +1,16 @@
+{
+  "apple": {
+    "bytes": 637952376,
+    "distribution": "lean-4.36.0-darwin_aarch64.tar.zst",
+    "lib_lean_files": 15554,
+    "library_sha256": "a036ffe86e23f47a29bac75862923b66abc6c2776f0ee3c4cd4ece46c296aee7",
+    "sha256": "49acada8749ad1343eff1224a3d2510ac61ed53363d37b5e738e8c587e7deabd"
+  },
+  "linux": {
+    "bytes": 607649028,
+    "distribution": "lean-4.36.0-linux.tar.zst",
+    "lib_lean_files": 15554,
+    "library_sha256": "3190fc3f13d5e2f5686498bc758e56866d4d7cb3f086e82ae39b07100bf6f7ea",
+    "sha256": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+  }
+}

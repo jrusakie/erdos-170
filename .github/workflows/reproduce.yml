@@ -1,0 +1,54 @@
+name: Check source inventory
+run-name: 'Erdős 170 · inspect an edition'
+on:
+  workflow_dispatch:
+    inputs:
+      target_ref:
+        description: 'Full commit of this edition (default) or the edition assessed in frwc5c'
+        type: string
+        required: false
+        default: ''
+permissions:
+  contents: read
+jobs:
+  inspect:
+    name: Compare the selected source and its recorded evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Select a fixed edition
+        id: choose
+        env:
+          REQUEST: ${{ inputs.target_ref }}
+        run: |
+          set -euo pipefail
+          target="${REQUEST:-$GITHUB_SHA}"
+          case "$target" in
+            "$GITHUB_SHA"|c15fa7e7dda2da1ad4c680d6236b9d93a62da6ac) ;;
+            *) echo 'Select this commit or the full hash recorded by frwc5c.' >&2; exit 1 ;;
+          esac
+          printf 'commit=%s\n' "$target" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ steps.choose.outputs.commit }}
+          persist-credentials: false
+      - name: Check manifests and inputs without running a new proof replay
+        env:
+          TARGET: ${{ steps.choose.outputs.commit }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          echo "Selected source commit $TARGET"
+          test ! -e .lake
+          test -z "$(find . -type f \( -name '*.olean' -o -name '*.ilean' \) -print -quit)"
+          if [[ "$TARGET" == c15fa7e7dda2da1ad4c680d6236b9d93a62da6ac ]]; then
+            (cd Short170 && python3 -Bs checks/records.py)
+            (cd Ruler170 && python3 -Bs verify_receipts.py)
+          else
+            python3 -IB review/source.py "$TARGET"
+            python3 -IB verify.py integrity
+            python3 -IB checks/fast.py --inputs
+            python3 -IB review/seven.py --inputs
+            python3 -IB review/supplement/decimals.py --project lean --sections paper/sections
+          fi
+          test -z "$(git status --porcelain --untracked-files=all)"

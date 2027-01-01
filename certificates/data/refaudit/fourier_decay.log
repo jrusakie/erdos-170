@@ -1,0 +1,8 @@
+--- decay of v
+ dominant zero s1 of M: Re = [-0.039876237234061982198 +/- 2.30e-22]  Im = [4.4952689069355348393 +/- 4.62e-21]
+ residue c1=N(s1)/M'(s1) = [0.529630450415342 +/- 4.47e-17] [0.00153755521259661 +/- 2.64e-18]  2|c1| = [1.05926536445442 +/- 2.01e-15]
+ strip Re s>=-1.00: |M|>=0.1685 on the line, winding => number of zeros = [2.00000 +/- 3e-10]
+   ||r e^{1.00 x}||_L2(0,inf) <= 0.1769 (tail part 0.090), hence |r(x)| <= 0.6810 e^{-1.00 x} for x>=1
+ strip Re s>=-[1.40 +/- 3e-7]: |M|>=0.0389 on the line, winding => number of zeros = [2.00000 +/- 3e-10]
+   ||r e^{[1.40 +/- 3e-7] x}||_L2(0,inf) <= 0.2116 (tail part 0.127), hence |r(x)| <= 1.1221 e^{-[1.40 +/- 3e-7] x} for x>=1
+ time 17.2

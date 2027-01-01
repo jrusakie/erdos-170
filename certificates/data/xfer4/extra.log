@@ -1,0 +1,27 @@
+genuine sups of the exact functions, from the equations and the tight sups of orders 0-2 (W on [b,1.32])
+  sup|h*'''|                                           67.228407
+  sup|h*''''|                                          562.22072
+  sup|W*'''|                                           202.50860
+  sup|W*''''|                                          1926.0229   (<= 1e4: True)
+xfer4's genuine sups against the a-priori sups printed in coreT4-01 (p'' 381.4, Y'' 739.4, zeta^'' 463)
+  sup|p*''|                                            92.626439   (<= 381.4: True)
+  sup|Y*''|                                            152.08937   (<= 739.4: True)
+  sup|zeta^*''|                                        82.832823   (<= 463: True)
+coreT4 inputs (stored floats) against the exact-input values of xfer.py: relative excess of the exact value (positive = coreT4 input rounded down)
+  Ea     -1.15e-04
+  Eb     -5.18e-04
+  Eh     -8.25e-05
+  Eh1    -1.82e-04
+  Eh2    -3.07e-05
+  Ew     -3.67e-06
+  Ew1    -8.31e-04
+  Ew2    -8.60e-05
+  EW     -3.08e-04
+  EW1    -2.83e-05
+  EW2    -4.29e-04
+  Ep     -4.14e-04
+  Ep1    -4.06e-04
+  EYa    -3.08e-04
+  EY1    -2.78e-04
+  Ephi1  -2.90e-04
+  Ephi2  -1.04e-04

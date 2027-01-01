@@ -1,0 +1,3 @@
+b3_1_1 cut of coordinate 14 part 1 of 2  parent arc sticks out of the edges by 0.0
+b3_1_1 EMPTY at step 43 of 56 ('phase', 32, ('tr', 86.94068512118157, -0.9537860068660272, 0.30048669372629244), (1.2655934381674905, 1.3010300416314386), 2.8363897649623873, 1.5200296713281738) next event ['step'] {'tight': 0.0, 'union_phase': 0.0, 'union_N': 0.0, 'certs': 97, 'empties': []}
+b3_1_1 {'N': (32, 'min slack 0.00745', 'below -1e-9: 0'), 'tr': (65, 'min slack 0.00895', 'below -1e-9: 0')} time 16

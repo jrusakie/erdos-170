@@ -1,0 +1,491 @@
+% Appendix I. Local macros (same meaning as in Appendices A, B and H; harmless if defined elsewhere).
+\providecommand{\Uh}{U_h}
+\providecommand{\Qst}{Q^{*}}
+\providecommand{\Qg}{\Qst_{\mathrm g}}
+\providecommand{\Qe}{\Qst_{\mathrm e}}
+\providecommand{\Wa}{W_{\alpha'}}
+\providecommand{\nk}{n_k}
+\providecommand{\Ce}{C_{\mathrm e}}
+\providecommand{\Dq}{\mathsf D}
+\providecommand{\prf}{\mathsf p}
+\providecommand{\EE}{\mathsf E}
+\providecommand{\Rt}{\mathsf R'}
+\providecommand{\ta}{\tilde a}\providecommand{\tb}{\tilde b}\providecommand{\tih}{\tilde h}
+\providecommand{\tw}{\tilde w}\providecommand{\tp}{\tilde p}
+\providecommand{\tY}{\widetilde Y}             % approximation of Y
+\providecommand{\tW}{\widetilde W}             % approximation of W
+\providecommand{\strp}{\varsigma}              % width 16 E_b of a strip
+\providecommand{\PC}{\mathrm{PC}}              % piecewise C^K
+
+\section{From the stored approximations to the exact functions}\label{app:transfer}
+
+The certificates of Appendices~\ref{app:cluster} and~\ref{app:gapexcess} do not compute with the exact functions $h,p,W,Y$, which are only known as solutions of equations. They compute with the piecewise polynomials $\tih,\tp,\tW,\tY$ and the rational numbers $\ta,\tb$ of Appendices~\ref{app:reference} and~\ref{app:auxiliary}. This appendix bounds the error that is made in this way. The errors are below $10^{-14}$, and every certificate has room for them; but an inequality for the exact problem is only proved when the room has been compared with a proved bound.
+
+Section~\ref{app:transfer-notation} collects the errors that are already known. Section~\ref{app:transfer-breaks} locates the break points of the exact functions. Section~\ref{app:transfer-apriori} contains a priori bounds for their derivatives, and Section~\ref{app:transfer-second} the errors of $p''$ and $Y''$. Sections~\ref{app:transfer-large} and~\ref{app:transfer-small} treat the two regimes of the gap and excess certificates, and Section~\ref{app:transfer-summary} contains the summary with all margins.
+
+\subsection{Errors and strips}\label{app:transfer-notation}
+
+Recall the defining equations: $h$ is continuous on $[\bref,1]$, $h(\bref)=0$, and
+\begin{equation}\label{eq:transfer-equations}
+\begin{gathered}
+ \aref h+h\ac h=1\ \text{ on }[\bref,1],\qquad \aref W+h\conv W=1\ \text{ on }[\bref,\infty),\\
+ \aref p+h\ac p+p\ac h=-h\ \text{ on }[\bref,1],\qquad \aref Y+S_h^TY=\mathcal R:=W+W\conv p\ \text{ on }[\bref,\tfrac65].
+\end{gathered}
+\end{equation}
+$h$ and $p$ vanish outside $[\bref,1]$, $Y$ vanishes outside $[\bref,\frac65]$, and $W$ is even and vanishes on $(-\bref,\bref)$. The approximations satisfy the same equations, with $\ta,\tb$, up to small residuals. The numbers $E_a\ge\abs{\aref-\ta}$ and $E_b\ge\abs{\bref-\tb}$ are those of \eqref{eq:reference-errors},
+\[
+ E_a\le8.474\cdot10^{-34},\qquad E_b\le1.46225\cdot10^{-33},\qquad a_-:=\ta-E_a,\qquad \ell_0:=1-\tb+E_b .
+\]
+
+\paragraph{Strips.} A break point of an exact function has the form $m+k\bref$, and it is approximated by the partition point $m+k\tb$. For the orders of differentiation that we need, $\abs k\le3$ (Proposition~\ref{prop:transfer-breaks}). The \emph{strip} of this point is the interval of radius $8E_b$ around $m+k\tb$; its width is
+\[
+ \strp:=16E_b\le2.340\cdot10^{-32}.
+\]
+It contains the exact break point and at least $5E_b$ on either side of it. Outside the strips the errors of $F$, $F'$, $F''$ are bounded by the numbers $E_F,E_{F'},E_{F''}$ of Table~\ref{tab:transfer-errors}. The scripts may use $1.463\cdot10^{-33}$ in place of $B_0=1.46225\cdot10^{-33}$, enlarging the strip estimates there. The points $1$ and $\frac65$ do not depend on $\bref$; there the exact function and its approximation break at the same place, and no strip is needed. At the other partition points the exact functions are smooth, and the approximations have jumps that come from rounding. The sums of these jumps are at most
+$1.2\cdot10^{-43}$ for $\tih$, $1.0\cdot10^{-42}$ for $\tp$, $3.6\cdot10^{-33}$ for $\tW$, $6.8\cdot10^{-31}$ for $\tY$, and for the first derivatives $1.1\cdot10^{-39}$ ($\tih'$), $1.4\cdot10^{-38}$ ($\tp'$), $4.1\cdot10^{-30}$ ($\tW'$), $6.3\cdot10^{-27}$ ($\tY'$).
+
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+function & on & $E_F$ & $E_{F'}$ & $E_{F''}$ & source\\
+\midrule
+$h$ & $[\bref,1]$ & $4.479\cdot10^{-33}$ & $5.031\cdot10^{-32}$ & $8.307\cdot10^{-31}$ & Prop.~\ref{prop:reference-transfer}\\
+$\phi=h\ac h$ & $(0,1]$ & $1.430\cdot10^{-32}$ & $2.860\cdot10^{-32}$ & $5.131\cdot10^{-31}$ & Prop.~\ref{prop:reference-transfer}\\
+$W$ & $[\bref,1]$ & $9.408\cdot10^{-32}$ & $1.071\cdot10^{-29}$ & $3.254\cdot10^{-26}$ & Prop.~\ref{prop:reference-transfer}\\
+$W$ & $[1,5]$ & $2.973\cdot10^{-27}$ & $2.271\cdot10^{-26}$ & $2.160\cdot10^{-25}$ & Prop.~\ref{prop:reference-transfer}\\
+$\U$ & $(0,\bref)$ & $9.444\cdot10^{-32}$ & $5.725\cdot10^{-31}$ & $5.473\cdot10^{-29}$ & Prop.~\ref{prop:reference-transfer}\\
+$\U$ & $(-4,0)$ & $4.640\cdot10^{-27}$ & $3.545\cdot10^{-26}$ & $3.371\cdot10^{-25}$ & Prop.~\ref{prop:reference-transfer}\\
+$p$ & $[\bref,1]$ & $8.263\cdot10^{-31}$ & $1.878\cdot10^{-29}$ & $2.921\cdot10^{-28}$ & Prop.~\ref{prop:reference-transfer}, \ref{prop:transfer-second}\\
+$Y$ & $[\bref,\frac65]$ & $1.414\cdot10^{-25}$ & $1.211\cdot10^{-24}$ & $3.322\cdot10^{-23}$ & \eqref{eq:auxiliary-errors}, \eqref{eq:response-first}, Prop.~\ref{prop:transfer-second}\\
+$\zeta$ & $(0,\frac65]$ & $2.714\cdot10^{-25}$ & $7.310\cdot10^{-25}$ & $4.969\cdot10^{-24}$ & Cert.~\ref{cert:auxiliary-Y}\\
+\bottomrule
+\end{tabular}
+\caption{Error allowances outside the strips. The calculations in Appendices~\ref{app:reference} and~\ref{app:auxiliary} prove the individual inequalities before rounding. They can give smaller errors.}
+\label{tab:transfer-errors}
+\end{table}
+
+For $p'$ use the last estimate in Proposition~\ref{prop:reference-transfer}.
+For $Y'$ and the first two derivatives of $\zeta$ we use the rational
+bounds in \eqref{eq:response-first}--\eqref{eq:response-second}. These
+bounds suffice even for the unrounded entries of the transfer calculation.
+
+\paragraph{Elementary rules.} We use the following estimates without further mention.
+
+\begin{lem}\label{lem:transfer-rules}
+Let $F$ be one of the functions above, $\widetilde F$ its approximation, $\mu$ the number of strips that are met, and $B_F:=\sup\abs F+\sup\abs{\widetilde F}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $x$ and $\tilde x$ lie on the same side of the exact and of the approximate break point, respectively, with $\abs{x-\tilde x}\le3E_b$. Then $\abs{F(x)-\widetilde F(\tilde x)}\le E_F+\strp(\sup\abs{F'}+\sup\abs{\widetilde F'})+(\text{jumps of }\widetilde F)$. This holds also for the one-sided limits at the break points.
+\item $\int_J\abs{F-\widetilde F}\le\abs J\,E_F+\mu\strp B_F$.
+\item If $G$ is bounded and integrable, then $\sup\abs{G\conv F-G\conv\widetilde F}\le\norm G_1E_F+\mu\strp\norm GB_F$.
+\item $\norm{F\ac G-\widetilde F\ac\widetilde G}\le\norm{F-\widetilde F}_1\norm G+\norm{\widetilde F}\,\norm{G-\widetilde G}_1$, and the same with the roles of the two norms exchanged. No strips remain, because correlations of bounded functions are continuous.
+\end{enumerate}
+\status{paper}
+\end{lem}
+
+\begin{proof}
+(i) If one of the two points is in a strip, go from $x$ and from $\tilde x$ to the edge of the strip on the common side. Both paths have length at most $8E_b+3E_b<\strp$, and at the edge the bound $E_F$ holds. If neither is in a strip, one step from $x$ to $\tilde x$ suffices. (ii) Split $J$ into the strips and the rest. (iii) and (iv) follow from (ii) and the triangle inequality.
+\end{proof}
+
+\subsection{The break points of the exact functions}\label{app:transfer-breaks}
+
+For a finite set $T$ let $\PC^K(T)$ be the set of functions on $\R$ that are $C^K$ outside $T$ and whose derivatives up to order $K$ have one-sided limits at the points of $T$. Let $[f]_x:=f(x+)-f(x-)$, and let $\{f'\}$ be the derivative away from the jumps.
+
+\begin{lem}[Jumps of a convolution]\label{lem:transfer-conv}
+Let $f\in\PC^K(T)$, $g\in\PC^K(T')$ have compact support, $K\ge1$. Then $f\conv g$ is continuous and belongs to $\PC^{K+1}(T+T')$, and for $1\le j\le K+1$
+\[
+ \bigl[(f\conv g)^{(j)}\bigr]_z=\sum_{x+y=z}\ \sum_{i+l=j-1}[f^{(i)}]_x\,[g^{(l)}]_y .
+\]
+\status{paper}
+\end{lem}
+
+\begin{proof}
+Write $f=\sum_{x\in T}\sum_{i\le K}[f^{(i)}]_x\frac{(\cdot-x)_+^i}{i!}+f_0$ with $f_0\in C^K(\R)$, and $g$ in the same way; all functions vanish far to the left, so the convolutions exist. First,
+\[
+ \frac{(\cdot-x)_+^i}{i!}\conv\frac{(\cdot-y)_+^l}{l!}=\frac{(\cdot-x-y)_+^{i+l+1}}{(i+l+1)!},
+\]
+which is smooth outside $x+y$ and has there the single jump $1$ in the derivative of order $i+l+1$. The convolution of $(\cdot-x)_+^i/i!$ with $g_0$ is an $(i+1)$-fold primitive of a translate of $g_0$, hence $C^{K+1}$. Finally $(f_0\conv g_0)^{(2K)}=f_0^{(K)}\conv g_0^{(K)}$ is continuous and $2K\ge K+1$.
+\end{proof}
+
+\begin{prop}[Break points]\label{prop:transfer-breaks}
+The functions $h,p$ on $[\bref,1]$, $W$ on every bounded interval, $Y$ on $[\bref,\frac65]$, $\phi$ on $(-1,1)$ and $\zeta$ on $(0,\frac65)$ are piecewise $C^K$ for every $K$. The points at which their derivatives of order at most $4$ may jump are contained in the sets of Table~\ref{tab:transfer-breaks}. Consequently:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item every break point $m+k\bref$ of order at most $3$ has $\abs k\le3$, the number $m+k\tb$ is a partition point of the approximation, and the two points differ by at most $3E_b\le4.39\cdot10^{-33}$; for orders at most $2$ by at most $2E_b$;
+\item two different break points of order at most $3$ of one function have distance at least $0.0398$, so that each strip contains exactly one of them.
+\end{enumerate}
+\status{paper + Certificate~\ref{cert:transfer}}
+\end{prop}
+
+\begin{table}[htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+ & on & order $0$ & order $1$ & order $2$ & order $3$ & order $4$\\
+\midrule
+$h$ & $(0,2)$ & $1$ & $b$ & $b,1-b$ & $b,1-b$ & $b,1-2b,1-b$\\
+$\phi$ & $(-1,1)$ & none & $0$ & $\pm(1-b)$ & $0,\pm b,\pm(1-b)$ & adds $\pm(1-2b)$\\
+$W$ & $\abs x<1+2b$ & $\pm b$ & $\pm b,\pm(1-b)$, & adds $\pm2b$ & adds $\pm(1-2b),\pm1$ & adds $\pm3b$\\
+ & & & \quad$\pm(1+b)$ & & & \\
+$p$ & $(0,2)$ & $b,1$ & $b,1-b$ & $b,1-b$ & $b,1-2b,1-b$ & adds $2b$\\
+$Y$ & $(0,2)$ & $b,\frac65$ & $b,2b,1-b$, & adds $1-2b,1$ & adds $3b$ & not needed\\
+ & & & \quad$1+b,\frac65$ & & & \\
+$\zeta$ & $(0,\frac65)$ & none & $2b,1-b,1+b$ & adds $b,1-2b,1$ & adds $3b$ & not needed\\
+\bottomrule
+\end{tabular}
+\caption{Points at which a derivative of the given order may jump. ``Adds'' refers to the column on the left. At $b$ the point is the end at which $h$, $p$, $W$, $Y$ begin.}
+\label{tab:transfer-breaks}
+\end{table}
+
+\begin{proof}
+\emph{Start.} On $[1-\bref,1]$ we have $h=1/\aref$. Suppose that $h$ is $C^1$ on $[s,1]$ with $\bref<s\le1-\bref$. For $t\in[\max(\bref,s-\bref),1-\bref]$ all arguments $x+t$ with $x\ge\bref$ are at least $s$, and $\aref h'(t)=\frac1{\aref}h(1-t)-\int_{\bref}^{1-t}h(x)h'(x+t)\dd x$ is continuous in $t$; at $t=1-\bref$ it is $h(\bref)/\aref=0$. In steps of length $\bref$ one reaches $\bref$, so $h$ is $C^1$ on $[\bref,1]$. Next, $h\conv W$ is continuous, hence $W$ is continuous on $[\bref,\infty)$, and $(h\conv W)'=\{h'\}\conv W-\frac1{\aref}W(\cdot-1)$ is continuous outside $1\pm\bref$. In the same way $p$ and $Y$ are continuous on their intervals, and their derivatives are continuous outside $1-\bref$ and outside $2\bref,1-\bref,1+\bref$, respectively.
+
+\emph{Induction.} If $h,W,p,Y$ are piecewise $C^K$, then by Lemma~\ref{lem:transfer-conv} all convolutions in \eqref{eq:transfer-equations} are piecewise $C^{K+1}$ (a correlation is a convolution with a reflected function), and the equations transfer this to the functions themselves on their intervals. The jumps of order $j$ of $h,W,p,Y$ are therefore produced by jumps of orders $i+l=j-1$, or they sit at the ends $\bref,1,\frac65$ of the intervals. As $h$ and $p$ are constant on $[1-\bref,1]$, only the functions themselves jump at $1$. If $W$ is cut off at a point $X$, new break points appear only at $X$ and to the right of $X+\bref$, so the cut has no effect inside $(-X,X)$.
+
+\emph{Enumeration.} The recursion is carried out with the labels $m+k\bref$, which are added exactly. Only the decision whether a label lies in the interval of the second column uses the numerical value of $\bref$, enclosed in $[\tb-E_b,\tb+E_b]$; all these comparisons are strict. The result is Table~\ref{tab:transfer-breaks}. For (i) each number $m+k\tb$ is compared, as a rational number, with the stored list of partition points. For (ii) the smallest distance is that of $1+\bref$ and $\frac65$; all others are at least $0.1601$.
+\end{proof}
+
+On $(-5,5)$, $W$ has $22$ break points of order at most $3$ (with $\abs k\le2$), and $W'$ jumps only at $\pm\bref$, $\pm(1-\bref)$, $\pm(1+\bref)$. As a control, the jump formula of Lemma~\ref{lem:transfer-conv}, evaluated with the one-sided values at $\bref$ only, reproduces all jumps of the approximations in orders $0$ to $3$ up to $2.4\cdot10^{-20}$, and at all other partition points the jumps of the approximations are below $6.9\cdot10^{-20}$.
+
+\subsection{A priori bounds for the derivatives}\label{app:transfer-apriori}
+
+The rules of Lemma~\ref{lem:transfer-rules} need bounds for the derivatives of the \emph{exact} functions, also inside the strips. We obtain them in two steps. The first bounds are crude but use nothing about the approximations of the derivatives; they are multiplied by the width of a strip and serve to pass to the sharp ones.
+
+Differentiate the equations once more. A derivative of a convolution may be put on either factor, and then the jumps of this factor contribute. Outside the break points this gives, in addition to \eqref{eq:reference-derivs}, \eqref{eq:auxiliary-dWp}, \eqref{eq:auxiliary-dST}, the formulas
+\begin{subequations}\label{eq:transfer-derivs}
+\begin{align}
+ \aref h'''(t)={}&\int h'(x)h''(x+t)\dd x+\tfrac1{\aref}h''(1-t),\label{eq:transfer-h3}\\
+ \aref p''(t)={}&-h''(t)+\int\bigl[h'(x)p'(x+t)+p'(x)h'(x+t)\bigr]\dd x\notag\\
+ &+p(\bref)h'(\bref+t)+\tfrac1{\aref^2}h'(1-t)-\tfrac1{\aref}p'(1-t),\label{eq:transfer-p2}\\
+ (W\conv p)''(x)={}&\int W''(x-y)p(y)\dd y+\sum_c[W']_c\,p(x-c)+W(\bref)\bigl[p'(x-\bref)-p'(x+\bref)\bigr],\label{eq:transfer-R2}\\
+ (S_h^TY)''(x)={}&\int Y(t)\bigl[h''(x-t)+h''(x+t)\bigr]\dd t+h'(\bref)Y(x-\bref)\notag\\
+ &-\tfrac1{\aref}\bigl[Y'(x-1)-Y'(1-x)\bigr],\label{eq:transfer-S2}\\
+ \aref Y''={}&W''+(W\conv p)''-(S_h^TY)''.\label{eq:transfer-Y2}
+\end{align}
+\end{subequations}
+For \eqref{eq:transfer-p2} differentiate \eqref{eq:reference-dp}. In $\int h'(x)p(x+t)\dd x$ the derivative is put on $p$, whose jumps are $p(\bref)$ at $\bref$ and $1/\aref^2$ at $1$; this gives $\int h'(x)p'(x+t)\dd x+p(\bref)h'(\bref-t)+\aref^{-2}h'(1-t)$, and $h'(\bref-t)=0$. In $-\int p(x)h'(x+t)\dd x=-\int p(y-t)h'(y)\dd y$ it is again put on $p$, which gives $\int p'(x)h'(x+t)\dd x+p(\bref)h'(\bref+t)+\aref^{-2}h'(1+t)$, and $h'(1+t)=0$. In \eqref{eq:transfer-R2} the derivatives are put on $W$; $c$ runs over the points where $W'$ jumps, and $[W']_{\pm\bref}=W'(\bref)$, $[W']_{\pm(1-\bref)}=-W(\bref)/\aref^2$, $[W']_{\pm(1+\bref)}=W(\bref)/\aref^2$. In \eqref{eq:transfer-S2} they are put on $h$, with $[h]_1=-1/\aref$ and $[h']_{\bref}=h'(\bref)$; the term $h'(\bref)Y(\bref-x)$ vanishes for $x>0$. At most one of $Y'(x-1)$, $Y'(1-x)$ is different from $0$. One more differentiation gives $p'''$, $W'''$ and $Y'''$ in the same way.
+
+As a protection against errors in these formulas, both sides of \eqref{eq:reference-dp}, \eqref{eq:transfer-p2}, \eqref{eq:transfer-R2}, \eqref{eq:transfer-S2} and \eqref{eq:transfer-Y2} were evaluated for the approximations at $18$ to $21$ points, with points between any two break points. They agree up to $5.3\cdot10^{-41}$, $2.1\cdot10^{-37}$, $4.6\cdot10^{-29}$, $2.6\cdot10^{-39}$, $1.4\cdot10^{-25}$, which is the size of the residuals and rounding jumps.
+
+\begin{lem}[A priori bounds]\label{lem:transfer-apriori}
+The exact functions satisfy the bounds of Table~\ref{tab:transfer-sups}, on both sides of every break point.
+\status{paper + Certificate~\ref{cert:transfer}}
+\end{lem}
+
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+$F$ & on & $\sup\abs F$ & $\sup\abs{F'}$ & $\sup\abs{F''}$ & $\sup\abs{F'''}$ & $\sup\abs{F''''}$\\
+\midrule
+$h$ & $[\bref,1]$ & $1.595913$ & $3.454309$ & $8.797906$ & $38.107$ & $199.9$\\
+$\phi$ & $(0,1)$ & $1.258297$ & $2.164473$ & $5.512775$ & $28.09$ & \\
+$W$ & $[\bref,1+2\bref]$ & $1.298276$ & $2.920980$ & $12.945000$ & $57.929$ & $431.1$\\
+$W$ & $[1,5]$ & $1.298276$ & $2.920980$ & $12.945000$ & $56.373$ & $431.1$\\
+$p$ & $[\bref,1]$ & $5.282905$ & $24.289079$ & $92.626440$ & & \\
+$Y$ & $[\bref,\frac65]$ & $5.895825$ & $36.368699$ & $152.089369$ & & \\
+$\zeta$ & $(0,\frac65]$ & $4.608151$ & $20.323867$ & $82.832824$ & & \\
+\midrule
+\multicolumn{7}{@{}l}{crude bounds, used only inside the strips}\\
+$h$ & & $1.596$ & $8.131$ & $62.13$ & $474.8$ & \\
+$W$ & $[\bref,1.32]$ & $13.88$ & $106.0$ & $1604.9$ & $16122$ & \\
+$p$ & & $5.283$ & $80.26$ & $1688.6$ & $21295$ & \\
+$Y$ & & $1046.0$ & $15155$ & $2.637\cdot10^5$ & $3.008\cdot10^6$ & \\
+\bottomrule
+\end{tabular}
+\caption{A priori bounds for the exact functions, valid on both sides of every break point.}
+\label{tab:transfer-sups}
+\end{table}
+
+\begin{proof}
+\emph{Crude bounds.} Take absolute values in the formulas for the derivatives. We write $\sigma_j(F)$ for a bound of $\abs{F^{(j)}}$, $T:=\TV(h)\le3.1923$ (with the jump at $1$), $\int\abs{h'}\le T$ and $H:=\int h\le0.93442$. Then
+\begin{gather*}
+ \sigma_1(h)=\frac{T\sigma_0(h)}{a_-},\qquad \sigma_{j+1}(h)=\frac{\sigma_j(h)}{a_-}\Bigl(T+\frac1{a_-}\Bigr)\quad(j=1,2),\\
+ \sigma_1(p)=\frac1{a_-}\Bigl[\sigma_1(h)+2T\sigma_0(p)+\frac{\sigma_0(p)}{a_-}\Bigr],\\
+ \sigma_2(p)=\frac1{a_-}\Bigl[\sigma_2(h)+(T+\ell_0\sigma_1(h))\sigma_1(p)+\sigma_0(p)\sigma_1(h)+\frac{\sigma_1(h)}{a_-^2}+\frac{\sigma_1(p)}{a_-}\Bigr],
+\end{gather*}
+and similarly for the remaining entries. For $W$ and $Y$ the start is $\sigma_0(W)=\Rt$ and $\sigma_0(Y)=\Rt\sigma_0(\mathcal R)$ on $[\bref,1]$, where the equations have the form $(\aref+S_h^T)v=\text{right side}$ and $\Rt=4.44929$ is the bound of Certificate~\ref{cert:reference-norms} for the inverse. Two steps of length $\bref$ to the right, $\sigma_0\mapsto\max(\sigma_0,(\sup\abs{\text{right side}}+H\sigma_0)/a_-)$, cover $[\bref,1+2\bref]$.
+
+\emph{Sharp bounds up to order two.} Outside the strips $\abs{F^{(j)}}\le\sup\abs{\widetilde F^{(j)}}+E_{F^{(j)}}$. From a point inside a strip one reaches its edge, on the same side of the break, by a path of length at most $\strp$. So
+\[
+ \sup\abs{F^{(j)}}\le\sup\abs{\widetilde F^{(j)}}+E_{F^{(j)}}+\strp\,\sigma_{j+1}(F),\qquad \strp\,\sigma_{j+1}(F)\le7.1\cdot10^{-26}.
+\]
+The error bounds $E$ are proved in the order $E_{p'}$, $E_{(W\conv p)'}$, $E_{Y'}$, $E_{p''}$, $E_{\mathcal R''}$, $E_{Y''}$, and each uses only a priori bounds that are available at this stage. So there is no circle.
+
+\emph{Third and fourth derivatives of $h$.} Let $H_j:=\sup\abs{h^{(j)}}$. By \eqref{eq:transfer-h3} and $\int\abs{h'}\le1.596289$ we have $H_3\le\kappa_hH_2$ with $\kappa_h=(1.596289+1/a_-)/a_-$, and $H_2\le\sup\abs{\tih''}+E_{h''}+\strp H_3$. Hence $H_2\le(\sup\abs{\tih''}+E_{h''})/(1-\strp\kappa_h)\le8.797906$ and $H_3\le44.83$. Now evaluate the right side of \eqref{eq:transfer-h3} with the approximations, as an exact piecewise polynomial. The error is at most $1.04\cdot10^{-29}$, and the supremum gives $H_3\le38.107$. Differentiating \eqref{eq:transfer-h3},
+\begin{equation}\label{eq:transfer-h4}
+ \aref h''''(t)=-\int h''(x)h''(x+t)\dd x-h'(\bref)h''(\bref+t)-\tfrac1{\aref}h'''(1-t),
+\end{equation}
+and with $\int\abs{h''}\le3.864858$ we get $H_4\le(3.864858\,H_2+H_1H_2+H_3/a_-)/a_-\le199.9$. For $\phi$, the bounds up to order two are obtained as above, and $\phi'''(t)=-\int h'(x)h''(x+t)\dd x-\frac1{\aref}h''(1-t)$ gives $\abs{\phi'''}\le(1.596289+1/a_-)H_2\le28.09$.
+
+\emph{Third and fourth derivatives of $W$.} Let $N_j$ be the supremum of $\abs{W^{(j)}}$ over $(-5,5)$ outside the break points. For $x>\bref$, by \eqref{eq:reference-ddW},
+\begin{align}
+ \aref W'''(x)={}&-(\{h''\}\conv\{W'\})(x)-h'(\bref)W'(x-\bref)\notag\\
+ &-W(\bref)\bigl[h''(x-\bref)-h''(x+\bref)\bigr]+\tfrac1{\aref}W''(x-1),\label{eq:transfer-W3}\\
+ \aref W''''(x)={}&-(\{h''\}\conv\{W''\})(x)-\sum_c[W']_c\,h''(x-c)-h'(\bref)W''(x-\bref)\notag\\
+ &-W(\bref)\bigl[h'''(x-\bref)-h'''(x+\bref)\bigr]+\tfrac1{\aref}W'''(x-1).\label{eq:transfer-W4}
+\end{align}
+For $x\in(\bref,5)$ all arguments of $W$ lie in $(-5,5)$, and $W$ is even. So the first formula gives
+\[
+ N_3\le\frac{3.864858+H_1}{a_-}N_1+\frac{2W(\bref)H_2}{a_-}+\frac{N_2}{a_-^2},
+\]
+and together with $N_j\le\sup\abs{\tW^{(j)}}+E_{W^{(j)}}+\strp N_{j+1}$ for $j=1,2$ we obtain $N_1\le2.920980$, $N_2\le12.945000$ and $N_3\le71.64$. The sum of the jumps $\abs{[W']_c}$ is at most $5.536943$. Hence
+\begin{equation}\label{eq:transfer-N4}
+ N_4\le\frac1{a_-}\Bigl[3.864858\,N_2+5.536943\,H_2+H_1N_2+2W(\bref)H_3+\frac{N_3}{a_-}\Bigr]\le431.1 .
+\end{equation}
+The five terms, divided by $a_-$, are at most $79.9$, $77.8$, $71.4$, $19.7$ and $182.5$. The sharper values of $\sup\abs{W'''}$ in the table are found as for $h$: the right side of \eqref{eq:transfer-W3} is evaluated exactly for the approximations, with an error of at most $1.02\cdot10^{-24}$, and the strips cost $4\strp N_4$.
+\end{proof}
+
+The approximations themselves have $\sup\abs{\tih'''}=38.106\ldots$, $\sup\abs{\tW'''}=57.928\ldots$ on $[\tb,1+2\tb]$ and $56.372\ldots$ on $[1,5]$. This is a consistency check of \eqref{eq:transfer-h3} and \eqref{eq:transfer-W3}. The bounds for $W'''$ and $W''''$ are used in Certificate~\ref{cert:cluster-transfer}, where a comparison of second and third derivatives enters the strips.
+
+\subsection{The second derivatives of \texorpdfstring{$p$}{p} and \texorpdfstring{$Y$}{Y}}\label{app:transfer-second}
+
+\begin{prop}\label{prop:transfer-second}
+Outside the strips at $\bref$, $1-\bref$ one has $\abs{p''-\tp''}\le2.921\cdot10^{-28}$ on $(\bref,1)$, and outside the strips at $\bref$, $2\bref$, $1-2\bref$, $1-\bref$, $1+\bref$ one has $\abs{Y''-\tY''}\le3.322\cdot10^{-23}$ on $(\bref,\frac65)$. Inside the strips, for arguments on the same side of the break point, the bounds are $8.028\cdot10^{-28}$ and $3.329\cdot10^{-23}$.
+\status{paper + Certificate~\ref{cert:transfer}}
+\end{prop}
+
+\begin{proof}
+Use the notation of Appendix~\ref{app:auxiliary}, in particular $l_h,l_p$
+for the integral errors of the first derivatives and $b_p=p_0+47B$ for
+the error of the trace at the moving endpoint. Apply \eqref{eq:transfer-p2}
+to each pair. The two integral differences are bounded by $2(Ll_p+25l_h)$,
+using $\abs{\tp'}<25$. The terms at $1-t$ are compared on the same side
+because $t$ is outside the two strips. For $h'(\bref+t)$ use
+$h_1+9B$. Indeed, both shifted points lie strictly to the right of the
+respective left endpoints, and the exact $h'$ extends continuously through
+$1-\bref$ with Lipschitz bound $9$. The same-argument comparison with
+$\tih'$ is valid there as well, by \eqref{eq:reference-derivs} and the
+bounds of Proposition~\ref{prop:reference-transfer}.
+
+In the approximate identity the extra terms on the right arise from
+$r_4''$ and the rounding jumps of the two factors. To see the latter,
+differentiate once on each factor in both correlations. An internal
+jump then multiplies a regular first derivative, and two jumps yield
+only a point mass. Count also the left trace of $\tih$ in $j_h$.
+The bound $\norm{r_4''}\le10^{-32}$ is checked by \file{checks/reference.py}.
+Since $\abs{\tp''}\le100$, subtraction gives
+\[
+\begin{aligned}
+ a_-\abs{p''-\tp''}
+ &\le h_2+2(Ll_p+25l_h)+b_p L+P(h_1+9B)\\
+ &\quad +H^2h_1+2Hh_0L+Hp_1+25h_0\\
+ &\quad +2j_pL+50j_h+100A+10^{-32}.
+\end{aligned}
+\]
+Thus $\abs{p''-\tp''}<8.936\cdot10^{-29}$. For the response use the
+mixed derivative formulas \eqref{eq:response-mixed} and the bound
+$2.738\cdot10^{-23}$ from \eqref{eq:response-second}. The only possible
+moving breaks on the positive interval for that comparison are in the
+five listed strips. At $1$ the two fixed breaks agree.
+
+Within a strip take limits at the edge on the required side and add the
+width times the sum of the two bounds for the third derivatives. For
+$p$ the sum is at most $21295+1500$, and for $Y$ at most
+$3.008\cdot10^6+10^5$, by Lemma~\ref{lem:transfer-apriori} and rational
+Bernstein bounds on the polynomial pieces. No intervening approximation
+node is possible since their adjacent spacings exceed $10^{-20}$. The
+script \file{checks/response.py} checks these facts about the polynomials
+and the arithmetic with the larger width $16\cdot1.463\cdot10^{-33}$.
+\end{proof}
+
+\begin{rem}
+With Tables~\ref{tab:transfer-errors} and~\ref{tab:transfer-sups} the suprema, minima and one-sided values of $h,p,W,Y$ and of their first two derivatives in Table~\ref{tab:gap-window}, in the entries $w_c,y_c,h_c,p_c$ of Table~\ref{tab:gap-c2} and in Lemma~\ref{lem:gap-Xi} are valid for the exact functions. They were computed for the approximations; the errors are below $4\cdot10^{-23}$, and all printed numbers were rounded outward by more than this.
+\end{rem}
+
+\subsection{The regime \texorpdfstring{$\Vs\le V\le\Vo$}{Vs <= V <= V0}}\label{app:transfer-large}
+
+A tilde over $\nk$, $\Ce$, $L_x$, $E_t$, $\Qg$, $\Qe$ means that the object is formed as in Section~\ref{sec:gapexcess}, with the same $a_1,\gamma$, the same kernel and the same cluster law $k$, but with $\ta,\tb,\tih,\tp,\tW,\tY$ instead of the exact data. In particular $\tilde\alpha'=a_1+\gamma-\ta$; the interval is $\tilde I_\delta=[\tb-\delta,1+\delta]$; $\Lambda(s)=0.055\,\ee^{4(s-\bref)}$ is replaced by $0.055\,\ee^{4(s-\tb)}$; and the orthonormal functions $\tilde\omega_1,\tilde\omega_2$ are formed from the approximations by \eqref{eq:coercivity-omega}. All a priori constants of the computation in Section~\ref{app:gap-large} are taken from the approximations. So the computation is rigorous for the approximate problem, and it remains to compare the two problems.
+
+\begin{thm}[Transfer for {$V\in[\Vs,\Vo]$}]\leavevmode\label{thm:transfer-large}\ignorespaces
+Let $V\in[\Vs,\Vo]$, let $M$ be the Legendre kernel for $V$, $(a_1,\gamma)\in\mathcal B$, and let $k$ be any admissible cluster law. For $0<x<\bref$ and $\bref\le t\le1$ put $\tilde x:=\min(x,\tb)$, $\tilde t:=\max(t,\tb)$. Then
+\begin{align*}
+ \nk(x)&\ge\widetilde{\nk}(\tilde x)-3.1\cdot10^{-26}, &
+ \sqrt{\Qg(L_x)}&\le\sqrt{\widetilde\Qg(\widetilde L_{\tilde x})}+2.2\cdot10^{-16},\\
+ \Ce(t)&\ge\widetilde{\Ce}(\tilde t)-4.5\cdot10^{-27}, &
+ \sqrt{\Qe(E_t)}&\le\sqrt{\widetilde\Qe(\widetilde E_{\tilde t})}+2.2\cdot10^{-15}.
+\end{align*}
+These numbers include the errors of the truncated series in the program and the effect of the rounding jumps of the approximations on the Lipschitz constants of Lemma~\ref{lem:gap-lipschitz}. The other a priori constants that contain sums over jumps, namely $D_2$ of Lemma~\ref{lem:gap-interpolation} and $\Sigma_0,\Sigma_1$ of Lemma~\ref{lem:gap-Xi}, need no such correction: the program forms these sums over all partition points of the approximations, so that the rounding jumps are included. Hence the allowance $10^{-12}$ in \eqref{eq:gap-large-nlow}, in the lower bound of $\Ce$ and in the upper bounds of $\sqrt{\Qst}$ is sufficient, with a factor of at least $458$.
+\status{paper + Certificate~\ref{cert:transfer}}
+\end{thm}
+
+\begin{proof}
+\emph{1. Coefficients.} $\abs{\alpha'-\tilde\alpha'}\le E_a$. With $\abs{\alpha'}\le0.006212$ this gives an error of at most $4.36\cdot10^{-33}$ for $\hap(1)=1/\aref-\alpha'/\aref^2$, and $6.32\cdot10^{-35}$ for $d_1=\gamma/\aref^2+\alpha^2/(\aref^2a_1)$. By Lemma~\ref{lem:transfer-rules}(i) the errors of $W(\bref)$ and $Y(\bref)$ are at most $2.31\cdot10^{-31}$ and $1.42\cdot10^{-25}$, and that of $\Wa(\bref)$ is at most $8.79\cdot10^{-28}$. The replacement of $\bref$ by $\tb$ in $\Lambda$ changes $\Lambda$ and $\Lambda^{\pm1/2}$ by a factor in $[1-5E_b,1+5E_b]$. The kernels $K$, $\Kl$, $\widetilde K$ do not depend on $\bref$.
+
+\emph{2. Building blocks.} By Lemma~\ref{lem:transfer-rules} and Table~\ref{tab:transfer-errors} the errors are at most
+\begin{center}\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+$W\conv p$ & $Y\ac h$ & $Y\ac p$ & $S_p^TY$ & $1-\U$ on $(-\bref,\bref)$ & $\Uh$\\
+$7.09\cdot10^{-27}$ & $1.33\cdot10^{-25}$ & $3.37\cdot10^{-25}$ & $6.74\cdot10^{-25}$ & $4.64\cdot10^{-27}$ & $1.87\cdot10^{-27}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+the last two outside the strips. A convolution with $K$ is treated by rule (iii) with $\norm K_1\le\norm\prf_1^2$ and $\sup K\le\delta^{-1}\sup\prf\conv\prf$; a convolution with $\widetilde K$ in the same way, with $\int\widetilde K\le\cosh(\lambda\delta)\norm\prf_1^2$. The largest value of $\sup K$ occurs for G80c and is below $820$, so that a strip contributes less than $2\cdot10^{-29}$ times the size of the function.
+
+\emph{3. The gap integrand.} Use the form $\nk=n_0+2V\int N_x\dd\nu$ of \eqref{eq:gap-large-n0}, \eqref{eq:gap-large-N}. Every term is a coefficient times a function $T$ from the list $\osc(K\conv(1-\U))$, $KW$, $\osc(KW\conv p)$, $\osc(KY\ac\hap)$, $KY$, $\int\beta_x\hap$, $\int_{1-x}^1\Phi_+$, $\Phi_-$, and its error is at most
+\[
+ \abs{\text{coefficient}}\sup\abs{T-\widetilde T}+\abs{\Delta\,\text{coefficient}}\,\sup\abs T .
+\]
+The term $\gamma m_x$ is $\gamma$ times a supremum of a positive part and hence changes by at most $\gamma$ times the sup norm of the change of $\Phi_--\alpha'KY$. In the law part every difference quotient satisfies
+\[
+ \abs{\Dq_y^{T}(z)-\Dq_y^{\widetilde T}(z)}\le\frac2{z^2}\sup\abs{T-\widetilde T},\qquad\text{and}\qquad 2V\int\frac{\dd\nu(z)}{z^2}\le1
+\]
+for every admissible law. So the error of the law part is at most $2\sum\abs{\text{coefficient}}\sup\abs{T-\widetilde T}$, plus the shift of the coefficients, for all laws at once. No bound for derivatives is needed here.
+
+\emph{4. Points between $\tb$ and $\bref$.} If $\tb<x<\bref$, then $\nk(x)\ge\nk(\tb)-E_b\,l$ with a Lipschitz constant $l$ of $\nk$. Such a constant is found by putting the derivative on the kernels, with $\int\abs{K'}\le4\delta^{-1}\sup\abs{(\prf\conv\prf)'}$, and with the factor $2$ in the law part. It is at most $2.04\cdot10^5$ (for G80c), so that this effect is below $3\cdot10^{-28}$. The same argument applies to $\Ce$ on $[\bref,\tb)$ if $\bref<\tb$, with the constant $9.35\cdot10^4$.
+
+\emph{5. The excess integrand.} $C$ consists of the three convolutions in \eqref{eq:gap-C}. The four costs in \eqref{eq:gap-Ce} are suprema of functions or of positive parts, and hence $1$-Lipschitz in the sup norm; the end points $t-\bref$ of the windows move by at most $E_b$, which costs $E_b$ times a Lipschitz constant.
+
+\emph{6. The couplings.} $\sqrt{\Qst}$ is a norm that is bounded by $\norm\cdot/(2\sqrt r)$ (Lemma~\ref{lem:gap-domain}). There are five contributions.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The change of $L_x$ or $E_t$ as a function, with fixed $\omega_i$ and fixed interval, is at most its sup norm times $\abs{I_\delta}^{1/2}/(2\sqrt r)$. The sup norm is found with rule (iii) from $M\conv w_c$, $M\conv y_c$, $M\conv h_c$, $M\conv p_c$, $M\conv W$, etc., with $\norm M_1=\norm\prf_1$, $\sup\abs M=\delta^{-1}\sup\abs{\prf}$. For the part $\Xi$, which is an average of differences of the functions $M\conv\Wa$ and $M\conv\hap$ at two points, the change is at most twice the sup norm of the change of these functions.
+\item The change of $\omega_1,\omega_2$. Write $\Qst(L)=\frac{\norm L^2}{4r}-\sum_iw_ic_i^2$ with $c_i=\ip L{\omega_i}$, $w_i=\frac{r_i}{4r(r+r_i)}$. As $\Qst(L)\ge c_i^2/(4(r+r_i))$,
+\[
+ \Bigl|\frac{\partial\sqrt{\Qst}}{\partial c_i}\Bigr|=\frac{w_i\abs{c_i}}{\sqrt{\Qst}}\le\frac{r_i}{2r\sqrt{r+r_i}} .
+\]
+The segment between the two pairs $(c_1,c_2)$ stays in the disc $c_1^2+c_2^2\le\norm L^2$, where this holds. So the effect is at most $\sum_i\frac{r_i}{2r\sqrt{r+r_i}}\sup\abs L\int\abs{\omega_i-\tilde\omega_i}$. From the definition \eqref{eq:coercivity-omega}, with $\norm{\tilde f_1}\ge5.7253$ and $\tilde n_2\ge0.28852$, one finds
+$\int\abs{\omega_1-\tilde\omega_1}\le1.11\cdot10^{-28}$ and $\int\abs{\omega_2-\tilde\omega_2}\le4.03\cdot10^{-22}$. Moreover $\sup\abs{L_x}\le32.7$ and $\sup\abs{E_t}\le14.9$.
+\item The interval. If $\bref<\tb$, then $I_\delta$ contains at its left end an interval $J$ of length at most $E_b$ that is not in $\tilde I_\delta$. The functions $\omega_i$ vanish there. So $\Qst$ increases by $\frac1{4r}\int_J\abs L^2$, and $\sqrt{\Qst}$ by at most $\frac{\sqrt{E_b}}{2\sqrt r}\sup_J\abs L$, where $\sup_J\abs{L_x}\le1.106$ and $\sup_J\abs{E_t}\le10.80$. If $\bref\ge\tb$, use Lemma~\ref{lem:gap-domain}(ii). This contribution is of order $\sqrt{E_b}$ and dominates.
+\item Points between $\tb$ and $\bref$: $E_b/(2\sqrt r)$ times a Lipschitz constant of $x\mapsto L_x$ or $t\mapsto E_t$, which is found by putting the derivative on $M$.
+\item The Lipschitz constants of the computation count only the jumps listed in Lemma~\ref{lem:gap-lipschitz}. The rounding jumps of the approximations at the other partition points add less than $1.2\cdot10^{-31}$. For $D_2$, $\Sigma_0$ and $\Sigma_1$ nothing has to be added, since there the program counts the jumps of the approximations and of their first derivatives at every partition point. Their contribution is negligible; in the $\delta$-cell and rectangle of the worst gap ratio in Certificate~\ref{cert:gapexcess-large} it is below $10^{-32}$ in $\Sigma_0$ and below $5\cdot10^{-29}$ in $\Sigma_1$.
+\end{enumerate}
+
+\emph{7. Truncation.} The program replaces $\widetilde K$ by a polynomial (nine terms of a series in $\lambda\delta$, a Taylor polynomial of degree $34$ of the exponential) and $\Lambda$ by a Taylor polynomial of degree $30$. The first replacement changes $\int\abs{\widetilde K}$ by at most $2.11\cdot10^{-30}$, the second changes $\Lambda$ by a relative error of at most $1.5\cdot10^{-65}$.
+
+Table~\ref{tab:transfer-large} contains the numerical values of all contributions. Their sums are bounded by the numbers of the theorem.
+\end{proof}
+
+\begin{table}[htb]
+\centering\footnotesize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+$\nk$ & & $\Ce$ & & $\sqrt{\Qst}$ & gap / excess\\
+\midrule
+$\osc(K\conv(1-\U))$ & $1.098\cdot10^{-26}$ & $K\conv\Uh$ & $2.379\cdot10^{-27}$ & (a) & $3.94\cdot10^{-25}$ / $1.37\cdot10^{-25}$\\
+$\alpha'KY\ac\hap$, $\alpha'KW\conv p$, & & $\alpha'K\conv\zeta$ & $1.902\cdot10^{-27}$ & (b) & $2.88\cdot10^{-19}$ / $6.89\cdot10^{-20}$\\
+\quad $\alpha'KW$, $a_1\alpha'KY$ & $2.637\cdot10^{-27}$ & $\alpha'^2K\conv S_p^TY$ & $2.94\cdot10^{-29}$ & (c) & $2.12\cdot10^{-16}$ / $2.19\cdot10^{-15}$\\
+terms with $\Phi_\pm$, $\beta_x$ & $2.2\cdot10^{-31}$ & shift of $\alpha'$ & $4.8\cdot10^{-33}$ & (d) & $9.37\cdot10^{-28}$ / $7.34\cdot10^{-28}$\\
+coefficients & $1.886\cdot10^{-27}$ & four costs & $2.30\cdot10^{-29}$ & (e) & $1.17\cdot10^{-32}$ / $1.13\cdot10^{-31}$\\
+$\gamma m_x$ & $4.41\cdot10^{-30}$ & $t\in[\bref,\tb)$ & $1.37\cdot10^{-28}$ & & \\
+law part & $1.501\cdot10^{-26}$ & & & & \\
+truncation; $x\in(\tb,\bref)$ & $3.01\cdot10^{-28}$ & & & & \\
+\midrule
+sum, largest kernel & $3.081\cdot10^{-26}$ & & $4.469\cdot10^{-27}$ & & $2.12\cdot10^{-16}$ / $2.19\cdot10^{-15}$\\
+\bottomrule
+\end{tabular}
+\caption{Contributions to the errors in Theorem~\ref{thm:transfer-large}, each for the kernel for which it is largest. For the kernels A, B, C, G43, G80c the sums are, in units of $10^{-26}$ for $\nk$: $2.681$, $2.758$, $2.821$, $2.899$, $3.081$; in units of $10^{-27}$ for $\Ce$: $3.783$, $3.892$, $3.986$, $4.106$, $4.469$; in units of $10^{-15}$ for $\sqrt{\Qe}$: $2.128$, $2.148$, $2.163$, $2.177$, $2.183$.}
+\label{tab:transfer-large}
+\end{table}
+
+\subsection{The regime \texorpdfstring{$0\le V\le\Vs$}{0 <= V <= Vs}}\label{app:transfer-small}
+
+Here the exact integrands are compared with the integrands at $V=0$ (Section~\ref{app:gap-smallV}). The transfer bounds are not covered by a common allowance; they are added one by one to the quantities $\epsilon_n,\epsilon_C,\epsilon_L,\epsilon_E$.
+
+\begin{thm}[Transfer for {$V\in[0,\Vs]$}]\label{thm:transfer-small}
+Let $0\le V\le\Vs$, let the kernel satisfy \textup{(H0)--(H3)}, $(a_1,\gamma)\in\mathcal B$, and let $k$ be admissible. Let $\epsilon_n,\epsilon_C,\epsilon_L,\epsilon_E$ be formed with the constants of Table~\ref{tab:gap-c2}, computed for the approximations, and let $\tilde n^0,\widetilde C^0,\widetilde L^0_x,\widetilde E^0_t$ be the functions of Section~\ref{app:gap-smallV} for the approximations. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\nk(x)\ge\tilde n^0(x)-J(\bref-x)-\epsilon_n-1.4\cdot10^{-25}$ for $0<x<\bref$;
+\item the bound of Proposition~\ref{prop:gap-smallV-e} for $\Ce(t)$ holds with $\widetilde C^0(t)$ instead of $C^0(t)$ and $\epsilon_C+5.0\cdot10^{-26}$ instead of $\epsilon_C$;
+\item if $\abs{x-x'}\le d$, where $x'$ is a grid point, then
+\[
+ \sqrt{\Qg(L_x^{(i)})}\le(1+8.5\cdot10^{-13})^{1/2}\sqrt{\widetilde\Qg(\widetilde L^0_{x'})}+\frac{l_Ld+m_L\sqrt d+\epsilon_L+1.9\cdot10^{-15}}{2\sqrt r};
+\]
+\item if $\abs{t-t'}\le d$, where $t'$ is a grid point, then
+\[
+ \sqrt{\Qe(E_t^{(i)})}\le(1+5.2\cdot10^{-13})^{1/2}\sqrt{\widetilde\Qe(\widetilde E^0_{t'})}+\frac{l_Ed+m_E\sqrt d+\epsilon_E+1.5\cdot10^{-15}}{2\sqrt r} .
+\]
+\end{enumerate}
+\status{paper + Certificate~\ref{cert:transfer}}
+\end{thm}
+
+\begin{proof}
+\emph{1. Expectations.} Lemma~\ref{lem:gap-perturbation} is applied to $\widetilde\varphi$ instead of $\varphi$, and
+\begin{equation}\label{eq:transfer-delta}
+ \abs{\EE\varphi(y+X)-\varphi(y)}\le\abs{\EE\widetilde\varphi(y+X)-\widetilde\varphi(y)}+2\sup\abs{\varphi-\widetilde\varphi} .
+\end{equation}
+So the second derivatives and the jumps in Table~\ref{tab:gap-c2} are needed only for the approximations, for which they are computed exactly, including the rounding jumps, and only errors of values enter. By Lemma~\ref{lem:transfer-rules}(iv), with larger allowances for the strips than necessary, the sup norms of $\varphi-\widetilde\varphi$ are at most
+\begin{center}\small
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+$\Uh$, $W\ac h$ & $W\conv p$, $W\ac p$ & $Y\ac h$ & $Y\ac p$ & $\zeta$ & $S_p^TY$ & $\int_{\bref}^{\bref+x}h$\\
+$1.14\cdot10^{-26}$ & $3.77\cdot10^{-26}$ & $2.35\cdot10^{-25}$ & $7.77\cdot10^{-25}$ & $5.071\cdot10^{-25}$ & $1.56\cdot10^{-24}$ & $1.21\cdot10^{-32}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+and $9.921\cdot10^{-31}$ for $\int_{\bref}^{\bref+x}p$, $1.06\cdot10^{-31}$ for $W(\bref)$, $1.42\cdot10^{-25}$ for $Y(\bref)$. All bounds below are nondecreasing in $\abs{\alpha'}$; they were evaluated with $\abs{\alpha'}\le0.01$.
+
+\emph{2. Statement (i).} In \eqref{eq:gap-n0} the values contribute at most $2.88\cdot10^{-26}$: twice the error of $\Uh$, $\abs{\alpha'}$ times twice the errors of $W\conv p$ and $Y\ac\hap$, and the errors of $\Wa(\bref)$ and of the integral of $\hap$; the last term of $n^0$ is evaluated directly with enclosures that contain $\aref$ and $\bref$. The first five terms of $\epsilon_n$ contain two expectations each. By \eqref{eq:transfer-delta} they contribute at most $1.04\cdot10^{-25}$. The constants in the remaining terms of $\epsilon_n$ and in $J$ come from Table~\ref{tab:gap-window} and are valid for the exact functions; the windows of the table were enlarged by $0.01$ in the computation, so that they contain the windows with $\bref$ and those with $\tb$. The sum is at most $1.33\cdot10^{-25}$.
+
+\emph{3. Statement (ii).} In $C^0=1-\Uh-\alpha'\zeta+\alpha'^2S_p^TY$ the values contribute at most $1.67\cdot10^{-26}$. The expectations in $\epsilon_C$ contribute twice as much.
+
+\emph{4. Couplings.} Let $\Delta\varphi:=\varphi-\widetilde\varphi$ for $\varphi\in\{w_c,y_c,h_c,p_c,W,Y,h,p\}$. The $L^2$ norms of these functions on the intervals that occur are dominated by the displacement of the jump at $\bref$ by at most $E_b$: they are at most $8.1\cdot10^{-16}$ for $p$, $9.1\cdot10^{-16}$ for $Y$, $2.5\cdot10^{-17}$ for $W$, and smaller than $10^{-24}$ for the functions without a jump. If the weight $\Lambda^{\mp1/2}$ is written as $\varpi$, then Young's inequality for weighted norms gives
+\begin{gather*}
+ \norm{\varpi\,(M_i\conv\Delta\varphi-\Delta\varphi)}_{L^2(I_\delta)}\le(1+A_{\mathrm e})\,\norm{\varpi\,\Delta\varphi}_{L^2(I_\delta+[-\delta,\delta])},\\
+ \norm{\varpi\,M_i\conv(\Delta\varphi-k\conv\Delta\varphi)}_{L^2(I_\delta)}\le A_{\mathrm e}\bigl(1+\ee^{\lambda\cutp/2}\bigr)\norm{\varpi\,\Delta\varphi}_{L^2(I_\delta+[-\delta-\cutp,\delta+\cutp])} .
+\end{gather*}
+So Propositions~\ref{prop:gap-smallV-L} and~\ref{prop:gap-smallV-e} hold with the constants of the approximations if the contributions of $\Delta\varphi$ are added. These are
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+ & $L^0_x-\widetilde L^0_x$ & smoothing by $M_i$ & smoothing by $k$ & interval $J$\\
+\midrule
+gap & $2.2698\cdot10^{-17}$ & $5.5912\cdot10^{-17}$ & $1.07937\cdot10^{-15}$ & $7.3885\cdot10^{-16}$\\
+excess & $2.5019\cdot10^{-16}$ & $6.1628\cdot10^{-16}$ & none & $6.3234\cdot10^{-16}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is the part of $I_\delta$ of length at most $2\cdot10^{-33}$ that is not in $\tilde I_\delta$. The change of the weight costs less than $10^{-31}$. The sums are at most $1.8969\cdot10^{-15}$ and $1.4989\cdot10^{-15}$.
+
+\emph{5. The functions $\omega_i$.} Let $\varepsilon_i\ge\norm{\omega_i-\tilde\omega_i}$. For every $L$ and $w_i=\frac{r_i}{4r(r+r_i)}$,
+\begin{gather*}
+ \Qst(L)-\widetilde\Qst(L)=\sum_iw_i\bigl(\ip L{\tilde\omega_i}^2-\ip L{\omega_i}^2\bigr)\le\norm L^2\sum_iw_i\varepsilon_i(2+\varepsilon_i),\\
+ \norm L^2\le4\bigl(r+\max(r_1,r_2)\bigr)\widetilde\Qst(L).
+\end{gather*}
+So $\Qst(L)\le(1+\varepsilon_{\mathrm{rel}})\widetilde\Qst(L)$ with $\varepsilon_{\mathrm{rel}}:=4(r+\max(r_1,r_2))\sum_iw_i\varepsilon_i(2+\varepsilon_i)$. From $\norm{f_1-\tilde f_1}\le1.89\cdot10^{-15}$ and $\norm{L_{\bref}-\widetilde L_{\bref}}\le1.03\cdot10^{-16}$ one gets $\varepsilon_1\le6.6\cdot10^{-16}$ and $\varepsilon_2\le8.1\cdot10^{-15}$, hence $\varepsilon_{\mathrm{rel}}\le8.5\cdot10^{-13}$ for the gap and $\le5.2\cdot10^{-13}$ for the excess. This factor is needed only at the grid points, because all other terms are estimated by $\norm\cdot/(2\sqrt r)$.
+
+\emph{6. Points between $\tb$ and $\bref$.} The last cell of $x$ is $[0.16,\tb+2\cdot10^{-33}]$ and the first cell of $t$ is $[\tb-2\cdot10^{-33},0.1605]$; both contain $\bref$. The functions $\tilde n^0$, $\widetilde C^0$ are continuous across $\tb$, and in $J$ the distance $\bref-x$ is replaced by its smallest possible value, which is $0$ in the last cell. As half the length of every cell is larger than $2\cdot10^{-33}$, each $x$ and $t$ is within half a cell of a grid point.
+\end{proof}
+
+\subsection{Summary}\label{app:transfer-summary}
+
+Table~\ref{tab:transfer-margins} compares each error with the room that is available for it. The first four rows are the only places where a proved error is compared with a fixed allowance of the gap and excess certificates. In the regime $V\le\Vs$ the errors are added before any inequality is checked.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+quantity & bound & room & smallest factor & proof\\
+\midrule
+\multicolumn{5}{@{}l}{errors for $V\in[\Vs,\Vo]$, compared with the allowance of Certificate~\ref{cert:gapexcess-large}}\\
+$\nk$ & $3.081\cdot10^{-26}$ & $10^{-12}$ & $3.2\cdot10^{13}$ & Thm.~\ref{thm:transfer-large}\\
+$\Ce$ & $4.469\cdot10^{-27}$ & $10^{-12}$ & $2.2\cdot10^{14}$ & Thm.~\ref{thm:transfer-large}\\
+$\sqrt{\Qg(L_x)}$ & $2.12\cdot10^{-16}$ & $10^{-12}$ & $4.7\cdot10^{3}$ & Thm.~\ref{thm:transfer-large}\\
+$\sqrt{\Qe(E_t)}$ & $2.183\cdot10^{-15}$ & $10^{-12}$ & $458$ & Thm.~\ref{thm:transfer-large}\\
+\midrule
+\multicolumn{5}{@{}l}{errors for $V\in[0,\Vs]$, added inside the computation of Certificate~\ref{cert:gapexcess-small}}\\
+$\nk$; added to $\epsilon_n\le2.66\cdot10^{-5}$ & $1.4\cdot10^{-25}$ & added & none needed & Thm.~\ref{thm:transfer-small}\\
+$\Ce$; added to $\epsilon_C\le8.53\cdot10^{-5}$ & $5.0\cdot10^{-26}$ & added & none needed & Thm.~\ref{thm:transfer-small}\\
+$L_x$; added to $\epsilon_L\le0.0281554$ & $1.9\cdot10^{-15}$ & added & none needed & Thm.~\ref{thm:transfer-small}\\
+$E_t$; added to $\epsilon_E\le0.128143$ & $1.5\cdot10^{-15}$ & added & none needed & Thm.~\ref{thm:transfer-small}\\
+$\Qg$, $\Qe$ at grid points, relative & $8.5\cdot10^{-13}$, $5.2\cdot10^{-13}$ & factor & none needed & Thm.~\ref{thm:transfer-small}\\
+\midrule
+\multicolumn{5}{@{}l}{exact functions}\\
+$p''-\tp''$ & $2.921\cdot10^{-28}$ & rounding in Table~\ref{tab:transfer-sups} & $10^{21}$ & Prop.~\ref{prop:transfer-second}\\
+$Y''-\tY''$ & $3.322\cdot10^{-23}$ & rounding in Table~\ref{tab:transfer-sups} & $4\cdot10^{15}$ & Prop.~\ref{prop:transfer-second}\\
+break points up to order $3$ & $4.39\cdot10^{-33}$ & half a strip, $8E_b$ & $2.6$ & Prop.~\ref{prop:transfer-breaks}\\
+$\sup\abs{h'''}$; $\sup\abs{W'''}$ & $38.107$; $57.929$ & $38.6$ and $59.8$ in \id{coreT4} & $1.01$ & Lemma~\ref{lem:transfer-apriori}\\
+$\sup\abs{W''''}$ & $431.1$ & $10^4$ in \id{coreT4} & $23$ & Lemma~\ref{lem:transfer-apriori}\\
+\bottomrule
+\end{tabular}
+\caption{Errors and margins. The factor is the room divided by the bound.}
+\label{tab:transfer-margins}
+\end{table}
+
+\begin{certificate}{transfer}{Transfer constants for the gap and excess certificates}\label{cert:transfer}
+\certfield{Statement} All numbers of Tables~\ref{tab:transfer-errors}--\ref{tab:transfer-margins} and all numerical bounds in the proofs of this appendix.
+\certfield{Arithmetic} Ball arithmetic. Suprema of approximations are bounded by the Chebyshev $\ell^1$ norm on subintervals or by certified ranges; $L^1$ norms, jumps and residuals are computed exactly from the piecewise polynomials; every final constant is the upper end of a ball. The constants $E_a,E_b,E_h,E_w,\dots$ are evaluated again from the formulas of Appendix~\ref{app:reference}, not taken from a rounded table. The label sets of Table~\ref{tab:transfer-breaks} are computed with exact integers $(m,k)$; the test ``$m+k\tb$ is a partition point'' is an equality of rational numbers.
+\certfield{Success} The program for $[\Vs,\Vo]$ checks that the source of the certificate \grp{gap-excess-large} contains the allowance $10^{-12}$ exactly at the five places where it is used, and that $100$ times each total error is below $10^{-12}$. It prints for $\nk$, $\Ce$, $\sqrt{\Qst}$ the largest totals $3.0807\cdot10^{-26}$, $4.4684\cdot10^{-27}$, $2.1826\cdot10^{-15}$. For $[0,\Vs]$ the six outputs of \file{fix3s/transfer.py} are bounded above, rounding outward, by $1.3257\cdot10^{-25}$, $4.9838\cdot10^{-26}$, $1.8969\cdot10^{-15}$, $1.4989\cdot10^{-15}$, $8.4419\cdot10^{-13}$ and $5.1397\cdot10^{-13}$. These are within the allowances in Theorem~\ref{thm:transfer-small}. The program for the break points prints ``true'' for every label.
+\certfield{Used in} Certificates~\ref{cert:gapexcess-large}, \ref{cert:gapexcess-small} and~\ref{cert:cluster-transfer}; Tables~\ref{tab:gap-window}, \ref{tab:gap-c2}; Lemma~\ref{lem:gap-Xi}.
+\end{certificate}

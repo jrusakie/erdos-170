@@ -1,0 +1,12 @@
+n=25 seed 0 (b=4/25, c=2/25, delta=1/25): false facts: max|F-1| on [b,1]=1.157, F(0)=0.676, sum p=0.210, |p eq|=3.95, |Y eq| beyond 1+2delta+c=2.60 (inside: 0)
+    LHS = 0.194487488866 (exact rational with 70-digit denominator);  LHS - sum(17 groups) = 0 ;  (3.1): 0  (3.2): 0  (3.3): 0  R - k*sigma: 0
+    groups: {'TW': '3.374e-03', 'KK': '2.297e-03', 'P1': '-1.602e-01', 'b0': '1.631e-02', 'psi': '-2.039e-02', 'ell': '1.522e-03', 'LS': '-2.899e-03', 'A1': '7.469e-02', 'B': '4.654e-02', 'Lrho': '-5.355e-02', 'KYD': '-2.230e-02', 'Q': '4.807e-02', 'Gmain': '2.173e-02', 'GD': '4.084e-03', 'Gg': '-7.661e-04', 'J2': '1.966e-02', 'e': '2.163e-01'}
+n=25 seed 1 (b=4/25, c=2/25, delta=1/25): false facts: max|F-1| on [b,1]=1.011, F(0)=1.101, sum p=-0.077, |p eq|=4.26, |Y eq| beyond 1+2delta+c=2.50 (inside: 0)
+    LHS = 0.050352580044 (exact rational with 56-digit denominator);  LHS - sum(17 groups) = 0 ;  (3.1): 0  (3.2): 0  (3.3): 0  R - k*sigma: 0
+    groups: {'TW': '-3.152e-03', 'KK': '0.000e+00', 'P1': '-6.005e-02', 'b0': '1.720e-04', 'psi': '-6.465e-03', 'ell': '1.162e-02', 'LS': '1.285e-05', 'A1': '3.531e-03', 'B': '1.246e-02', 'Lrho': '-1.587e-02', 'KYD': '-3.229e-03', 'Q': '2.785e-02', 'Gmain': '3.228e-02', 'GD': '1.658e-03', 'Gg': '9.023e-03', 'J2': '7.212e-02', 'e': '-3.161e-02'}
+ALL EXACTLY ZERO: True
+negative control (Y + 1/1000 at x = 1, inside [b, 1+2delta+c]):
+n=25 seed 0 (b=4/25, c=2/25, delta=1/25): false facts: max|F-1| on [b,1]=1.157, F(0)=0.676, sum p=0.210, |p eq|=3.95, |Y eq| beyond 1+2delta+c=2.60 (inside: 33/50000)
+    LHS = 0.194482393235 (exact rational with 69-digit denominator);  LHS - sum(17 groups) = -298489264510737751/47080731171600000000000 ;  (3.1): 0  (3.2): 0  (3.3): 0  R - k*sigma: 0
+    groups: {'TW': '3.374e-03', 'KK': '2.297e-03', 'P1': '-1.602e-01', 'b0': '1.631e-02', 'psi': '-2.039e-02', 'ell': '1.522e-03', 'LS': '-2.899e-03', 'A1': '7.469e-02', 'B': '4.654e-02', 'Lrho': '-5.355e-02', 'KYD': '-2.230e-02', 'Q': '4.807e-02', 'Gmain': '2.173e-02', 'GD': '4.084e-03', 'Gg': '-7.672e-04', 'J2': '1.966e-02', 'e': '2.163e-01'}
+    -> LHS - RHS = -6.340e-06 (nonzero, as it must be)

@@ -1,0 +1,53 @@
+=== Part A: faithful discrete reference ===
+n=200  b=0.1600 c=0.050 delta=0.0550 (c+2delta=0.1600)  a0=0.6270458257 m=1.5629693172  facts: |a0h+hoh-1|=1.0e-15 |F-1| on [b,2]=1.8e-15 F(0)-1=0.0e+00 sum p+1=1.2e-15 |p eq|=4.3e-15 |Y eq|=4.9e-15
+    discrete reference vs continuum: a0-a*=4.45e-04  m-m*=1.95e-03  beta0=-zeta(b)=3.959308  Y(b)=-6.0584
+A n=200 seed 0                     a1 0.6077 al' +0.0066 gamma 0.0259 |e| 0.0269 J +0.02680 | LHS +0.025383783641  LHS-RHS -3.96e-16  (max|group| 2.38e-02) | (3.1) -3.9e-16 (3.2) 3.9e-17 (3.3) -3.6e-16 R-k*sig 8.0e-18
+A n=200 seed 1                     a1 0.6213 al' +0.0115 gamma 0.0173 |e| 0.0061 J +0.00707 | LHS +0.065302445285  LHS-RHS -4.16e-17  (max|group| 6.07e-02) | (3.1) +1.9e-17 (3.2) 3.1e-17 (3.3) -6.9e-17 R-k*sig 2.1e-17
+A n=200 seed 2                     a1 0.6391 al' +0.0321 gamma 0.0200 |e| 0.0551 J +0.06230 | LHS +0.095801896648  LHS-RHS -8.33e-16  (max|group| 7.76e-02) | (3.1) -8.7e-16 (3.2) 5.6e-17 (3.3) -8.3e-16 R-k*sig 1.4e-17
+A n=200 seed 3                     a1 0.5951 al' -0.0013 gamma 0.0306 |e| 0.0607 J +0.07591 | LHS +0.075177945502  LHS-RHS +6.38e-16  (max|group| 5.70e-02) | (3.1) +6.4e-16 (3.2) 4.3e-17 (3.3) +6.1e-16 R-k*sig 2.1e-17
+    groups (last seed): {'TW': '3.177e-04', 'KK': '-2.401e-06', 'P1': '2.166e-04', 'b0': '-1.686e-05', 'psi': '6.867e-07', 'ell': '7.236e-05', 'LS': '9.616e-06', 'A1': '4.149e-06', 'B': '4.807e-06', 'Lrho': '8.296e-08', 'KYD': '4.947e-07', 'Q': '5.703e-02', 'Gmain': '6.068e-04', 'GD': '7.397e-04', 'Gg': '4.528e-03', 'J2': '1.844e-03', 'e': '9.826e-03'}
+    sub-identities (last seed): {'(3.2) max|rho2 - rhs| / max|rho2|': '4.30e-17', 'A[h2,h2]-k*(tau o tau)': '1.21e-17', 'rho1 - (a1^2 k + a1 h2e + tau o tau)': '6.94e-18', '(3.1) lhs': '7.78e-02', '(3.1) lhs - rhs': '6.38e-16', 'nu(R) - J': '-6.11e-16', 'R - k*sigma': '2.08e-17', '(3.3) E_total - (E_W + <g,R>)': '6.11e-16', 'rho* - (a0^2 d0 + ell + sig_a)': '5.20e-18', 'KW(0)': '0.00e+00', 'K2W(0)': '0.00e+00'}
+n=400  b=0.1600 c=0.050 delta=0.0550 (c+2delta=0.1600)  a0=0.6268069437 m=1.5619934531  facts: |a0h+hoh-1|=1.2e-15 |F-1| on [b,2]=2.7e-15 F(0)-1=0.0e+00 sum p+1=-2.0e-15 |p eq|=5.4e-15 |Y eq|=7.0e-15
+    discrete reference vs continuum: a0-a*=2.06e-04  m-m*=9.76e-04  beta0=-zeta(b)=3.911296  Y(b)=-5.9832
+A n=400 seed 0                     a1 0.6347 al' +0.0332 gamma 0.0254 |e| 0.0703 J +0.10889 | LHS +0.090859235823  LHS-RHS +6.66e-16  (max|group| 6.59e-02) | (3.1) +6.4e-16 (3.2) 2.1e-17 (3.3) +7.1e-16 R-k*sig 1.4e-17
+A n=400 seed 1                     a1 0.6054 al' -0.0017 gamma 0.0197 |e| 0.0427 J +0.04859 | LHS +0.105514761127  LHS-RHS -6.25e-16  (max|group| 9.20e-02) | (3.1) -5.5e-16 (3.2) 1.9e-17 (3.3) -6.1e-16 R-k*sig 6.9e-18
+A n=400 seed 2                     a1 0.6492 al' +0.0503 gamma 0.0279 |e| 0.0145 J +0.04623 | LHS +0.056168701056  LHS-RHS -7.91e-16  (max|group| 4.81e-02) | (3.1) -7.9e-16 (3.2) 1.3e-16 (3.3) -6.9e-16 R-k*sig 6.9e-18
+A n=400 seed 3                     a1 0.6411 al' +0.0456 gamma 0.0313 |e| 0.0611 J +0.09055 | LHS +0.041098707710  LHS-RHS -1.04e-16  (max|group| 2.33e-02) | (3.1) -1.5e-16 (3.2) 1.3e-16 (3.3) -5.6e-17 R-k*sig 1.0e-17
+    groups (last seed): {'TW': '3.297e-04', 'KK': '-2.557e-06', 'P1': '3.251e-04', 'b0': '1.683e-04', 'psi': '6.484e-05', 'ell': '-3.046e-05', 'LS': '3.187e-06', 'A1': '-1.225e-04', 'B': '4.329e-03', 'Lrho': '-8.724e-05', 'KYD': '-1.981e-04', 'Q': '2.333e-02', 'Gmain': '8.757e-04', 'GD': '-1.476e-04', 'Gg': '-2.156e-03', 'J2': '2.625e-03', 'e': '1.180e-02'}
+    sub-identities (last seed): {'(3.2) max|rho2 - rhs| / max|rho2|': '1.34e-16', 'A[h2,h2]-k*(tau o tau)': '4.77e-18', 'rho1 - (a1^2 k + a1 h2e + tau o tau)': '1.39e-17', '(3.1) lhs': '9.32e-02', '(3.1) lhs - rhs': '-1.53e-16', 'nu(R) - J': '9.71e-17', 'R - k*sigma': '1.04e-17', '(3.3) E_total - (E_W + <g,R>)': '-5.55e-17', 'rho* - (a0^2 d0 + ell + sig_a)': '3.04e-18', 'KW(0)': '0.00e+00', 'K2W(0)': '0.00e+00'}
+=== Part B: stress reference (F=1, sum p=-1, p-equation, Lebesgue all violated) ===
+n=200  stress facts: F(0)-1=0.070  sum p+1=0.437  |p eq|=2.54  max|F-1| on [b,2]=1.24  (R2) 0.0e+00  |Y eq on [b,1.2]|=5.30 (equation imposed only up to 1+2delta+c)
+B n=200 seed 0                     a1 0.6716 al' +0.1373 gamma 0.1292 |e| 0.6301 J +0.36438 | LHS +0.059805337352  LHS-RHS +4.30e-16  (max|group| 3.99e-02) | (3.1) +1.0e-15 (3.2) 5.2e-17 (3.3) +8.0e-16 R-k*sig 2.8e-17
+B n=200 seed 1                     a1 0.6757 al' +0.1160 gamma 0.1252 |e| 0.5347 J +0.07244 | LHS -0.043118222536  LHS-RHS +5.41e-16  (max|group| 5.85e-01) | (3.1) +8.3e-17 (3.2) 3.4e-17 (3.3) +5.6e-17 R-k*sig 2.1e-17
+B n=200 seed 2                     a1 0.5642 al' +0.0833 gamma 0.0891 |e| 0.6021 J +0.26328 | LHS -0.100089058512  LHS-RHS +7.22e-16  (max|group| 1.63e-01) | (3.1) +6.1e-16 (3.2) 4.7e-17 (3.3) +7.2e-16 R-k*sig 2.1e-17
+B n=200 seed 3                     a1 0.6589 al' +0.1211 gamma 0.0992 |e| 0.5972 J +0.36375 | LHS +0.563940348819  LHS-RHS +8.88e-16  (max|group| 8.58e-01) | (3.1) +2.8e-16 (3.2) 3.9e-17 (3.3) +5.6e-16 R-k*sig 1.7e-17
+n=400  stress facts: F(0)-1=-1.300  sum p+1=0.409  |p eq|=4.14  max|F-1| on [b,2]=2.06  (R2) 0.0e+00  |Y eq on [b,1.2]|=7.85 (equation imposed only up to 1+2delta+c)
+B n=400 seed 0                     a1 0.7206 al' +0.1515 gamma 0.1277 |e| 0.6437 J +0.33952 | LHS +0.595279599092  LHS-RHS +8.88e-16  (max|group| 1.02e+00) | (3.1) +1.3e-15 (3.2) 2.1e-16 (3.3) +1.6e-15 R-k*sig 1.4e-17
+B n=400 seed 1                     a1 0.6418 al' +0.0579 gamma 0.0702 |e| 0.6040 J +0.26252 | LHS +0.395851119938  LHS-RHS +5.55e-16  (max|group| 6.77e-01) | (3.1) +3.9e-16 (3.2) 2.9e-17 (3.3) +8.3e-16 R-k*sig 1.4e-17
+B n=400 seed 2                     a1 0.6330 al' +0.0635 gamma 0.0570 |e| 0.6897 J +0.35840 | LHS +0.278720531457  LHS-RHS -7.77e-16  (max|group| 5.09e-01) | (3.1) -3.9e-16 (3.2) 1.4e-16 (3.3) -5.0e-16 R-k*sig 1.2e-17
+B n=400 seed 3                     a1 0.5710 al' +0.1301 gamma 0.1153 |e| 0.5698 J +0.21095 | LHS +0.335446225954  LHS-RHS -1.11e-16  (max|group| 7.04e-01) | (3.1) -8.3e-17 (3.2) 1.7e-16 (3.3) +1.1e-16 R-k*sig 1.0e-17
+=== Part C: mixtures K = sum eta_i M_i*M_i ===
+C n=200 seed 0 (3 comps)           a1 0.6234 al' +0.0217 gamma 0.0253 |e| 0.0072 J -0.01643 | LHS +0.080735756920  LHS-RHS -1.10e-15  (max|group| 7.51e-02) | (3.1) -1.0e-15 (3.2) 3.3e-17 (3.3) -1.2e-15 R-k*sig 6.9e-18
+      (control: Q,ell with the averaged filter M_bar instead of the components: LHS-RHS = +2.41e-03)
+C n=200 seed 1 (3 comps)           a1 0.6567 al' +0.0494 gamma 0.0197 |e| 0.0982 J +0.13520 | LHS +0.103109720870  LHS-RHS -5.27e-16  (max|group| 6.71e-02) | (3.1) -5.8e-16 (3.2) 2.4e-17 (3.3) -6.1e-16 R-k*sig 2.8e-17
+      (control: Q,ell with the averaged filter M_bar instead of the components: LHS-RHS = +1.12e-03)
+C n=200 seed 2 (3 comps)           a1 0.6526 al' +0.0504 gamma 0.0248 |e| 0.0452 J +0.08361 | LHS +0.098928335894  LHS-RHS -1.40e-15  (max|group| 7.69e-02) | (3.1) -1.4e-15 (3.2) 2.0e-17 (3.3) -1.4e-15 R-k*sig 8.2e-18
+      (control: Q,ell with the averaged filter M_bar instead of the components: LHS-RHS = +2.59e-04)
+C n=400 seed 0 (3 comps)           a1 0.6294 al' +0.0252 gamma 0.0227 |e| 0.0559 J +0.07138 | LHS +0.034991121236  LHS-RHS -1.71e-15  (max|group| 2.76e-02) | (3.1) -1.7e-15 (3.2) 2.5e-17 (3.3) -1.8e-15 R-k*sig 6.9e-18
+      (control: Q,ell with the averaged filter M_bar instead of the components: LHS-RHS = +3.59e-04)
+C n=400 seed 1 (3 comps)           a1 0.6135 al' +0.0257 gamma 0.0390 |e| 0.0542 J +0.08816 | LHS +0.118438757081  LHS-RHS -1.83e-15  (max|group| 9.43e-02) | (3.1) -1.9e-15 (3.2) 1.8e-17 (3.3) -2.1e-15 R-k*sig 1.4e-17
+      (control: Q,ell with the averaged filter M_bar instead of the components: LHS-RHS = +6.84e-04)
+C n=400 seed 2 (3 comps)           a1 0.6229 al' +0.0188 gamma 0.0227 |e| 0.0954 J +0.13609 | LHS +0.057086859760  LHS-RHS -1.14e-15  (max|group| 3.18e-02) | (3.1) -1.1e-15 (3.2) 4.0e-17 (3.3) -1.4e-15 R-k*sig 2.1e-17
+      (control: Q,ell with the averaged filter M_bar instead of the components: LHS-RHS = +1.48e-04)
+=== Part D: negative controls (one used fact removed each time) ===
+reference run: LHS-RHS = -1.25e-15
+  Y perturbed at 1+3d (inside the range where its equation is used)           LHS-RHS = -7.36e-05
+  Y perturbed at b+5d (inside)                                                LHS-RHS = +4.55e-05
+  Y perturbed at 1+2delta+c+2d (outside: must NOT matter)                     LHS-RHS = -1.25e-15
+  Y perturbed at 1.2 (outside: must NOT matter)                               LHS-RHS = -1.25e-15
+  (R2) violated at one lag in [b,1] (Lebesgue mass changed by 1e-3)           LHS-RHS = +7.00e-04
+  filter too wide: delta = .085, c + 2 delta = .22 > b                        LHS-RHS = -6.62e-06   K2W(0)=4.2e-04
+  filter at the limit: c + 2 delta = b (nominal supports)                     LHS-RHS = -1.25e-15   K2W(0)=0.0e+00
+  a0 changed by 1% without re-solving h (R2 false, ell = Lebesgue)            LHS-RHS = -5.40e-03  (residual of (R2): 1.0e-02)
+  same, but ell refitted so that (R2) holds by definition                     LHS-RHS = -1.18e-15
+worst |LHS-RHS|: {'A': '8.3e-16', 'B': '8.9e-16', 'C': '1.8e-15'}

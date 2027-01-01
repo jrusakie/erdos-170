@@ -1,0 +1,1003 @@
+% Appendix A: the reference solution. A posteriori criterion, enclosures, break points, table of certified values.
+\providecommand{\Win}{\mathcal W}              % the explicit window
+\providecommand{\Rn}{\mathsf R}                % bound for the inverse of A
+\providecommand{\Rt}{\mathsf R'}               % bound for the inverse of A^T
+\providecommand{\cvx}{\mathsf c}               % convexity constant of the mass along the family
+\providecommand{\defect}{\mathcal N}           % normalization defect 1-U_s(0)
+\providecommand{\ta}{\tilde a}\providecommand{\tb}{\tilde b}\providecommand{\tih}{\tilde h}
+\providecommand{\tw}{\tilde w}\providecommand{\tp}{\tilde p}
+\section{The reference solution: proofs and certified values}\label{app:reference}
+
+This appendix proves Theorem~\ref{thm:reference} and Table~\ref{tab:reference-values}. Sections~\ref{app:reference-tools}--\ref{app:reference-identity}
+contain the estimates, Section~\ref{app:reference-criterion} the a posteriori criterion, and Section~\ref{app:reference-proof} its application.
+Sections~\ref{app:reference-breaks}--\ref{app:reference-table} treat derivatives, break points and the certified values.
+
+\subsection{Conventions and elementary bounds}\label{app:reference-tools}
+
+All functions on a subinterval of $\R$ are extended by $0$ to $\R$. $\norm f:=\sup_{\R}\abs f$, $\norm f_1:=\int\abs f$, and $\TV(f)$ is the total variation on $\R$, so the
+jumps at the ends of the support count. $B[s,1]$ is the space of bounded Borel functions on $[s,1]$ with the norm $\norm\cdot$; its elements have a value at every point.
+For $f,g$ bounded with support in $[0,1]$ put
+\[
+ (f\ac g)(t)=\int f(x)g(x+t)\dd x,\qquad S_fg=f\ac g+g\ac f,\qquad (S_f^Tv)(x)=\int v(t)\,[f(x-t)+f(x+t)]\dd t .
+\]
+For functions $v,g$ on $[s,1]$ and $f\in B[s,1]$, Fubini's theorem gives $\int_s^1v\,S_fg=\int_s^1g\,S_f^Tv$.
+
+\begin{lem}\label{lem:reference-correlation}
+Let $f,g$ be bounded Borel functions with support in $[0,1]$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $f=g=0$ on $[0,s)$, then $\abs{(f\ac g)(t)}\le(1-2s)_+\norm f\norm g$ for $t\ge s$.
+\item $f\ac g$ is Lipschitz on $\R$ with constant $\min(\norm f\TV(g),\TV(f)\norm g)$, whenever this is finite.
+\item $\int_0^\infty(\abs{f\ac g}+\abs{g\ac f})\le\norm f_1\norm g_1$ and $\int_0^\infty\abs{f\ac f}\le\frac12\norm f_1^2$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) The integrand vanishes unless $s\le x\le1-t\le1-s$. (b) $\int\abs{g(x+t)-g(x+t')}\dd x\le\TV(g)\abs{t-t'}$, and
+$(f\ac g)(t)=\int f(y-t)g(y)\dd y$ gives the other bound. (c) $(g\ac f)(t)=(f\ac g)(-t)$ and
+$\int_{\R}\abs{f\ac g}\le\norm f_1\norm g_1$.
+\end{proof}
+
+\subsection{The approximate solution and its residuals}\label{app:reference-approx}
+
+The approximate solution consists of two rational numbers and three piecewise polynomials. The numbers are
+\begin{equation}\label{eq:reference-approxab}
+\begin{aligned}
+ \tb&=0.160197160517235491630022977709940886996095991,\\
+ \ta&=0.6266007736100923862551236322077038007956727214800062929 .
+\end{aligned}
+\end{equation}
+The $14$ break points are, in increasing order, the rational numbers
+\[
+ \tb,\ \ 1-5\tb,\ \ 8\tb-1,\ \ 2\tb,\ \ 1-4\tb,\ \ 3\tb,\ \ 1-3\tb,\ \ 4\tb,\ \ 1-2\tb,\ \ 2-8\tb,\ \ 5\tb,\ \ 1-\tb,\ \ 6\tb,\ \ 1 .
+\] On each of the $13$ intervals the functions $\tih,\tw,\tp$ are polynomials of degree at most $27$ in the variable that
+maps the interval to $[-1,1]$. At internal nodes take the piece on the right, and at $1$ the last piece. We use two sets of trial polynomials with the same parameters and partition.
+The fixed data of Section~\ref{app:reference-exact} use $55$ decimal places.
+In the ball calculation the stored decimals have $70$ to $110$ places
+for $\tih$, $90$ for $\tw$ and $70$ for $\tp$. The input decimals in
+each calculation are exact rationals. On $[1-\tb,1]$ replace the two constant tails by the exact rational values $\tih=1/\ta$ and $\tp=-1/\ta^2$. The functions vanish outside $[\tb,1]$.
+Collocation and Newton iteration supply trial coefficients.
+The following residuals are checked separately for each set,
+\begin{equation}\label{eq:reference-residuals}
+ r_1:=\ta\,\tih+\tih\ac\tih-1,\quad r_3:=\ta\,\tw+S_{\tih}^T\tw-1,\quad r_4:=\ta\,\tp+S_{\tih}\tp+\tih\quad\text{on }[\tb,1],\qquad r_5:=1-\textstyle\int\tw\,\tih .
+\end{equation}
+
+\paragraph{Exact evaluation.}
+Let $f$ and $g$ be piecewise polynomials with rational break points. On an interval $[A,B]$ on which $f$ and $x\mapsto g(x+t)$ are polynomials, repeated integration by parts gives
+\begin{equation}\label{eq:reference-parts}
+ \int_A^Bf(x)\,g(x+t)\dd x=\Bigl[\sum_{k\ge0}(-1)^kf^{(k)}(x)\,G_{k}(x+t)\Bigr]_{x=A}^{x=B},\qquad G_0'=g,\ G_{k+1}'=G_{k}.
+\end{equation}
+Each end point is a break point of $f$ or a break point of $g$ minus $t$. When $t$ runs between two consecutive differences of
+break points, the combinatorial situation does not change, and \eqref{eq:reference-parts} is a polynomial in $t$. So $f\ac g$ is a piecewise polynomial with rational
+break points. Its coefficients are obtained by finitely many additions and multiplications, which are carried out in ball arithmetic with
+$500$ bits. For $q(z)=\sum c_kT_k(z)$ in the Chebyshev basis, $\sup_{[-1,1]}\abs q\le\sum\abs{c_k}$. No quadrature and no sampling occurs. The same method gives integrals of products exactly, and
+ranges of piecewise polynomials. On an interval of certified derivative sign the endpoint values suffice. Otherwise subdivide or use an enclosure of the polynomial on the whole interval.
+
+\begin{certificate}{reference}{Residuals and norms of the approximation}\label{cert:reference-residuals}
+\certfield{Statement} All numbers of Table~\ref{tab:reference-data} are upper bounds for the quantities named there, and
+$\tilde\nu:=-\int\tw\,(\tp+\tp\ac\tp)\ge2.301765075817$, $\ \tp(\tb)\ge5.282904404$, $\ \tih'\ge0$ on each polynomial piece, $\ \tw\ge0.1619284$ on $[\tb,1]$.
+\certfield{Arithmetic} Input: the exact decimals of $\ta$, $\tb$ and of the coefficients. The correlations are computed by \eqref{eq:reference-parts} in ball arithmetic (500 bits); sup norms are bounded by
+the $\ell^1$ norm of Chebyshev coefficients or by certified ranges.
+\certfield{Success} The upper endpoints, taken before rounding for display, do not exceed the entries of Table~\ref{tab:reference-data}.
+\certfield{Used in} Theorem~\ref{thm:reference-criterion}, Proposition~\ref{prop:reference-transfer}.
+\end{certificate}
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+residuals & bound & norms & bound\\
+\midrule
+$\varepsilon_1\ge\norm{r_1}$ on $[\tb,1]$ & $2.2248\cdot10^{-44}$ & $H\ge\sup\abs{\tih}$, $\ H_1\ge\int\abs{\tih}$ & $1.5959125$, $\ 0.9344171$\\
+$\varepsilon_1',\varepsilon_1''$ for $r_1',r_1''$ & $1.4993\cdot10^{-40},\,1.3786\cdot10^{-36}$ & $L\ge\sup\abs{\tih'}$, $\ T\ge\TV(\tih)$ & $3.4543088$, $\ 3.1918251$\\
+$\varepsilon_2\ge\abs{\tih(\tb)}$ & $3.1148\cdot10^{-44}$ & $W_\infty\ge\sup\tw$, $\ W_1\ge\int\tw$ & $1.2982751$, $\ 0.7805090$\\
+$\varepsilon_3\ge\sup\abs{r_3}$ & $9.3499\cdot10^{-34}$ & $P\ge\sup\abs{\tp}$, $\ P_1\ge\int\abs{\tp}$ & $5.2829045$, $\ 2.4280919$\\
+$\varepsilon_3',\varepsilon_3''$ for $r_3',r_3''$ & $6.1304\cdot10^{-30},\,2.0333\cdot10^{-26}$ & $L_p\ge\sup\abs{\tp'}$ & $24.28908$\\
+$\varepsilon_4\ge\sup\abs{r_4}$ & $2.6261\cdot10^{-43}$ & $j\ge\sum\abs{\text{jumps of }\tih\text{ on }[\tb,1)}$ & $1.4142\cdot10^{-43}$\\
+$\varepsilon_5\ge\abs{r_5}$ & $3.2696\cdot10^{-46}$ & $j_w\ge\sum\abs{\text{jumps of }\tw\text{ on }(\tb,1)}$ & $1.7719\cdot10^{-33}$\\
+\bottomrule
+\end{tabular}
+\caption{Certified upper bounds for the approximation. Derivatives are taken piece by piece. The sum $j$ includes the jump $\tih(\tb)$ at $\tb$.}
+\label{tab:reference-data}
+\end{table}
+
+\subsection{Inverses, uniformly in the free boundary}\label{app:reference-inverse}
+
+Throughout the criterion take $\ta>0$, $0<d<\tb/4$, $\tb+d<1/2$, $H\le2/\ta$, $\varepsilon_2\le2T$ and $\tw\ge0$. Use the node convention and the tail values just specified. The next lemma controls the linear operators for all data near the approximation. Let $n\ge1$, $\ell:=(1-\tb)/n$ with $\ell+4d\le\tb$, $y_i:=\tb+(i-\frac12)\ell$, and
+\begin{equation}\label{eq:reference-matrix}
+ M:=\ell\,\bigl(\tih(y_j-y_i)+\tih(y_i+y_j)\bigr)_{i,j\le n},\qquad M':=\ell\,\bigl(\tih(y_i-y_j)+\tih(y_i+y_j)\bigr)_{i,j\le n}.
+\end{equation}
+For a matrix, $\norm\cdot_\infty$ is the largest absolute row sum.
+
+\newpage
+\begin{lem}[Inverse operators]\label{lem:reference-inverse}
+Let $\rho\ge0$ and
+\begin{equation}\label{eq:reference-chi}
+ \chi:=(1-\tb+d)\bigl(\tfrac32L(\ell+d)+2\rho+4Ld+2j\bigr)+\bigl(\tfrac1{\ta}+\rho\bigr)(\ell+4d)+\frac{4d}{\ta} .
+\end{equation}
+Suppose that $\ta+M$ is invertible, put $q:=\bigl(1+\norm{M(\ta+M)^{-1}}_\infty\bigr)/\ta$, and suppose that $q(\chi+\rho)<1$. Then for all $s,a$ and $g$ with
+\begin{equation}\label{eq:reference-near}
+ \abs{s-\tb}\le d,\qquad\abs{a-\ta}\le\rho,\qquad g\in B[s,1],\ \norm{g-\tih}\le\rho,
+\end{equation}
+the operator $f\mapsto af+S_gf$ on $B[s,1]$ has a bounded inverse of norm at most $\Rn:=q/(1-q(\chi+\rho))$. The same holds for $f\mapsto af+S_g^Tf$, with $M'$ in place of $M$ and a bound $\Rt$.
+\end{lem}
+\begin{proof}
+We treat the first operator; the second one has the kernel $g(t-y)+g(t+y)$ instead of $g(y-t)+g(y+t)$, and the proof is the same. Divide $[s,1]$ into $n$ equal cells $I_1,\dots,I_n$ of
+length $\ell_s=(1-s)/n$ with centres $t_i$. Use disjoint cells closed on the left and open on the right, including $1$ in the last cell. Then $\abs{\ell_s-\ell}\le d/n$. Let $m_{ij}$ be the entries of $M$, and let $\overline f_j$ be the mean value of $f$ over $I_j$. Define the
+operator $K_n$ on $B[s,1]$ by $K_nf(t)=\sum_jm_{ij}\overline f_j$ for $t\in I_i$.
+
+\emph{The operator $\ta+K_n$.} Suppose $\ta f+K_nf=g_0$. Taking means over the cells gives $(\ta+M)\overline f=\overline{g_0}$. Hence $f(t)=\bigl(g_0(t)-[M(\ta+M)^{-1}\overline{g_0}]_i\bigr)/\ta$ for $t\in I_i$, and this
+formula defines a solution for every $g_0$. So $\norm{(\ta+K_n)^{-1}}\le q$.
+
+\emph{The difference $S_g-K_n$.} Fix $t\in I_i$. For $y\in I_j$ the operator $K_n$ has the kernel $(\ell/\ell_s)[\tih(y_j-y_i)+\tih(y_j+y_i)]$. We compare it with $g(y-t)+g(y+t)$ in four steps and bound the integral over $y$ of each error.
+
+(1) Replacing $g$ by $\tih$ costs at most $2\rho(1-s)$.
+
+(2) We have $t_j-t_i-(y_j-y_i)=(j-i)(\ell_s-\ell)$ and $t_j+t_i-(y_j+y_i)=(s-\tb)\bigl(2-\frac{i+j-1}n\bigr)$. So the arguments $y\mp t$ and $y_j\mp y_i$ differ by at most $\abs{y-t_j}+\abs{t-t_i}+2d$. For
+two arguments $\le1$, $\tih$ changes by at most $L$ times the distance plus the jumps, which are at most $j$. The mean of $\abs{y-t_j}$ over $I_j$ is $\ell_s/4$, and $\abs{t-t_i}\le\ell_s/2$. For the two
+terms together this costs at most $(1-s)\bigl(2L(\frac34\ell_s+2d)+2j\bigr)\le(1-\tb+d)\bigl(\frac32L(\ell+d)+4Ld+2j\bigr)$.
+
+(3) The function $\tih$ jumps from $1/\ta$ to $0$ at $1$. This matters only in the term with $y+t$, and only for those $y$ for which exactly one of $y+t$ and $y_j+y_i$ exceeds $1$. For all these $y$ we have $\abs{y+t-1}\le\ell_s+2d$ and $\abs{y_j+y_i-1}\le\ell_s+2d$.
+More precisely, the two cutoff sets are initial intervals of $[s,1]$, one possibly empty. Their difference in length is at most $\ell+4d$, and the argument that is $\le1$ is so close to $1$ that $\tih=1/\ta$ there. The cost is at most $(\frac1{\ta}+\rho)(\ell+4d)$.
+
+(4) The factor $\ell/\ell_s$ costs at most $n\abs{\ell_s-\ell}\,2H\le4d/\ta$, because $H\le2/\ta$.
+
+The sum of the four errors is at most $\chi$. Consequently $af+S_gf=(\ta+K_n)f+Ef$ with $\norm E\le\rho+\chi$, and the Neumann series gives the claim.
+\end{proof}
+
+\begin{certificate}{reference}{Inverse operators}\label{cert:reference-norms}
+\certfield{Statement} With $\rho=80d$ and $n=400$ the hypotheses of Lemma~\ref{lem:reference-inverse} hold for $d=10^{-6}$ and for $d=10^{-4}$, and
+\[
+ \Rn\le6.51373,\ \Rt\le4.44929\quad(d=10^{-6}),\qquad\Rn\le7.72599,\ \Rt\le4.98339\quad(d=10^{-4}).
+\]
+\certfield{Arithmetic} Section~\ref{app:reference-exact} checks both matrices with integer products. In the ball calculation we use midpoints, adding the row-sum bound for the discarded radii and the radius of $\ta$ in the perturbation estimate. For these midpoints we choose a trial inverse $X$ with entries in $2^{-80}\mathbb{Z}$. Its defect
+$E:=1-X(\ta+M)$ is enclosed in ball arithmetic (96 bits), $\norm E_\infty<0.01$ is checked, and $\norm{M(\ta+M)^{-1}}_\infty\le\norm{MX}_\infty+\norm M_\infty\norm X_\infty\norm E_\infty/(1-\norm E_\infty)$ is used.
+\certfield{Success} The defects are below $10^{-13}$, $\norm{M(\ta+M)^{-1}}_\infty\le2.7690$, $\norm{M'(\ta+M')^{-1}}_\infty\le1.6385$, and the printed bounds are those of the statement.
+\certfield{Used in} Theorem~\ref{thm:reference-criterion}, Lemma~\ref{lem:auxiliary-Y}. An independent program with $n=600$ and its own code gives $\norm{(\aref+S_h^T)^{-1}}\le4.3703$ for the reference itself.
+\end{certificate}
+
+\subsection{Solutions with a prescribed free boundary}\label{app:reference-newton}
+
+In this and the next two sections $d$, $\rho$, $\Rn$, $\Rt$ are as in Lemma~\ref{lem:reference-inverse}. We also use numbers $c_+,\sigma_-,\sigma_+$ with
+\begin{equation}\label{eq:reference-slopes}
+ 0\le\tih'\le c_+\ \text{ on }[\tb,\tb+d],\qquad 0<\sigma_-\le-(\tih\ac\tih)'\le\sigma_+\ \text{ on }[\tb-d,\tb+2d],
+\end{equation}
+where derivative bounds are understood almost everywhere, and we suppose that $\tb$ is the only break point of $\tih$ and $\tp$ in $[\tb-d,\tb+2d]$. Put
+\begin{equation}\label{eq:reference-newtondata}
+\begin{gathered}
+ \varrho_{\rm res}:=\varepsilon_1+(1+\ta)\varepsilon_2+\max\bigl(d\sigma_+,\,H(\tfrac12c_+d^2+\varepsilon_2d)\bigr),\qquad\varrho_{\rm bd}:=\varepsilon_2+c_+d,\\
+ g_p:=dP(H+2T)+d^2Pc_+,\qquad P_e:=\Rn(\varepsilon_4+\varepsilon_2+g_p),\\
+ p_0:=\tp(\tb)-dL_p-P_e,\qquad\widehat P:=P+P_e .
+\end{gathered}
+\end{equation}
+
+\begin{lem}[Newton's method with a free boundary]\label{lem:reference-newton}
+Let $p_0>0$, and let $r_a,r_h>0$ satisfy, with $Q:=r_ar_h+(1-2\tb+2d)r_h^2$,
+\begin{equation}\label{eq:reference-newtoncond}
+\begin{aligned}
+ \varrho_{\rm bd}+\Rn(\varrho_{\rm res}+Q)&\le p_0r_a, & \Rn(\varrho_{\rm res}+Q)+\widehat Pr_a&\le r_h,\\
+ 2\Rn Q&<p_0r_a, & 2\Rn Q\,(1+\widehat P/p_0)&<r_h .
+\end{aligned}
+\end{equation}
+Put $R_h:=r_h+\varrho_{\rm bd}$ and suppose $r_a\le\rho$, $R_h\le\rho$. Then for every $s$ with $\abs{s-\tb}\le d$ there is a solution $(a_s,h_s)$ of \eqref{eq:reference-E1} with free boundary $s$ and
+\begin{equation}\label{eq:reference-radii}
+ \abs{a_s-\ta}\le r_a,\qquad\norm{h_s-\tih}\le R_h .
+\end{equation}
+There is at most one solution $(a,f)$ of \eqref{eq:reference-E1} with this $s$, $\abs{a-\ta}\le\varrho$ and $\sup_{[s,1]}\abs{f-\tih}\le\varrho$ whenever $\varrho>0$, $p_0+\widehat P\ge1$ and
+\begin{equation}\label{eq:reference-uniq}
+ 4\,\Rn\,(1-\tb+d)\,\varrho\,\Bigl(1+\frac{\widehat P}{p_0}\Bigr)<1 .
+\end{equation}
+For $s=\tb$ the bounds hold with $(r_a,R_h)$ replaced by any positive pair $(r_a^0,r_h^0)\le(r_a,r_h)$ (componentwise) that satisfies \eqref{eq:reference-newtoncond} with $\varrho_{\rm res},\varrho_{\rm bd},P_e,d$ replaced by $\varepsilon_1,\varepsilon_2,\Rn\varepsilon_4,0$.
+\end{lem}
+\begin{proof}
+Fix $s$ and let $g:=\tih\one_{[s,1]}$, $r:=\ta g+g\ac g-1$ on $[s,1]$, $A:=\ta+S_g$ on $B[s,1]$ and $\widehat p:=-A^{-1}g$. By \eqref{eq:reference-slopes}, $\norm{g-\tih}\le\varrho_{\rm bd}$, so $\norm{A^{-1}}\le\Rn$. Since $q\ge1/\ta$ and $q(\chi+\rho)<1$, we also have $\ta-\rho>0$.
+
+\emph{Step 1: the residual.} We claim $\abs r\le\varrho_{\rm res}$ on $[s,1]$. Let first $s\le\tb$. Then $g=\tih$, and $\abs r\le\varepsilon_1$ on $[\tb,1]$. On $[s,\tb)$ we have $r=\tih\ac\tih-1$, whose value at $\tb$ is $r_1(\tb)-\ta\tih(\tb)$,
+and which changes by at most $d\sigma_+$. Let now $s>\tb$ and $\varpi_s:=\tih\one_{[\tb,s)}$. Then $0\le\int\abs{\varpi_s}\le\frac12c_+d^2+\varepsilon_2d$. For $t\ge s$ and $x\ge\tb$ one has $x+t>s$, so $\tih\ac\varpi_s=\varpi_s\ac\varpi_s=0$ at $t$, and $g\ac g=\tih\ac\tih-\varpi_s\ac\tih$. So
+$\abs{r-r_1}\le H\int\abs{\varpi_s}$.
+
+\emph{Step 2: the direction $\widehat p$.} Let $\tp_s$ be the function on $[s,1]$ that equals $\tp$ on $[s,1]\cap[\tb,1]$ and the constant $\tp(\tb)$ on $[s,\tb)$. We claim $\abs{A\tp_s+g}\le\varepsilon_4+\varepsilon_2+g_p$ on $[s,1]$. If $s>\tb$, the argument of Step~1 shows
+that $A\tp_s+g-r_4=-\varpi_s\ac\tp-(\tp\one_{[\tb,s)})\ac\tih$ at $t\ge s$, which is at most $P(\frac12c_+d^2+\varepsilon_2d)+dPH\le g_p$ in absolute value (note that $\varepsilon_2\le2T$). If $s\le\tb$, then for $t\ge\tb$ the difference from $r_4(t)$ is $(\tp(\tb)\one_{[s,\tb)})\ac\tih$, at most $dPH$;
+for $t\in[s,\tb)$ first remove $\tp_s-\tp$ from $S_{\tih}\tp_s$ at cost at most $dPH$. Then compare $S_{\tih}\tp(t)$ with $S_{\tih}\tp(\tb)$ by Lemma~\ref{lem:reference-correlation}(b). The two errors and the missing value of $\tih(\tb)$ cost at most $dPH+2dPT+\varepsilon_2$. This proves the claim. Consequently $\abs{\widehat p-\tp_s}\le P_e$, $\norm{\widehat p}\le\widehat P$ and $\widehat p(s)\ge p_0$.
+
+\emph{Step 3: the contraction.} Write $a=\ta+\xi$ and $f=g+\Delta$ with $\Delta\in B[s,1]$. Then $af+f\ac f-1=r+A\Delta+\xi g+\xi\Delta+\Delta\ac\Delta$. So \eqref{eq:reference-E1} is equivalent to
+\begin{equation}\label{eq:reference-fixedpoint}
+ \Delta=\xi\,\widehat p-A^{-1}N,\qquad \xi\,\widehat p(s)=-g(s)+(A^{-1}N)(s),\qquad N:=r+\xi\Delta+\Delta\ac\Delta .
+\end{equation}
+The right sides define a map $(\xi,\Delta)\mapsto(\xi',\Delta')$ on $\{\abs\xi\le r_a,\norm\Delta\le r_h\}$: first $\xi'$ from the second equation, then $\Delta'=\xi'\widehat p-A^{-1}N$. By Lemma~\ref{lem:reference-correlation}(a), $\abs{\xi\Delta+\Delta\ac\Delta}\le Q$. The first line of \eqref{eq:reference-newtoncond} says that the map sends this set into
+itself. For two points whose distance is $\vartheta$ in the norm $\max(\abs\xi/r_a,\norm\Delta/r_h)$, the values of $N$ differ by at most $2Q\vartheta$, so the images differ by at most $2\Rn Q\vartheta/p_0$ and $2\Rn Q(1+\widehat P/p_0)\vartheta$. By the second line the map is a contraction. Its fixed point is a
+solution $(a_s,h_s)$. Since $h_s$ is bounded, $h_s\ac h_s$ is continuous, and therefore $h_s=(1-h_s\ac h_s)/a_s$ is continuous on $[s,1]$. Finally $\norm{h_s-\tih}\le r_h+\norm{g-\tih}\le R_h$. For $s=\tb$ we have $\abs r\le\varepsilon_1$, $\abs{g(s)}\le\varepsilon_2$ and $A\tp+g=r_4$. The smaller rectangle is invariant for the very same map. Its fixed point belongs to the larger rectangle, hence is the one just constructed.
+
+\emph{Step 4: uniqueness.} Let $(a_i,f_i)$, $i=1,2$, be two solutions as in the statement, and $\xi=a_2-a_1$, $\Delta=f_2-f_1$, $\bar a=\frac12(a_1+a_2)$, $\bar f=\frac12(f_1+f_2)$. Subtracting the equations gives exactly $\bar a\Delta+S_{\bar f}\Delta+\xi\bar f=0$ on $[s,1]$. Hence $A\Delta+\xi g=N_1$ with
+$N_1:=(\ta-\bar a)\Delta+S_{g-\bar f}\Delta+\xi(g-\bar f)$, and $\norm{N_1}\le\varrho\bigl((3-4s)\norm\Delta+\abs\xi\bigr)$ by Lemma~\ref{lem:reference-correlation}(a). Now $\Delta=\xi\widehat p+A^{-1}N_1$ and $\Delta(s)=0$. So $\abs\xi\le\Rn\norm{N_1}/p_0$ and
+$\norm\Delta\le\Rn\norm{N_1}(1+\widehat P/p_0)$. Because $p_0+\widehat P\ge1$, we have $1/p_0\le1+\widehat P/p_0$, and therefore $\norm{N_1}\le4\Rn(1-s)\varrho(1+\widehat P/p_0)\norm{N_1}$. By \eqref{eq:reference-uniq}, $N_1=0$, so $\xi=0$ and $\Delta=0$.
+\end{proof}
+
+\begin{lem}[Slope at the free boundary]\label{lem:reference-slope}
+In the situation of Lemma~\ref{lem:reference-newton} let $a_-:=\ta-r_a$ and suppose that the denominator below is positive. Put
+\begin{equation}\label{eq:reference-slopeconst}
+\begin{gathered}
+ E_T:=\frac{R_h+j+\frac{2R_hT+r_aL+\varepsilon_1'}{a_-}+d\bigl(L+\frac{(H+R_h)T}{a_-}\bigr)}{1-\frac{R_h}{a_-}-\frac{d(H+R_h)}{a_-}},\qquad E_\phi:=R_h(2T+E_T),\\
+ c_1:=\frac{\sigma_--E_\phi}{\ta+r_a},\qquad c_2:=\frac{\sigma_++E_\phi}{a_-} .
+\end{gathered}
+\end{equation}
+Then $\TV(h_s-\tih)\le E_T$. If $c_1>0$, then $c_1\le h_s'\le c_2$ almost everywhere on $[s,\tb+2d]$, and $h_s\ac h_s>1$ on $[\tb-d,s)$.
+\end{lem}
+\begin{proof}
+\emph{$h_s$ is Lipschitz on $[s,1]$.} The function $h_s\ac h_s$ vanishes on $[1-s,1]$, so $h_s$ is constant there. Suppose that $h_s$ is Lipschitz on $[t_0+s,1]$ with constant $L_0$, for some $t_0\ge s$. Let $t_0\le t<t'\le1$ and consider
+\[
+ (h_s\ac h_s)(t)-(h_s\ac h_s)(t')=\int_s^1h_s(x)\,\bigl[h_s(x+t)-h_s(x+t')\bigr]\dd x .
+\]
+All arguments $x+t$, $x+t'$ are at least $t_0+s$. If $x\le1-t'$, both are at most $1$, and the bracket is at most $L_0(t'-t)$ in absolute value. The points $x$ with $1-t'<x\le1-t$ form an interval of length at most $t'-t$; there $x+t'>1$, so the bracket is $h_s(x+t)$, at most $\norm{h_s}$ in absolute value.
+For $x>1-t$ the bracket is $0$. So the difference is at most $\norm{h_s}(L_0+\norm{h_s})(t'-t)$. Hence $h_s\ac h_s$ is Lipschitz on $[t_0,1]$, and so is $h_s=(1-h_s\ac h_s)/a_s$. We start with $t_0=\max(s,1-2s)$ and replace $t_0$ by $\max(s,t_0-s)$ in each step; after finitely many steps
+$t_0=s$. Hence $E:=h_s-\tih$ has finite total variation.
+
+\emph{A linear inequality for $\TV(E)$.} On $(\max(s,\tb),1)$, almost everywhere,
+\[
+ a_sE'=-(E\ac\tih+\tih\ac E+E\ac E)'-r_1'-(a_s-\ta)\tih',
+\]
+so $\abs{E'}\le(R_h(2T+\TV(E))+\varepsilon_1'+r_aL)/a_-$ by Lemma~\ref{lem:reference-correlation}(b). The jump of $E$ at $1$ is at most $R_h$, the other jumps come from $\tih$ and sum to at most $j$. On the interval between $s$ and $\tb$, of length at most $d$, $E$ is $h_s$ or $-\tih$; there $\abs{\tih'}\le L$ and
+$\abs{h_s'}\le(H+R_h)(T+\TV(E))/a_-$, again by Lemma~\ref{lem:reference-correlation}(b). Adding up and solving for $\TV(E)$ gives $\TV(E)\le E_T$.
+
+\emph{Slope.} Suppose $c_1>0$. Almost everywhere on $[\tb-d,\tb+2d]$ we have $\abs{(h_s\ac h_s-\tih\ac\tih)'}\le E_\phi$, hence $-(h_s\ac h_s)'\in[\sigma_--E_\phi,\sigma_++E_\phi]$, and $a_sh_s'=-(h_s\ac h_s)'$ on $[s,\tb+2d]$. Both functions are Lipschitz on the respective intervals, so integration gives the strict decrease up to $s$, where $(h_s\ac h_s)(s)=1$ by $h_s(s)=0$.
+\end{proof}
+
+\subsection{The dual function for a prescribed free boundary}\label{app:reference-dualest}
+
+Let $w_s\in B[s,1]$ be the solution of $a_sw_s+S_{h_s}^Tw_s=1$ on $[s,1]$, which exists and is unique by Lemma~\ref{lem:reference-inverse}. For $x\ge0$ put $U_s(x):=\int_s^1w_s(t)h_s(t+x)\dd t$, and $\widetilde U(x):=\int\tw(t)\tih(t+x)\dd t$.
+
+\begin{lem}\label{lem:reference-dual}
+Let
+\begin{equation}\label{eq:reference-dualconst}
+\begin{aligned}
+ r_w&:=\Rt\bigl(\varepsilon_3+r_aW_\infty+2R_h(W_1+dW_\infty)+dW_\infty(2H+T)\bigr),\\
+ r_U&:=r_w(H_1+R_h)+(W_1+dW_\infty)R_h+dW_\infty H .
+\end{aligned}
+\end{equation}
+Then $\abs{w_s-\tw}\le r_w$ on $[s,1]\cap[\tb,1]$, $\abs{w_s}\le W_\infty+r_w$, and $\abs{U_s(x)-\widetilde U(x)}\le r_U$ for $x\ge0$. If $r_w<\inf_{[\tb,1]}\tw$ and $r_U<1-\max_{[\tb-d,\tb+d]}\widetilde U$, then $w_s>0$ on $[s,1]$ and $U_s<1$ on $[\tb-d,\tb+d]$. For $s=\tb$ one may take
+$r_w^0:=\Rt(\varepsilon_3+r_a^0W_\infty+2r_h^0W_1)$ instead of $r_w$.
+\end{lem}
+\begin{proof}
+Let $\tw_s$ be $\tw$ on $[s,1]\cap[\tb,1]$ and the constant $\tw(\tb)$ on $[s,\tb)$. Then $\int\tw_s\le W_1+dW_\infty$, and
+\[
+ a_s\tw_s+S_{h_s}^T\tw_s-1=(a_s-\ta)\tw_s+S_{h_s-\tih}^T\tw_s+\bigl[\ta\tw_s+S_{\tih}^T\tw_s-1\bigr].
+\]
+The first two terms are at most $r_aW_\infty+2R_h(W_1+dW_\infty)$. For $x\ge\tb$ the bracket differs from $r_3(x)$ by an integral over an interval of length at most $d$, at most $2dW_\infty H$. For $x\in[s,\tb)$ we compare with $x=\tb$: $\tw_s$ is constant, the term with $\tih(x-t)$ vanishes for $t\ge\tb$, and the term with $\tih(x+t)$ changes by at most
+$dW_\infty T$. So the residual is at most $r_w/\Rt$, and the first claim follows by applying the inverse to $w_s-\tw_s$. For the second, $U_s-\widetilde U=\int(w_s-\tw_s)h_s(\cdot+x)+\int\tw_s(h_s-\tih)(\cdot+x)+\int(\tw_s-\tw)\tih(\cdot+x)$, and the three terms are bounded by the three terms of $r_U$. The rest is clear.
+\end{proof}
+
+\subsection{An exact identity for the mass, and strict convexity}\label{app:reference-identity}
+
+Write $m(s):=a_s+\int h_s$ and $\defect(s):=1-U_s(0)=1-\int w_sh_s$.
+
+\newpage
+\begin{lem}[Mass identity]\label{lem:reference-massidentity}
+Let $\abs{s_i-\tb}\le d$, write $a_i,h_i,w_i,U_i$ for the objects with $s=s_i$, and put $\xi=a_2-a_1$, $\Delta=h_2-h_1$. Then
+\begin{align}
+ m(s_2)-m(s_1)={}&\defect(s_1)\,\xi+\int_0^{s_1}(1-U_1)h_2+\int_{s_1}^1w_1\,(a_2h_2+h_2\ac h_2-1)\notag\\
+ &{}-\xi\int_{s_1}^1w_1\Delta-\int_{s_1}^1w_1\,(\Delta\ac\Delta).\label{eq:reference-massidentity}
+\end{align}
+If $c_1>0$, $r_w<\inf_{[\tb,1]}\tw$ and $r_U<1-\max_{[\tb-d,\tb+d]}\widetilde U$, the second and third terms are nonnegative.
+\end{lem}
+\begin{proof}
+On $[s_1,1]$ we have $a_1h_1+h_1\ac h_1=1$, hence $a_2h_2+h_2\ac h_2-1=a_1\Delta+S_{h_1}\Delta+\xi h_1+\xi\Delta+\Delta\ac\Delta$. Multiply by $w_1$ and integrate over $[s_1,1]$. By Fubini,
+$\int_{s_1}^1w_1(a_1\Delta+S_{h_1}\Delta)=\int\Delta(x)\,\bigl(a_1w_1+S_{h_1}^Tw_1\bigr)(x)\dd x$ with $w_1=0$ outside $[s_1,1]$. The bracket equals $1$ on $[s_1,1]$, and for $0\le x<s_1$ it equals $\int w_1(t)h_1(x+t)\dd t=U_1(x)$; there $\Delta=h_2$. As $\int w_1h_1=U_1(0)$,
+\[
+ \int_{s_1}^1w_1(a_2h_2+h_2\ac h_2-1)=\int_{s_1}^1\Delta+\int_0^{s_1}U_1h_2+\xi\,U_1(0)+\xi\int_{s_1}^1w_1\Delta+\int_{s_1}^1w_1(\Delta\ac\Delta).
+\]
+Subtract this from $m(s_2)-m(s_1)=\xi+\int_{s_1}^1\Delta+\int_0^{s_1}h_2$. This is \eqref{eq:reference-massidentity}.
+
+Signs: $h_2$ vanishes on $[0,s_2)$. If $s_2<s_1$, then $h_2\ge0$ on $[s_2,s_1]$ by the slope bound, and $U_1<1$ there. In the third term the bracket is $0$ on $[s_2,1]$; if $s_1<s_2$, it is $h_2\ac h_2-1>0$ on $[s_1,s_2)$, and $w_1>0$.
+\end{proof}
+
+\begin{lem}[Strict convexity]\label{lem:reference-convex}
+Assume the hypotheses of Lemmas~\ref{lem:reference-newton}--\ref{lem:reference-massidentity}, including the sign conditions in the latter. Put $P_1':=P_1+dP$ and
+\begin{equation}\label{eq:reference-convexconst}
+\begin{aligned}
+ &C_g:=c_2(H+2R_h),\qquad P_c:=\Rn\bigl(\varepsilon_4+\varepsilon_2+g_p+R_h(1+2P_1')+r_aP\bigr),\\
+ &\Gamma:=\frac{P+P_c}{c_1-2\Rn C_gd},\qquad z:=P_c+2\Rn C_g\Gamma d,\qquad Z:=z(1-\tb+d)+2d(c_2\Gamma+P),\\
+ &\cvx:=\tilde\nu-r_w\bigl(P_1'+\tfrac12P_1'^2\bigr)-4dW'P(1+P_1')-W'\bigl(Z(1+P_1')+\tfrac12Z^2\bigr)\quad\text{with }W':=W_\infty+r_w,
+\end{aligned}
+\end{equation}
+and suppose $c_1>2\Rn C_gd$ and $\tp(\tb)-dL_p-P_c>0$. Then for all $s_1,s_2\in[\tb-d,\tb+d]$, with $\xi=a_2-a_1$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\abs{s_1-s_2}\le\Gamma\abs\xi$, and $s_1<s_2$ implies $a_1>a_2$;
+\item $m(s_2)\ge m(s_1)+\defect(s_1)\,\xi+\cvx\,\xi^2$;
+\item $\bigl(\defect(s_2)-\defect(s_1)\bigr)\xi\ge2\cvx\,\xi^2$;
+\item $s\mapsto a_s$ and $s\mapsto\defect(s)$ are continuous.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Let $\beta=\max(s_1,s_2)$, $s_-=\min(s_1,s_2)$, $\omega=\beta-s_-$, $\bar a=\frac12(a_1+a_2)$, $\bar h=\frac12(h_1+h_2)$. The quadratic equation is exactly linear in the means:
+\begin{equation}\label{eq:reference-means}
+ \bar a\Delta+S_{\bar h}\Delta=-\xi\bar h\qquad\text{on }[\beta,1].
+\end{equation}
+\emph{Step 1: reduction to $[\beta,1]$.} On the gap $[s_-,\beta)$ one of $h_1,h_2$ vanishes and the other one lies between $0$ and $c_2\omega$. For $t\ge\beta$ and $x\ge s_-$ the argument $x+t$ is larger than $\beta$. So the gap enters $S_{\bar h}\Delta(t)=\int[\bar h(x)\Delta(x+t)+\Delta(x)\bar h(x+t)]\dd x$ only through the
+first factors, and contributes at most $\omega\cdot\frac12c_2\omega\cdot2R_h+\omega\cdot c_2\omega\cdot(H+R_h)=C_g\omega^2$. Let $\bar A:=\bar a+S_{\bar h\one_{[\beta,1]}}$ on $B[\beta,1]$. Then $\bar A\Delta=-\xi\bar h+e_1$ on $[\beta,1]$ with $\abs{e_1}\le C_g\omega^2$, and $\norm{\bar A^{-1}}\le\Rn$ because $\abs{\bar a-\ta}\le\rho$ and
+$\norm{\bar h\one_{[\beta,1]}-\tih}\le\rho$.
+
+\emph{Step 2: comparison with $\tp$.} Let $\tp_\beta$ be the function of Step~2 in the proof of Lemma~\ref{lem:reference-newton} for $s=\beta$. By that step and $\norm{\tp_\beta}_1\le P_1'$, $\abs{\bar A\tp_\beta+\bar h}\le\varepsilon_4+\varepsilon_2+g_p+r_aP+2R_hP_1'+R_h$ on $[\beta,1]$. So
+\begin{equation}\label{eq:reference-Deltap}
+ \abs{\Delta-\xi\tp_\beta}\le\abs\xi\,P_c+\Rn C_g\omega^2\qquad\text{on }[\beta,1].
+\end{equation}
+\emph{Step 3: proof of (i).} Let $s_1<s_2$; then $\beta=s_2$, $\Delta(\beta)=-h_1(\beta)\le-c_1\omega$ and $\omega\le2d$. By \eqref{eq:reference-Deltap} at $\beta$,
+$c_1\omega\le\abs{\Delta(\beta)}\le\abs\xi(P+P_c)+2\Rn C_gd\,\omega$, which is the first part. Also $\xi\bigl(\tp_\beta(\beta)+\vartheta P_c\bigr)\le-(c_1-2\Rn C_gd)\omega<0$ for some $\vartheta\in[-1,1]$, and the factor of $\xi$ is at least $\tp(\tb)-dL_p-P_c>0$; hence $\xi<0$.
+
+\emph{Step 4: an $L^1$ bound.} By (i), $\Rn C_g\omega^2\le2\Rn C_g\Gamma d\,\abs\xi$, so $\abs{\Delta-\xi\tp_\beta}\le z\abs\xi$ on $[\beta,1]$. Put $e:=\Delta/\xi-\tp$ for $\xi\ne0$. Extend all functions by zero and write
+\[
+ e=\one_{[\beta,1]}(\Delta/\xi-\tp_\beta)
+    +\one_{[s_-,\beta)}\Delta/\xi+(\one_{[\beta,1]}\tp_\beta-\tp).
+\]
+The first term has integral norm at most $(1-\tb+d)z$. The other two have sup norms at most $c_2\Gamma$ and $P$ respectively. Both vanish off the interval from $\min(s_-,\tb)$ to $\max(\beta,\tb)$ of length at most $2d$. Hence $\int\abs e\le Z$ even when $\beta<\tb$.
+
+\emph{Step 5: proof of (ii).} If $\xi=0$, then $s_1=s_2$ by (i). Otherwise the last two terms of \eqref{eq:reference-massidentity} are $-\xi^2\int w_1\bigl[(\tp+e)+(\tp+e)\ac(\tp+e)\bigr]$. On $[s_1,1]\cap[\tb,1]$ we have $\abs{w_1-\tw}\le r_w$; on the interval between $s_1$ and $\tb$ both functions are at most
+$W'$, and $\abs{\tp+\tp\ac\tp}\le P(1+P_1)$. With Lemma~\ref{lem:reference-correlation}(c) this gives
+\[
+ \Bigl|\int w_1(\tp+\tp\ac\tp)-\int\tw(\tp+\tp\ac\tp)\Bigr|\le r_w(P_1+\tfrac12P_1^2)+4dW'P(1+P_1).
+\]
+The terms with $e$ are at most $W'(Z+P_1Z+\frac12Z^2)$. So the sum of the last two terms is at least $\cvx\xi^2$, and (ii) follows from Lemma~\ref{lem:reference-massidentity}.
+
+\emph{Step 6: (iii) and (iv).} Exchange the roles of $s_1$ and $s_2$ in (ii) and add. This gives (iii). For (iv) use \eqref{eq:reference-Deltap} at $\beta$ once more: $\abs\xi\,(\tp(\tb)-dL_p-P_c)\le\abs{\Delta(\beta)}+\Rn C_g\omega^2\le c_2\omega+\Rn C_g\omega^2$. So $a_s$ is
+Lipschitz in $s$, and by \eqref{eq:reference-Deltap} and the bound on the gap, $\norm{h_2-h_1}=O(\omega)$. Repeat the proof of Lemma~\ref{lem:reference-dual} with $(\ta,\tih,\tw)$ replaced by the exact solution $(a_1,h_1,w_1)$, whose residual is $0$: this gives $\abs{w_2-w_1}\le\Rt(\abs\xi+2\norm\Delta+3\omega\norm{h_1}+\omega\TV(h_1))\norm{w_1}$ on $[\beta,1]$. Hence
+$\defect(s)=1-\int w_sh_s$ is continuous.
+\end{proof}
+
+\subsection{The a posteriori criterion}\label{app:reference-criterion}
+
+\begin{thm}[A posteriori criterion]\label{thm:reference-criterion}
+Let $\ta>0$, $0<\tb<\frac12$, and let $\tih,\tw,\tp$ be piecewise polynomials on $[\tb,1]$ with $\tih=1/\ta$ and $\tp=-1/\ta^2$ on $[1-\tb,1]$. Let the constants of Table~\ref{tab:reference-data} be upper bounds for the quantities named there. Take the standing assumptions of Section~\ref{app:reference-inverse} and suppose the following conditions hold.
+\begin{enumerate}[label=\textup{(C\arabic*)}]
+\item $q(\chi+\rho)<1$ in Lemma~\ref{lem:reference-inverse}, for $M$ and for $M'$; $\Rn$ and $\Rt$ are the resulting bounds.
+\item \eqref{eq:reference-slopes} and the assumption on break points stated after it hold, $p_0>0$, and $r_a,r_h$ satisfy \eqref{eq:reference-newtoncond}, $r_a\le\rho$ and $R_h\le\rho$.
+\item The denominator in \eqref{eq:reference-slopeconst} is positive, and $c_1>2\Rn C_gd$.
+\item $r_w<\inf_{[\tb,1]}\tw$ and $r_U<1-\max_{[\tb-d,\tb+d]}\widetilde U$.
+\item $\tp(\tb)-dL_p-P_c>0$ and $\cvx>0$.
+\item With $r_a^0,r_h^0,r_w^0$ from Lemmas~\ref{lem:reference-newton} and~\ref{lem:reference-dual} and
+\begin{equation}\label{eq:reference-G0}
+ \defect_0:=\varepsilon_5+r_w^0(H_1+r_h^0)+W_1r_h^0\qquad\text{one has}\qquad\frac{\defect_0}{2\cvx}<\frac d\Gamma .
+\end{equation}
+\end{enumerate}
+For each $s\in[\tb-d,\tb+d]$ take the fixed point $(a_s,h_s)$ of Lemma~\ref{lem:reference-newton}. It solves \eqref{eq:reference-E1} with \eqref{eq:reference-radii}. In this family exactly one $s_*\in[\tb-d,\tb+d]$ satisfies $\int w_{s_*}h_{s_*}=1$. Let $(a_*,h_*,w_*)$ be the solution for $s=s_*$ and $m_*=a_*+\int h_*$. Then, with $\Delta_a:=\defect_0/(2\cvx)$,
+\begin{equation}\label{eq:reference-errors}
+\begin{aligned}
+ \abs{a_*-\ta}&\le E_a:=r_a^0+\Delta_a,\qquad\qquad \abs{s_*-\tb}\le E_b:=\Gamma\Delta_a,\\
+ \norm{h_*-\tih}&\le E_h:=r_h^0+\max\bigl((P+P_c)\Delta_a+\Rn C_gE_b^2,\ c_2E_b\bigr),\\
+ \abs{w_*-\tw}&\le E_w:=\Rt\bigl(\varepsilon_3+E_aW_\infty+2E_h(W_1+E_bW_\infty)+E_bW_\infty(2H+T)\bigr),\\
+ \Bigl|m_*-\ta-\int\tih\Bigr|&\le E_m:=r_a^0+(1-\tb)r_h^0+\frac{\defect_0^2}{4\cvx}
+\end{aligned}
+\end{equation}
+(the third line on $[s_*,1]\cap[\tb,1]$), and $m(s)\ge m_*+\cvx(a_s-a_*)^2$ for all $s\in[\tb-d,\tb+d]$.
+\end{thm}
+\begin{proof}
+The conditions are the hypotheses of the lemmas above. By Lemma~\ref{lem:reference-convex}(i),(iv) the map $s\mapsto a_s$ is continuous and strictly decreasing, and $\abs{a_{\tb\pm d}-a_{\tb}}\ge d/\Gamma$. Since $U_{\tb}(0)=\int w_{\tb}h_{\tb}$,
+\[
+ \abs{\defect(\tb)}\le\abs{r_5}+\int\abs{w_{\tb}-\tw}\,\abs{h_{\tb}}+\int\tw\,\abs{h_{\tb}-\tih}\le\defect_0 .
+\]
+By Lemma~\ref{lem:reference-convex}(iii), $\defect(\tb-d)\ge-\defect_0+2\cvx d/\Gamma>0$ and $\defect(\tb+d)\le\defect_0-2\cvx d/\Gamma<0$. So $\defect$ has a zero $s_*$ by continuity, and only one, because $\defect(s_1)=\defect(s_2)$ implies $\xi=0$ and $s_1=s_2$. Applied to $s_*$ and $\tb$, (iii) gives $\abs{a_*-a_{\tb}}\le\Delta_a$ and then (i) gives the bound for $s_*$.
+The bound for $h_*$ follows from \eqref{eq:reference-Deltap} on $[\max(s_*,\tb),1]$ and from the slope bound on the gap. The bound for $w_*$ is the proof of Lemma~\ref{lem:reference-dual} with the radii $E_a,E_h,E_b$ in place of $r_a,R_h,d$. Lemma~\ref{lem:reference-convex}(ii) with $s_1=s_*$ is the last claim; with $s=\tb$ it gives $m_*\le m(\tb)$.
+With $s_1=\tb$, $s_2=s_*$ it gives $m_*\ge m(\tb)-\defect_0\abs\xi+\cvx\xi^2\ge m(\tb)-\defect_0^2/(4\cvx)$. Finally $\abs{m(\tb)-\ta-\int\tih}\le r_a^0+(1-\tb)r_h^0$.
+\end{proof}
+
+\begin{rem}[What is needed for more digits]\label{rem:reference-digits}
+Up to terms of second order, $r_a^0=(\varepsilon_2+\Rn\varepsilon_1)/p_0$ and $r_h^0=\Rn\varepsilon_1+Pr_a^0$. With the constants for $d=10^{-6}$ below, the bound for the mass is
+\begin{equation}\label{eq:reference-digits}
+ E_m\approx12.2\,\varepsilon_1+1.03\,\varepsilon_2+0.11\,\defect_0^2 .
+\end{equation}
+So the error of $m_*$ is linear in the residual of the quadratic equation \eqref{eq:reference-E1} and only quadratic in the residual of the linear equation \eqref{eq:reference-E2}; the residual $\varepsilon_4$ of $\tp$ enters only through the constants.
+For a fixed certificate, the estimates for the norms and the convexity constant hold throughout the stated window. To enclose $m_*$ with a smaller error it is enough to give a better triple $(\ta,\tb,\tih)$, together with $\tw$ and $\tp$ of
+moderate quality, and to evaluate \eqref{eq:reference-residuals} and the conditions (C1)--(C6) again. This is done in Section~\ref{sec:digits}, where moreover the linear part of the error is removed by a first order correction of $\ta+\int\tih$ (Lemma~\ref{lem:digits-mass}).
+\end{rem}
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<11\baselineskip\newpage\fi
+\subsection{Proof of Theorem~\ref{thm:reference}}\label{app:reference-proof}
+
+\begin{certificate}{reference}{The criterion for two windows}\label{cert:reference-criterion}
+\certfield{Statement} With the approximation of Section~\ref{app:reference-approx} the conditions \textup{(C1)}--\textup{(C6)} hold for $d=10^{-6}$ and for $d=10^{-4}$. The constants satisfy the bounds of Table~\ref{tab:reference-criterion}. For $d=10^{-6}$ the errors in \eqref{eq:reference-errors} are
+\[
+\begin{aligned}
+ E_a&\le8.48\cdot10^{-34}, & E_b&\le1.47\cdot10^{-33}, & E_h&\le4.48\cdot10^{-33},\\
+ E_w&\le9.42\cdot10^{-32}, & E_m&\le3.03\cdot10^{-43}, & \defect_0&\le3.89\cdot10^{-33},
+\end{aligned}
+\]
+and $\ta+\int\tih=1.56101782110329920343813586785035540358191931\pm2\cdot10^{-45}$.
+\certfield{Arithmetic} Every constant is computed in ball arithmetic from Table~\ref{tab:reference-data} and Certificate~\ref{cert:reference-norms} by the formulas printed above, rounding outward. The radii $r_a,r_h$ are found by iteration, and then \eqref{eq:reference-newtoncond} is checked.
+\certfield{Success} All inequalities in \textup{(C1)}--\textup{(C6)} hold as inequalities between balls. The smallest relative margins are: $\defect_0/(2\cvx)\le8.5\cdot10^{-34}$ against $d/\Gamma\ge5.79\cdot10^{-7}$; $1-\max\widetilde U-r_U\ge0.1011$ for $d=10^{-6}$ and $\ge0.0648$ for $d=10^{-4}$. Negative controls: adding $10^{-12}$ to $\ta$ raises the bound $E_m$ to $1.9\cdot10^{-11}$; adding $10^{-10}$ to $\tw$ on one interval raises it only to $1.3\cdot10^{-20}$, in accordance with \eqref{eq:reference-digits}; with $-\tp$ in place of $\tp$ the criterion is rejected.
+\certfield{Used in} Theorem~\ref{thm:reference}.
+\end{certificate}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{\qquad}lll@{}}
+\toprule
+upper bounds & $d=10^{-6}$ & $d=10^{-4}$ & bounds & $d=10^{-6}$ & $d=10^{-4}$\\
+\midrule
+$c_+$ & $3.062515$ & $3.063047$ & $\sigma_-\ge$ & $1.918967$ & $1.918633$\\
+$r_a$ & $2.9470\cdot10^{-6}$ & $3.5465\cdot10^{-4}$ & $\sigma_+\le$ & $1.918978$ & $1.919644$\\
+$R_h$ & $3.1137\cdot10^{-5}$ & $3.7463\cdot10^{-3}$ & $p_0\ge$ & $5.2826$ & $5.2479$\\
+$E_T$ & $3.7621\cdot10^{-4}$ & $4.5333\cdot10^{-2}$ & $\widehat P\le$ & $5.2832$ & $5.3155$\\
+$r_w$ & $2.7016\cdot10^{-4}$ & $3.5572\cdot10^{-2}$ & $[c_1,c_2]\subset$ & $[3.0621,3.0629]$ & $[3.0218,3.1038]$\\
+$C_g$ & $4.8883$ & $4.9767$ & $\Gamma\le$ & $1.7258$ & $1.8246$\\
+$P_c$ & $1.5638\cdot10^{-3}$ & $0.21658$ & $\tp(\tb)-dL_p-P_c\ge$ & $5.2813$ & $5.0639$\\
+$Z$ & $1.4267\cdot10^{-3}$ & $0.19588$ & $\cvx\ge$ & $2.2938$ & $1.1794$\\
+\bottomrule
+\end{tabular}
+\caption{The constants of the criterion for the two windows.}
+\label{tab:reference-criterion}
+\end{table}
+
+\begin{certificate}{reference}{The window of Theorem~\ref{thm:reference}}\label{cert:reference-window}
+\certfield{Statement} $\sup_{0\le t\le1}\abs{f^0(t)-\tih(t)}\le4.4\cdot10^{-4}$ for the function $f^0$ of \eqref{eq:reference-h0}; and the left side of \eqref{eq:reference-uniq} for $d=10^{-4}$ and $\varrho=0.018$ is at most $0.9405$.
+\certfield{Arithmetic} Ball arithmetic. Every interval of the common refinement of the two partitions is divided into $64$ parts; on each part $f^0-\tih$ is bounded by its value at the centre and a bound for its derivative.
+\certfield{Success} The two printed upper bounds are $4.3998\cdot10^{-4}$ and $0.94045$.
+\certfield{Used in} Theorem~\ref{thm:reference}(i),(iv).
+\end{certificate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reference}]
+Let $d=10^{-4}$. By \eqref{eq:reference-approxab}, $[0.160103,0.160297]\subset[\tb-d,\tb+d]$.
+
+\emph{The solutions of \eqref{eq:reference-E1} in $\Win$.} Fix $s\in[0.160103,0.160297]$. The solution $(a_s,h_s)$ of Theorem~\ref{thm:reference-criterion} lies in the window, because $\abs{a_s-0.6266}\le3.55\cdot10^{-4}+10^{-6}$ and
+$\sup\abs{h_s-f^0}\le3.75\cdot10^{-3}+4.4\cdot10^{-4}$. Conversely let $(a,s,f)\in\Win$ satisfy \eqref{eq:reference-E1}. Then $\abs{a-\ta}\le0.017+10^{-6}$ and $\sup_{[s,1]}\abs{f-\tih}\le0.017+4.4\cdot10^{-4}$. Both are less than $0.018$. The pair $(a_s,h_s)$ satisfies the same bounds, so
+$(a,f)=(a_s,h_s)$ by the uniqueness statement of Lemma~\ref{lem:reference-newton} and Certificate~\ref{cert:reference-window}. This is the first sentence of (iv).
+
+\emph{(i) and (iv).} For the triple $(a_s,s,h_s)$ the only bounded solution of \eqref{eq:reference-E2} is $w_s$, and \eqref{eq:reference-E3} says $\defect(s)=0$. By Theorem~\ref{thm:reference-criterion} there is exactly one such $s=s_*$ in $[\tb-d,\tb+d]$, and by the error bounds it lies in $[0.160103,0.160297]$. The function $w=w_{s_*}$ is continuous,
+because $S_h^Tw$ is continuous as a sum of a convolution and a correlation of bounded functions with compact support. The rest of (iv) is Lemma~\ref{lem:reference-convex}(i),(iv) and the last statement of Theorem~\ref{thm:reference-criterion}, with $\cvx\ge1.179$.
+
+\emph{(iii).} The criterion also holds for $d=10^{-6}$. Its solution lies in the larger window, so it is the same one, and \eqref{eq:reference-enclosures} follows from Certificate~\ref{cert:reference-criterion} and the exact decimals of $\ta$, $\tb$, $\ta+\int\tih$ by adding the rounding errors of the printed decimals. In bounding the square, keep the extra digit in the certificate. Write
+\[
+\begin{aligned}
+  c_{\rm mid}&=1.56101782110329920343813586785035540358191931,\\
+  q_{\rm mid}&=2.43677663780209183593473984689836487345132.
+\end{aligned}
+\]
+We have $\abs{\mref-c_{\rm mid}}\le 3.03\cdot10^{-43}+2\cdot10^{-45}<3.07\cdot10^{-43}$.
+At the two positive endpoints $x=c_{\rm mid}\pm3.07\cdot10^{-43}$, integer arithmetic gives
+$\abs{x^2-q_{\rm mid}}<1.295\cdot10^{-42}$. Monotonicity of squaring gives the desired bound.
+Rounding $\mref$ first to the shorter interval in \eqref{eq:reference-enclosures} would lose this margin.
+
+\emph{(ii).} $w=w_{s_*}>0$ by Lemma~\ref{lem:reference-dual}. On $[1-\bref,1]$ we have $h\ac h=0$ and $h=1/\aref$. By Lemma~\ref{lem:reference-slope} with $d=10^{-6}$, $h'\ge3.06$ on $[\bref,\tb+2\cdot10^{-6}]$, so $h>0$ on $(\bref,\tb+2\cdot10^{-6}]$. On $[\tb+2\cdot10^{-6},1]$ the function $\tih$ is
+nondecreasing up to jumps of total size $j$, and $\tih(\tb+2\cdot10^{-6})\ge6\cdot10^{-6}$; the error $E_h$ is less than $5\cdot10^{-33}$. So $h>0$ there.
+\end{proof}
+
+\subsection{An independent check over the rationals}\label{app:reference-exact}
+
+For Theorem~\ref{thm:reference} and Section~\ref{sec:polynomial} one can bypass
+ball arithmetic altogether. Run
+\begin{center}{\footnotesize\texttt{\detokenize{python3 -IB checks/reference.py }-{}-\detokenize{controls}}}\end{center}
+\noindent The input file \file{checks/candidates/fixed/refaudit/approx.json}
+provides only coefficients and nodes. The program checks the first four certificates of this appendix through
+the enclosures of Theorem~\ref{thm:reference}. It does not check the subsequent
+derivative transfers or the lower bound. We give details to make the check
+independently reproducible.
+
+For $f$ polynomial on each interval of a finite partition, zero off a compact
+set, put $J_i^f(u)=f^{(i)}(u+)-f^{(i)}(u-)$, including the two ends of the
+support. Then, with $y_+=\max(y,0)$,
+\begin{equation}\label{eq:rational-correlation}
+ (f\ac g)(t)=-\sum_{u,v,i,j}(-1)^iJ_i^f(u)J_j^g(v)
+                     \frac{(t+u-v)_+^{i+j+1}}{(i+j+1)!}.
+\end{equation}
+Indeed, telescope the Taylor polynomials from the right for $f$ and from the
+left for $g$. Away from the nodes this gives
+\[
+ f(x)=-\sum_{u>x,i}J_i^f(u)(x-u)^i/i!,\qquad
+ g(x+t)=\sum_{v<x+t,j}J_j^g(v)(x+t-v)^j/j!.
+\]
+The product integrates from $v-t$ to $u$ when that interval has positive length.
+Integrating the two powers gives \eqref{eq:rational-correlation}. Thus the
+polynomial on each piece can be built by adding terms as $t$ passes $v-u$.
+The implementation takes $X=10^{45}x$ for integral nodes and divides the
+integrals by $10^{45}$. This calculation shares neither the splitting code
+nor the primitive recurrence of \file{constant.py}.
+
+For residuals the verifier computes the Chebyshev coefficients exactly by
+expanding $\cos^k\theta$ in powers of $\exp(\ii\theta)$ and its inverse.
+Other range checks use the convex hull of Bernstein coefficients, with
+subdivision as needed. For $\sum_{i=0}^n c_i z^i$ on $[0,1]$ these are
+$\sum_{i\le k}c_i\binom{k}{i}/\binom{n}{i}$ for $0\le k\le n$, since
+the Bernstein basis is nonnegative and sums to one.
+The fixed trial profile is nondecreasing on each of its thirteen
+pieces. Nine of its twelve internal joins have downward jumps.
+The estimate uses the sum $j$ of the absolute jumps, including the
+initial jump at $\tb$. Starting from zero and summing the increments
+gives $\tih\ge-j$. The integrated positive slopes total at most
+$H+j$, and adding the jumps and the final drop gives
+$T\le 2(H+j)$. Thus $\int\tih+2j$ bounds $H_1$.
+For the regenerated profile, rational comparison of all twelve
+joins and the derivative test on each piece also give monotonicity on
+the entire interval $[\tb,1]$. Cauchy--Schwarz gives $P_1^2\le(1-\tb)\int\tp^2$
+when $P_1$ denotes the actual integral of $\abs{\tp}$.
+
+Finally set $Q=2^{86}$. Floor the two summands of each entry of $QM$
+separately, obtaining an integer matrix $M_0$, and put $a_0=\lfloor Q\ta\rfloor$.
+Thus $\norm{M-M_0/Q}_\infty\le\delta:=800/Q$. Use any proposed integer matrix
+$X$ for $Q(\ta I+M)^{-1}$. With $Y=X/Q$, form the rational numbers
+\[
+ e=\frac{\norm{Q^2 I-X(a_0 I+M_0)}_\infty}{Q^2}
+       +\norm{Y}_\infty(\delta+1/Q),\qquad
+ L_0=\norm{M_0}_\infty/Q+\delta .
+\]
+Then $\norm{I-Y(\ta I+M)}_\infty\le e$. If $e<1$, the Neumann series gives
+\[
+ \norm{M(\ta I+M)^{-1}}_\infty\le
+ \frac{\norm{M_0 X}_\infty}{Q^2}+\delta\norm{Y}_\infty+
+       L_0\norm{Y}_\infty\,e/(1-e).
+\]
+Repeat with the transposes. The two defects are below $7.39\cdot10^{-15}$
+and $4.85\cdot10^{-15}$ in our run. The verifier requires $e<10^{-13}$
+and directly checks both row bounds of Certificate~\ref{cert:reference-norms},
+so no accuracy assumption on the inverter is needed. It checks all four
+inequalities of \eqref{eq:reference-newtoncond} on both rectangles, their
+nesting, the conditions (C1)--(C6) for both windows, and the decimal rounding
+in \eqref{eq:reference-enclosures}. Every acceptance comparison uses integers
+or rational numbers. The eight controls test the left strip tangent, cell oscillations,
+an inverse entry, a coefficient, the direction $\tp$, the signed moment,
+the inverse bound and the sign of the slope bound.
+
+\paragraph{One box for all competitors.}\label{app:reference-onebox}
+There is a shorter alternative to the two rectangles for existence and uniqueness.
+For $s$ on the printed axis take $g,\widehat p$ as in Lemma~\ref{lem:reference-newton}.
+The same residual tests give $\norm{g-f^0}\le0.00075$ on $[0,1]$,
+$\abs{g(s)}\le0.000307$ and $\norm{\ta g+g\ac g-1}\le0.000192$ on $[s,1]$.
+Take $R=7.726$, $P_-=5.24$ and $P_+=5.32$, so $\norm{A^{-1}}\le R$,
+$\widehat p(s)\ge P_-$ and $\norm{\widehat p}\le P_+$. Every competitor in the
+window has $\max(\abs\xi,\norm\Delta)\le r=0.018$. In \eqref{eq:reference-fixedpoint}
+the bound on $N$ is $0.000192+1.68r^2=0.00073632$, and $\norm{N_1-N_2}$
+is at most $3.36r$ times the distance in the maximum norm. For any right
+side $N$ and boundary datum $d_0$ the two output bounds are
+\[
+ P_-\abs{\xi'}\le\abs{d_0}+R\norm N,\qquad
+ \norm{\Delta'}\le R\norm N+P_+\abs{\xi'} .
+\]
+Thus the closed box maps into the box of radius $0.012$ and the Lipschitz
+constant is at most $3.36rR(1+P_+/P_-)<0.942$. This proves both existence
+and uniqueness, including among signed competitors. The fixed point is
+continuous by $L^1$ approximation of one factor of its autocorrelation.
+The pointwise norm matters because of evaluation at $s$.
+
+\paragraph{A signed test at the central boundary.}\label{app:reference-signed}
+The trial tangent gives a way to resolve the sign of the defect, even
+though the printed error on $\tw$ is much larger than the defect itself.
+At $s=\tb$ write $a=a_s$, $f=h_s$ and $v=w_s$. In the preceding estimates
+take $R=6.514$, $P_-=5.282$, $P_+=5.284$,
+$\abs{d_0}\le3.115\cdot10^{-44}$ and
+$\norm N\le 2.225\cdot10^{-44}+\abs{\xi}\norm\Delta+0.68\norm\Delta^2$.
+Using $r$ on one factor in each product first gives
+$\max(\abs\xi,\norm\Delta)\le6\cdot10^{-43}$. Substituting this bound gives
+$\abs{a-\ta}\le3.34\cdot10^{-44}$ and $\norm{f-\tih}\le3.22\cdot10^{-43}$.
+By Fubini, $\int v(a+S_f)\tp=\int\tp$, whence
+\[
+ \defect(\tb)=1+\int\tp-\int v\bigl[(a+S_f)\tp+f\bigr].
+\]
+Exact integration of the thirteen trial pieces gives
+$\abs{1+\int\tp+7.02333\cdot10^{-40}}\le10^{-45}$.
+The bracket has norm at most
+\[
+  2.63\cdot10^{-43} +5.3\cdot3.34\cdot10^{-44}
+      +(1+2\cdot2.43)\,3.22\cdot10^{-43}
+   <2.33\cdot10^{-42}.
+\]
+Since $\norm v\le1.35$, it follows that
+$-7.06\cdot10^{-40}\le\defect(\tb)\le-6.99\cdot10^{-40}$.
+In particular, applying Lemma~\ref{lem:reference-convex} on the narrower
+interval with $\cvx\ge2.2938$ and $\Gamma\le1.7258$ gives
+\[
+ 0<\aref-a_{\tb}<1.54\cdot10^{-40},\qquad
+ 0<\tb-\bref<2.66\cdot10^{-40}.
+\]
+In Lean the three lists of rational polynomials are, in the namespace
+\id{Ruler170}, the data \id{Exact.Short.input}, \id{Enclose.dualData}
+and \id{Enclose.slopeData}. On the last two panels the profile and
+the slope take the exact values $1/\ta$ and $-1/\ta^2$.
+The signed moment above uses the fixed slope polynomial
+(\id{Enclose.p_area}). The moment of the regenerated polynomial
+lies outside that particular interval. The rational check here
+uses only the fixed polynomial.
+The program \file{review/supplement/witness.py} identifies the panels
+and checks both moments. The file \file{checks/reference.py} supplies
+an independent test of the fixed moment.
+The tests on the linear operator, the trial data and $\norm v$ are
+hypotheses of the corresponding Lean implications.
+
+\paragraph{Identification of the two enclosures.}
+Write $i=1$ for the fixed data used in the rational calculation and $i=2$
+for the regenerated data used in the ball calculation.
+The input parameters $\ta,\tb$ and the partition agree.
+Write $\tih_i$ for the two trial profiles.
+Apply the criterion to each set of data separately, including its own
+dual and slope polynomials and its own residual estimates.
+Each application gives an exact solution $(a_i,s_i,f_i,v_i)$ of
+\eqref{eq:reference-E1}--\eqref{eq:reference-E3}.
+In each case
+\[
+  \begin{aligned}
+  \abs{a_i-0.6266}&\le \abs{\ta-0.6266}+8.48\cdot10^{-34}<0.017,\\
+  s_i&\in [\tb-1.47\cdot10^{-33},\tb+1.47\cdot10^{-33}]
+       \subset[0.160103,0.160297].
+  \end{aligned}
+\]
+In particular $s_i$ lies in the displayed outer interval. Extending by
+zero below the corresponding left endpoints gives
+\[
+  \sup_{[0,1]}\abs{f_i-f^0}
+  \le \sup_{[0,1]}\abs{f_i-\tih_i}
+       +\sup_{[0,1]}\abs{\tih_i-f^0}
+  \le 4.48\cdot10^{-33}+4.4\cdot10^{-4}<0.017 .
+\]
+Thus both triples belong to $\Win$. By Theorem~\ref{thm:reference}(i)
+they coincide, and the two bounded Borel solutions of the adjoint
+equation coincide on their common domain. In particular both
+calculations enclose the same exact mass. The same uniqueness statement
+identifies this quadruple, with the functions extended by zero off
+$[\bref,1]$, with the one in \id{Erdos170.erdos170.integral_limit}.
+
+\subsection{Derivatives and break points}\label{app:reference-breaks}
+
+From now on we consider the exact reference $(\aref,\bref,h,w)$ of Definition~\ref{defn:reference} and the functions $\phi$, $\sigma_a$, $W$, $\U$, $p$ of Section~\ref{sec:reference}. Differentiating the equations gives formulas for the derivatives in terms of lower derivatives. They hold on the open intervals indicated on the left,
+except at the break points of Lemma~\ref{lem:reference-breaks}; $h'$, $w'$, $W'$, $p'$ are the derivatives away from jumps, set equal to $0$ outside the supports:
+\begin{subequations}\label{eq:reference-derivs}
+\begin{align}
+ 0<t<1:\quad&\phi'(t)=-(h'\ac h)(t),\qquad\phi''(t)=-(h'\ac h')(t)+\tfrac1{\aref}h'(1-t);\label{eq:reference-dphi}\\
+ \bref<t<1:\quad&\aref h'=-\phi',\qquad\aref h''=-\phi'';\label{eq:reference-dh}\\
+ x>\bref:\quad&\aref W'(x)=\tfrac1{\aref}W(x-1)-(h'\conv W)(x),\label{eq:reference-dW}\\
+ &\aref W''(x)=\tfrac1{\aref}W'(x-1)-(h'\conv W')(x)-w(\bref)\bigl[h'(x-\bref)-h'(x+\bref)\bigr];\label{eq:reference-ddW}\\
+ 0<x<\bref:\quad&\U'(x)=\int w(y)h'(y+x)\dd y-\tfrac1{\aref}w(1-x),\label{eq:reference-dU}\\
+ &\U''(x)=\tfrac1{\aref}w'(1-x)-\!\int h'(y)w'(y-x)\dd y-w(\bref)h'(\bref+x);\label{eq:reference-ddU}\\
+ \bref<t<1:\quad&\aref p'(t)=-h'(t)+\int\bigl[h'(x)p(x+t)-p(x)h'(x+t)\bigr]\dd x+\tfrac1{\aref}p(1-t).\label{eq:reference-dp}
+\end{align}
+\end{subequations}
+Each formula follows from $\frac{\dd}{\dd t}\int f(x)g(x+t)\dd x=\int f(x)g'(x+t)\dd x+\sum_z[g]_z\,f(z-t)=-\int f'(x)g(x+t)\dd x-\sum_z[f]_z\,g(z+t)$, where $[f]_z$ is the jump of $f$ at $z$. The function $h$ has the single jump $-1/\aref$ at $1$, $W$ has the jumps $\pm w(\bref)$ at $\pm\bref$, and
+$\aref h+\phi=1$, $\aref W+W\conv h=1$, $\aref p+S_hp=-h$, $\U=W\conv h$ on the respective intervals.
+
+\begin{lem}[Break points]\label{lem:reference-breaks}
+$h$ is $C^1$ on $[\bref,1]$ and $C^3$ on $(\bref,1-\bref)$, and $h'(1-\bref)=0$. $W$ is continuous on $[\bref,\infty)$. The jumps (right limit minus left limit) of $h,\phi,W,\U,p$ and of their first two derivatives on $(0,3)$, and of $\phi'''$ at $\bref$, are those of Table~\ref{tab:reference-breaks}. Moreover $\phi'(0+)=-1/(2\aref^2)$,
+$\phi''(0+)=-\int h'^2$, $\phi''(\bref)=-\aref h''(\bref)$ and $\U'(\bref-)=-\aref w'(\bref)$.
+\end{lem}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+function & point & jump\\
+\midrule
+$h$ & $\bref$; \ $1-\bref$; \ $1$ & $[h']=h'(\bref)$; \ $[h'']=h'(\bref)/\aref^2$; \ $[h]=-1/\aref$\\
+$\phi$ (even) & $0$; \ $\bref$; \ $1-\bref$ & $[\phi']=-1/\aref^2$; \ $[\phi''']=h'(\bref)/\aref^3$; \ $[\phi'']=-h'(\bref)/\aref$\\
+$W$ (even) & $\bref$; \ $2\bref$ & $[W]=w(\bref)$; \ $[W'']=-w(\bref)h'(\bref)/\aref$\\
+ & $1-\bref$ & $[W']=-w(\bref)/\aref^2$, $[W'']=w'(\bref)/\aref^2$\\
+ & $1+\bref$ & $[W']=w(\bref)/\aref^2$, $[W'']=w'(\bref)/\aref^2$\\
+ & $2-\bref$; \ $2+\bref$ & $[W'']=-w(\bref)/\aref^4$; \ $[W'']=w(\bref)/\aref^4$\\
+$\U$ & $-\bref$; \ $0$; \ $\bref$ & $[\U]=-\aref w(\bref)$; \ $[\U'']=-w(\bref)h'(\bref)$; \ $[\U]=\aref w(\bref)$\\
+$p$ & $\bref$; \ $1-\bref$; \ $1$ & $[p]=p(\bref)$; \ $[p']=-p(\bref)/\aref^2$; \ $[p]=1/\aref^2$\\
+\bottomrule
+\end{tabular}
+\caption{Break points of the reference functions. At $\bref$ only the discontinuity of lowest order is listed for $W$, $\U$ and $p$. One-sided derivatives at $\bref$, such as $h'(\bref)$ and $w'(\bref)$, are taken from the right.}
+\label{tab:reference-breaks}
+\end{table}
+\begin{proof}
+$h=1/\aref$ on $[1-\bref,1]$. By Lemma~\ref{lem:reference-slope}, $h$ is Lipschitz on $[\bref,1]$, so \eqref{eq:reference-dphi} holds almost everywhere for $\phi'$, and its right side is continuous for $t>0$; so $\phi$ and $h$ are $C^1$ on $(0,1)$ and $(\bref,1)$. Since $\phi(t)=\int_{\bref}^{1-t}h(x)h(x+t)\dd x$ and $h(x)=O(x-\bref)$, $\phi(t)=O((1-\bref-t)^2)$ as
+$t\uparrow1-\bref$, and $h'(1-\bref)=0$. In the second formula of \eqref{eq:reference-dphi} the integral is continuous in $t$, and $h'(1-t)$ jumps only at $t=1-\bref$, from $h'(\bref)$ to $0$. This gives $[\phi'']$ at $1-\bref$ and, by \eqref{eq:reference-dh}, $[h'']$; also $\phi''(0+)=-\int h'^2$, because $h'(1)=0$, and $\phi'(0+)=-\int h'h=-1/(2\aref^2)$. One more
+differentiation gives $\phi'''(t)=-\int h'(x)h''(x+t)\dd x-\frac1{\aref}h''(1-t)$ for $0<t<1-\bref$, $t\ne\bref$; here $h'$ is continuous on $(\bref,1]$, and its jump at $\bref$ is multiplied by $h'(\bref-t)=0$. The integral is continuous, $h''(1-t)=0$ for $t<\bref$ and $h''(1-t)\to-h'(\bref)/\aref^2$ for $t\downarrow\bref$. Hence
+$[\phi''']=h'(\bref)/\aref^3$ at $\bref$, and $h=(1-\phi)/\aref$ is $C^3$ on $(\bref,1-\bref)$.
+
+In \eqref{eq:reference-dW} the integral is continuous in $x$, and $W(x-1)$ jumps by $-w(\bref)$ at $x=1-\bref$ and by $w(\bref)$ at $x=1+\bref$. This gives $[W']$. In \eqref{eq:reference-ddW} the integral is again continuous. The odd function $W'$ has the jumps $w'(\bref)$ at $\pm\bref$, $-w(\bref)/\aref^2$ at $\pm(1-\bref)$; and $h'(x-\bref)$ jumps by $h'(\bref)$ at $x=2\bref$. At $x=1$ the
+functions $W'(x-1)$ and $h'(x\mp\bref)$ are continuous. This gives $[W'']$. The jumps of $\U=\aref W+W\conv h$ at $\pm\bref$ are those of $\aref W$. On $(-\bref,\bref)$, $\U''=(W\conv h)''=W'\conv h'-\frac1{\aref}W'(\cdot-1)+w(\bref)[h'(\cdot-\bref)-h'(\cdot+\bref)]$, and only the last term jumps, at $0$, by $-w(\bref)h'(\bref)$.
+The function $(W\conv h)'=W\conv h'-\frac1{\aref}W(\cdot-1)$ is continuous at $\bref$, and $W\conv h=1-\aref W$ to the right of $\bref$; so $\U'(\bref-)=-\aref w'(\bref)$. For $p$: $S_hp$ is continuous, $p$ is therefore continuous on $[\bref,1]$, and in \eqref{eq:reference-dp} only $p(1-t)$ jumps, at $t=1-\bref$, by $-p(\bref)$.
+\end{proof}
+
+\subsection{From the approximation to the exact functions}\label{app:reference-transfer}
+
+Let $\widetilde\phi=\tih\ac\tih$, let $\widetilde W$ be even, equal to $\tw$ on $[\tb,1]$ and to a further piecewise polynomial on $[1,5]$ ($59$ pieces of degree at most $23$), and put $\widetilde U=\ta\widetilde W+\widetilde W\conv\tih$. A \emph{strip} is an interval of radius $8E_b$ around
+one of the points $n+k\tb$, $n\in\Z$, $\abs k\le2$. Every break point of Table~\ref{tab:reference-breaks} lies in a strip together with the corresponding point for $\tb$, since $\abs{\bref-\tb}\le E_b$. Near a moving break point we compare corresponding one-sided traces. The additional cost of moving to the edge of a strip is bounded in Lemma~\ref{lem:transfer-rules} using the appropriate derivative on each side. This cost is added to the error outside the strips. No estimate across a discontinuity is inferred by continuity.
+
+\begin{prop}[Transfer]\label{prop:reference-transfer}
+Outside the strips the differences between the exact functions and their approximations, and between their first two derivatives, are at most the numbers of Table~\ref{tab:reference-transfer}.
+\status{paper + Certificates~\ref{cert:reference-residuals}, \ref{cert:reference-criterion}, \ref{cert:reference-table}}
+\end{prop}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+function & on & value & first derivative & second derivative\\
+\midrule
+$h$ & $[\bref,1]$ & $4.5\cdot10^{-33}$ & $5.1\cdot10^{-32}$ & $8.4\cdot10^{-31}$\\
+$\phi$ & $(0,1]$ & $8.5\cdot10^{-33}$ & $2.9\cdot10^{-32}$ & $5.2\cdot10^{-31}$\\
+$w$ & $[\bref,1]$ & $9.5\cdot10^{-32}$ & $1.1\cdot10^{-29}$ & $3.3\cdot10^{-26}$\\
+$W$ & $[1,5]$ & $3.0\cdot10^{-27}$ & $2.3\cdot10^{-26}$ & $2.2\cdot10^{-25}$\\
+$\U$ & $[0,\bref)$ & $9.5\cdot10^{-32}$ & $5.8\cdot10^{-31}$ & $5.6\cdot10^{-29}$\\
+$\U$ & $(-4,0)$ & $4.7\cdot10^{-27}$ & $3.6\cdot10^{-26}$ & $3.5\cdot10^{-25}$\\
+$p$ & $[\bref,1]$ & $8.3\cdot10^{-31}$ & $1.9\cdot10^{-29}$ & see Appendix~\ref{app:transfer}\\
+\bottomrule
+\end{tabular}
+\caption{Certified upper bounds for exact minus approximate function, outside the strips.}
+\label{tab:reference-transfer}
+\end{table}
+\begin{proof}
+Here is an estimate with explicit allowances for moving jumps. All numerical
+comparisons below are reproduced by \file{checks/propagation.py}, following
+\file{checks/reference.py}. The former uses the very same $59$ extension pieces
+as the remaining certificates (\id{wext.extend} at $500$ bits with arguments
+$5,16,24$). The input file \file{checks/extension.json} gives their knots
+and coefficients, each coefficient represented by a pair $(m,e)$ for $m2^e$.
+The optional \file{checks/extension.py} reproduces these data. Only the rational
+calculation of the residuals by \eqref{eq:rational-correlation} is needed
+for the proof.
+
+\emph{Input bounds.} In this proof only, abbreviate the upper bounds for
+$E_a,E_b,E_h,E_w$ obtained in Section~\ref{app:reference-exact} by
+\[
+ A_0=8.47303\cdot10^{-34},\qquad B_0=1.46225\cdot10^{-33},\qquad
+ e=4.47864\cdot10^{-33},\qquad u=9.40798\cdot10^{-32}.
+\]
+Put $a_-=\ta-A_0$, $H_0=1.596$, $L_0=3.455$, $W_0=1.301$, $D_0=2.93$,
+$j_0=1.415\cdot10^{-43}$ and $j_1=1.79\cdot10^{-33}$. We have
+$\norm{\tih''}\le8.8$, and on $[\tb,5]$ the three piecewise norms of
+$\widetilde W,\widetilde W',\widetilde W''$ are at most $1.30,D_0,13$,
+respectively. The sum of the jumps of $\widetilde W$ in $(\tb,5)$, including
+the join at $1$, is at most $j_1$. With
+$r_W=\ta\widetilde W+\tih\conv\widetilde W-1$ on $[1,5]$,
+\[
+ (\norm{r_W},\norm{r_W'},\norm{r_W''})\le
+ (5.43\cdot10^{-36},\,2.69\cdot10^{-32},\,6.69\cdot10^{-29}).
+\]
+Piecewise derivative estimates hold almost everywhere and extend to the
+corresponding one-sided limits. Isolated atoms in a distributional derivative
+do not count as a value of its density.
+
+\emph{The profile.} In \eqref{eq:reference-slopeconst} use
+$(A_0,e,B_0)$ for $(r_a,R_h,d)$, obtaining $E_T<10^{-27}$.
+Put $f_1=e(2T+E_T)$ and $e_1=(f_1+A_0 L_0+\varepsilon_1')/a_-$.
+Subtracting the two first equations as in Lemma~\ref{lem:reference-slope}
+bounds the errors of $\phi'$ and $h'$ by $f_1,e_1$ on their common domains.
+On the unmatched interval the slope bound for $h$ or $\tih$ applies.
+Thus $\abs{h'}\le L_0$ and $\int\abs{h'-\tih'}\le l:=0.84e_1+B_0L_0$.
+Lemma~\ref{lem:profile} gives $h'\ge0$ on $[\bref,1]$ and
+$\int\abs{h'}=1/\aref<H_0$. By \eqref{eq:reference-dphi} and
+\eqref{eq:reference-dh}, $h''$ is a difference of two nonnegative terms,
+each at most $L_0/a_-^2<9$. For values of $\phi$ the error is at most
+$2e\cdot0.935$, by expanding the difference of the two products. For
+$\phi''$ and $h''$ use respectively
+\[
+ f_2=2L_0 l+H_0e_1+L_0e+4L_0j_0,\qquad
+ e_2=(f_2+8.8A_0+\varepsilon_1'')/a_- .
+\]
+Indeed the integral of the product of first derivatives costs $2L_0l$.
+The term at $1-t$ is on the corresponding side of the left endpoint off
+the strip at $1-\bref$. Interior jumps and the jump of $\tih$ at $\tb$
+have total size at most $j_0$. Differentiating once in each variable gives
+at most $2L_0j_0$ in the density from these jumps, covered by the last term.
+
+\emph{The extension in value.} We first bound $W-\widetilde W$ at all
+points of common support. Set $d_{-1}=d_0=u$ and, for $1\le i\le25$, take
+\begin{equation}\label{eq:two-cell}
+ d_i=\max\left\{d_{i-1},
+ \frac{0.045d_{i-1}+0.890d_{i-2}
+       +2B_0 H_0 W_0+(e+A_0)W_0+\norm{r_W}}{a_-}\right\}.
+\end{equation}
+Then $d_i$ works through $1+0.16i$. Indeed the integral in
+\eqref{eq:reference-Wrec} samples only earlier cells, since $\bref>0.16$.
+At most $L_0(0.16)^2/2<0.045$ of the mass of $h$ lies below $0.32$, by
+$h(\bref)=0$. The rest samples points at least two cells earlier.
+As $\int h<0.935$ and $d_{i-2}\le d_{i-1}$, the first two terms in the
+numerator suffice on common support. Where one function vanishes because
+of a displaced endpoint, use $H_0W_0$ over at most $2B_0$ of length.
+The terms with $e,A_0$ multiply the approximation. Induction uses only
+$W_0$ on the initial unmatched interval. Direct iteration gives
+$d_{25}<2.636\cdot10^{-29}$, in particular $\norm W\le W_0$ on $[-5,5]$.
+Consequently \eqref{eq:reference-dW} gives $\abs{W'}\le2H_0W_0/a_-<7$
+there, including both sides of any moving break point.
+
+\emph{Derivatives of the convolution.}
+Write $C=W\conv h$. If the error of $W$ on the part of its common support
+in use is $v$, and that of $W'$ is $v_1$ off its displaced jumps, the
+errors of $C'$ and $C''$ off the respective strips are at most
+\begin{align*}
+ B_1(v)&=2H_0v+W_0e+2L_0B_0W_0+W_0l+2W_0j_0,\\
+ B_2(v_1)&=2H_0v_1+D_0e+60L_0B_0+D_0l\\
+ &\quad +2\bigl((u+7B_0)L_0+W_0(e_1+9B_0)\bigr)+4j_1L_0+2D_0j_0 .
+\end{align*}
+To see this, differentiate first on $h$, then on $W$. Away from jumps,
+\[
+ C'=h'\conv W-W(\cdot-1)/\aref,\qquad
+ C''=h'\conv W'-W'(\cdot-1)/\aref
+       +w(\bref)\bigl(h'(\cdot-\bref)-h'(\cdot+\bref)\bigr).
+\]
+The two appearances of $H_0$ pay for $\int\abs{h'}$ and $1/\aref$.
+The reciprocal error is at most $e$, by the constant tails. In $C'$ the only
+displaced jumps in $W$ are at $\pm\bref$. Thus the estimate for $W'$ by
+the first equation of \eqref{eq:reference-dW} works everywhere on common
+support except between each of $\pm(1\pm\bref)$ and its approximation.
+Including the two support endpoints, the exceptional intervals for $W'$
+have total length at most $6B_0$. There use $7+D_0<10$, giving $60L_0B_0$.
+For the traces use $\abs{w(\bref)-\tw(\tb)}\le u+7B_0$, and compare
+$h'(x\mp\bref)$ with $\tih'(x\mp\tb)$ using the exact slope bound $9$
+for $h'$ on either side of $\bref$. No crossing occurs off the strips.
+The remaining terms pay for either sign of the interior jumps of the
+approximations. Products of two jump measures contribute only atoms.
+
+It follows that the derivative errors for $w$ are bounded by
+\[
+ u_1=(B_1(u)+A_0D_0+\varepsilon_3')/a_-,\qquad
+ u_2=(B_2(u_1)+13A_0+\varepsilon_3'')/a_- .
+\]
+On $[0,\bref)$ use the value estimate $r_U$ in
+\eqref{eq:reference-dualconst} with $(u,e,B_0)$ in place of $(r_w,R_h,d)$,
+and $B_1(u),B_2(u_1)$ for the derivatives. On $[1,5]$ take
+\begin{align*}
+ v&=d_{25},\qquad
+ v_1=\max\{u_1,(B_1(v)+A_0D_0+\norm{r_W'})/a_-\},\\
+ v_2&=\max\{u_2,(B_2(v_1)+13A_0+\norm{r_W''})/a_-\}.
+\end{align*}
+Finally for $-4<x<0$ apply $\U=\aref W+C$ directly on this interval.
+The bounds are $(\ta+A_0+0.935)v+(e+A_0)W_0+2B_0H_0W_0$ for the value
+and $(\ta+A_0)v_i+A_0 D_i+B_i(v_{i-1})$ for orders $i=1,2$,
+where $v_0=v$, $D_1=D_0$, $D_2=13$. Here $x-1\ge-5$.
+
+\emph{The direction.} Step~2 of Lemma~\ref{lem:reference-convex} at
+$(\aref,h)$ bounds the error of $p$ on common support by
+\[
+ e_p=\Rn\bigl(\varepsilon_4+\varepsilon_2+g_p+
+                    e(1+2P_1+2B_0P)+A_0P\bigr),
+\]
+with $d=B_0$ in $g_p$. Subtracting \eqref{eq:reference-dp}, using
+$\int\abs{h'}<H_0$ twice and covering each unmatched interval by $B_0$,
+gives the derivative bound
+\[
+ \bigl(e_1+3H_0e_p+2L_0 B_0\cdot5.283+2Pl+Pe+
+     2Pj_0+24.29A_0+\norm{r_4'}\bigr)/a_-.
+\]
+The rational check gives $\norm{r_4'}\le10^{-36}$, $e_p<6.016\cdot10^{-31}$
+and derivative error below $5.631\cdot10^{-30}$. All these estimates
+fit the stated allowances, including the finer ones used in
+Table~\ref{tab:transfer-errors}.
+\end{proof}
+
+\clearpage
+\subsection{Certified values}\label{app:reference-table}
+
+\begin{certificate}{reference}{Values, derivatives and ranges of the reference functions}\label{cert:reference-table}
+\certfield{Statement} The entries of Tables~\ref{tab:reference-transfer} and~\ref{tab:reference-values} are correct. In Table~\ref{tab:reference-values} a decimal number differs from the exact value by at most one unit of its last digit, and a range $[u,v]$ is the exact range up to the same error at each end.
+\certfield{Arithmetic} Ball arithmetic (500 bits) on the piecewise polynomials: values at break points and integrals exactly, zeros by bisection with a certified sign of the derivative, ranges by certified monotone pieces. To every ball the program adds $10^{-24}$ ($10^{-22}$ for $\U$ on the negative axis), which exceeds the sum of the transfer error of Table~\ref{tab:reference-transfer} and the effect of the strips.
+\certfield{Success} The program prints the enclosures; the relations in the third column hold inside the balls. The residual of $\widetilde W$ on $[1,5]$ is at most $5.44\cdot10^{-36}$.
+\certfield{Used in} \eqref{eq:reference-Uquad}, Appendix~\ref{app:auxiliary}, Sections~\ref{sec:cluster} and~\ref{sec:gapexcess}.
+\end{certificate}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{50mm}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{45mm}@{}}
+\caption{Certified values of the reference functions.}\label{tab:reference-values}\\
+\toprule
+quantity & value & exact relation or remark\\
+\midrule
+\endfirsthead
+\toprule
+quantity & value & exact relation or remark\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$1/\aref$;\ \ $1/\aref^2$ & $1.595912488647$;\ \ $2.546936671418$ & \\
+$h'(\bref)$;\ \ $\beta:=\aref h'(\bref)$ & $3.062509132217$;\ \ $1.918970591435$ & $\beta=-\phi'(\bref)$\\
+$h''(\bref)$;\ \ $h''(1-\bref-)$ & $5.373232019896$;\ \ $-7.800016815398$ & $h''(1-\bref-)=-h'(\bref)/\aref^2$\\
+range of $h'$ on $[\bref,1-\bref]$ & $[0,\,3.454308742695]$ & maximum at $0.304247279992$\\
+range of $h''$ on $(\bref,1-\bref)$ & $[-8.797905611172,\,5.373232019896]$ & witness at $0.69575272$\\
+$\int h$;\ \ $\int h^2$ & $0.934417047493$;\ \ $1.258296575594$ & $\mref-\aref$;\ \ $\phi(0)$\\
+$\int h'^2$;\ \ $\int xh$ & $4.563826481206$;\ \ $0.640427178328$ & \\
+\midrule
+$w(\bref)=\min w$;\ \ $\aref w(\bref)$ & $0.161928485356$;\ \ $0.101464514193$ & $\aref w(\bref)=1-\U(\bref-)$\\
+$w(1)=\int w$;\ \ $\max w$ & $0.780508910552$;\ \ $1.298275045879$ & $\frac12\mref$;\ \ at $0.699718175250$\\
+$w'(\bref)$;\ \ $w'(1-)$ & $1.943627471567$;\ \ $-2.774306224479$ & \\
+$w'(1-\bref\mp)$ & $-1.681150553722$;\ \ $-2.093572151221$ & left; right\\
+range of $w'$ on $[\bref,1]$ & $[-2.774306224479,\,2.920979429341]$ & witness at $0.34677505$\\
+$w''(\bref)$;\ \ range of $w''$ & $9.407068022818$;\ \ $[-12.944993046911,\,9.407068022818]$ & \\
+$\int w^2$ & $0.822340939366$ & \\
+range of $W$ on $[1,1.2]$ & $[0.2265322627,\,0.7805089106]$ & \\
+range of $W'$ on $(1,1+\bref)$ & $[-2.915436780788,\,-2.774306224479]$ & \\
+range of $W''$ on $(1,1+\bref)$ & $[-2.662993546769,\,1.380364871506]$ & \\
+range of $W''$ on $(1+\bref,2-\bref)$ & $[-5.153138216876,\,12.784027577382]$ & \\
+\midrule
+range of $\phi'$ on $(0,\bref)$ & $[-1.918970591435,\,-1.273468335709]$ & ends: $-\beta$ at $\bref$, $-1/(2\aref^2)$ at $0+$\\
+range of $\phi''$ on $(0,\bref)$ & $[-4.563826481206,\,-3.366871340453]$ & ends: $-\int h'^2$ at $0+$, $-\aref h''(\bref)$ at $\bref$\\
+range of $\phi'$ on $(\bref,1-\bref)$ & $[-2.164472530461,\,0]$ & $\phi'=-\aref h'$\\
+range of $\phi''$ on $(\bref,1-\bref)$ & $[-3.366871340453,\,5.512774462109]$ & \\
+$\phi''(1-\bref-)$ & $4.887496570700$ & $h'(\bref)/\aref$\\
+$\int_0^{\bref}\sigma_a$;\ \ $\sigma_a(0)$ & $0.022074054157$;\ \ $0.258296575594$ & $\frac12(\mref^2-2-\aref^2)$;\ \ $\int h^2-1$\\
+$\sigma_a(0)/\bref$ & $1.612366753317$ & lower constant in \eqref{eq:reference-Uquad}\\
+\midrule
+$\U(\bref-)$;\ \ $\U'(\bref-)$ & $0.898535485807$;\ \ $-1.217878477293$ & $\U'(\bref-)=-\aref w'(\bref)$\\
+range of $\U''$ on $(0,\bref)$ & $[-8.359192436786,\,-6.552664878537]$ & ends: at $0+$, at $\bref-$\\
+range of $\U''$ on $(-\bref,0)$ & $[-7.863284971618,\,-6.544552552]$ & ends: at $0-$, at $-\bref+$\\
+$\U(-\bref+)$;\ \ $\U(-\bref-)$ & $0.902015198524$;\ \ $1.003479712718$ & \\
+\midrule
+$p(\bref)=\max p$;\ \ $\min p$ & $5.282904404162$;\ \ $-3.64806549728$ & \\
+$\int\abs p$ & $\le2.6403$ & \\
+$\Vtwo:=-\int w\,(p+p\ac p)$ & $2.301765075817$ & \\
+$c_0:=\int_{\bref}^1w\,\phi''$ & $2.463570223166$ & $w'(1-)-\aref\U''(0+)$\\
+$w(\bref)\,\beta$ & $0.310736001313$ & $\aref w(\bref)\,h'(\bref)$\\
+\end{longtable}}
+
+\paragraph{Ranges and one-sided traces.}
+The rational check in \file{checks/reference_values.py} reads the middle column of
+Table~\ref{tab:reference-values} directly from the source. It bounds each
+polynomial range by Bernstein coefficients and also requires witnesses near
+each stated endpoint, allowing a one-sided limit. For a printed decimal it
+subtracts $10^{-20}$ from the tolerance of one last-place unit before testing
+the approximations. The two zeros of $h'$ and $\phi'$ at the end of the
+nonconstant part follow exactly from Lemma~\ref{lem:reference-breaks}.
+
+Here is why $10^{-20}$ suffices. The off-strip estimates are below $10^{-24}$.
+The total variation of the ordinary derivative $h'$ extended by zero is at
+most $9+3.455<13$. By \eqref{eq:reference-dphi}, $\phi''$ is Lipschitz with
+constant $3.455\cdot13+1.596\cdot9<60$ on either side of $1-\bref$ for
+positive arguments. Hence $h''$ has Lipschitz constant below $100$ between
+break points. On the ranges used in the table, \eqref{eq:reference-ddW} gives
+$\abs{W''}\le(2\cdot1.596\cdot7+2\cdot1.301\cdot3.455)/a_-<51$
+on positive support and by evenness on its reflection. In the expression for
+$C''$ above, translation of $h'$ in the integral costs at most $7\cdot13$
+per unit distance. The remaining terms cost at most
+$1.596\cdot51+2\cdot1.301\cdot9$. Thus $C''$ and $W''$ have Lipschitz
+constants below $200$ and $320$, respectively, between break points.
+Likewise \eqref{eq:reference-dp} gives $\abs{p'}<47$ and a piecewise
+Lipschitz bound $(9+2\cdot5.283\cdot13+1.596\cdot47)/a_-<400$ for $p'$.
+
+All corresponding one-sided slopes needed from the approximations are
+below $1000$ in absolute value, checked directly on their pieces. At each
+moving endpoint compare from the common side at distance $8B_0$ from
+the approximate endpoint. The two paths have length at most $10B_0$
+each and meet no other polynomial node. Thus $10^{-24}+20000B_0<10^{-22}$
+suffices for the one-sided comparisons, both from an exact point to an
+approximate point and conversely. This compares infima and suprema even
+when a discontinuity moves. On the intervals of integration in the table,
+each displaced jump contributes at most its width times the two absolute
+bounds. There are fewer than $20$ such jumps in any integral, of size
+below $100$ for the integrands in use. The products, integrals, and division
+by $\bref>0.16$ in the table are consequently covered by $10^{-20}$.
+For $\Vtwo$ one may also expand the two products and apply
+Lemma~\ref{lem:reference-correlation}(c), using
+$\norm{p-\tp}_1\le 6.016\cdot10^{-31}+5.283B_0$.
+For $c_0$ use the final identity below.
+
+The endpoint extremizers in the table follow from $\tw'>1/2$ and
+$\tp'<-9$ up to $0.17$, followed by $\tw\ge0.17$ and $\tp\le5.2$.
+The two interior maxima located to twelve places are bracketed by the
+opposite derivative signs at distance $10^{-12}$ and beyond on either
+side, with margin $10^{-14}$ before transfer. For the two locations
+marked as witnesses we check the displayed value there. The endpoint
+remarks on ranges give traces to the indicated precision.
+
+\paragraph{Proof of \eqref{eq:reference-Uquad}.}
+For $0<t<\bref$, $h'(1-t)=0$ and $h'\ge0$. Hence
+$\phi''(t)=-(h'\ac h')(t)\le0$ by \eqref{eq:reference-dphi}.
+The chord and tangent at the ends of this interval give
+\[
+  \frac{\sigma_a(0)}{\bref}(\bref-t)\le\sigma_a(t)
+  \le\aref h'(\bref)(\bref-t).
+\]
+The two constants are enclosed in Table~\ref{tab:reference-values}.
+
+By Lemma~\ref{lem:reference-identities}, $\U(0)=1$ and $\U'(0)=0$.
+For $0<s<\bref$ we have
+\begin{equation}\label{eq:reference-Taylor}
+ 1-\U(\pm s)=-\int_0^s(s-t)\U''(\pm t)\dd t .
+\end{equation}
+Define $P_\pm(s)$ by the right side with the ordinary piecewise
+derivative $\widetilde U''$ in place of $\U''$. Compute two primitives
+in succession, matching their values at every node and starting at zero.
+This convention discards jumps of the approximation and of its first
+derivative. Direct Bernstein bounds on the polynomial differences give,
+including the endpoint $s=0$,
+\[
+ \begin{aligned}
+ 3.9537076441\,s^2&\le P_+(s)\le4.1795962184\,s^2,\\
+ 3.8181157391\,s^2&\le P_-(s)\le3.9316424859\,s^2
+ \end{aligned}
+ \qquad(0\le s\le\tb).
+\]
+The ordinary second derivatives differ by less than $10^{-20}$ throughout
+$0<t<\min(\tb,\bref)$, apart from finitely many nodes. Indeed at either
+end we use the preceding same-side estimate. The error in the integral
+is at most $10^{-20}s^2/2$. If $\tb<\bref$, the remaining interval has
+length at most $B_0$. There $\abs{\U''}\le100$ by the formula for $C''$,
+so the derivative of $(1-\U(\pm s))/s^2$ is bounded by $200/s$ by
+\eqref{eq:reference-Taylor}. Its variation on that interval is less than
+$10^{-28}$. This proves all of \eqref{eq:reference-Uquad}.\qed
+
+\paragraph{The number $c_0$.}
+Since $\phi''=-\aref h''$ on $(\bref,1-\bref)$ and $\phi''=0$ on $(1-\bref,1)$, one has $c_0=-\aref\int_{\bref}^1wh''$; formula \eqref{eq:reference-ddU} as $x\to0+$ and an integration by parts give $c_0=w'(1-)-\aref\U''(0+)$. The number $c_0$ is the coefficient of the main term of the cluster budget (Section~\ref{sec:cluster}).

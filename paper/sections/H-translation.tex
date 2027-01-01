@@ -1,0 +1,548 @@
+% Alternative proof of the two integrated inequalities.
+\subsection{A shorter verification by translation}\label{app:translation}
+
+Here is a second way to obtain exactly the two integrated estimates
+used in Section~\ref{sec:asm-local}. It bypasses the grids for the laws,
+couplings and widths in Certificates~\ref{cert:gapexcess-large}
+and~\ref{cert:gapexcess-small}(a). We keep those computations for the
+sharper pointwise bounds in Table~\ref{tab:gap-results}. Only the
+following weaker pointwise results are needed for this proof.
+
+\begin{thm}[Translation estimates]\label{thm:translation}
+With the hypotheses and notation of Theorems~\ref{thm:gap}
+and~\ref{thm:excess}, take $C_0=0.00044696$ in the Legendre regime
+and $C_0=0.00021847$ in the other regime, including $V=0$. For each
+component $i$ and every law under consideration,
+\begin{align}
+ \gamma\Qg(L^{(i)}_x)&\le\nk(x)+C_0\,\one_{(0,0.02)}(x)
+        &&(0<x<\bref),\label{eq:translation-n}\\
+ e_0\Qe(E^{(i)}_t)&\le0.0453<0.058\le\Ce(t)
+        &&(\bref\le t\le1).\label{eq:translation-e}
+\end{align}
+Consequently \eqref{eq:gap-final} and \eqref{eq:gap-excfinal} hold.
+\status{paper, polynomial checks and Lean for the final inequalities}
+\end{thm}
+
+Write $u=\alpha'$, $c=\Wa(\bref)$, $c_1=\hap(1)$ and
+$I=[\bref-0.055,1.055]$. Put
+\[
+ s^2=\EE S^2,\qquad t_2=\EE T^2=s^2+2V,\qquad
+ s^2\le0.000174,\qquad t_2\le0.000207 .
+\]
+For the last two bounds use $s^2=p_2V/\theta$ in each row of
+Table~\ref{tab:kernels}. For $V\le\Vs$ we can use $s^2<2.74\cdot10^{-7}$.
+
+\paragraph{1. Absorbing the jump into one correlation.}
+On $[-0.16,\bref+0.11]$ put
+\[
+ D(v)=(\Wa\ac\hap)(v),\qquad R(v)=(w^c_{\alpha'}\ac\hap)(v),\qquad
+ H(v)=\int_{\bref}^{\bref+v}\hap .
+\]
+Only arguments $\xi-v\in[-0.11,1.16]$ of the first factor occur.
+In particular the negative branch of $W$ cannot be reached.
+The relations
+\[
+ D(v)=(W\conv\hap)(v)-u(Y\ac\hap)(v)
+     =R(v)+c\left(\int\hap-H(v)\right)
+\]
+follow from evenness and the definition of $w^c_{\alpha'}$.
+In part (a) of the proof of Proposition~\ref{prop:gap-smallV-n},
+collect the terms involving $W\conv\hap$ and $Y\ac\hap$.
+They sum to $\EE[D(T)-D(x+S)]$. The term at $\bref$ is
+$-c\,\EE[H(x+S)-H(S)]$. Their sum is therefore exactly
+\begin{equation}\label{eq:translation-cancel}
+ \EE[D(S+Z)-D(S)]+\EE[R(S)-R(x+S)] .
+\end{equation}
+This identity removes the large slope jump at zero from the
+correlation evaluated at the moving point $x$. It holds for atomic laws.
+
+We give the polynomial checks for this argument next. A tilde denotes
+the functions built from the approximations, at the \emph{same} $u$.
+The range used for $u$ is $[-0.004679,0.006212]$. Write $j(f)$ for
+the sum of the absolute interior jumps of a piecewise smooth function.
+All derivative bounds below hold on the smooth pieces.
+\begin{certificate}{checks/translate.py}{Translated potentials and quadratic costs}
+\label{cert:translation}
+\certfield{Statement}
+The following are uniform bounds.
+\[
+\begin{array}{c|c|c}
+\text{function and window}& \text{derivative bounds}&\text{jumps}\\\hline
+ \widetilde D,\ [-0.16,0.16]& \widetilde D''\ge-9&
+     j(\widetilde D')\le0.00653\\
+ \widetilde R,\ [-0.11,0.16]& \widetilde R'''\le20&
+     j(\widetilde R'')\le0.065\\
+ \widetilde R,\ [-0.11,\tilde b+0.11]&\widetilde R'''\le32&
+     j(\widetilde R'')\le0.86
+\end{array}
+\]
+On its full window $j(\widetilde R')<10^{-22}$. Also
+\[
+ \widetilde R(0)-\widetilde R(x)\ge3.42x^2-0.00061x-10^{-16}
+      \quad(0\le x\le\tilde b),\qquad
+ \widetilde C^0(t)\ge0.083+10^{-8}\quad(\tilde b\le t\le1).
+\]
+On $I$ define
+\[
+ E^-_t(r)=\frac{\mref^{-1}-W(t-r)+uY(\abs{t-r})}{\sqrt{\Lambda(r)}}
+                 +\sqrt{\Lambda(r)}\,\hap(t-r),\qquad
+ E^+_t(r)=\sqrt{\Lambda(r)}\,\hap(t+r).
+\]
+For the \emph{exact} functions and directions in the costs on $I$,
+\begin{equation}\label{eq:translation-duals}
+\begin{gathered}
+ \sqrt{\Qst_{\mathrm g,I}(L^0_x)}\le\min(0.74,0.005+6x)\quad(0\le x\le\bref),\\
+ \sqrt{\Qst_{\mathrm e,I}(E^-_t)}\le4.5,\qquad
+ \sqrt{\Qst_{\mathrm e,I}(E^+_t)}\le3.6\quad(t\in I).
+\end{gathered}
+\end{equation}
+Here $L^0_x$ always means \eqref{eq:gap-L0}, with no smoothing.
+
+\certfield{Arithmetic}
+The program \file{checks/translate.py} constructs univariate polynomials
+on exact rational partitions. For $\widetilde D,\widetilde R$ and
+$\widetilde C^0$ it computes the two endpoints and the middle Bernstein
+coefficient in $u$. For a quadratic $P$ on $[l,r]$ the latter is
+$2P((l+r)/2)-(P(l)+P(r))/2$. A bound on the three coefficients proves
+the bound everywhere, also for the convex sums of absolute jumps.
+For a quadratic cost it suffices to take the two endpoints since the
+vector is affine in $u$. The code uses the polynomial identity for
+correlations described in Appendix~\ref{app:reference}, with Arb in
+place of single rational coefficients. Bounds on entire polynomial
+pieces use Bernstein coefficients and subdivision. The tests of
+\eqref{eq:translation-duals} leave $10^{-8}$ in each \emph{squared}
+cost. We give both the scalar products and the error comparison below.
+
+\certfield{Used in}
+Theorem~\ref{thm:translation}. The calculation reads no tables of
+previously computed quadratic costs and uses no assumed regularity of
+a law of displacements.
+\end{certificate}
+
+\paragraph{2. Scalar products for the certificate.}
+All the following identities can be used with the stored data, replacing
+$\bref,\aref,\mref$ by their approximations throughout. Write
+$[f,g](x)=\int f(r)g(r+x)\dd r$ and set
+\[
+ M_-= \one_I/\Lambda,\qquad M_+=\one_I\Lambda,\qquad
+ o=w^c_{\alpha'}\one_I,\qquad i=(h^c_{\alpha'}-c_1)\one_I .
+\]
+Here $M_\pm$ are weights, unrelated to the filters $M_i$.
+For $x\ge0$ the two numerators in $L^0_x$ are
+$o(r)-o(r-x)$ and $i(r+x)-i(r)$. These formulas hold on $I$
+since $o$ vanishes to the left of $\bref$ and $i$ vanishes to the right
+of $1$. Thus
+\begin{align*}
+ \norm{L^0_x}_{I}^2
+  ={}&\int(M_-o^2+M_+i^2-2oi)+[o^2,M_-](x)+[M_+,i^2](x)\\
+    &-2[o,M_-o](x)-2[M_+i,i](x)+4[o,i](x)-2[o,i](2x).
+\end{align*}
+For example, the last term comes from $o(r-x)i(r+x)$.
+Its support already forces $r\in I$. Given a direction $d$ supported in
+$[\bref,1]$, put $d_-=d/\sqrt\Lambda$ and $d_+=d\sqrt\Lambda$.
+The corresponding scalar product is
+\[
+ \int (o d_--i d_+)-[o,d_-](x)+[d_+,i](x).
+\]
+Take $d=f_1,L_{\bref}$ and orthonormalize as in
+\eqref{eq:coercivity-omega}. The cancellation of square roots leaves
+only weights $1,\Lambda,\Lambda^{-1}$.
+
+For the excess set $O(z)=\mref^{-1}-W(z)+uY(\abs z)$ on $[-1,1]$,
+zero elsewhere. This is sufficient since $\abs{t-r}\le1-\bref+0.11<1$
+on $I^2$. The norms squared are
+\[
+ (M_-\conv O^2+M_+\conv\hap^2+2\one_I\conv(O\hap))(t),\qquad
+ [M_+,\hap^2](t).
+\]
+The two scalar products with $d$ are $(d_-\conv O+d_+\conv\hap)(t)$
+and $[d_+,\hap](t)$. This proves all the formulas used in the code.
+
+\paragraph{3. Error comparison.}
+In the squared costs the degree $48$ exponential is used on
+$\abs{4(r-\tilde b)}<4$. The uniform error is at most
+$2\cdot4^{49}/49!<10^{-32}$. Clamp an argument $x$ or $t$ to its
+approximate interval when necessary. The change is at most
+$E_b<1.463\cdot10^{-33}$. The following loose accounting suffices.
+Compare integrands in the original scalar products before expanding
+them. Each factor is one of the two directions before
+orthonormalization, a vector $L^0_x,E^\pm_t$, or one of the
+functions under a correlation in part 1 or in $C^0$. The factors are
+bounded by $100$. Outside the strips in Appendix~\ref{app:transfer}
+they differ by less than $10^{-20}$. Indeed the first derivatives
+needed for the directions have errors below $10^{-23}$, the weights
+and their inverses are below $25$, and the shifted arguments move by
+at most $3E_b$. Use the right trace at $\bref$ and the left trace
+at $1$ in the constant terms. For $1/\mref$ use
+$\tilde a+\int\tilde h$ in the denominator, greater than $1$ and
+within $10^{-28}$ of $\mref$.
+Each product has fewer than $10^4$ strips of width at most $16E_b$,
+including the changing endpoints. Indeed there are at most $20$
+shifted factors with at most $150$ knots apiece, and all their
+arguments have slope $1$ or $-1$ in the integration variable.
+All intervals have length less than $3$. Even allowing for sums of
+ten such products, each integral changes by less than $10^{-16}$.
+This applies also to the values of $D,R,C^0$ and requires no
+comparison of the derivatives of the two potentials.
+
+For clarity, let $d_1',d_2'$ be the scalar products with $f_1,L_{\bref}$
+and let $g_{ij}$ be their Gram matrix. In projecting, use
+$c_1'=d_1'/\sqrt{g_{11}}$ and
+\[
+ c_2'=\frac{d_2'-d_1'g_{12}/g_{11}}
+             {\sqrt{g_{22}-g_{12}^2/g_{11}}}.
+\]
+The numerical bounds of Section~\ref{sec:coercivity} give
+$32<g_{11}<34$, $\abs{g_{12}}<4.1$ and
+$g_{22}-g_{12}^2/g_{11}>0.08$. The same bounds hold for the
+approximate data. Moreover $g_{22}=n_2^2+\ip{L_{\bref}}{\omega_1}^2<1$
+by \eqref{eq:coercivity-omegaconst}. Every vector being projected has
+norm less than $20$ by its formula and Tables~\ref{tab:gap-window}, \ref{tab:gap-c2}.
+Thus $\abs{d_1'}<120$, $\abs{d_2'}<20$, $\abs{c_i'}<20$.
+Perturbing the five inputs by $10^{-16}$ changes either projection
+by less than $10^{-13}$ by the displayed formulas. Indeed the change of the second denominator
+squared is bounded by $2\cdot10^{-16}$ since $|g_{12}|/g_{11}<0.13$.
+The change of its numerator is bounded by $6\cdot10^{-16}$ using
+$|d_1'|/g_{11}<3.75$. Divide the latter bound by $\sqrt{0.08}$ and
+add at most $20\cdot 2\cdot10^{-16}/(2\cdot0.08)$ for the relative
+change in the denominator. The coefficients in the quadratic cost
+are at most $28$, so the error is below $10^{-8}$,
+including the change in the affine bound at the clamped point.
+This proves the asserted transfer of \eqref{eq:translation-duals}.
+
+\paragraph{4. Smoothing the couplings.}
+Evenness gives a particularly short argument for the excess. Changing
+$t$ to $t-v$ introduces the same translation in the three arguments
+$t-r$, $r-t$ and $t+r$, up to reflection of $v$. More precisely
+\[
+ E^{(i)}_t=\int M_i(v)\bigl(E^-_{t-v}+E^+_{t-v}\bigr)\dd v
+        \quad\text{on } I_\delta .
+\]
+This also holds for a point mass. The triangle inequality in the dual
+norm, Lemma~\ref{lem:gap-domain} and \eqref{eq:translation-duals} give
+\begin{equation}\label{eq:translation-excess-coupling}
+ \sqrt{\Qe(E^{(i)}_t)}\le1.08(4.5+3.6).
+\end{equation}
+For the second row of Section~\ref{sec:gap-results}, including its endpoints,
+Proposition~\ref{prop:gap-smallV-L} gives
+$\norm{L^{(i)}_x-L^0_x}_{I_\delta}\le0.0281554$.
+Its moment assumptions have already been checked in Lemma~\ref{lem:gap-moments}.
+We next obtain $0.0283$ for all five remaining profiles.
+
+Write $M(v)=\prf(v/\delta)/\delta$ with the polynomial set to zero
+off $[-1,1]$. On this unit interval put
+\[
+ P(v)=\int_{\abs v}^1\prf(z)\dd z,\qquad
+ B(v)=\int_{\abs v}^1(z-\abs v)\prf(z)\dd z .
+\]
+The absolute errors of smoothing a step and a ramp at the origin are
+$\abs{P(v/\delta)}$ and $\delta\abs{B(v/\delta)}$ almost everywhere.
+This follows by integrating the two halves of $M$ and using
+$\int M=1$, $\int zM(z)\dd z=0$. Define
+\[
+ \begin{aligned}
+ P_\delta&=\sqrt\delta\,\norm P_2,&
+ B_\delta&=\delta^{3/2}\norm B_2,&
+ D_\delta&=\delta^2\int_{-1}^1 z^2\abs{\prf(z)}\dd z .
+ \end{aligned}
+\]
+Use the jump bounds from Lemma~\ref{lem:gap-Xi} with
+$\abs u\le0.006212$. Let $N$ be its upper bound for $N_o+N_i$
+and $A'$ the sum of the derivative jump bounds with the square-root
+weights at the jumps themselves. Set $j=0.006212\cdot5.282905$.
+The error from the first two differences of \eqref{eq:gap-L},
+without $\Xi$, is at most
+\begin{equation}\label{eq:translation-M}
+ 2\ee^{2\delta}
+ \left(\sqrt{\Lambda(\bref)}\,jP_\delta+
+            A' B_\delta+\tfrac12 N D_\delta\right).
+\end{equation}
+Indeed, after removing steps and ramps, apply the integral Taylor
+formula and Minkowski to the ordinary second derivatives. Translation
+by at most $\delta$ changes a square-root weight by a factor at most
+$\ee^{2\delta}$. The additional translations $r-x$ of the outer
+function and $r+x$ of the inner one both supply the factor
+$\ee^{-2x}\le1$ upon changing variables. This proves the factor $2$.
+The continuation at $1$ in $h^c_{\alpha'}$ has zero slope on both
+sides. For the other terms the largest required argument of $W,Y$ is
+$1+2\delta\le1.11$.
+
+In the estimate for $\Xi$ use the proof of Lemma~\ref{lem:gap-Xi},
+with two refinements. The factor $\ee^{2\cutp}$ is needed only for
+the ordinary second derivatives since the jump weights are already
+maximized over the enlarged intervals. For the jumps of the functions
+the supports within $\delta+\cutp$ of $\bref$ and $1$ are disjoint.
+Use the Euclidean norm of their two charges before applying Minkowski
+to the law. In detail let
+\[
+ J_0=\left[\left(\frac{0.19856}{\sqrt{\Lambda(\bref-\delta)}}
+       +j\sqrt{\Lambda(\bref+\delta+\cutp)}\right)^2+
+         1.60783^2\Lambda(1+\delta)\right]^{1/2}
+\]
+and take $J_1$ to be the bound on $\Sigma_1$ in that lemma. Then
+\begin{equation}\label{eq:translation-Xi}
+\begin{aligned}
+ \norm{\Xi}_{I_\delta}
+ \le{}& V\left(\ee^{2(\cutp+\delta)}\norm\prf_1 N+
+       \frac{\norm\prf_2}{\sqrt\delta}J_1+
+       \frac{\norm{\prf'}_2}{\delta^{3/2}}J_0\right)\\
+ &+(2V)^{3/4}\sqrt{2/3}\,\frac{\abs{\prf(1)}}\delta\,J_0 .
+\end{aligned}
+\end{equation}
+The same disjointness applies separately to the densities and the two
+endpoint masses of $M'$. Substituting $V=\theta(\delta/\Delta)^2$
+makes every power of $\delta$ on the right positive. All weight maxima
+are nondecreasing. Thus both \eqref{eq:translation-M} and
+\eqref{eq:translation-Xi} can be checked at $\delta=0.055$.
+
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Profile & A & B & C & G43 & G80c\\
+\midrule
+\eqref{eq:translation-M}, at most & .009996 & .007662 & .005238 & .001941 & .000917\\
+\eqref{eq:translation-Xi}, at most & .018232 & .015846 & .013740 & .009158 & .006583\\
+\bottomrule
+\end{tabular}
+\end{center}
+For this table \file{checks/translation_kernels.py} uses the five
+polynomials of Appendix~\ref{app:kernels}. It integrates the squares
+by rational arithmetic and bounds the absolute first and second
+moments by the same Bernstein construction as \file{checks/legendre.py}.
+In particular $\int\abs{M_i}\le1.08$ for each component. The program
+also integrates $\prf\conv\prf$ on unit intervals to give
+\begin{equation}\label{eq:translation-central}
+ P(\abs S<0.01)\ge0.54,\qquad P(S\ge0.06)\le0.0005 .
+\end{equation}
+These intervals are least favourable at $\delta=0.055$ by (K1).
+For the other regime \eqref{eq:translation-central} follows directly
+from $s^2\le2.74\cdot10^{-7}$, including $S=0$.
+
+Finally $1/(2\sqrt{0.010})=5$. The triangle inequality, the bound
+$5\cdot0.0283<0.1425$ and \eqref{eq:translation-duals} give
+\begin{equation}\label{eq:translation-upper}
+ \Qg(L_x^{(i)})\le Q(x):=\min\{(0.1475+6x)^2,\,0.8825^2\}.
+\end{equation}
+
+\paragraph{5. The price of the excess.}
+In $C(t)-C^0(t)$ apply Lemma~\ref{lem:gap-perturbation} exactly as
+in Proposition~\ref{prop:gap-smallV-e}, now with
+$s^2\le0.000174$ and $s<0.0132$. The three rows on the right of
+Table~\ref{tab:gap-c2} give an error below $0.0029$.
+In the four subtractions of \eqref{eq:gap-Ce} we may use the global
+bounds $1.298276$ for $KW$, on the indicated intervals, and
+\[
+ 1.3\Lambda(1)(1.595913+0.006212\cdot5.282905)
+       +0.006212\cdot5.895825
+\]
+for the other price by Lemma~\ref{lem:gap-signs}(iv). Here
+$h\le1/\aref$ by the reference equation. Thus the four subtractions
+total less than $0.022$. By Certificate~\ref{cert:translation} and
+the error comparison, $\Ce(t)\ge0.083-0.0029-0.022>0.058$.
+Equation~\eqref{eq:translation-excess-coupling} gives the other half
+of \eqref{eq:translation-e}.
+
+\paragraph{6. The smooth terms of the gap.}
+For a continuous, piecewise $C^2$ function $f$ with $f''\ge-M$,
+an even random displacement of variance $q$ changes its expectation
+from the value at the centre by at least
+$-(Mq+j(f')\sqrt q)/2$ by Lemma~\ref{lem:gap-perturbation}.
+Apply this to $\widetilde D$ conditionally on $S$, with displacement $Z$.
+The first term of \eqref{eq:translation-cancel} costs at most
+\[
+ L_D=9V+0.00653\sqrt{V/2}\le0.000167 .
+\]
+In the second term take $\tilde x=\min(x,\tilde b)$ and apply the upper
+version of the same estimate to
+$f(v)=\widetilde R(v+\tilde x)-\widetilde R(v)$.
+The jump sum of $f'$ is below $2\cdot10^{-22}$.
+Almost everywhere $f''(v)$ is at most the ordinary upper bound for
+$\widetilde R'''$ times $\tilde x$ plus the sum of jumps of
+$\widetilde R''$ on the intervening segment. The segment stays in
+$[-0.11,0.16]$ for $x\le0.05$. Hence
+\begin{equation}\label{eq:translation-R}
+ \eqref{eq:translation-cancel}\ \ge\
+ 3.42x^2-0.00061x-L_D-\tfrac12s^2 D_R(x)-10^{-9},\quad
+ D_R(x)=
+ \begin{cases}
+ 20x+0.065&x\le0.05,\\
+ 32x+0.86&x>0.05 .
+ \end{cases}
+\end{equation}
+Here $10^{-9}$ covers the jump term, the transfer of four function
+values, clamping, and the $10^{-16}$ in the decrease of $\widetilde R$.
+In particular no uniform comparison of difference quotients at zero
+is required.
+
+\paragraph{7. The terminal price.}
+For the $X_x(v)$ of Proposition~\ref{prop:gap-smallV-n} use
+$1/a_1-\hap=d_1+(c_1-\hap)$. The constant part has nonnegative
+integrand. Extending its interval to the full translated interval
+gives
+\[
+ \ee^{2v}X_x^{\rm const}(v)\le
+ \ee^{-2v}d_1\int_{1-x}^1\Lambda .
+\]
+The even part of $\ee^{-2v}$ is $\cosh(2v)$. By (K1) and
+Lemma~\ref{lem:gap-signs}(iv),
+$\int\Kl(v)\cosh(2v)\dd v\le1+2\cosh(0.22)(1+\kappa)s^2$.
+After multiplication by $c_1$ the result, together with the
+$0.00061x$ in \eqref{eq:translation-R}, is at most $0.03x$.
+
+For the other part $\hap=c_1$ on $[1-\bref,1]$. At distance $z$
+to the left of $1-\bref$ in the required window,
+\[
+ c_1-\hap(1-\bref-z)
+ \le0.006212\cdot13.455223\,z+
+           \tfrac12(8.79791+0.006212\cdot92.62644)z^2 .
+\]
+Indeed $h'$ has no jump there and $p'$ has the jump of
+Lemma~\ref{lem:gap-Xi}. Integration only reaches
+$z\le(x+v-\bref)_+\le v_+$, and never reaches this part for
+$x\le0.05$. Integrate the linear and quadratic bounds up to $v_+$.
+The factor $\ee^{2v}$ is absorbed by
+$\ee^{2v}\Kl(v)\le\kappa K(v)$ from (K1). Since $v_+\le0.11$
+and $\int v_+^2K(v)\dd v=s^2/2$, the price for $x>0.05$ is at most
+\[
+ c_1\kappa\Lambda(1-\bref)\frac{s^2}2
+ \left(\frac{0.006212\cdot13.455223}2+
+       \frac{0.11(8.79791+0.006212\cdot92.62644)}6\right)
+ <0.000035 .
+\]
+
+
+\paragraph{8. Crossing the left endpoint.}
+Put $\xi=\bref-x$. The terms of $\nk$ still to be charged are
+\[
+ a_1\EE\Wa(x+T)+a_1(k\conv\Phi_-)(x)+\gamma KW(x)+\gamma m_x .
+\]
+An upper bound is $a_1J_T(\xi)+\gamma J_S(\xi)$, where for $X=S,T$
+we set
+\[
+ J_X(\xi)=
+ 0.2015\,P(X\ge\xi)+2.36\,\EE(X-\xi)_+
+                +6.95\,\EE(X-\xi)_+^2 .
+\]
+To see this use part (d) of Proposition~\ref{prop:gap-smallV-n}.
+The right derivative of $W-uY$ at $\bref$ is at most
+$1.943628+0.006212\cdot17.715991$ and its regular second derivative
+in the following $0.16$ is at most $12.945+0.006212\cdot152.08937$.
+The next possible slope jump at $2\bref$ lies beyond this window.
+For the two $\Phi_-$ terms add
+$1.3\Lambda(\bref)\ee^{0.2}$ times $0.006212\cdot5.282905$ to
+the height and the same factor times $3.454309$ to the slope.
+For the remaining $Y$ term in $m_x$ use
+$0.006212\cdot5.895825$ together with the height of $W$ at $\bref$.
+These give the three displayed coefficients. Every majorant is
+nondecreasing in the base point, as required for the supremum in $m_x$.
+In all cases $a_1+\gamma\le81/128$.
+
+For $x\le0.05$, $S$ cannot cross. To cross with $T$ one needs
+$S\ge0.06$ and $Z>0$, and the overshoot is at most $x$.
+If $x<0.02$ one also needs $Z>0.03$, of probability at most
+$V/0.03^2$. By independence and \eqref{eq:translation-central}
+the whole charge is bounded by $0.0001$ for $x\le0.05$, by
+$0.000002$ for $x<0.02$, and by $3\cdot10^{-9}$ for
+$x<0.02$ and $V\le\Vs$.
+
+For the other cells put $r=0.16019-x$ and $q=0.000207$.
+Denote an upper bound on the whole charge by $J(x)$. We can use
+\begin{equation}\label{eq:translation-J}
+\frac{128}{81}J(x)=
+\begin{cases}
+ q\bigl(0.2015/(2r^2)+2.36/(8r)+6.95/2\bigr)
+          &0.05\le x<0.14,\\
+ 0.2015\cdot0.41+2.36q/0.08+6.95q/2
+          &0.14\le x<0.15,\\
+ \bigl(0.2015+2.36(0.01439-r)+6.95q\bigr)/2
+          &0.15\le x<\bref .
+\end{cases}
+\end{equation}
+The first row follows from Lemma~\ref{lem:gap-perturbation}(i),
+$\xi\ge r>0$ and $\EE X_+^2\le q/2$. For the second row
+$\xi>0.01$. The events $\abs S<0.01$ and $\abs Z<0.01$ have
+probabilities at least $0.54$ and $1-2V/0.01^2$, respectively.
+By independence and symmetry at least half the intersection has
+$SZ\le0$, and then $\abs T<0.01$. Thus $P(T\ge\xi)\le0.41$,
+and the same bound holds for $S$. For the last row put
+$p=P(X\ge\xi)$. Cauchy--Schwarz gives
+$\EE(X-\xi)_+\le\sqrt{qp/2}-\xi p$.
+Since $0.2015-2.36\xi\ge0$ in this cell, insert $p\le1/2$
+after combining the first two terms. We used $\sqrt q<0.01439$.
+All the strict inequalities defining the central event leave the
+boundary atoms in the crossing price.
+
+\paragraph{9. A rational comparison.}
+Let $A(x)=3.42x^2-0.03x-10^{-9}$. Collecting
+\eqref{eq:translation-R} and the two prices gives the following lower
+bounds for $\nk(x)$.
+\begin{align*}
+ & A(x)-L_D-\tfrac12s^2(20x+0.065)-J(x) &&(0<x<0.05),\\
+ & A(x)-0.000167-0.000087(32x+0.86)-0.000035-J(x)
+               &&(0.05\le x<\bref).
+\end{align*}
+Use $L_D\le0.000167$ and $s^2\le0.000174$ throughout. For the
+smaller value of $C_0$ on $x<0.02$, use $L_D<10^{-6}$ and
+$s^2<2.74\cdot10^{-7}$. In the first line $J(x)$ is the
+corresponding bound from the preceding paragraph for $x<0.05$.
+
+Subtract $0.004416(0.1475+6x)^2$ for $x<0.05$,
+and $0.004416\cdot0.8825^2$ for $x\ge0.05$. This suffices by
+\eqref{eq:translation-upper}. On $(0,0.02)$ the two remaining
+quadratics have minima greater than $-0.000390687$ and
+$-0.000206739$, respectively. On the other cells the result is
+positive. On $[0.05,0.14]$ multiply first by $r^2$, which is strictly
+positive there. The Bernstein coefficients on the four closed cells
+have the following lower bounds, in order from left to right:
+\[
+ 0.0001445,\qquad 0.000009775,\qquad 0.002126,\qquad 0.000969 .
+\]
+In the last cell the right endpoint can be taken to be $0.16020$.
+One can reproduce these comparisons with
+\file{checks/translation_budget.py} using only integer arithmetic.
+Lean proves \eqref{eq:translation-n} from the piecewise bounds
+in \id{Ruler170.Translation.pointwise}. The proof of the quartic
+identity includes all five rational coefficients.
+
+\paragraph{10. Integration and the Lean interface.}
+For either budget let $P$ denote the share of the quadratic form
+in the $F_i$, including the two projections, and let $l$ be the
+corresponding sum of mixed terms. By the definition of the dual norm
+and Cauchy--Schwarz in the mixture,
+\[
+ l(t)^2\le 4P\,Q_*(t),\qquad
+ Q_*=Q\ \text{for the gap},\qquad Q_*=(1.08(4.5+3.6))^2\
+          \text{for the excess}.
+\]
+Indeed the minimum of $P+\lambda l+\lambda^2\sum_i\eta_i
+\Qst(L_i)$ is nonnegative by completing the square componentwise,
+for every real $\lambda$. Replace each cost by its upper bound and
+take the discriminant, including the case of zero leading coefficient.
+For the gap take $\nu=a_1G$, $m=\gamma$, $n=\nk$ and
+$B=\Egap+\gamma\norm{\fL}^2$. For the excess use
+$\nu=a_1 e$, $m=\mass e$, $n=\Ce$ and
+$B=\Eexc+a_1\int k\conv y\dd e+0.00107\norm{\fL}^2$.
+The first parts of Theorems~\ref{thm:gap} and~\ref{thm:excess}
+give $\int(n+l)\dd\nu\le a_1 B$. The functions are bounded and
+measurable by the formulas of this appendix.
+Since $\nu(\R)=a_1m$, put $C=C_0$ in the first case and $C=0$
+in the second. Then
+\[
+ m Q_*(t)\le n(t)+C\one_{(0,0.02)}(t),\qquad
+ 0\le P+ml(t)+m^2Q_*(t)
+\]
+for $\nu$-almost every $t$. Integration gives
+$-C\nu((0,0.02))\le a_1(B+P)$ when $m>0$.
+When $m=0$ the measure vanishes and $B\ge0$ directly.
+Use (D10) in the first case and divide by $a_1>0$. This proves
+\eqref{eq:gap-final} and \eqref{eq:gap-excfinal}, completing the proof
+of Theorem~\ref{thm:translation}.
+
+The declarations \id{Translation.GapData} and
+\id{Translation.ExcessData} take the linear integral estimates,
+the pointwise bounds and the Cauchy bounds as inputs.
+\id{Translation.integrate} proves the mass argument, including the
+empty part, and \id{Dual.estimates} applies it to the restricted cross
+measure and its overflow. Here the namespace prefix is \id{Ruler170}.
+The construction of these inputs uses the paper and the numerical checks.
+

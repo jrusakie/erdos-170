@@ -1,0 +1,265 @@
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<12\baselineskip\newpage\fi
+\section{From five matrices to the quadratic estimate}\label{app:spectrum}
+
+This appendix verifies the remaining interface for $Q_*$ in
+Appendix~\ref{app:cluster-affine}. The distinction between constructing
+a spectral measure and checking a matrix is useful here. The first
+step is now a theorem in Lean for any two bounded integrable real
+signals. The second takes only the fixed data of the reference problem.
+We identify the estimates between the two steps that require
+analysis on paper.
+
+\subsection{Choice of data}\label{app:spec-choice}
+
+In \id{Ruler170.Borel.BlockTests} choose first the grid of
+Section~\ref{app:coercivity-integer} and the two functions $W,Y$
+of Appendix~\ref{app:block-data}. These choices are common to all
+competitors. Next, for each $V\in[0,0.0000163]$ choose the two
+measures $K,H$ of that appendix and, for $i=1,2$, take the finite
+signed measure
+\begin{equation}\label{eq:spec-factors}
+ \dd T_i(u)=\sqrt{\eta_i}\,\ee^{2u}\dd M_i(u).
+\end{equation}
+Use zero for the missing second component. At $V=0$ take
+$T_1=\delta_0$, $T_2=0$. Each $T_i$ is represented by a difference
+of two finite positive measures. Only after these choices does the
+formal statement quantify over competitors with the given $V$.
+The parameters and the solution in any such setting are identified
+by the uniqueness results of Appendix~\ref{app:evaluation}.
+
+The two conditions on the factors in \id{Borel.KernelTests} are
+\begin{align}
+ \int\ee^{-2y}g(y)\dd H(y)
+   &=\sum_i\iint g(u-v)\dd T_i(v)\dd T_i(u), \label{eq:spec-match}\\
+ 0.556406\,\Delta_V(\xi)\sum_i|\widehat T_i(\xi)|^2
+   &\le h(V). \label{eq:spec-cap}
+\end{align}
+Here $g$ ranges over continuous real functions, $\xi\in\R$,
+$h$ is the leakage allowance in Table~\ref{tab:cluster-affine},
+with $h(0)=0$, and
+\[
+ \chi_V(\xi)=\cos^2\!\min(\sqrt V|\xi|,\sqrt{0.95}),\qquad
+ \Delta_V(\xi)=\chi_V(\xi)-\cos^2\!\min(\sqrt V|\xi|,\pi/2).
+\]
+The integrals in \eqref{eq:spec-match} exist by compact support.
+For $V>0$ set $y=u-v$, $s=(u+v)/2$. The Jacobian has absolute
+value one. Evenness of $M_i$ and averaging the two signs of $s$
+replace $\ee^{4s}$ by $\cosh(4s)$, giving exactly $\Kl(y)$ in
+\eqref{eq:identity-Klambda}. This proves \eqref{eq:spec-match}.
+The deficit vanishes for $|\xi|\le\sqrt{0.95/V}$. Elsewhere the
+left hand side of \eqref{eq:spec-cap} is at most
+$0.556406\,\Leak$, by \eqref{eq:spec-factors} and
+\eqref{eq:coercivity-leak}. The comparison with $h(V)$ was checked in
+Proposition~\ref{prop:cluster-affine}. At zero variance the two
+identities of measures are immediate and the deficit vanishes.
+These checks, including $H=\delta_0$ when $V=0$, constitute the
+kernel input. They use no property of the residual.
+
+\subsection{Power and translations}\label{app:spec-power}
+
+For the competitor now chosen put
+\[
+ U=\sqrt\Lambda\,\Dt,\qquad
+ G_i=T_i\conv U=\sqrt{\eta_i}\,F_i,\qquad
+ A(z)=\sum_i\int G_i(t)G_i(t+z)\dd t .
+\]
+The second equality in the definition of $G_i$ follows from
+$\sqrt{\Lambda(t-u)}=\ee^{-2u}\sqrt{\Lambda(t)}$. The following
+identity includes the case of one component and all atoms.
+\begin{equation}\label{eq:spec-wave}
+ \int\Dt(t)\gD(t-z)\dd t=\ee^{-2z} A(z).
+\end{equation}
+Indeed, by $\gD=H\conv(\Lambda\Dt)$ the integral on the left equals
+\[
+ \ee^{-2z}\int\ee^{-2y}(U\ac U)(z+y)\dd H(y).
+\]
+The autocorrelation is continuous. Apply \eqref{eq:spec-match}
+and use Fubini twice to get \eqref{eq:spec-wave}. This argument
+is formalized in \file{Filtering.lean}, \file{Factorization.lean}
+and \file{WeightedShift.lean}. In particular the left side at zero
+is nonnegative. It equals the quantity denoted by $q$.
+
+The canonical positive measure is
+\[
+ \dd\nu_*(\xi)=\sum_i|\widehat G_i(\xi)|^2\,\frac{\dd\xi}{2\pi}.
+\]
+It has mass $q$ and satisfies $A(z)=\int\cos(z\xi)\dd\nu_*(\xi)$.
+In \file{Plancherel.lean}, the integral and $L^2$ Fourier transforms
+are proved to agree almost everywhere on $L^1\cap L^2$. The proof
+tests their difference on compactly supported smooth functions,
+using the $L^2$ transform of Mathlib as a tempered distribution.
+In \file{InnerTransform.lean} and \file{SignalSpectrum.lean}, take
+the real part of Plancherel applied to $G_i$ and its translate.
+Mathlib uses frequency $t$ in cycles per unit. The pushforward by
+$t\mapsto 2\pi t$ in \file{ActualSpectrum.lean} gives precisely the
+normalization above. In particular no pointwise Fourier inversion
+assumption is needed. The proof of the product formula for the
+signed filters is in \file{FrequencyProduct.lean}.
+
+\paragraph{Only two integrals for the energy bound.}
+Write $x_r=h+rp$ on $[\bref,1]$ in this paragraph.
+Since $0\le u\le 1/a_1\le 1/0.621922$, we have
+\[
+ (u-x_r)^2\le\max\{x_r^2,(1/0.621922-x_r)^2\}.
+\]
+Use this at $r=-0.004679,0.006212$. Convexity of the square in
+$r$ gives the bound at $\alpha'$ by linear interpolation with
+weight $(\alpha'+0.004679)/0.010891$. Thus
+$\norm U^2\le0.8827797$ follows from just the first two integrals
+of Certificate~\ref{cert:coercivity-I2}. This is
+\id{Borel.Setting.signal_energy}. The two integrals enter as
+\id{Borel.ResidualTests}. By the product formula and
+\eqref{eq:spec-cap},
+\begin{equation}\label{eq:spec-leak}
+ a_1\int\Delta_V\dd\nu_*
+ \le\frac{a_1}{0.556406}h(V)\norm U^2\le h(V),
+\end{equation}
+since $0.630288\cdot0.8827797=0.5564054515536$.
+This last implication is \id{Borel.Setting.leakage_bound}.
+\subsection{Which operator estimates are inputs?}\label{app:spec-operators}
+
+Set $R=0.150900$ and write $J(z)=\ee^{-2z}A(z)$. Use
+\[
+ P_0=\int_{\bref}^1J(z)\dd z,\qquad
+ L_0=\int\chi_{\Vo}\dd\nu_*,\qquad
+ C_0=0.041q+X+0.25Y_2.
+\]
+Let $B$ and $D_1$ be \id{Smoothed.fixedForm} and
+\id{Smoothed.slopeForm}. In the notation of the identity they are
+\begin{align*}
+ B&=-\tfrac12\ip{KW}{\Dt\ac\Dt}
+   +\frac1{2\mref}\Bigl(\int\Dt\Bigr)^2
+   +\ip{\gD}{\Dt\ac h},\\
+ D_1&=\ip{\gD}{\Dt\ac p}+\ip{KY}{\Dt\ac\Dt}.
+\end{align*}
+The convention is $(f\ac g)(z)=\int f(t)g(t+z)\dd t$.
+For $(a,r)\in\{0.6219,0.6303\}\times\{-0.0048,0.0071\}$ write
+\[
+ Z(a,r)=B+rD_1+aL_0+(P_0-Rq)/(2a).
+\]
+The following two identities are the link to
+Appendix~\ref{app:coercivity}:
+\begin{align}
+ \ip{|G_i|}{\Ep |G_i|}
+  &=\int_{\bref}^1\ee^{-2z}(|G_i|\ac|G_i|)(z)\dd z ,
+    \label{eq:spec-pair}\\
+ \sum_i\ip{G_i}{T_{a,r}G_i}&=Z(a,r)-C_0 . \label{eq:spec-operator}
+\end{align}
+For the first identity split at $x=y$ and use symmetry.
+For the second, apply the explicit-kernel calculation of
+Section~\ref{app:coercivity-reduction} to each component. The
+contribution of the constant in $v=1-\mref W$ is
+$(\int\Dt)^2/(2\mref)$ after summation, since $\int M_i=1$.
+The sum-line term uses $h+rp$ and the response term uses $rY$.
+The floor term here has the fixed multiplier $\chi_{\Vo}$.
+The pair term gives $P_0/(2a)$, and the scalar and two direction
+subtractions in \eqref{eq:coercivity-T} give $-Rq/(2a)-C_0$.
+This also explains why $r$ in the vertex calculation is allowed
+to vary independently of the shift used to form $\Dt$.
+
+Use the $1416$ cells of width $t=(1-\tilde b)/1252$ starting at
+$l=\tilde b-82t$. For a signal $G$ supported on this mesh set
+\[
+ x_j=t^{-1/2}\int_{l+jt}^{l+(j+1)t}G,\quad 0\le j<1416,\qquad
+ n=x^{\mathsf T}x,\qquad w=\norm G^2-n.
+\]
+The proof of $w\ge0$ in \file{CellProjection.lean} integrates the
+tangent inequality for the square on each open cell. Endpoints
+have zero Lebesgue measure. Let $E$ and $M_{a,r}$ be the matrices
+of $P\widetilde{\Ep}P$ and $P\widetilde T_{a,r}P$ in these
+coordinates. Use $D$ and $g=g(a)$ from
+Section~\ref{app:coercivity-integer}. The same $D$ works at all
+vertices and is positive semidefinite by its derivative norm formula.
+Set
+\begin{align*}
+ S_a(x)&=5a^2 x^{\mathsf T}Dx+\tfrac54(0.00243+0.00120)^2 n,\\
+ U_E(G)&=x^{\mathsf T}Ex+2(0.00043)\sqrt{nw}
+                   +0.00043w+10^{-10}\norm G^2,\\
+ L_{a,r}(G)&=x^{\mathsf T}M_{a,r}x-2\sqrt{wS_a(x)}
+                +(g+0.00594)w-10^{-10}\norm G^2 .
+\end{align*}
+The two projection estimates in \id{Borel.Setting.Estimates} are
+\begin{equation}\label{eq:spec-comparisons}
+ \ip{|G_i|}{\Ep |G_i|}\le U_E(|G_i|),\qquad
+ \sum_i L_{a,r}(G_i)\le Z(a,r)-C_0 ,
+\end{equation}
+using the expression on the right of \eqref{eq:spec-pair} for
+its left side. Here is their verification before any matrix sign
+test. For $\widetilde{\Ep}$, use
+$\norm{(1-P)\widetilde{\Ep}}\le0.00043$ for the mixed and high
+terms separately. For $\widetilde T_{a,r}$,
+\eqref{eq:integer-conditions} gives the lower bound
+$(g+0.00594)w$ on the complement, and the squared norm of the
+coupling is at most $S_a(x)$ by the calculation before
+\eqref{eq:integer-schur}. Apply Cauchy--Schwarz to its product
+with the high part. The errors between the two operators and
+their approximations are below $10^{-10}$. This proves
+\eqref{eq:spec-comparisons} by \eqref{eq:spec-operator}. In applying
+these estimates $I'\subset\Is$ by the choice of padding.
+
+\subsection{The implications checked by Lean}\label{app:spec-conclusion}
+
+The grid input \id{Spectral.Grid.Valid} also requires $g>0$,
+one instance of \eqref{eq:integer-pair} and four of
+\eqref{eq:integer-schur}, the last five supplied in the form of
+the integer test. In \id{Gram.Test} the real matrix must be
+symmetric. It must admit integer arrays $H,L$ and an entry
+allowance $b_0$ as in Section~\ref{app:coercivity-integer}, with a
+non-strict inequality sufficient in \eqref{eq:integer-test}.
+The actual data are checked by Certificate~\ref{cert:integer-coercivity}.
+The implication from entries and rows to positivity is proved for
+every finite size by \id{Gram.positive}. The proofs include the
+product rounding allowance and the intermediate dot-product bound.
+In particular the diagonal part of the row estimate also pays
+its own entry error.
+
+By \id{Spectral.Grid.Valid.form_bound}, the Schur comparison and
+completion of the square in $\sqrt w$ give
+$L_{a,r}(G)\ge0.00593\norm G^2$. Likewise the pair comparison gives
+$U_E(G)\le R\norm G^2$. Hence
+\begin{equation}\label{eq:spec-vertices}
+ Z(a,r)\ge C_0+0.00593q,\qquad
+ \int_{\bref}^1|J(z)|\dd z\le Rq.
+\end{equation}
+The first inequality is \id{Smoothed.Approx.margin}, the second
+uses \id{Spectral.Samples.price}, which takes absolute values
+before summation. The coefficient $P_0-Rq$ is therefore nonpositive.
+The expression $Z$ is concave in $a>0$ and affine in $r$. The
+corner bounds imply $Z(a_1,\alpha')\ge C_0$. We leave the
+extra $0.00593q$ unused.
+
+For completeness the remaining exact identity, from
+\file{FrequencyForm.lean} and \file{SingleWave.lean}, is
+\[
+ Q_*=B+\alpha'D_1+
+     a_1\int\cosh(2z)A(z)\dd k(z)
+     +\int_{\bref}^1 u(z)J(z)\dd z .
+\]
+Use \eqref{eq:spec-wave} and evenness of $k$ for the first integral.
+For the second, $0\le u\le1/a_1$ and \eqref{eq:spec-vertices}
+give the lower bound $(P_0-Rq)/(2a_1)$.
+On $|z|\le1/20$,
+\[
+ \cosh(2z)-1=2\sinh^2z\le 2z^2(1+\sinh^2 z)
+             \le (800/399)z^2 .
+\]
+Here the last bound follows by first solving for $\sinh^2 z$.
+Use $|A(z)|\le q$ and $\int z^2\dd k=2V$. Fubini, the cosine
+bound in Lemma~\ref{lem:coercivity-cosine} and
+$\chi_V\ge\chi_{\Vo}$ then give
+\[
+ \int\cosh(2z)A(z)\dd k(z)
+ \ \ge\ L_0-\int\Delta_V\dd\nu_*-(1600/399)Vq .
+\]
+Since $0.630288(1600/399)\Vo<0.000042$, this proves the fourth
+inequality of \eqref{eq:cluster-four} by \eqref{eq:spec-leak}.
+At $V=0$ both losses vanish. This argument uses the actual front
+law and the clipped density, including when the front law has atoms.
+The formal deduction is \id{Smoothed.quadratic_bound}.
+
+Thus the external steps in this appendix are the choices and
+estimates in Section~\ref{app:spec-choice}, two fixed integrals,
+the operator estimates \eqref{eq:spec-comparisons} just proved,
+the positivity of $D$ and the fixed matrix data. The passage to
+the quadratic estimate uses no additional numerical hypothesis.
+

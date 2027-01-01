@@ -1,0 +1,37 @@
+Ref loaded: K=[6.51372 +/- 7.08e-7] K'=[4.44928 +/- 5.42e-7]  Ep=8.27e-31 Ep1=1.14e-29  time 16.0
+build done (time 17.0)
+transfer: |q*''-q~''| <= 4.28e-26, |theta*''-theta~''| <= 2.12e-25, E3phi 1.00e-26, E3h 2.60e-26, a priori M1 3.454 M2 8.798 M3 38.11 M4h 355.6 M4phi 162.0, next-derivative max 46.8, jumps J0 9.4e-91 J1 2.8e-43, r1''' 1.2e-36 (time 17.1)
+  q''(0) = Psi''(0) = lim 2q(z)/z^2                          [2.46357022317 +/- 3.67e-12]       c0 of main-05: 2.46357
+  c0 (refaudit table) [2.4635702231663306879 +/- 3.44e-21]
+  theta''(0+)                                                [0.621472002626 +/- 2.09e-13]      = 2 w(b) beta exactly (note 4.4)
+  w(b) beta                                                  [0.310736001313 +/- 1.05e-13]      
+  theta(0), theta'(0) (approximant, exact = 0)               [3.06255310991e-45 +/- 1.21e-57]   
+  theta'''(0+) (approximant, exact = 0)                      [7.16199434925e-33 +/- 3.92e-45]   
+  Q1''(0) = c0 - w(b) beta                                   [2.15283422185 +/- 3.44e-12]       
+  (i) min_[0,.16] Q1''-2.1528+22.6z^2                        [3.42218534350e-5 +/- 5.07e-17]    must be >= 0
+  (i') min_[0,.16] q''-2.1528+22.6z^2 (Q1=q for z<0 if theta=0 there) [0.310770223166 +/- 3.31e-13]      must be >= 0
+  min Q1'' on [0,.16]                                        [1.61669430684 +/- 2.14e-12]       
+  Q1''(.16)                                                  [1.61669430684 +/- 2.14e-12]       
+  -Q1''''(0+)/2 (approximant): best C as z->0                [22.1648024222 +/- 3.45e-11]       NUMERICAL
+  sup (Q1''(0)-Q1''(z))/z^2, z in [.01,.16] sampled          [22.1276144501 +/- 4.26e-11]       NUMERICAL
+  (ii-a) min_[1e-6,.11] (w(b)b x^2(1+2.7x^2)-theta)/x^4      [0.00635335663537 +/- 2.63e-15]    must be > 0 (transfer included)
+  (ii-b) sup_(0,1e-6] (theta-w(b)b x^2)/x^4 (Lemma 4.4)      [0.831209500735 +/- 2.51e-13]      must be < 2.7 w(b) beta
+  2.7 w(b) beta (lower end used)                             [0.838987203545 +/- 1.82e-13]      
+    c4 = lim (theta-w(b)b x^2)/x^4 (exact formula)           [0.831203318119 +/- 7.02e-14]      
+    c4/(w(b) beta) = best constant C as x->0                 [2.67495016544 +/- 3.75e-12]       
+    lemma: x^5 remainder (times xs)                          [5.08399817565e-7 +/- 4.80e-19]    
+    phi'''(b-), phi'''(b+), h'''(b+) (approximant)           [9.47025124141 +/- 1.91e-12]       
+      [21.91839549 +/- 1.25e-9] [-34.97984109 +/- 1.61e-9]
+    identity jh1_minus_w0beta                                [+/- 5.04e-26]                     must contain 0
+    identity w0B2_plus_jh2                                   [+/- 7.87e-26]                     must contain 0
+    identity w1beta_plus_f1h1                                [+/- 1.34e-25]                     must contain 0
+  c4 (approximant theta''''(0+)/24)                          [0.831203318119 +/- 7.02e-14]      NUMERICAL cross-check of the exact formula
+  sup C(x)=(theta/(w(b)b x^2)-1)/x^2, x in [.005,.11] sampled [2.67491951853 +/- 1.46e-12]       NUMERICAL
+  same on [.005,.16]                                         [2.67491951853 +/- 1.46e-12]       NUMERICAL
+  theta(0.05)/(w(b)beta x^2)                                 [1.00667971576 +/- 2.03e-12]       
+  2q(0.05)/z^2                                               [2.45646495943 +/- 4.57e-12]       
+  theta(0.11)/(w(b)beta x^2)                                 [1.03218765222 +/- 6.60e-13]       
+  2q(0.11)/z^2                                               [2.42959484194 +/- 4.90e-12]       
+  theta(0.16)/(w(b)beta x^2)                                 [1.06767756651 +/- 1.41e-12]       
+  2q(0.16)/z^2                                               [2.39260532924 +/- 1.31e-12]       
+time 17.5

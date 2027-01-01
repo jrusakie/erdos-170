@@ -1,0 +1,23 @@
+name = "ruler170"
+defaultTargets = ["Ruler170"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Ruler170"
+globs = ["Ruler170.+"]
+
+[[lean_lib]]
+name = "FormalConjecturesUtil"
+globs = ["FormalConjecturesUtil.*"]
+
+[[lean_lib]]
+name = "Recovered"
+roots = ["AllSpans", "Bridge", "DensePeriods", "FromMatchings", "Histogram", "IntegerSeries", "MatchingSample", "MeasureGrid", "ProjectedCylinder", "Projection", "ProjectionCount", "RulerMinimum", "SparseRulers", "Transfer", "Variational", "VertexSpaces"]
+globs = ["AllSpans", "Bridge", "DensePeriods", "FromMatchings", "Histogram", "IntegerSeries", "MatchingSample", "MeasureGrid", "ProjectedCylinder", "Projection", "ProjectionCount", "RulerMinimum", "SparseRulers.+", "Transfer", "Variational", "VertexSpaces"]
+
+[[lean_lib]]
+name = "FormalConjecturesForMathlib"
+globs = ["FormalConjecturesForMathlib.*"]

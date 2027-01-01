@@ -1,0 +1,14 @@
+N 600 t 0.00139967 k1 40 nc 680 I'=[0.104210, 1.055987]
+  V      680 shifts  max|E| 1.437e-03  max rad 1.48e-34  (0.4 s)
+  Y      680 shifts  max|E| 8.198e-03  max rad 8.58e-34  (0.4 s)
+  B      680 shifts  max|E| 5.058e-04  max rad 2.76e-88  (0.1 s)
+  K      680 shifts  max|E| 4.543e-02  max rad 2.40e-41  (0.3 s)
+  K3     680 shifts  max|E| 1.735e+02  max rad 8.91e-37  (0.4 s)
+  V1    1359 shifts  max|E| 7.003e-03  max rad 7.23e-34  (0.7 s)
+  Y1    1359 shifts  max|E| 4.623e-02  max rad 4.78e-33  (0.6 s)
+  B1     680 shifts  max|E| 1.012e-03  max rad 5.52e-88  (0.1 s)
+  Hh    1359 shifts  max|E| 2.234e-03  max rad 2.31e-34  (0.4 s)
+  Hp    1359 shifts  max|E| 5.964e-03  max rad 6.20e-34  (0.3 s)
+  Hh1   1359 shifts  max|E| 4.835e-03  max rad 4.99e-34  (0.3 s)
+  Hp1   1359 shifts  max|E| 3.400e-02  max rad 3.51e-33  (0.3 s)
+done 4.4 s

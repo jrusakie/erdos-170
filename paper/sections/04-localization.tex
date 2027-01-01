@@ -1,0 +1,305 @@
+% Section 4: localization of near-minimal measures.  Proofs and certificates: Appendix C.
+\providecommand{\fmu}{\widehat{\mu}}   % centred Fourier transform of mu
+\providecommand{\waste}{\bar\sigma}    % two-sided (folded) waste on [0,1]
+\providecommand{\mur}{\mu^{\mathrm r}} % reflection of mu
+\section{Localization of near-minimal measures}\label{sec:localization}
+
+To prove $\mass{\mu}\ge\mref$ for every feasible $\mu$ one must first exclude measures that look nothing like
+$\muref$. This section does that. It shows that a feasible measure whose mass is not already larger than $\mref$ is,
+after at most one reflection, close to $\muref$ in a precise quantitative sense: it has a cluster of mass
+between $0.6219$ and $0.6303$ and variance at most $1.63\cdot10^{-5}$ at the left end, almost no mass between the cluster and the point
+$b=0.1601\ldots$, and an autocorrelation that exceeds Lebesgue measure very little at lags above $0.16$. The proof is a
+finite computation: a tree of cases, each closed by the dual certificate of a linear programme. This section states the
+result and explains the method. Appendix~\ref{app:localization} gives
+the proofs and the verification procedures.
+Appendix~\ref{app:finite-loc} reduces the input required by Lean to two
+lists of at most $1062$ points each, with arbitrary nonnegative weights.
+
+\subsection{The threshold on the squared mass, the waste and the reflection}\label{sec:loc-setting}
+
+Let $\mu$ be feasible (Definition~\ref{defn:feasible}). Its autocorrelation $\mu\ac\mu$ is an even measure on
+$[-1,1]$ of total mass $\mass{\mu}^2$, and feasibility says that
+\begin{equation}\label{eq:loc-waste}
+ \mu\ac\mu=\Leb|_{[-1,1]}+\sigma,\qquad \sigma\ge0\ \text{an even finite measure on }[-1,1].
+\end{equation}
+We call $\sigma$ the \emph{waste}. It is convenient to fold it: the \emph{two-sided waste} $\waste$ is the measure on
+$[0,1]$ with $\waste(\{0\})=\sigma(\{0\})$ and $\waste(E)=2\sigma(E)$ for Borel $E\subset(0,1]$. Then
+\begin{equation}\label{eq:loc-S}
+ \mass{\mu}^2=2+S,\qquad S:=\waste([0,1]).
+\end{equation}
+
+\paragraph{Threshold.} The natural quantity is the \emph{squared} mass, because it is the total mass of $\mu\ac\mu$.
+Fix
+\[
+ \Mbound:=2.43677664 .
+\]
+By Section~\ref{sec:digits}, $\mref<1.56101782110330$, hence $\mref^2<2.436776637803<\Mbound$; the margin
+$\Mbound-\mref^2$ exceeds $2.19\cdot10^{-9}$. If $\mass{\mu}^2>\Mbound$, then $\mass{\mu}>\mref$ and there is nothing to
+prove. A feasible $\mu$ with $\mass{\mu}^2\le\Mbound$ is called a \emph{competitor} in this section. The measure
+$\muref$ is a competitor by Proposition~\ref{prop:feasible}.
+
+\paragraph{Reflection.} Let $\mur$ be the image of $\mu$ under $x\mapsto1-x$. The map $(x,y)\mapsto y-x$ becomes
+$(x,y)\mapsto x-y$, and $\mu\ac\mu$ is even; so $\mur\ac\mur=\mu\ac\mu$, and $\mur$ is feasible with the same mass and
+the same waste. We may therefore replace $\mu$ by $\mur$ once. No statement can single out one of the two before this
+choice is made, and the choice is made only at the start of the computation.
+
+\subsection{The Localization Theorem}\label{sec:loc-theorem}
+
+For real $\xi$ let
+\begin{equation}\label{eq:loc-fourier}
+ \fmu(\xi):=\int_{[0,1]}\ee^{\ii\xi(x-1/2)}\dd\mu(x),\qquad s(\xi):=\frac{2\sin\xi}{\xi},\quad s(0):=2 .
+\end{equation}
+Throughout, $\xi_0=4.493409457909064\ldots$ is the rational number $5059129290065581/2^{50}$. It is the binary64
+number nearest to the first positive solution of $\tan x=x$; nothing below uses this property.
+
+\begin{thm}[Localization]\label{thm:localization}
+Let $\mu$ be feasible with $\mass{\mu}^2\le\Mbound$. Then $\mu$ or its reflection $\mur$, denoted again by $\mu$, has
+the following property. There is an $\ell\in\{1,\dots,12\}$ such that some argument of $\fmu(\tfrac{15}2\xi_0)$ lies, modulo
+$2\pi$, in the closed arc $I_\ell$ of Table~\ref{tab:loc-boxes}, and $\mu$ satisfies all inequalities of row~$\ell$ of
+Tables~\ref{tab:loc-boxes}, \ref{tab:loc-inputs} and~\ref{tab:loc-closeness}.
+\status{paper + Certificates~\ref{cert:localization-chain}, \ref{cert:localization-ball} or \ref{cert:loc-bernstein}}
+\end{thm}
+
+\begin{table}[htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}rcccccccccc@{}}
+\toprule
+ & arc $I_\ell$ of & centre & \multicolumn{2}{c}{$a_1=\mu([0,\cutp))$} & $10^{5}\Var\eta$ & $10^3\operatorname{mean}\eta$ &
+ \multicolumn{2}{c}{$10^3\mu([0.05,v])\le$} & \multicolumn{2}{c}{$10^4\waste([t,1])\le$}\\
+ \cmidrule(lr){4-5}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+$\ell$ & $\arg\fmu(\tfrac{15}2\xi_0)$ & $\bar x_\ell$ & $\ge$ & $\le$ & $\le$ & $\le$ & $v=0.16$ & $v=0.18$ & $t=0.16$ & $t=0.2$\\
+\midrule
+1 & $[2.0492,2.0658]$ & 0.00023 & 0.623249 & 0.629647 & 1.0334 & 0.547 & 2.550 & 3.039 & 5.114 & 2.108\\
+2 & $[2.0657,2.0826]$ & 0.00058 & 0.622602 & 0.629991 & 1.3260 & 1.056 & 3.229 & 3.523 & 6.692 & 2.591\\
+3 & $[2.0825,2.0996]$ & 0.00107 & 0.622461 & 0.630050 & 1.4007 & 1.565 & 3.405 & 3.602 & 6.394 & 2.662\\
+4 & $[2.0995,2.1165]$ & 0.00157 & 0.622434 & 0.630029 & 1.4172 & 2.069 & 3.424 & 3.579 & 6.323 & 2.638\\
+5 & $[2.1164,2.1400]$ & 0.00217 & 0.621922 & 0.630288 & 1.6212 & 2.776 & 4.008 & 4.031 & 7.149 & 3.001\\
+6 & $[2.1399,2.1634]$ & 0.00286 & 0.621984 & 0.630215 & 1.6128 & 3.470 & 3.970 & 3.970 & 7.347 & 2.891\\
+7 & $[2.1633,2.1869]$ & 0.00357 & 0.622184 & 0.630102 & 1.5848 & 4.161 & 3.805 & 3.805 & 6.476 & 2.690\\
+8 & $[2.1868,2.2103]$ & 0.00426 & 0.622507 & 0.629920 & 1.5398 & 4.846 & 3.487 & 3.487 & 6.279 & 2.388\\
+9 & $[2.2102,2.2337]$ & 0.00499 & 0.622924 & 0.629686 & 1.4662 & 5.530 & 3.088 & 3.088 & 5.523 & 2.055\\
+10 & $[2.2336,2.2572]$ & 0.00565 & 0.623499 & 0.629360 & 1.3994 & 6.211 & 2.516 & 2.538 & 4.572 & 1.650\\
+11 & $[2.2571,2.2806]$ & 0.00639 & 0.624390 & 0.628843 & 1.2734 & 6.871 & 1.656 & 1.656 & 2.639 & 1.040\\
+12 & $[2.2805,2.3041]$ & 0.00704 & 0.625335 & 0.628171 & 1.1445 & 7.382 & 0.726 & 0.726 & 1.202 & 0.442\\
+\midrule
+all & $[2.0492,2.3041]$ & & 0.621922 & 0.630288 & 1.6212 & 7.382 & 4.008 & 4.031 & 7.347 & 3.001\\
+\bottomrule
+\end{tabular}
+\caption{The twelve boxes. Here $\cutp=\frac1{20}$ and $\eta=\mu|_{[0,\cutp)}/a_1$. Every entry is rounded outward; the
+exact arcs have binary64 end points and are consecutive, with common end points. The centre $\bar x_\ell$ is only the
+point about which the second moment of the cluster is bounded (Appendix~\ref{app:loc-data}). The last row is the worst
+case over the boxes.}\label{tab:loc-boxes}
+\end{table}
+
+A \emph{box} is a set of competitors. It is described by bounds for the argument and the modulus of
+$\fmu(\xi)$ at up to eighty fixed frequencies $\xi$ and for the masses of some intervals. The twelve boxes differ mainly in the position of the cluster:
+$\arg\fmu(\xi)$ moves with the centre of mass of $\mu$, and the coordinate $\xi=\frac{15}2\xi_0$ separates them. The theorem
+does not claim that each box contains a feasible measure. In floating-point evaluation $\muref$ lies in box~1 and
+satisfies all its inequalities. The other eleven boxes are what the relaxation described below could
+not exclude; they have to be kept, and Theorem~\ref{thm:local} covers them.
+
+\subsection{The identity behind the theorem}\label{sec:loc-identity}
+
+Integrating $\cos(\xi t)$ against~\eqref{eq:loc-waste} gives, for every real $\xi$,
+\begin{equation}\label{eq:loc-F}
+ \abs{\fmu(\xi)}^2=s(\xi)+\int_{[0,1]}\cos(\xi t)\dd\waste(t).
+\end{equation}
+Subtract \eqref{eq:loc-F} at $\xi=\xi_0$ from the same identity at $\xi=0$. With $K_0:=2-s(\xi_0)$ this reads
+\begin{equation}\label{eq:loc-L}
+ \mass{\mu}^2-K_0=\abs{\fmu(\xi_0)}^2+\int_{[0,1]}(1-\cos\xi_0 t)\dd\waste(t).
+\end{equation}
+Both terms on the right are nonnegative, so $\mass{\mu}^2\ge K_0=2.43446725\ldots$, which is Leech's classical lower
+bound~\cite{leech}. For a competitor the left side is at most
+\[
+ \varepsilon_0:=\Mbound-K_0<0.00230938358 .
+\]
+Hence two nonnegative quantities are both below $0.0024$. This has three consequences. First, the waste is small away
+from the lag $0$: for instance $\waste([0.2,1])\le0.00612$. Second, by~\eqref{eq:loc-F} the modulus of $\fmu(\xi)$ is
+known at \emph{every} frequency up to a small error; precisely
+\begin{equation}\label{eq:loc-size}
+ s(\xi)+K_0-2-(r(\xi)-1)_+\,\varepsilon_0\ \le\ \abs{\fmu(\xi)}^2\ \le\ s(\xi)+\Mbound-2,
+\end{equation}
+where $r(\xi)=(1-\cos\xi)/(1-\cos\xi_0)$ for $0<\xi\le\xi_0$ and $r(\xi)=(\xi/\xi_0)^2$ for $\xi\ge\xi_0$
+(Lemmas~\ref{lem:loc-ratio} and~\ref{lem:loc-size}); where the lower bound is negative it is replaced by $0$. Third, what is \emph{not} known is the argument of $\fmu(\xi)$. A
+positive measure whose Fourier coefficients have nearly prescribed moduli is, heuristically, almost determined by their
+arguments. This is the reason for searching over arcs of arguments.
+
+\subsection{The linear relaxation and its certificates}\label{sec:loc-relaxation}
+
+Fix frequencies $\xi_1,\dots,\xi_K$. Suppose that an argument of $\fmu(\xi_j)$ is known to lie in a closed arc
+$[\vartheta_j-D_j,\vartheta_j+D_j]$ and that $\abs{\fmu(\xi_j)}^2$ is known to lie in $[n_j^-,n_j^+]$. The two unknown
+positive measures $\mu$ and $\waste$ then satisfy many inequalities that are \emph{linear} in the pair $(\mu,\waste)$.
+The typical ones are the following.
+\begin{itemize}
+\item Since $\abs{\fmu(\xi_j)}^2$ is an affine function of $\waste$ by~\eqref{eq:loc-F}, the inequality
+ $\abs{\fmu(\xi_j)+z}^2\ge0$ is linear in $(\mu,\waste)$ for each fixed complex $z$.
+\item If $D_j\le\pi/2$, then
+ $\operatorname{Re}(\ee^{-\ii\vartheta_j}\fmu(\xi_j))\ge\cos D_j\,\abs{\fmu(\xi_j)}$, and the square root
+ $\abs{\fmu(\xi_j)}$ of the affine function $\abs{\fmu(\xi_j)}^2$ is bounded below by its chord on $[n_j^-,n_j^+]$.
+\item Lags near $1$ can only come from the two ends: $\mu([0,t))\,\mu((1-t,1])\ge t$ for $0<t\le1$. This is used
+ in the linear form $u\,\mu([0,t))+v\,\mu((1-t,1])\ge2\sqrt{uvt}$ with $u,v\ge0$.
+\item Window statements $\mu([0,d))\ge A$, $\mu([u,v])\le B$, $\waste([u,v])\le B$ that have already been proved.
+\end{itemize}
+The complete list is~\eqref{eq:loc-I1}--\eqref{eq:loc-I10}. Each inequality has the form
+$\int f_i\dd\mu+\int g_i\dd\waste\ge b_i$ with explicit functions $f_i,g_i$ on $[0,1]$. Let $f,g$ be further functions,
+let $y_i\ge0$, and put $R_\mu:=f-\sum y_if_i$ and $R_{\waste}:=g-\sum y_ig_i$. Because $\mu,\waste\ge0$,
+$\mass{\mu}\le m_1:=1.5610178219$ and $S\le\Mbound-2$,
+\begin{equation}\label{eq:loc-C}
+ \int f\dd\mu+\int g\dd\waste\ \ge\ \sum_i y_ib_i+m_1\min\bigl(0,\inf R_\mu\bigr)
+ +(\Mbound-2)\min\bigl(0,\inf R_{\waste}\bigr).
+\end{equation}
+This is the only certificate that is used. The multipliers $y_i$ were found by a linear-programming solver in floating
+point, but their origin is irrelevant. For \emph{any} nonnegative numbers $y_i$ the right side of~\eqref{eq:loc-C} is a
+valid lower bound, and evaluating it needs only the minimum over $[0,1]$ of two explicit functions: trigonometric sums
+plus step functions and a few cosine arches. A certificate is used in one of four ways
+(Lemma~\ref{lem:loc-deductions}).
+\begin{itemize}
+\item \emph{Empty box}: with $f=0$, $g=1$, a value above $\Mbound-2$ contradicts $S\le\Mbound-2$.
+\item \emph{Claim}: with $f=\one_{[0,d]}$, $f=-\one_{[u,v]}$ or $g=-\one_{[u,v]}$, a new window statement.
+\item \emph{Contraction}: with $f$ or $g$ a trigonometric function of frequency $\xi_j$, a shorter arc or a shorter
+ interval for the coefficient $\fmu(\xi_j)$.
+\item \emph{Final functional}: any quantity printed in the tables, for example
+ $g=-\one_{[0.2,1]}$ or $f(x)=-(x-\bar x_\ell)^2\one_{[0,d]}(x)$.
+\end{itemize}
+
+\subsection{Why finitely many boxes cover every competitor}\label{sec:loc-coverage}
+
+The computation is a tree. Its root is the set of \emph{all} competitors, described by arcs of length $2\pi$ for every
+argument and by the intervals~\eqref{eq:loc-size}. Every later description is obtained from an earlier one by one of the
+following operations, none of which loses a competitor.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Split.} An arc is cut into finitely many consecutive closed arcs whose union is the arc. An argument in the
+ arc lies in at least one part, and every part is treated.
+\item \emph{Removal} of a box, only if it has a certificate of emptiness.
+\item \emph{Claim.} A window statement is added to the known statements only after it has been certified in every box
+ that is alive at that moment. It is used only in later steps.
+\item \emph{Contraction} of an arc or interval, justified by a certificate computed from the box before the contraction.
+\item \emph{Enlargement.} A box, or a union of boxes, may always be replaced by a larger one.
+\item \emph{New frequency.} It enters with the full arc of length $2\pi$ and the interval~\eqref{eq:loc-size}.
+\end{enumerate}
+A coefficient that vanishes needs no special care: every real number is an argument of it. Therefore every competitor
+survives in at least one leaf that has not been removed. Proposition~\ref{prop:loc-coverage} proves this for the actual
+tree, including the treatment of floating-point end points. Table~\ref{tab:loc-chain} gives the stages, and Figure~\ref{fig:loc-arcs} shows the arcs of the last ones. The reflection is
+used in stage~0 only. The coefficients of $\mur$ are the complex conjugates of those of $\mu$; so at the root of stage~0 we may assume that some argument of
+$\fmu(\frac12\xi_0)$ lies in $[-\pi,0]$. The conclusion of stage~0 is that one of the two ends carries mass at least $\frac12$. From then on $\mu$ denotes the one of the two measures
+for which this is the left end. All later stages start again from the full range of all arguments,
+or from the output of the previous stage.
+
+\begin{table}[htb]
+\centering\footnotesize
+\begin{tabular}{@{}cl>{\raggedright\arraybackslash}p{0.62\textwidth}r@{}}
+\toprule
+stage & uses & conclusion & certificates\\
+\midrule
+0 & nothing & $\mu([0,0.1))\ge0.5$ or $\mu((0.9,1])\ge0.5$; after a reflection $\mu([0,0.1))\ge0.5$ & 1\,903\\
+1 & 0 & $\mu([0,0.1))\ge0.55$ & 332\\
+2 & 1 & $\mu([0,0.1))\ge0.58$ & 529\\
+3 & 2 & $\mu([0,0.08))\ge0.55$ & 626\\
+4 & 2 & $\mu([0,0.1])\le0.655$ & 157\\
+5 & 2, 4 & $\mu([0.1,0.16])\le0.06$ & 334\\
+6 & 2--5 & sixteen window claims (Table~\ref{tab:loc-claims}); 125 boxes in 18 frequencies survive & 3\,162\\
+7 & 6 & hull of the 125 boxes, contracted; $\arg\fmu(\tfrac{15}2\xi_0)\in[2.0227,3.5229]$ & 523\\
+8 & 7 & that arc is cut into 16 equal arcs; the first 6 survive & 15\,170\\
+9 & 8 & halves, then quarters; 12 arcs survive & 32\,177\\
+10 & 9 & the 236 final functionals in each of the 12 boxes & 2\,832\\
+\midrule
+ & & total & 57\,745\\
+\bottomrule
+\end{tabular}
+\caption{The chain of statements behind Theorem~\ref{thm:localization}. Each stage uses only the stages in the second
+column, so the order is not circular. The number of certificates is the number evaluated by the first verifier. Details
+are in Tables~\ref{tab:loc-trees}--\ref{tab:loc-refinement}.}
+\label{tab:loc-chain}
+\end{table}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+ % upper bar: 16 arcs of equal length on [2.0227,3.5229], drawn 14.4 cm wide
+ \foreach \q in {0,...,5} {\filldraw[fill=ink!30,draw=ink] (0.9*\q,1.55) rectangle ++(0.9,0.45);}
+ \foreach \q in {6,...,15} {\draw[draw=ink!70] (0.9*\q,1.55) rectangle ++(0.9,0.45);}
+ \foreach \q in {0,...,15} {\node at (0.9*\q+0.45,1.775) {\q};}
+ \node[anchor=south] at (0,2.0) {2.0227}; \node[anchor=south] at (5.4,2.0) {2.5853}; \node[anchor=south] at (14.4,2.0) {3.5229};
+ \draw[ink!50,densely dotted] (0,1.55)--(0,0.45); \draw[ink!50,densely dotted] (5.4,1.55)--(14.4,0.45);
+ % lower bar: zoom of [2.02273,2.58527], 25.598 cm per unit
+ \draw[draw=ink!70] (0,0) rectangle (14.4,0.45);
+ \foreach \a/\b/\n in {0.679/1.102/1,1.102/1.531/2,1.531/1.966/3,1.966/2.400/4,2.400/3.000/5,3.000/3.600/6,3.600/4.200/7,4.200/4.800/8,4.800/5.400/9,5.400/6.000/10,6.000/6.600/11,6.600/7.200/12}
+  {\filldraw[fill=ink!30,draw=ink] (\a,0) rectangle (\b,0.45); \node at ({(\a+\b)/2},0.225) {\n};}
+ \foreach \x in {7.8,8.4,8.75,9.1,9.6,10.8,12.0,12.966,13.932} {\draw[draw=ink!70] (\x,0)--(\x,0.45);}
+ \node[anchor=north] at (0.679,0) {2.0492}; \node[anchor=north] at (7.2,0) {2.3041}; \node[anchor=north] at (14.4,0) {2.5853};
+\end{tikzpicture}
+\caption{The arcs of $\arg\fmu(\tfrac{15}2\xi_0)$. Above: the 16 arcs of stage~8; shaded arcs survive. Below: the first six
+arcs, enlarged, after stage~9; the 12 shaded arcs are the boxes of Table~\ref{tab:loc-boxes}. Every unshaded part has
+been excluded by a certificate.}\label{fig:loc-arcs}
+\end{figure}
+
+All certificates were checked by two programs. They have only one routine in common, the one that reads the certificate files. The first uses binary64 arithmetic with an a-priori
+bound for every rounding error (Section~\ref{app:loc-float}). The second uses ball arithmetic throughout and a different
+bound for the minima (Section~\ref{app:loc-ball}). Both accept every certificate that they evaluate, both end with the
+same twelve boxes, and every constant in Tables~\ref{tab:loc-boxes}, \ref{tab:loc-inputs} and~\ref{tab:loc-closeness} is
+supported by both.
+
+\subsection{The data used in the rest of the proof}\label{sec:loc-data}
+
+The later sections use Theorem~\ref{thm:localization} only through the following list. Items (D7)--(D10) refer to the
+decomposition of Lemma~\ref{lem:split}. We recall what is needed. Put $\cutp=\frac1{20}$,
+\begin{equation}\label{eq:loc-decomp}
+ a_1:=\mu([0,\cutp)),\qquad \eta:=\frac{\mu|_{[0,\cutp)}}{a_1},\qquad \tau:=\mu|_{[\cutp,1]},\qquad \hb:=\eta\ac\tau,
+\end{equation}
+so that $\eta$ is a probability measure and $\hb$, the image of $\eta\otimes\tau$ under $(y,t)\mapsto t-y$, is a
+positive measure on $(0,1]$. Then $G:=\hb|_{(0,b)}$ is the \emph{gap measure} and $\gamma:=\mass{G}$. On $[b,1]$, with
+$\hb^{\mathrm{ac}}$ the density of the absolutely continuous part of $\hb$, the \emph{excess measure} is
+$e:=\hb|_{[b,1]}-u\dd x$ with $u:=\min(\hb^{\mathrm{ac}},1/a_1)$. The numbers $\aref=0.62660077\ldots$ and
+$b=0.16019716\ldots$ are those of Definition~\ref{defn:reference}.
+
+\begin{prop}[Numerical data]\label{prop:data}
+Let $\mu$ be feasible with $\mass{\mu}^2\le\Mbound$. Then $\mu$ or its reflection, denoted again by $\mu$, satisfies all
+of the following inequalities simultaneously.
+\begin{enumerate}[label=\textup{(D\arabic*)},leftmargin=3.2em]
+\item $a_1\in[0.621922,\,0.630288]$ and $\alpha:=a_1-\aref\in[-0.0046781,\,0.0036864]$.
+\item $V:=\Var(\eta)\le1.6220\cdot10^{-5}\le\Vo:=1.63\cdot10^{-5}$.
+\item $\int_{[0,\cutp)}x\dd\mu\le0.004616$ and $\operatorname{mean}(\eta)\le0.007382$.
+\item For $y$ distributed according to $\eta$,
+ \[
+ \begin{array}{@{}l|cccccc@{}}
+ u & 0.015&0.02&0.025&0.03&0.035&0.04\\\hline
+ P_\eta(y\ge u)\le & 0.109788&0.050249&0.029782&0.019933&0.014121&0.010457
+ \end{array}
+ \]
+\item $\mu([0.05,0.16])\le0.004008$, $\mu([0.05,0.18])\le0.004031$, $\mu([0.05,0.2])\le0.007665$, and
+ \[
+ \begin{array}{@{}l|ccccc@{}}
+ u & 0.06&0.08&0.1&0.12&0.14\\\hline
+ \mu([u,0.16])\le & 0.002731&0.001507&0.000956&0.000679&0.000645
+ \end{array}
+ \]
+\item $\waste([0.16,1])\le0.000735$, $\waste([0.2,1])\le0.000301$, $\waste([0.4,1])\le0.000095$.
+\item $0\le\gamma\le0.004416$ and $a_1+\gamma\le0.6328125=\frac{81}{128}$. Hence $(a_1,\gamma)$ lies in the \emph{budget box}
+ \[
+ \mathcal B:=\bigl\{(a_1,\gamma):\ 0.621922\le a_1\le0.630288,\ 0\le\gamma\le0.004416,\ a_1+\gamma\le\tfrac{81}{128}\bigr\},
+ \]
+ and $\alpha':=\alpha+\gamma\in[-0.004679,\,0.006212]$ for every $(a_1,\gamma)\in\mathcal B$.
+\item $\mass{e}\le e_0:=5.9053\cdot10^{-4}$.
+\item $e([0.2,1])\le e_2:=2.4125\cdot10^{-4}$.
+\item $G((0,0.02))\le\min\bigl(5.70\,V,\ 7.912\cdot10^{-5}\bigr)$.
+ \status{Lean given the twelve rows, Appendix~\ref{app:block-loc}, and Certificate~\ref{cert:data}}
+\end{enumerate}
+\end{prop}
+
+\begin{proof}[Where the proof is]
+In each of the twelve boxes, (D1)--(D6) are certified values, or a difference or quotient of certified values, and (D7)--(D10) follow
+from them by short arguments: $\gamma$ is an average of masses $\mu([\cutp,y+b))$ over the cluster, $a_1e\le\sigma$ on
+$[b,1]$, and a gap mass at distance below $0.02$ forces a cluster point above $0.03$. The arguments are given in
+Section~\ref{app:loc-data}; the arithmetic is exact rational arithmetic (Certificate~\ref{cert:data}). It starts from the
+certified numbers before rounding. For this reason the range of $\alpha$ in (D1) is slightly smaller than the one that follows from the
+rounded range of $a_1$ printed next to it. Table~\ref{tab:loc-deciding} gives more digits wherever the rounded tables do not suffice.
+All ten items hold in every box, hence simultaneously. Certificate~\ref{cert:loc-bernstein}
+gives an alternative check from the input multipliers to all ten items, without using any of the stored objective bounds.
+\end{proof}
+
+Three remarks on the use of these numbers. The bounds are maxima over the boxes of bounds computed box by box; some of
+them, for instance (D8), do not follow from the last row of Table~\ref{tab:loc-boxes} alone. The joint bound
+$a_1+\gamma\le81/128$ carries information: the separate bounds would only give $a_1+\gamma\le0.634704$. Finally,
+(D1)--(D10) do not use that $\muref$ is optimal, nor that $\mass{\mu}\le\mref$; the only inputs are the threshold $\Mbound$ and the numerical
+values of $\aref$ and $b$.

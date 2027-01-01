@@ -1,0 +1,332 @@
+% Section 5. Local macros (harmless if defined elsewhere with the same meaning).
+\providecommand{\grp}[1]{\textsf{#1}}   % names of the groups of the identity
+\providecommand{\gD}{g_{D}}             % M*(Lambda f)
+\providecommand{\Uh}{U_h}               % W*h = U - a_* W
+\providecommand{\taub}{\tau_b}          % K_2 * 1_{(-infinity,b)}
+
+\section{The exact identity and the positivity of the multiplier}\label{sec:identity}
+
+Section~\ref{sec:localization} has reduced the lower bound $c\ge\mref$ to measures that are already close to $\muref$ in the sense of the data (D1)--(D10). For these measures the bound is the following theorem.
+
+\begin{thm}[Local Minimality Theorem]\label{thm:local}
+Let $\mu$ be a feasible measure that satisfies \textup{(D1)--(D10)} of Proposition~\ref{prop:data}. Then $\mass{\mu}\ge\mref$.
+\status{paper + certificates; proof completed in Section~\ref{sec:assembly}}
+\end{thm}
+
+From here to the end of Section~\ref{sec:assembly} the measure $\mu$ is fixed and satisfies the hypotheses of the theorem. We write
+\[
+ J:=\mass\mu-\mref ,\qquad \rho:=\mu\ac\mu ,\qquad \sigma:=\rho-\Leb|_{[-1,1]}\ \ge 0 .
+\]
+The measure $\sigma$ is even and lives on $[-1,1]$. We have to prove $J\ge0$.
+
+The method is dual. If $y$ is an even function and $k$ an even probability measure with $k\conv y\ge0$ on $[-1,1]$, then $\int k\conv y\,\dd\sigma\ge0$. We take for $k$ a law that is determined by the mass of $\mu$ near $0$, and we look for a function $y$, which may depend on $\mu$, such that the rest,
+\begin{equation}\label{eq:identity-Etot}
+ \Etot:=J+\frac{J^2}{2\mref}-\frac12\int k\conv y\,\dd\sigma ,
+\end{equation}
+becomes an explicit functional of the deviation of $\mu$ from $\muref$ in which the terms of first order are under control. If the mass near $0$ is concentrated in one point and nothing is smoothed, a single term of first order is left: the integral of $1-\U(x)$ over the mass of $\mu$ at a distance $x\in(0,\bref)$ to the right of this point. It corresponds to the first term of \eqref{eq:intro-first} and is nonnegative (Remark~\ref{rem:identity-V0}). In general there are further terms, which measure the width of the cluster and of the smoothing; Sections~\ref{sec:cluster} and~\ref{sec:gapexcess} estimate them. This section does the exact part of the work. We define $k$, $y$ and the parts of the deviation, write $\Etot$ as a sum of 17 explicit expressions (Proposition~\ref{prop:identity}), and show that $k\conv y\ge0$ on $[-1,1]$ (Lemma~\ref{lem:positivity}). The estimates begin in Section~\ref{sec:kernels}. No inequality enters the identity, and feasibility is not used in it.
+
+\subsection{Conventions and reference objects}\label{sec:identity-conventions}
+
+\paragraph{Calculus.}
+Measures are finite signed Borel measures on $\R$ with compact support; positivity is stated when it is needed. A measure lives on a set when its total variation gives zero mass to the complement. This convention allows accumulation at an excluded endpoint. Functions are Borel, locally bounded and defined at every point. All double integrals below therefore converge absolutely, and Fubini's theorem is used without comment. We write $\ip{\varphi}{\nu}=\int\varphi\dd\nu$, $\nu^-(B)=\nu(-B)$, $\varphi^-(x)=\varphi(-x)$, and
+\[
+ (\nu\conv\varphi)(x)=\int\varphi(x-s)\dd\nu(s),\qquad
+ \ip{\varphi}{\nu\ac\nu'}=\iint\varphi(y-x)\dd\nu(x)\dd\nu'(y) .
+\]
+So $\nu\ac\nu'$ is the image of $\nu\times\nu'$ under $(x,y)\mapsto y-x$, and $\nu\conv\nu'$ is the usual convolution. A function $\xi$ that vanishes outside a compact set is also used as the measure $\xi\dd x$; then $(\xi\ac\xi')(t)=\int\xi(x)\xi'(x+t)\dd x$. Finally
+\begin{gather*}
+ S_\xi\nu:=\xi\ac\nu+\nu\ac\xi,\qquad S_\xi^{T}\varphi:=\xi\conv(\varphi+\varphi^-),\qquad \ip{\varphi}{S_\xi\nu}=\ip{S_\xi^T\varphi}{\nu},\\
+ N_\varphi(\nu,\nu'):=\ip{\varphi}{\nu\ac\nu'},\qquad \osc\varphi:=\varphi-\varphi(0).
+\end{gather*}
+
+\paragraph{Reference objects.}
+We recall from Section~\ref{sec:reference} what is needed. The reference measure is $\muref=\aref\delta_0+h\dd x$ with $h=0$ outside $[\bref,1]$ and
+\begin{equation}\label{eq:identity-ref}
+ \aref h+\phi=1\ \text{ on }[\bref,1],\qquad \phi:=h\ac h,\qquad \mref=\mass{\muref}=\aref+\int h .
+\end{equation}
+Since $\phi=0$ outside $(\bref-1,1-\bref)$, this says that
+\begin{equation}\label{eq:identity-rhoref}
+ \muref\ac\muref=\aref^2\delta_0+\Leb|_{[-1,1]}+\sigma_a\dd x,\qquad \sigma_a:=(\phi-1)\one_{(-\bref,\bref)} .
+\end{equation}
+The dual function $W$ is even and vanishes on $(-\bref,\bref)$, and
+\[
+ \U=W\conv\muref=\aref W+\Uh,\qquad \Uh:=W\conv h .
+\]
+The function $p$ is the derivative of $h$ with respect to the parameter $a$ of the reference family; it vanishes outside $[\bref,1]$ and $\int p=-1$. We need one more function, the \emph{response function} $Y$. It is defined by $Y=0$ outside $[\bref,1.2]$ and
+\begin{equation}\label{eq:identity-Y}
+ \aref Y+S_h^TY=W+W\conv p\qquad\text{on }[\bref,1.2] .
+\end{equation}
+Existence, uniqueness and certified enclosures of $Y$ are in Appendix~\ref{app:auxiliary}. With it we set
+\begin{equation}\label{eq:identity-zeta}
+ \zeta:=W\conv p-S_h^TY,\qquad \beta_0:=-\zeta(\bref)=3.856256\ldots ;
+\end{equation}
+thus $\zeta=\aref Y-W$ on $[\bref,1.2]$, but not to the left of $\bref$. The role of $Y$ is explained after Proposition~\ref{prop:identity}.
+
+\subsection{Condensing the cluster}\label{sec:identity-cluster}
+
+The mass of $\mu$ near $0$ is a \emph{cluster}: by (D1)--(D4) it is close to an atom of mass $\aref$ but is in general spread over $[0,\cutp)$, $\cutp=1/20$. We replace it by an atom at $0$ and keep exact account of the error. Put
+\begin{equation}\label{eq:identity-cluster}
+\begin{gathered}
+ a_1:=\mu([0,\cutp)),\qquad \eta:=a_1^{-1}\,\mu|_{[0,\cutp)},\qquad \tau:=\mu|_{[\cutp,1]},\\
+ k:=\eta\ac\eta,\qquad \hb:=\eta\ac\tau,\qquad \mub:=a_1\delta_0+\hb .
+\end{gathered}
+\end{equation}
+Here $\eta$ is a probability measure, $k$ is the law of $Z=y'-y$ for two independent points $y,y'$ of law $\eta$, and $\hb$ is the image of $\eta\times\tau$ under $(y,t)\mapsto t-y$. So $k$ is an even probability measure on $(-\cutp,\cutp)$ with $\int z^2\dd k(z)=2\Var(\eta)=2V$.
+
+\begin{lem}[Condensation]\label{lem:identity-condensation}\leavevmode
+\begin{enumerate}[beginpenalty=10000,label=\textup{(\roman*)}]
+\item $\hb$ is a positive measure concentrated on $(0,1]$, and $\mass{\mub}=\mass{\mu}$.
+\item $\rho=a_1^2\,k+a_1(\hb+\hb^-)+\tau\ac\tau$. In particular $a_1\hb\le\rho=\Leb+\sigma$ on $(0,1]$.
+\item $\mub\ac\mub=k\conv\rho+a_1(\delta_0-k)\conv(\hb+\hb^-)+a_1^2(\delta_0-k\conv k)$. \status{Lean and paper, \file{Condensation.lean}}
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(i) If $y\in[0,\cutp)$ and $t\in[\cutp,1]$ then $0<t-y\le1$. The total mass is $a_1+\mass\eta\,\mass\tau=\mass\mu$.
+
+(ii) Expand $\mu\ac\mu$ with $\mu=a_1\eta+\tau$ and use $\tau\ac\eta=(\eta\ac\tau)^-$. The three terms are positive.
+
+(iii) Since $\hb=\eta^-\conv\tau$, commutativity of the convolution gives
+$\hb\ac\hb=\hb^-\conv\hb=(\eta\conv\eta^-)\conv(\tau^-\conv\tau)=k\conv(\tau\ac\tau)$. Hence $\mub\ac\mub=a_1^2\delta_0+a_1(\hb+\hb^-)+k\conv(\tau\ac\tau)$. Insert $\tau\ac\tau$ from (ii).
+\end{proof}
+
+Two points deserve attention. First, $\hb$ has no atom at $0$, although $0$ may belong to its support; the only atom of $\mub$ at $0$ is $a_1\delta_0$. The cut is half-open, so an atom of $\mu$ at $\cutp$ belongs to $\tau$. Secondly, $\mu$ may have atoms and singular parts anywhere. An atom of $\eta$ and an atom of $\tau$ produce an atom of $\hb$ in $(0,1]$, and nothing below excludes this. The measure $\sigma$ has the atom $\sum_x\mu(\{x\})^2$ at $0$; it is only used through $\sigma\ge0$.
+
+\subsection{The canonical split}\label{sec:identity-split}
+
+We compare $\mub$ with $\muref$. The part of $\hb$ on $(0,\bref)$ has no counterpart in $\muref$; we call it the \emph{gap measure}. On $[\bref,1]$ feasibility allows $a_1\hb$ to exceed the density $1$ only where $\sigma$ pays for it, and we separate this excess. Let $\hb^{\mathrm{ac}}$ be a Borel density, with values in $[0,\infty)$, of the absolutely continuous part of $\hb|_{[\bref,1]}$, extended by $0$. Define
+\begin{equation}\label{eq:identity-split}
+ G:=\hb|_{(0,\bref)},\quad \gamma:=\mass G,\qquad
+ u:=\min\bigl(\hb^{\mathrm{ac}},1/a_1\bigr),\quad e:=\hb|_{[\bref,1]}-u\dd x,
+\end{equation}
+\begin{equation}\label{eq:identity-Dt}
+ \alpha:=a_1-\aref,\quad \alpha':=\alpha+\gamma,\qquad \hap:=h+\alpha'p,\qquad D:=u-h,\quad \Dt:=D-\alpha'p=u-\hap .
+\end{equation}
+A different choice of $\hb^{\mathrm{ac}}$ changes $u$ only on a Lebesgue null set and does not change $e$. An atom of $\hb$ at $\bref$ is counted in $e$, not in $G$.
+
+\begin{lem}[Canonical split]\label{lem:split}\leavevmode
+\begin{enumerate}[beginpenalty=10000,label=\textup{(\roman*)}]
+\item $G$ and $e$ are positive measures, $0\le u\le1/a_1$, and
+\[
+ -\hap\ \le\ \Dt\ \le\ \frac1{a_1}-\hap\quad\text{on }[\bref,1],\qquad \Dt=0\ \text{ outside }[\bref,1].
+\]
+\item $a_1e\le\sigma$ on $(0,1]$, as measures. In particular $a_1\mass e\le\sigma([\bref,1])$.
+\item $\mub-\muref=\alpha'(\delta_0+p)+(G-\gamma\delta_0)+\Dt+e$, and $J=\int\Dt\dd x+\mass e$. \status{Lean and paper, \file{Deviation.lean} and \file{Setting.lean}}
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(i) is clear from the definitions, since $u$, $h$ and $p$ vanish outside $[\bref,1]$.
+
+(ii) Here is a measure-level version, also used in Lean. On $I=[\bref,1]$ set
+$A=a_1\hb|_I$ and $L=\Leb|_I$. Then
+\begin{equation}\label{eq:identity-overflow}
+ A\wedge L=a_1u\,\dd x,\qquad (A-L)^+=A-(A\wedge L)=a_1e.
+\end{equation}
+Indeed, every positive measure dominated by both $A$ and $L$ has a density
+bounded almost everywhere by both $a_1\hb^{\mathrm{ac}}$ and $1$. Their
+pointwise minimum gives a measure with both bounds. This proves the greatest
+lower bound formula, including when $A$ has a singular part. By
+Lemma~\ref{lem:identity-condensation}(ii), $A\le\rho|_I=L+\sigma|_I$.
+The least positive measure $H$ such that $A\le L+H$ is $(A-L)^+$.
+Thus $a_1e\le\sigma|_I$. Moreover $I$ and $-I$ are disjoint. Since
+$\sigma$ is even we obtain the stronger statement
+\begin{equation}\label{eq:identity-bothsides}
+ a_1(e+e^-)\le\sigma .
+\end{equation}
+The subtraction of two positive measures in Lean denotes the positive part
+of their signed difference. The declarations \id{Ruler170.Dual.clipping},
+\id{Ruler170.Dual.greatest} and \id{Ruler170.Dual.both_sides} verify the
+measure comparisons. The identification with the densities above uses
+Lebesgue decomposition.
+
+(iii) By definition $\mub-\muref=\alpha\delta_0+G+D+e$ with $D=\Dt+\alpha'p$ and $\alpha=\alpha'-\gamma$; this is the first formula. Its total mass is $\alpha'(1+\int p)+0+\int\Dt+\mass e$, and $\int p=-1$. Finally $\mass{\mub}-\mass{\muref}=J$ by Lemma~\ref{lem:identity-condensation}(i).
+\end{proof}
+
+The first formula of (iii) explains $\alpha'$. Moving along the reference family changes $(\aref,h)$ in the direction $(1,p)$; the gap mass $\gamma$ is counted as if it sat at $0$, and $\Dt$ is what remains on $[\bref,1]$ after the best motion along the family has been removed. By (D7) and (D8) the numbers $\alpha'$, $\gamma$, $\mass e$ are small. The function $\Dt$ is \emph{not} small in the supremum norm; it is controlled by a quadratic form.
+
+\subsection{The smoothing kernel and the multiplier}\label{sec:identity-kernel}
+
+Let $0\le\delta\le0.055$. A \emph{smoothing kernel} is a bounded even Borel function $M$ that vanishes outside $[-\delta,\delta]$ and satisfies $\int M=1$, or $M=\delta_0$ if $\delta=0$. It may take negative values. We put $K:=M\conv M$. It is an even measure with $\int K=1$ that lives on $[-2\delta,2\delta]$, with a bounded density unless $M=\delta_0$. Note that
+\begin{equation}\label{eq:identity-supports}
+ \cutp+2\delta\le0.16<\bref=0.16019\ldots
+\end{equation}
+Juxtaposition with a kernel means convolution:
+\[
+ K_2:=k\conv K,\qquad KW:=K\conv W,\qquad K_2W:=K_2\conv W,\qquad KY:=K\conv Y,\qquad q:=KW-K_2W .
+\]
+By \eqref{eq:identity-supports} $K$ and $K_2$ live on a compact subset of $(-\bref,\bref)$, where $W=0$, so that $KW(0)=K_2W(0)=q(0)=0$. Let
+\begin{equation}\label{eq:identity-g}
+\begin{gathered}
+ \Lambda(x):=\ell_0\ee^{\lambda(x-\bref)},\qquad f:=M\conv\Dt,\qquad \gD:=M\conv(\Lambda f),\\
+ g:=\gD+\alpha'KY,\qquad y:=KW-g-g^- ,
+\end{gathered}
+\end{equation}
+with $\lambda=4$, $\ell_0=0.055$. The function $f$ vanishes outside $[\bref-\delta,1+\delta]$. The function $g$ vanishes outside $[\bref-2\delta,1.2+2\delta]$; since $\bref-2\delta>\cutp$, in particular
+\begin{equation}\label{eq:identity-gzero}
+ g=0\quad\text{on }(-\infty,\cutp] .
+\end{equation}
+
+The multiplier $y$ has three parts. The smoothed dual function $KW$ takes care of the terms of first order. If $k=M=\delta_0$, it removes those in $\alpha'$, $\Dt$ and $e$ exactly and leaves the nonnegative term $\int(1-\U)\dd G$ for the gap measure; in general it does so up to terms that measure the widths of $k$ and of $K$. Alone it does not suffice, because the quadratic form that it leaves, $-\frac12N_{KW}(\Dt,\Dt)$, is not bounded below by a positive multiple of $\int\Dt^2$. The part $\gD$ repairs this: it depends linearly on $\Dt$ and contributes the term $a_1\ip{\Lambda f}{k\conv f}$, which is close to $a_1\int\Lambda f^2$ for a narrow cluster. The part $\alpha'KY$ removes the bilinear term in $\alpha'$ and $\Dt$. The kernel $K$ is there because the cluster has a positive width: the frequencies at which $\widehat k$ is small are removed from $f$, except for a small leak estimated in Section~\ref{sec:kernels}.
+
+\subsection{The identity}\label{sec:identity-main}
+
+The table uses the following objects:
+\begin{equation}\label{eq:identity-aux}
+\begin{aligned}
+ R_0&:=\phi-k\conv\phi+k\conv\sigma_a+a_1^2\,k\conv k, \qquad\quad
+ \rho_p:=k\conv(h+\aref p)+S_hp, \\
+ \taub&:=K_2\conv\one_{(-\infty,\bref)}, \qquad\quad
+ \psi:=k\conv(\zeta\one_{[\bref,\infty)})-\zeta-\beta_0\,k\conv\one_{(-\infty,\bref)}, \\
+ \ell&:=-M\conv(\Uh-k\conv\Uh)+\Lambda\cdot M\conv(\phi-k\conv\phi), \\
+ R_G&:=G\ac\hap-\gamma\,k\conv\hap+G\ac\Dt+a_1k\conv G+G\ac G .
+\end{aligned}
+\end{equation}
+If $K\ge0$ and $S\sim K$, $Z\sim k$ are independent, then $\taub(r)=P(S+Z>r-\bref)$. The function $\taub$ has nothing to do with the measure $\tau$.
+
+\begin{prop}[Exact identity]\label{prop:identity}
+Let $\mu$ be a positive measure on $[0,1]$ with $a_1=\mu([0,\cutp))>0$, let $G,u,e,\alpha',\Dt$ be as in \eqref{eq:identity-split}--\eqref{eq:identity-Dt}, and let $M$ be a smoothing kernel. Then $\Etot$ is equal to the sum of the 17 expressions in Table~\ref{tab:identity}.
+\status{Lean for the measure identity, paper for the regrouping, Appendix~\ref{app:identity}}
+\end{prop}
+
+\begin{table}[p]
+\centering\small
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{}l>{$\displaystyle}l<{$}@{}}
+\toprule
+Group & \text{Expression}\\
+\midrule
+\multicolumn{2}{@{}l}{\itshape Cluster groups: they contain neither $G$ nor $e$}\\
+\grp{TW} & -\tfrac12\ip{q}{\one_{[-1,1]}-\aref(h+h^-)}-\tfrac12\ip{KW}{\sigma_a}\\
+\grp{KK} & -\tfrac12a_1^2\ip{KW}{k\conv k}\\
+\grp{P1} & \ip{K_2\conv(1-\U)}{D}\\
+\grp{b0} & \alpha'\beta_0\ip{\taub}{\Dt}\\
+\grp{psi} & \alpha'\ip{K\conv\psi}{\Dt}\\
+\grp{ell} & \ip{\ell}{f}\\
+\grp{LS} & \ip{\gD}{k\conv\sigma_a+a_1^2\,k\conv k}\\
+\grp{A1} & \alpha'\bigl[(K\conv(1-\U))(0)+\ip{q}{h}-\ip{K\conv(\Uh-k\conv\Uh)}{p}+\ip{KY}{R_0}\bigr]\\
+\grp{B} & \alpha'^2\bigl[-\tfrac12N_{KW}(\delta_0+p,\delta_0+p)+\ip{q}{p}+\ip{KY}{\rho_p}+\alpha'\ip{KY}{k\conv p+p\ac p}\bigr]\\
+\grp{Lrho} & \alpha'\ip{\gD}{\rho_p}+\alpha'^2\ip{\gD}{k\conv p+p\ac p}\\
+\grp{KYD} & \alpha'^2\ip{KY}{k\conv\Dt+p\ac\Dt+\Dt\ac p}\\
+\grp{Q} & -\tfrac12\ip{W\conv f}{f}+a_1\ip{\Lambda f}{k\conv f}+\ip{\Lambda f}{u\ac f+f\ac\hap}+\alpha'\ip{Y}{f\ac f}\\
+\midrule
+\multicolumn{2}{@{}l}{\itshape Gap groups}\\
+\grp{Gmain} & \begin{aligned}[t]&\ip{\osc(K_2\conv(1-\U))-\osc(K\conv(\Uh-k\conv\Uh))-\alpha K_2W-\alpha'\osc(KW\conv p)}{G}\\[-1pt]
+ &\quad-\gamma\ip{q}{\hap}-\tfrac12N_{KW}(G,G)\end{aligned}\\
+\grp{GD} & -\ip{KW\conv\Dt}{G}+\gamma\ip{K_2W}{\Dt}\\
+\grp{Gg} & \ip{\gD+\alpha'KY}{R_G}-\gamma\alpha'\ip{KY}{k\conv\Dt}\\
+\midrule
+\multicolumn{2}{@{}l}{\itshape Mass and excess groups}\\
+\grp{J2} & J^2/(2\mref)\\
+\grp{e} & \begin{aligned}[t]&\ip{K\conv(1-\U)+a_1q-\alpha'KW\conv(\delta_0+p)-KW\conv G+\gamma KW-KW\conv\Dt}{e}\\[-1pt]
+ &\quad-\tfrac12N_{KW}(e,e)+\ip{g}{a_1k\conv e+u\ac e+e\ac u+G\ac e+e\ac e}\end{aligned}\\
+\bottomrule
+\end{tabular}
+\caption{The 17 groups of the exact identity. Their sum is $\Etot$. Pairings of two functions are integrals with respect to Lebesgue measure. The auxiliary objects are defined in \eqref{eq:identity-Dt}, \eqref{eq:identity-g} and \eqref{eq:identity-aux}.}
+\label{tab:identity}
+\end{table}
+
+Appendix~\ref{app:identity} proves the proposition group by group. The proof has three steps.
+
+\emph{Step 1.} Put $\nu:=\mub-\muref$, so that $J=\ip1\nu$. For the even function $KW$ one has $\muref\conv KW=K\conv\U$, and expanding $\mub\ac\mub-\muref\ac\muref$ gives
+\begin{equation}\label{eq:identity-step1}
+ J=\ip{K\conv(1-\U)}{\nu}+\tfrac12\ip{KW}{\mub\ac\mub-\muref\ac\muref}-\tfrac12N_{KW}(\nu,\nu).
+\end{equation}
+
+\emph{Step 2.} By Lemma~\ref{lem:identity-condensation}(iii), $\mub\ac\mub$ is $k\conv\rho$ up to explicit terms, and $\rho=\Leb|_{[-1,1]}+\sigma$. This produces $\frac12\ip{KW}{k\conv\sigma}$, which is the $KW$ part of $\frac12\int k\conv y\dd\sigma$.
+
+\emph{Step 3.} The remaining part of $-\frac12\int k\conv y\dd\sigma$ is $+\ip{g}{k\conv\sigma}$, because $\sigma$ and $k$ are even. Again by the condensation lemma, $k\conv\sigma=\hb\ac\hb+a_1k\conv(\hb+\hb^-)+a_1^2k\conv k-k\conv\Leb|_{[-1,1]}$. Inserting $\hb=h+G+\alpha'p+\Dt+e$ and \eqref{eq:identity-ref} turns this into a polynomial of degree two in the deviations. All terms that live on $(-\infty,\cutp]$ disappear by \eqref{eq:identity-gzero}. A finite rearrangement gives the table.
+
+\begin{rem}[Why these groups]\label{rem:identity-V0}
+Suppose that the cluster is a point, $k=\delta_0$, and take $M=\delta_0$. Then $K=K_2=\delta_0$ and $q=0$. The first-order identities of the reference, $\U=1$ on $[\bref,\infty)$ and $\U(0)=1$, the equation $\aref p+S_hp+h=0$ of $p$, and the equation \eqref{eq:identity-Y} of $Y$ make the groups \grp{TW}, \grp{KK}, \grp{P1}, \grp{b0}, \grp{psi}, \grp{ell}, \grp{LS}, \grp{A1} and the first term of \grp{Lrho} vanish. What remains of the cluster groups is
+\[
+ \grp{Q}+\alpha'^2\bigl(\Vtwo+\alpha'\ip{Y}{p+p\ac p}\bigr)+\alpha'^2\ip{\Lambda\Dt}{p+p\ac p}+\alpha'^2\ip{Y}{\Dt+p\ac\Dt+\Dt\ac p},
+\]
+where $\Vtwo=-\ip{W\one_{[\bref,1]}}{p+p\ac p}>0$. Every term is at least quadratic in $(\alpha',\Dt)$. Among the other five groups only \grp{Gmain} has a term of first order. Since $\U(0)=1$ and $W=0$ on $(-\bref,\bref)$, it reduces to
+\[
+ \grp{Gmain}=\int(1-\U)\dd G-\alpha'\ip{\osc(W\conv p)}{G},
+\]
+and $1-\U\ge0$ on $(0,\bref)$ by \eqref{eq:reference-Uquad}. In \grp{e} the coefficient of first order, $1-\U$, vanishes because $e$ lives on $[\bref,1]$. So $\int(1-\U)\dd G$ is the only term of first order in $\Etot$, and its sign is favourable. This is what $W$, $p$ and $Y$ are for; in particular \eqref{eq:identity-Y} is the condition that there be no term $\alpha'\ip{\cdot}{\Dt}$. For a cluster of variance $V>0$ the cluster groups that vanish here measure the effect of its width. Section~\ref{sec:cluster} shows that they are bounded below by a positive multiple of $V$, up to the quadratic form.
+\end{rem}
+
+\paragraph{Mixtures.}
+For very small $V$ we use kernels of the form $K=\sum_i\eta_iM_i\conv M_i$ with finitely many smoothing kernels $M_i$ and weights $\eta_i\ge0$, $\sum_i\eta_i=1$. (The weights are numbers and must not be confused with the law $\eta$.) Then $f_i:=M_i\conv\Dt$ and $\gD:=\sum_i\eta_iM_i\conv(\Lambda f_i)$. The table remains valid with two changes: \grp{ell} and \grp{Q} are replaced by the weighted sums $\sum_i\eta_i\ip{\ell_i}{f_i}$ and $\sum_i\eta_i\,\grp{Q}(f_i)$, formed with $M_i$ and $f_i$. All other groups contain only $K$ and $\gD$. This is Proposition~\ref{prop:identity-mixture}. The proof in Appendix~\ref{app:identity} is written for mixtures from the start.
+
+\subsection{From the identity to an inequality}\label{sec:identity-consequence}
+
+\begin{lem}\label{lem:consequence}
+Suppose that $\mu$ is feasible, $a_1>0$, and $k\conv y\ge0$ on $[-1,1]$. Then
+\begin{equation}\label{eq:identity-Phi}
+ J+\frac{J^2}{2\mref}\ \ge\ \Phi:=\Etot+a_1\int k\conv y\dd e .
+\end{equation}
+If $\Phi\ge0$, then $J\ge0$, that is, $\mass\mu\ge\mref$.
+\status{Lean and paper, \file{Realization.lean}}
+\end{lem}
+
+The reason is short. Half of $\int k\conv y\dd\sigma$ is at least the integral over $(0,1]$, by evenness and $\sigma\ge0$, and there $\sigma\ge a_1e$ by Lemma~\ref{lem:split}(ii). The factor $1+J/(2\mref)$ is positive because $J\ge-\mref$. The term $a_1\int k\conv y\dd e$ is essential: the coefficient of $e$ in $\Etot$ alone would contain $-a_1K_2W$, which the added term cancels.
+
+\paragraph{Cluster, gap and excess.}
+Since $J=\int\Dt+\mass e$, the group \grp{J2} splits into three parts. We put
+\begin{align}
+ \Ecl&:=\begin{aligned}[t]&\grp{TW}+\grp{KK}+\grp{P1}+\grp{b0}+\grp{psi}+\grp{ell}+\grp{LS}+\grp{A1}+\grp{B}\\
+ &+\grp{Lrho}+\grp{KYD}+\grp{Q}+\frac{1}{2\mref}\Bigl(\int\Dt\Bigr)^2,\end{aligned} \label{eq:identity-Ecl}\\
+ \Egap&:=\grp{Gmain}+\grp{GD}+\grp{Gg},\qquad
+ \Eexc:=\grp{e}+\frac{\mass e}{\mref}\int\Dt , \label{eq:identity-Egap}
+\end{align}
+and then, exactly,
+\begin{equation}\label{eq:identity-assembly}
+ \Phi=\Ecl+\Egap+\Bigl(\Eexc+a_1\int k\conv y\dd e\Bigr)+\frac{\mass e^2}{2\mref}.
+\end{equation}
+Each of the 17 groups is used exactly once. The cluster part contains neither $G$ nor $e$; it depends on them only through the number $\alpha'$. Sections~\ref{sec:cluster} and~\ref{sec:gapexcess} bound the three parts from below, and Section~\ref{sec:assembly} adds the bounds. Appendix~\ref{app:identity-forms} gives the equivalent forms of $\Egap$ and $\Eexc+a_1\int k\conv y\dd e$ from which those estimates start.
+
+\subsection{Positivity of the multiplier}\label{sec:identity-positivity}
+
+It remains to verify the hypothesis $k\conv y\ge0$ of Lemma~\ref{lem:consequence}. Two facts are used. The first concerns the kernel. For $K=\sum_i\eta_iM_i\conv M_i$ let
+\begin{equation}\label{eq:identity-Klambda}
+ \Kl(v):=\sum_i\eta_i\int M_i\bigl(\tfrac v2-s\bigr)M_i\bigl(\tfrac v2+s\bigr)\cosh(\lambda s)\dd s ,
+\end{equation}
+so that $K_0=K$, and suppose, with $\kappa=1.3$,
+\begin{equation}\label{eq:identity-K1}
+ K\ge0,\qquad 0\le\Kl(v)\le\ee^{\lambda\abs v/2}\Kl(v)\le\kappa K(v)\quad\text{for all }v .
+\end{equation}
+This is condition (K1) of Section~\ref{sec:kernels}. For $M=\delta_0$ it is read as $K=\Kl=\delta_0$ and holds trivially. The second fact is an inequality between functions of one variable that do not depend on $\mu$ except through two numbers:
+\begin{equation}\label{eq:identity-P1}
+\begin{aligned}
+ \Xi:=W-\alpha'Y-\kappa\Lambda\Bigl(\frac1{a_1}-\hap\Bigr)_+\ &\ge0 &&\text{on }[\bref,1],\\
+ W-\alpha'Y\ &\ge0 &&\text{on }[1,1.2].
+\end{aligned}
+\end{equation}
+We refer to these two inequalities as \emph{(P1)}.
+
+\begin{certificate}{auxiliary}{The pointwise inequality (P1)}\label{cert:identity-P1}
+\certfield{Statement} For every $(a_1,\alpha')\in[0.6219,0.6303]\times[-0.0048,0.0089]$: $\Xi(x)\ge0.016845$ for all $x\in[\bref,1]$, and $W(x)-\alpha'Y(x)\ge0.2097$ for all $x\in[1,1.2]$. This rectangle contains all pairs allowed by (D1) and (D7).
+\certfield{Arithmetic} Ball arithmetic with 500 bits. $\Xi$ is nondecreasing in $a_1$ and concave in $\alpha'$, so only $a_1=0.6219$ and $\alpha'\in\{-0.0048,\,0.0089\}$ have to be treated (Appendix~\ref{app:identity-positivity}). $W$, $Y$, $h$, $p$ are replaced by piecewise polynomials with rational break points; the certified distance to the exact functions (Appendix~\ref{app:auxiliary}) is subtracted. $[\bref,1]$ is covered by closed intervals, the first of which starts at an approximate $\bref$ minus $10^{-32}$; on each one $\Xi$ is enclosed from below by a centred form, with $\Lambda$ replaced by its value at the right end.
+\certfield{Success} The program prints an enclosure of the minimum of $\Xi$ on $[\bref,1]$ for each end point: $0.0168451\pm8.1\cdot10^{-8}$ for $\alpha'=-0.0048$ and $0.1027928\pm5.1\cdot10^{-8}$ for $\alpha'=0.0089$, both attained at $x=\bref$ (442 intervals each). The minima of $W-\alpha'Y$ on $[1,1.2]$ are $0.2097280\ldots$ and $0.2576901\ldots$.
+\certfield{Used in} Lemma~\ref{lem:positivity}.
+\end{certificate}
+
+The critical endpoint admits a short check. By the enclosures in
+Appendices~\ref{app:reference} and~\ref{app:auxiliary},
+$W(\bref)>0.16192848$, $Y(\bref)>-5.895825$ and $p(\bref)<5.282905$.
+At $a_1=0.6219$ and $\alpha'=-0.0048$, we have $h(\bref)=0$ and therefore
+\[
+ \Xi(\bref)\ge 0.16192848-0.0048\cdot 5.895825
+ -1.3\cdot0.055\Bigl(\frac{10000}{6219}+0.0048\cdot5.282905\Bigr)>0.0168451 .
+\]
+This check concerns only the endpoint. The lower bound throughout the
+interval is justified in Appendix~\ref{app:auxiliary}.
+
+\begin{lem}[Positivity of the multiplier]\label{lem:positivity}
+Suppose that the canonical split is used, that $K$ satisfies \eqref{eq:identity-K1}, and that \eqref{eq:identity-P1} holds for the numbers $a_1,\alpha'$. Then $y\ge K\conv\Xi_0\ge0$ on $[0,1+\cutp]$, where $\Xi_0:=W-\alpha'Y-\kappa\Lambda(1/a_1-\hap)_+\one_{[\bref,1]}$. Consequently $k\conv y\ge0$ on $[-1,1]$.
+\status{Lean from the two corner tests and kernel domination, Appendix~\ref{app:blocks}}
+\end{lem}
+
+\begin{proof}[Idea of the proof]
+Because $\Lambda$ is exponential, $\gD(t)=\int\Lambda(\frac{t+r}2)\,\Kl(t-r)\,\Dt(r)\dd r$. The upper bound $\Dt\le1/a_1-\hap$ of Lemma~\ref{lem:split} and \eqref{eq:identity-K1} give $\gD\le K\conv\bigl[\kappa\Lambda(1/a_1-\hap)_+\one_{[\bref,1]}\bigr]$. For $t\ge0$ the term $g^-(t)=g(-t)$ vanishes by \eqref{eq:identity-gzero}. Hence $y=KW-g\ge K\conv\Xi_0$ there. The function $\Xi_0$ vanishes on $[-2\delta,\bref)$ and is nonnegative on $[\bref,1+\cutp+2\delta]$ by \eqref{eq:identity-P1}. The complete proof, with all supports, is in Appendix~\ref{app:identity-positivity}.
+\end{proof}
+
+The lemma is the only place where the upper bound $u\le1/a_1$, that is, the choice of the canonical split, enters the sign of the multiplier. By (D1) and (D7) its hypothesis \eqref{eq:identity-P1} holds for our $\mu$. Hence, for every kernel that satisfies \eqref{eq:identity-K1},
+\begin{equation}\label{eq:identity-goal}
+ J+\frac{J^2}{2\mref}\ge\Phi=\Ecl+\Egap+\Bigl(\Eexc+a_1\int k\conv y\dd e\Bigr)+\frac{\mass e^2}{2\mref},
+\end{equation}
+and Theorem~\ref{thm:local} follows once a kernel is found, depending on $V$ only, for which $\Phi\ge0$. This is the subject of Sections~\ref{sec:kernels}--\ref{sec:assembly}.

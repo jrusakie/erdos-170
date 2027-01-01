@@ -1,0 +1,5 @@
+a p'       max |lhs - rhs| over 18 points: 1.871e-41    smallest residual when one listed atom term is dropped (points where that term is not 0): 8.521e-01
+a p''      max |lhs - rhs| over 18 points: 1.977e-39    smallest residual when one listed atom term is dropped (points where that term is not 0): 5.582e-02
+(W*p)''    max |lhs - rhs| over 21 points: 4.564e-29    smallest residual when one listed atom term is dropped (points where that term is not 0): 8.031e-02
+(S^T Y)''  max |lhs - rhs| over 21 points: 1.382e-42    smallest residual when one listed atom term is dropped (points where that term is not 0): 3.025e-01
+a Y''      max |lhs - rhs| over 21 points: 1.304e-25    smallest residual when one listed atom term is dropped (points where that term is not 0): 3.025e-01

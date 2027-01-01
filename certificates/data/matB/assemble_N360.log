@@ -1,0 +1,7 @@
+N 360 n 816 t 0.002333  assembled (0.1 s); max E radius 1.3e-30
+lambda_max(Gal B) <= 0.151185000 (certified) ; tau_B <= 5.390e-04 ; res+ = 0.151186929
+a1 0.6219 al -0.0048: lam_min(T) 0.00638 (numerical) | c0 0.03348 tau 0.00330 (|K1| 4.002 |J| 4.892) | 1/s1 0.0091 1/s2 0.0140 1/s3 [0.001, 0.001] | matrix 0.00510 scalar 0.00511 -> CERTIFIED margin 0.00510  (24 s)
+a1 0.6219 al +0.0071: lam_min(T) 0.00731 (numerical) | c0 0.03348 tau 0.00337 (|K1| 3.687 |J| 5.395) | 1/s1 0.0091 1/s2 0.0140 1/s3 [0.0005, 0.0005] | matrix 0.00596 scalar 0.00596 -> CERTIFIED margin 0.00596  (23 s)
+a1 0.6303 al -0.0048: lam_min(T) 0.01122 (numerical) | c0 0.03774 tau 0.00330 (|K1| 4.000 |J| 4.896) | 1/s1 0.0095 1/s2 0.0140 1/s3 [0.0005, 0.0005] | matrix 0.00989 scalar 0.00990 -> CERTIFIED margin 0.00989  (23 s)
+a1 0.6303 al +0.0071: lam_min(T) 0.01205 (numerical) | c0 0.03774 tau 0.00337 (|K1| 3.685 |J| 5.399) | 1/s1 0.0076 1/s2 0.0140 1/s3 [0.001, 0.001] | matrix 0.01072 scalar 0.01073 -> CERTIFIED margin 0.01072  (23 s)
+total 96 s

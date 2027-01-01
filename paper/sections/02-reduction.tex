@@ -1,0 +1,340 @@
+% Section 2: the ruler function, feasible measures, and the reduction checked in Lean.
+% \leanline{line number}{indentation in em}{code}
+\providecommand{\leanline}[3]{\noindent\makebox[0pt][r]{\normalfont\scriptsize\color{ink}#1\hspace{1.1em}}\hspace*{#2em}#3\par}
+\section{From rulers to measures}\label{sec:reduction}
+
+This section fixes the two objects of the paper, the function $F$ and the class of feasible measures, and states the
+theorem that connects them. This is the only input on rulers used to prove the main theorem.
+It has been proved in Lean~4. Appendix~\ref{app:rulers} returns to individual rulers.
+
+\subsection{The ruler function and the official statement}\label{sec:reduction-ruler}
+
+\begin{defn}\label{defn:F}
+Let $N\ge0$ be an integer. A \emph{ruler of span $N$} is a non-empty set $A\subseteq\{0,1,\dots,N\}$ such that for every
+integer $d$ with $1\le d\le N$ there are $x,y\in A$ with $y-x=d$. The elements of $A$ are its \emph{marks}. $F(N)$ is the
+least number of marks of a ruler of span $N$.
+\end{defn}
+
+The set $\{0,\dots,N\}$ is a ruler, so $F(N)$ is well defined and $F(N)\le N+1$. If $N\ge1$, the distance $N$ can only be
+realized by the marks $0$ and $N$. Hence every ruler of span $N\ge1$ contains both ends.
+
+The statement of Erd\H os problem~170 to which we refer is the one of the Formal Conjectures repository at revision
+\file{5f2098d5aa4410777edbbc2d49b5b8671eec7835}~\cite{fc}. In ordinary notation it reads as follows. A finite
+$A\subseteq\N$ has the property $P_N$ if
+\begin{equation}\label{eq:reduction-fc}
+ \text{for every } k\in\{0,1,\dots,N\}\text{ there are }a_0,a_1\in A\text{ with }k=a_1\mathbin{\dot-}a_0 ,
+\end{equation}
+where $u\mathbin{\dot-}v=\max(u-v,0)$ is the subtraction of natural numbers. The function $F(N)$ is the least cardinality of a
+set $A\subseteq\{0,\dots,N\}$ with property $P_N$. The task is to replace the unspecified real number in
+\begin{equation}\label{eq:reduction-target}
+ \lim_{N\to\infty}\frac{F(N)}{\sqrt N}=\ ?
+\end{equation}
+by its value and to prove the equality.
+
+\begin{lem}\label{lem:reduction-fc}
+The function $F$ of~\cite{fc} is the function $F$ of Definition~\ref{defn:F}, for every $N\ge0$. In particular $F(0)=1$.
+\status{paper; also Lean}
+\end{lem}
+\begin{proof}
+Let $A\subseteq\{0,\dots,N\}$. For $k\ge1$ the equality $k=a_1\mathbin{\dot-}a_0$ holds if and only if $a_1-a_0=k$ in $\Z$,
+because $u\mathbin{\dot-}v>0$ forces $u>v$. For $k=0$ the condition in~\eqref{eq:reduction-fc} says that there are
+$a_0,a_1\in A$ with $a_1\le a_0$. This holds with $a_1=a_0$ if $A$ is non-empty and fails if $A=\varnothing$. So property
+$P_N$ says exactly that $A$ is a ruler of span $N$, and the two minima are taken over the same family. For $N=0$ the only
+non-empty subset of $\{0\}$ is $\{0\}$, so $F(0)=1$.
+\end{proof}
+
+The value of $F(0)/\sqrt0$, which Lean sets equal to $0$ by convention, has no influence on the limit.
+
+\begin{rem}[The unrestricted problem]\label{rem:reduction-unrestricted}
+The marks must lie in $\{0,\dots,N\}$. If they may lie anywhere in $\Z$, one obtains the \emph{difference bases} studied by
+R\'edei and R\'enyi~\cite{redeirenyi}. The least number $D(N)$ of elements of a set $A\subset\Z$ with
+$\{1,\dots,N\}\subseteq A-A$ satisfies $D(N)\le F(N)$, and $D(N)/\sqrt N$ also has a limit. The measures to compare with are then those
+on the whole line whose autocorrelation dominates $\Leb|_{[-1,1]}$, without any condition on the support. This is a different
+extremal problem. Nothing in this paper determines its value; Theorem~\ref{thm:main} only gives $\lim D(N)/\sqrt N\le\mref$.
+\end{rem}
+
+\subsection{Feasible measures}\label{sec:reduction-feasible}
+
+In this paper a \emph{measure} is a finite positive Borel measure on $\R$, unless we say that it is signed. The mass of $\mu$ is
+$\mass\mu=\mu(\R)$, $\delta_x$ is the unit mass at $x$ and $\Leb$ is Lebesgue measure. For measures $\mu,\nu$ let
+\begin{equation}\label{eq:reduction-ac}
+ (\mu\ac\nu)(E)=(\mu\otimes\nu)\bigl(\{(x,y)\in\R^2:\ y-x\in E\}\bigr)\qquad(E\subseteq\R\text{ Borel}).
+\end{equation}
+Thus $\mu\ac\mu$ is the distribution of the difference of two points taken independently from $\mu$, and
+$\mass{\mu\ac\nu}=\mass\mu\,\mass\nu$. For measures with densities $f$ and $g$, $\mu\ac\nu$ has the density
+$(f\ac g)(t)=\int_\R f(x)\,g(x+t)\dd x$.
+
+\begin{defn}\label{defn:feasible}
+A finite positive Borel measure $\mu$ on $\R$ is \emph{feasible} if
+\[
+ \mu(\R\setminus[0,1])=0\qquad\text{and}\qquad (\mu\ac\mu)(E)\ \ge\ \Leb\bigl(E\cap[-1,1]\bigr)\quad\text{for every Borel set }E\subseteq\R .
+\]
+We write the second condition as $\mu\ac\mu\ge\Leb|_{[-1,1]}$.
+\end{defn}
+
+No regularity is required. The measure may have atoms, also at $0$ and at $1$, and a singular continuous part. The word
+\emph{admissible} is used as a synonym of feasible.
+
+\begin{lem}\label{lem:reduction-elementary}
+Let $\mu$ be a measure with $\mu(\R\setminus[0,1])=0$.
+\begin{enumerate}[label=(\alph*)]
+\item $\mu\ac\mu$ is invariant under $t\mapsto-t$. Hence $\mu$ is feasible as soon as $(\mu\ac\mu)(E)\ge\Leb(E)$ for every Borel
+ $E\subseteq(0,1]$.
+\item Let $\mu'$ be the image of $\mu$ under $x\mapsto1-x$. Then $\mu'\ac\mu'=\mu\ac\mu$ and $\mass{\mu'}=\mass\mu$. So $\mu'$ is
+ feasible if and only if $\mu$ is.
+\item Let $\mu=a\delta_0+h\dd x$ with $a\ge0$ and $h\ge0$ bounded and measurable, $h=0$ off $(0,1]$. Then $\mu$ is feasible if
+ and only if $a\,h(t)+(h\ac h)(t)\ge1$ for almost every $t\in(0,1]$.
+\item If $\mu$ is feasible, then $\mass\mu\ge\sqrt2$. The measure $\delta_0+\Leb|_{[0,1]}$ is feasible and has mass $2$.
+\end{enumerate}\status{paper}
+\end{lem}
+\begin{proof}
+(a) The exchange $(x,y)\mapsto(y,x)$ preserves $\mu\otimes\mu$ and changes the sign of $y-x$. Split a Borel set $E$ into its parts
+in $[-1,0)$, $\{0\}$, $(0,1]$ and the rest. Only the first and the third have positive Lebesgue measure inside $[-1,1]$, and the
+first is the reflection of a subset of $(0,1]$.
+(b) If $x'=1-x$ and $y'=1-y$, then $y'-x'=-(y-x)$, so $\mu'\ac\mu'$ is the reflection of $\mu\ac\mu$. Use (a).
+(c) By bilinearity
+$\mu\ac\mu=a^2\delta_0+a\,h(t)\dd t+a\,h(-t)\dd t+(h\ac h)(t)\dd t$. On $(0,1]$ this is the measure with density
+$a\,h+h\ac h$, and (a) applies.
+(d) $\mass\mu^2=\mass{\mu\ac\mu}\ge\Leb([-1,1])=2$. The example is (c) with $a=1$ and $h=\one_{(0,1]}$.
+\end{proof}
+
+\subsection{The reduction theorem}\label{sec:reduction-theorem}
+
+\begin{prop}\label{prop:reduction}
+The limit $c=\lim_{N\to\infty}F(N)/\sqrt N$ exists. There is a feasible measure of mass $c$, and every feasible measure has mass at
+least $c$. In short,
+\begin{equation}\label{eq:reduction-min}
+ c=\min\{\mass\mu:\ \mu\text{ feasible}\}.
+\end{equation}
+\status{Lean: \id{Erdos170.erdos170}, \id{Erdos170.erdos170.minimum}}
+\end{prop}
+
+Two features of this statement carry the rest of the paper. The limit is over all $N$, not along a subsequence. And
+\eqref{eq:reduction-min} refers to \emph{all} feasible measures in the sense of Definition~\ref{defn:feasible}. The later sections
+prove that the right-hand side equals $\mref$; they never return to rulers.
+
+\subsection{What Lean checks}\label{sec:reduction-lean}
+
+Proposition~\ref{prop:reduction} consists of two theorems of the Lean development in the folder \file{lean/} of the package. The
+listing gives the definitions and the two statements. The names are shortened: the full names of the two definitions are
+\id{SparseRulers.Feasible} and \id{SparseRulers.Reference.feasibleMasses}, and the two theorems live in the namespace
+\id{Erdos170}.
+
+\begin{tcolorbox}[enhanced,colback=white,colframe=white,borderline north={0.45pt}{0pt}{ink},borderline south={0.35pt}{0pt}{ink!55},boxrule=0pt,arc=0pt,
+ left=24pt,right=4pt,top=5pt,bottom=5pt,before skip=9pt,after skip=9pt,fontupper=\footnotesize\ttfamily]
+\leanline{1}{0}{def Feasible ($\mu$ : Measure $\R$) : Prop :=}
+\leanline{2}{1}{$\mu$ (Icc (0:$\R$) 1)$^{\mathsf c}$ = 0 $\wedge$}
+\leanline{3}{1}{volume.restrict (Icc (-1:$\R$) 1) $\le$ $\mu$.conv ($\mu$.map (fun x $\mapsto$ -x))}
+\smallskip
+\leanline{4}{0}{def feasibleMasses : Set $\R$ := \{x | $\exists$ $\mu$ : Measure $\R$, IsFiniteMeasure $\mu$ $\wedge$ Feasible $\mu$ $\wedge$}
+\leanline{5}{1}{$\mu$.real (Set.Icc 0 1) = x\}}
+\smallskip
+\leanline{6}{0}{lemma erdos170 : Filter.Tendsto (fun N => F N / $\surd$N) Filter.atTop ($\mathcal N$ erdos170.answer)}
+\smallskip
+\leanline{7}{0}{theorem erdos170.minimum : IsLeast feasibleMasses erdos170.answer}
+\end{tcolorbox}
+
+We compare the listing with the text line by line.
+\begin{description}[font=\normalfont\bfseries\color{ink},leftmargin=4.6em,style=sameline,labelwidth=4.1em,labelsep=.5em]
+\item[Line 1.] \id{Measure} $\R$ is the type of countably additive functions on the Borel $\sigma$-algebra of $\R$ with values in
+ $[0,\infty]$. So a measure is positive here. Finiteness is not required in this line; it is required in line~4.
+\item[Line 2.] \id{Icc} $0$ $1$ is the closed interval $[0,1]$ and $^{\mathsf c}$ is the complement in $\R$. The line says
+ $\mu(\R\setminus[0,1])=0$. The sign $\wedge$ is the conjunction of the two conditions.
+\item[Line 3.] \id{volume} is Lebesgue measure, so the left-hand side is $\Leb|_{[-1,1]}$. In Mathlib \id{conv} is the additive
+ convolution, that is, the image of a product measure under $(x,y)\mapsto x+y$, and \id{map} is the image of a measure under a
+ function. The right-hand side is therefore the distribution of $x-y$ under $\mu\otimes\mu$, which is $\mu\ac\mu$ by
+ Lemma~\ref{lem:reduction-elementary}(a). The order $\nu_1\le\nu_2$ between measures means $\nu_1(E)\le\nu_2(E)$ for every
+ Borel set $E$. Lines 1--3 are Definition~\ref{defn:feasible}, except for the finiteness of $\mu$.
+\item[Lines 4, 5.] \id{Measure.real} gives the measure of a set as a real number. A finite measure that vanishes
+ off $[0,1]$ satisfies $\mu([0,1])=\mass\mu$. So \id{feasibleMasses} is the set $\{\mass\mu:\mu\text{ feasible}\}$.
+\item[Line 6.] \id{F} is the function of~\cite{fc}, that is, $F$ (Lemma~\ref{lem:reduction-fc}), and $\mathcal N\,x$ is the filter of
+ neighbourhoods of $x$. The line says that $F(N)/\sqrt N$ tends to the real number \id{erdos170.answer} as $N\to\infty$ through all
+ natural numbers. This is the statement~\eqref{eq:reduction-target} of~\cite{fc} with that number in the place of the question mark.
+\item[Line 7.] \id{IsLeast} $S$ $x$ means that $x\in S$ and that $x\le s$ for all $s\in S$. So there is a feasible measure of mass
+ \id{erdos170.answer}, and no feasible measure has smaller mass.
+\end{description}
+
+In the Lean source, \id{erdos170.answer} is defined by an explicit series with terms computed from integers, which comes from an
+earlier edition of this work. The evaluation below uses the minimum. Line~6 and the uniqueness of limits identify the number as $c$, and
+line~7 is then~\eqref{eq:reduction-min}. The value of $c$ will be obtained from~\eqref{eq:reduction-min} alone.
+
+The kernel of Lean~4.36.0~\cite{lean} accepts both theorems, with Mathlib~\cite{mathlib} at a fixed revision. They depend on the three
+standard axioms \id{propext}, \id{Classical.choice} and \id{Quot.sound}, and on no others. The compiled declarations have also been
+replayed through the kernel and checked by the independent program Nanoda~\cite{nanoda}. Section~\ref{sec:verification-lean} describes these
+checks and what has to be trusted, Section~\ref{sec:verification-commands} gives the command that repeats them, and Section~\ref{sec:verification-runs} records the runs.
+
+\subsection{A check on the earlier signed series}\label{sec:prefix}
+
+One can determine its first two signed digits without carrying out
+any of the large finite searches. This gives a short, unconditional
+test of the earlier definition. The separate method for arbitrary
+precision is in Section~\ref{sec:digits}, and
+Theorem~\ref{thm:regroup} gives a fast evaluation of this same series
+in blocks of one or two terms. A sharper estimate for every scale
+gives seven individual signs in Proposition~\ref{prop:asymmetric}.
+
+\begin{prop}\label{prop:prefix}
+In the notation of \file{Digits.lean}, let $u_n$ be \id{numerator n}
+and $d_n=u_{n+1}-2u_n$. Then
+\[
+ 1.56027794204<c<1.563,\qquad
+ \lfloor100c\rfloor=156,\qquad
+ (u_0,u_1,u_2)=(2,3,6),\qquad (d_0,d_1)=(-1,0).
+\]
+\status{Lean, \id{Erdos170.erdos170.prefix} and \id{Ruler170.Harmonic.next}}
+\end{prop}
+\begin{proof}
+Leech's inequality at the rational frequency $\xi_0$ of
+Section~\ref{sec:localization} gives
+$c^2\ge 2-2\sin(\xi_0)/\xi_0>2.434467256422$.
+For the numerical step \file{Frequency.lean} bounds
+$\sin x$ at $x=\xi_0/4096$ by $x-x^3/6\pm x^5/100$ and uses the
+double-angle identities. The finite witness in
+Appendix~\ref{app:circle} gives $c\le10001341/6400000$.
+These bounds and $\abs{u_n-2^n c}\le5/8$ force $u_1,u_2$ as stated.
+
+Two possibilities remain for $u_0$. Work in the namespace
+\id{SparseRulers.IntegerSeries}. Write $A_t$ for the value of
+\id{coefficient} at $t$ and put
+$k_t=\min\{3t,\lfloor t/\sqrt{A_t}\rfloor\}$. The end correction
+in \id{coefficient_bounds} gives
+\[
+ 1/\sqrt{A_{48}}
+ \ \ge\ c-2\sqrt{95/48^3}
+ \ >\ 1.56027794204-2(0.0294)>1.5 .
+\]
+Thus $k_{48}\ge72$. Also $k_{48}\le48c+6<120$ by
+\id{Ruler170.cut_bounds}. For this last step the elementary ruler
+$\{0,1,4,6\}$ already gives $c\le6/\sqrt7<2.3$.
+The integer rule
+$u_0=\lfloor(k_{48}+24)/48\rfloor$ gives $2$.
+\end{proof}
+
+\subsection{Outline of the proof of the reduction}\label{sec:reduction-outline}
+
+Here is a proof of Proposition~\ref{prop:reduction}.
+Appendix~\ref{app:all-spans} gives the details of Steps~1 and~3,
+including a direct comparison for every large span. The Lean proof
+uses the two estimates \eqref{eq:reduction-seed} and
+\eqref{eq:reduction-transfer} separately.
+
+\medskip\noindent\textbf{Step 1. Convergence over all spans.}
+Let $A$ be a ruler of fixed span $s\ge1$. Choose a cyclic basis
+$P\subset\{0,\ldots,q-1\}$ with $q$ just below $N/(s+1)$ and
+$\abs P=(1+o(1))\sqrt q$, as in Lemma~\ref{lem:all-period}.
+The marks $qA+P$ realize every distance $iq+r\le sq$, $0\le r<q$.
+Use a digit difference $r$ or $r-q$ and request difference $i$
+or $i+1$ in $A$, choosing zero for $r=0$. The remaining distances
+form a single interval of length $N-sq$. A block at zero and
+equally spaced marks at the right end cover it with at most
+$2\sqrt{N-sq}+2$ further marks by division with remainder, as
+in Lemma~\ref{lem:all-scalar}. Since $N-sq\sim N/(s+1)$ this proves
+\begin{equation}\label{eq:reduction-seed}
+ \frac{F(N)}{\sqrt N}\le\frac{\abs A+7}{\sqrt s}\qquad\text{for all }N\ge N_0(A).
+\end{equation}
+Put $c_0=\inf_{s\ge1}(F(s)+7)/\sqrt s$. By \eqref{eq:reduction-seed}
+the limit superior is at most $c_0$. The definition gives
+$F(N)/\sqrt N\ge c_0-7/\sqrt N$ for $N\ge1$. Thus the limit exists
+and $c=c_0$.
+This is the theorem of Erd\H os and G\'al~\cite{eg}.
+
+\medskip\noindent\textbf{Step 2. From a ruler to a measure.} Let $A$ be a ruler of span $N\ge1$, put $\ell=1/(N+1)$ and
+\begin{equation}\label{eq:reduction-muA}
+ \mu_A=\frac1{\sqrt\ell}\sum_{a\in A}\Leb|_{[a\ell,(a+1)\ell]}+\sqrt\ell\,\delta_0+\frac1{\sqrt\ell}\,\Leb|_{[1-\ell,1]} .
+\end{equation}
+All three parts live on $[0,1]$, and $\mass{\mu_A}=(\abs A+2)\sqrt\ell=(\abs A+2)/\sqrt{N+1}$. We show that $\mu_A$ is feasible. Let
+$\Lambda(s)=\max(1-\abs s,0)$. The product $\ac$ of $\Leb|_{[a\ell,(a+1)\ell]}$ and $\Leb|_{[a'\ell,(a'+1)\ell]}$ has the density
+$\ell\,\Lambda(t/\ell-(a'-a))$. Hence $\mu_A\ac\mu_A$ has at least the density
+$\sum_{a,a'\in A}\Lambda(t/\ell-(a'-a))$. Every integer $d$ with $\abs d\le N$ occurs among the differences $a'-a$, so this
+is at least $\sum_{\abs d\le N}\Lambda(t/\ell-d)$. For $\abs t\le N\ell=1-\ell$ the integers $\abs d>N$ do not contribute to
+$\sum_{d\in\Z}\Lambda(t/\ell-d)=1$, so the density is at least $1$ there. On $[1-\ell,1]$ the product of the second and the third part contributes
+$\sqrt\ell\cdot\ell^{-1/2}\,\Leb|_{[1-\ell,1]}=\Leb|_{[1-\ell,1]}$, and its reflection covers $[-1,-1+\ell]$. So $\mu_A$ is feasible. Taking rulers
+with $F(N)$ marks we get
+\[
+ \inf\{\mass\mu:\mu\text{ feasible}\}\ \le\ \lim_{N\to\infty}\frac{F(N)+2}{\sqrt{N+1}}\ =\ c .
+\]
+
+\medskip\noindent\textbf{Step 3. From a measure to a ruler.} The converse is the \emph{transfer theorem}: for every feasible $\mu$, every
+$\varepsilon>0$ and every $L$ there are $N>L$ and a ruler $A$ of span $N$ with
+\begin{equation}\label{eq:reduction-transfer}
+ \abs A^2\le(\mass\mu^2+\varepsilon)\,N .
+\end{equation}
+Since the limit exists along all $N$, \eqref{eq:reduction-transfer} gives $c\le\mass\mu$ for every feasible $\mu$, and with Step~2
+$c=\inf\{\mass\mu:\mu\text{ feasible}\}$. Here are the quantitative choices in
+\id{SparseRulers.feasible_to_rulers}. Put $M=\mass\mu$ and choose $s>0$
+so small that $(M+s+6\sqrt{7s})^2<M^2+\varepsilon$. Choose an integer
+$D>2$ with $2/D^2\le s$ and then a sufficiently large prime $q$.
+\begin{enumerate}[label=(\roman*)]
+\item Set $t=q^3$, $k=(D^2-1)t$ and $n=k+t$. Use the \emph{overlapping}
+windows
+\[
+ W_i=\{x\in[0,1]:\ \lfloor kx\rfloor\le i<\lfloor kx\rfloor+t\},
+ \qquad 0\le i<n .
+\]
+Each point belongs to $t$ windows, even at $x=1$. Keep the indices
+independently with probabilities $p_i=(D/q)\mu(W_i)\le P=DM/q<1$.
+For $d\in I=\{1,\ldots,k-t\}$ the lemma \id{MeasureGrid.window_masses}
+gives
+\[
+ \sum_{i=0}^{n-d-1}p_i p_{i+d}
+ \ \ge\ (D/q)^2\,t(t-1)/k\ \ge\ q+\Delta,
+ \qquad \Delta=q/(2D^2).
+\]
+In particular a large atom creates no problem in sampling.
+\item The lemma \id{MatchingSample.select_rows} supplies a single set
+$B$ and a set $J\subseteq I$ such that at each distance in $J$ there
+are $q+1$ pairwise disjoint pairs in $B$. For $K=(M+s)/s$ they obey
+\[
+ \frac{\abs B}{Dq^2}+K\frac{\abs I-\abs J}n
+ \le M+K\Bigl(\frac{12nP^2}{\Delta^2}+\frac{2nP^3}{\Delta}\Bigr)
+ \le M+s .
+\]
+The two error terms are $O_{D,M}(1/q)$. Hence
+$\abs B/\sqrt{nq}\le M+s$ and $1-\abs J/n\le s+2/D^2\le2s$.
+Disjointness is needed within each distance, without any requirement
+that the pairs for different distances be disjoint.
+\item Attach to each window in $B$ a subspace of a finite vector space $G$ over the field with $q$ elements. The $q+1$ pairs for one
+ distance correspond to the $q+1$ lines of a plane. A random linear map makes one choice of subspaces work for almost all distances at
+ the same time, and produces a set in $\Z\times G$ with nearly the optimal number of elements.
+\item Replace the cyclic coordinates of $G$ one after the other by integers. Carries are handled by a digit set in which, up to a small
+ proportion of residues, the outgoing carry does not depend on the incoming one.
+\item Cover the few remaining bands of distances with extra marks.
+In \id{rulers_of_matchings} the two additional fractions lost are at
+most $(q+1)/(q(q-1))+(q+1)/q^3\le4/q$. Take $5/q\le s$. With
+$e=3s$ the resulting bound uses the strict inequality
+\[
+ \Bigl(M+s+6\sqrt{2e+5/n}\Bigr)^2
+ \le (M+s+6\sqrt{7s})^2 < M^2+\varepsilon .
+\]
+\end{enumerate}
+The prime precedes the choice of the vector space, which in turn
+precedes the lengths of the digit sets. These last choices allow
+the span to exceed any given $L$. Step~1 is what makes this enough
+for the limit over all spans.
+
+\medskip\noindent\textbf{Step 4. Attainment of the infimum.} Let $\mu_n$ be feasible with $\mass{\mu_n}\to c$. These are positive measures of bounded
+mass on the compact interval $[0,1]$, so after passing to a subsequence $\mu_n\to\mu$ weakly, where $\mu$ is a measure on $[0,1]$.
+Testing with the constant function gives $\mass\mu=c$. The products
+$\mu_n\otimes\mu_n$ converge weakly to $\mu\otimes\mu$ on $[0,1]^2$, because sums of products of continuous functions are uniformly dense in
+$C([0,1]^2)$. So $\mu_n\ac\mu_n\to\mu\ac\mu$ weakly on $[-1,1]$. For a compact set $K$ the portmanteau theorem gives
+\[
+ (\mu\ac\mu)(K)\ \ge\ \limsup_{n\to\infty}\,(\mu_n\ac\mu_n)(K)\ \ge\ \Leb(K\cap[-1,1]).
+\]
+For a Borel set $E\subseteq[-1,1]$ take the supremum over compact $K\subseteq E$; by the inner regularity of Lebesgue measure
+$(\mu\ac\mu)(E)\ge\Leb(E)$. So $\mu$ is feasible with $\mass\mu=c$.
+
+\medskip\noindent\textbf{Credits.} The comparison of difference bases with positive measures goes back to R\'edei and
+R\'enyi~\cite{redeirenyi} and to Erd\H os and G\'al~\cite{eg}. Chen and Gu~\cite[Prop.~5.2]{chengu} formulate the extremal problem on the right of
+\eqref{eq:reduction-min}, for squared masses and for the same class of measures, and prove that it bounds the ruler problem from below (the
+conclusion of Step~2). The transfer theorem of Step~3 and the identity \eqref{eq:reduction-min}, with an attained minimum, are
+Theorems~1.1 and~5.1 of an anonymous manuscript~\cite{anon} first submitted on 27 November 2026. Eriksson~\cite[Thm.~1.2 and Cor.~1.3]{erik} gave a different
+construction with the same conclusion in a manuscript dated 30 November 2026. The Lean files for Steps 1--3 are
+the listings printed in~\cite{anon}, ported to the version of Lean used here. The formal proof of Step~4 and the formal identification
+with the statement of~\cite{fc} belong to the present development.
+
+\begin{rem}\label{rem:reduction-eg}
+As noted in~\cite[p.~7]{anon}, equation~(2) of~\cite[pp.~1156--1157]{eg} sets
+$M=N-(n+1)m$, so $N-M+1=(n+1)m+1$. The display after~(5) uses $nm+1$
+instead. The tail to be covered beyond $nm$ thus has $M+m$ distances.
+Step~1 covers the full tail independently.
+\end{rem}

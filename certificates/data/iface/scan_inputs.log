@@ -1,0 +1,6 @@
+files 64 | frequencies in [2.2467, 232.6407] | corner eps in [0.001, 0.5] | lobes 109440 hw values [0.1, 0.2]
+hypothesis kinds {'low': 309200, 'lobe': 109440, 'up': 279831, 'sup': 196575, 'cone': 407901}
+engine claim kinds {'mu': 16}
+step certificate kinds {'N': 13536, 'tr': 29801, 'mu': 3540, 'sb': 1143}
+'empty' log events (never trusted by verify3) 10
+VIOLATIONS 0

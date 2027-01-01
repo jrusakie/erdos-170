@@ -1,0 +1,207 @@
+% Section 6: smoothing kernels.  Local macros (also declared in E-kernels.tex).
+\providecommand{\uM}{\mathsf M}            % kernel in unit coordinates
+\providecommand{\uK}{\mathsf K}            % M*M in unit coordinates
+\providecommand{\uKt}{\widetilde{\mathsf K}}% exponentially tilted K in unit coordinates
+\providecommand{\Leak}{\mathrm L}           % leakage functional (same meaning as in Section 7)
+\providecommand{\prof}{\mathsf q}           % band profile of the two-component kernels
+\providecommand{\grp}[1]{\textsf{#1}}      % names of the groups of the identity
+\providecommand{\lamO}{\lambda_\Omega}     % lambda/Omega
+\section{Smoothing kernels}\label{sec:kernels}
+
+The identity of Section~\ref{sec:identity} contains an auxiliary even function $M$ of integral $1$, supported in a short interval $[-\delta,\delta]$, and $K=M\conv M$. The identity holds for every such $M$; the lower bounds do not. This section states what is required of the kernel, why, and proves that a suitable kernel exists for every possible value of the cluster variance $V$, that is, for every $V\in[0,\Vo]$ with $\Vo=1.63\cdot10^{-5}$ (item (D2) of Proposition~\ref{prop:data}). The complete proofs and the certificates are in Appendix~\ref{app:kernels}.
+
+Fixed parameters: $\lambda=4$, $\ell_0=0.055$, $\Lambda(x)=\ell_0\ee^{\lambda(x-\bref)}$, $\theta=0.95$, $\kappa=1.3$, and $\delta\le0.055$, so that $\cutp+2\delta\le0.16<\bref$. For $V>0$ put
+\[
+ \Omega:=\sqrt{\theta/V}.
+\]
+We write $\widehat M(\zeta)=\int M(x)\ee^{-\ii\zeta x}\dd x$; since $M$ has compact support this is an entire function of $\zeta\in\mathbb C$, and it is even because $M$ is even. Let $\cos_+(x)=\cos x$ for $\abs x\le\pi/2$ and $\cos_+(x)=0$ for $\abs x>\pi/2$.
+
+\subsection{The conditions}\label{sec:kernels-conditions}
+
+\begin{defn}[Kernel for $V$]\label{defn:kernels-admissible}
+Let $0<V\le\Vo$. A \emph{kernel for $V$} is a finite family $(\eta_i,M_i)_{1\le i\le n}$ with $\eta_i>0$, $\sum_i\eta_i=1$, where each $M_i:\R\to\R$ is bounded, measurable, even, vanishes outside $[-\delta,\delta]$ with $\delta\le0.055$, and has
+\begin{equation}\label{eq:kernels-norm}
+ \int_\R M_i(x)\dd x=+1 .
+\end{equation}
+It defines the even functions, supported in $[-2\delta,2\delta]$,
+\begin{equation}\label{eq:kernels-K}
+ K:=\sum_i\eta_i\,M_i\conv M_i,\qquad
+ \Kl(u):=\sum_i\eta_i\int_\R M_i\bigl(\tfrac u2-s\bigr)M_i\bigl(\tfrac u2+s\bigr)\cosh(\lambda s)\dd s .
+\end{equation}
+When $n\ge2$ we speak of a \emph{mixture}. The kernel is \emph{admissible} if the following four conditions hold.
+\begin{enumerate}[label=(K\arabic*),leftmargin=3em]
+\item \emph{Positivity.} For every $u\in\R$: $K(u)\ge0$, $\Kl(u)\ge0$ and $\ee^{\lambda\abs u/2}\Kl(u)\le\kappa K(u)$.
+\item \emph{Second moment.} By (K1) and \eqref{eq:kernels-norm}, $K$ is a probability density; let $S$ be a random variable with this density. Then
+\[ p_2:=\frac\theta V\,E S^2=\frac\theta V\int u^2K(u)\dd u\ \le\ 11.6 . \]
+\item \emph{Fourth moment.} $E S^4\le0.00662\,V$. For a fixed profile in the unit coordinates introduced below, $E S^4=C_4V^2$ with a constant $C_4$; the certified bounds in Table~\ref{tab:kernels} are much smaller for small $V$.
+\item \emph{Leakage.} With
+\begin{equation}\label{eq:kernels-leak}
+\begin{gathered}
+ d(z):=\cos^2\!\sqrt\theta-\cos_+^2(\sqrt\theta\,z),\\
+ \Leak_V(M_i):=\sup_{\xi\ge\Omega}\ d(\xi/\Omega)\,\bigl\lvert\widehat{M_i}\bigl(\xi+\tfrac{\ii\lambda}2\bigr)\bigr\rvert^2,\qquad
+ \Leak:=\sum_i\eta_i\,\Leak_V(M_i)
+\end{gathered}
+\end{equation}
+one has $0.6303\times0.8833\;\Leak\le0.1\,V$, with a smaller certified constant for most kernels.
+\end{enumerate}
+\end{defn}
+
+The function $d$ is nonnegative and nondecreasing on $[1,\infty)$, vanishes at $z=1$, and equals $\cos^2\!\sqrt\theta$ once $\sqrt\theta z\ge\pi/2$. The factor $0.6303\times0.8833=0.55674399$ in (K4) is an upper bound for $a_1I_2$: one has $a_1\le0.6303$ by (D1), and $I_2\le0.8827797<0.8833$ is the bound for $\int\Lambda\Dt^2$ in Lemma~\ref{lem:formreduction}.
+
+\paragraph{Unit coordinates.} All four conditions have a scale-free form. Put
+\begin{equation}\label{eq:kernels-unit}
+ M_i(x)=\Omega\,\uM_i(\Omega x),\qquad K(u)=\Omega\,\uK(\Omega u),\qquad \Delta:=\Omega\delta,\qquad \lamO:=\lambda/\Omega .
+\end{equation}
+Then $\uM_i$ is supported in $[-\Delta,\Delta]$, $\lamO\Delta=4\delta\le0.22$, and
+\begin{equation}\label{eq:kernels-unitmoments}
+ p_2=\int v^2\,\uK(v)\dd v,\quad
+ E S^4=\Bigl(\frac V\theta\Bigr)^2\!\int v^4\,\uK(v)\dd v,\quad
+ \Leak_V(M_i)=\sup_{z\ge1}d(z)\bigl\lvert\widehat{\uM_i}\bigl(z+\tfrac{\ii\lamO}2\bigr)\bigr\rvert^2 .
+\end{equation}
+We call $\Delta$ the \emph{shape parameter}. A fixed profile $\uM$ gives, by \eqref{eq:kernels-unit}, one kernel for each $V$; it can be used as long as $\delta=\Delta\sqrt{V/\theta}\le0.055$. In (K2) and in the second formula of \eqref{eq:kernels-unitmoments} the variance $V$ enters only through the scaling, whereas (K1) and (K4) depend on $V$ also through $\lamO=4\sqrt{V/\theta}$. This is the only point where a certificate for a fixed profile must be uniform in a continuous parameter.
+
+\subsection{Why each condition is needed}\label{sec:kernels-why}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{44mm}@{}}
+\toprule
+condition & what it gives & used in\\
+\midrule
+$\int M_i=+1$ & $\int K=1$; $\int M_i\conv\Dt=\int\Dt$, so that $\bigl(\int\Dt\bigr)^2$ can be shared among the components; expansions of $K\conv\varphi$ about $\varphi$ start with the term $\varphi$ & Proposition~\ref{prop:identity}, Lemma~\ref{lem:formreduction}, Theorems~\ref{thm:gap},~\ref{thm:excess}\\
+$\delta\le0.055$ & $k\conv K$ lives in $(-\bref,\bref)$, where $W=0$ & all sections\\
+(K1) & $k\conv y\ge0$ on $[-1,1]$, so that the unknown measure $\sigma$ may be discarded; $K$ is a probability density & Lemma~\ref{lem:positivity}, Theorems~\ref{thm:cluster}, \ref{thm:gap}, \ref{thm:excess}\\
+(K2) & the main loss of the cluster budget is proportional to $E S^2=p_2V/\theta$ & Theorem~\ref{thm:cluster}\\
+(K3) & remainders of third and fourth order; for $V\le\Vs$ also, through \eqref{eq:cluster-two}, the bounds for the part of $K$ far from the origin & Theorem~\ref{thm:cluster}\\
+(K4) & error made when the multiplier $\widehat k$ is replaced by a constant beyond the frequency $\Omega$ & Lemma~\ref{lem:formreduction}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Two remarks explain the shape of (K1) and (K4).
+
+\emph{On} (K1). Substituting $s=\frac{t+r}2+w$ in $M\conv(\Lambda(M\conv\Dt))(t)=\iint M(t-s)\Lambda(s)M(s-r)\Dt(r)\dd s\dd r$ and using that $w\mapsto M(\frac{t-r}2-w)M(\frac{t-r}2+w)$ is even gives
+\begin{equation}\label{eq:kernels-MLf}
+ M\conv\bigl(\Lambda\,(M\conv\Dt)\bigr)(t)=\int\Lambda\bigl(\tfrac{t+r}2\bigr)\,\Kl(t-r)\,\Dt(r)\dd r .
+\end{equation}
+Since $\Lambda(\frac{t+r}2)=\Lambda(r)\ee^{\lambda(t-r)/2}$, (K1) bounds the kernel on the right by $\kappa\Lambda(r)K(t-r)$. The condition $\kappa\ge\ee^{\lambda\delta}$ is unavoidable: when $M(\delta)\ne0$, the quotient $\ee^{\lambda\abs u/2}\Kl(u)/K(u)$ tends to $\ee^{\lambda\delta}$ as $\abs u\to2\delta$. For $\delta=0.055$ this is $1.2461$, and $\kappa=1.3$ leaves a margin of four per cent.
+
+\emph{On} (K4). The cluster law $k=\eta\ac\eta$ enters the quadratic part of the identity through $a_1\ip{\Lambda f}{k\conv f}$. For a probability measure $\eta$ of variance $V$ one has $\widehat k(\xi)=\abs{\widehat\eta(\xi)}^2\ge\cos_+^2(\sqrt V\,\xi)$. For $\abs\xi\le\Omega$ this is at least $\cos^2\!\sqrt\theta$; for $\abs\xi>\Omega$ Section~\ref{sec:coercivity} replaces $\widehat k(\xi)$ by the constant $\cos^2\!\sqrt\theta$. The error is at most $d(\abs\xi/\Omega)$. On the other hand, $\Lambda$ is exponential, so
+\[
+ \fL=\sqrt\Lambda\,(M\conv\Dt)=\bigl(M\,\ee^{\lambda\,\cdot/2}\bigr)\conv\bigl(\sqrt\Lambda\,\Dt\bigr),\qquad
+ \widehat{\fL}(\xi)=\widehat M\bigl(\xi+\tfrac{\ii\lambda}2\bigr)\,\widehat{\sqrt\Lambda\Dt}(\xi),
+\]
+and by Plancherel's formula the replacement costs at most $a_1\Leak_V(M)\int\Lambda\Dt^2$. This is the last term of Lemma~\ref{lem:formreduction}.
+
+The conditions compete. Small leakage wants $\widehat M$ concentrated on $[-\Omega,\Omega]$. If $\widehat M$ is supported there, then $K=M\conv M$ is not supported in $[-2\delta,2\delta]$; truncating $M$ creates small negative values of $K$. For $V$ not too small a polynomial profile found by linear programming satisfies all conditions. As $V\to0$ the shape parameter $\Delta=\delta\Omega$ tends to infinity, and a second component with a positive, slowly decaying kernel is added with a very small weight to repair the sign of $K$.
+
+\subsection{The theorem}\label{sec:kernels-theorem}
+
+Set
+\begin{equation}\label{eq:kernels-VsVb}
+\begin{gathered}
+ \Vs:=\theta\Bigl(\frac{0.055}{358}\Bigr)^2=2.24224\ldots\cdot10^{-8},\qquad
+ \Vm:=\theta\Bigl(\frac{0.055}{41002}\Bigr)^2=1.70938\ldots\cdot10^{-12},\\
+ V_{\mathrm u}:=\theta\Bigl(\frac{0.055}{20000}\Bigr)^2=7.184375\cdot10^{-12}.
+\end{gathered}
+\end{equation}
+These are exact rational numbers; $\Vm<V_{\mathrm u}<\Vs<\Vo$.
+
+\begin{thm}[Kernels for every $V$]\label{thm:kernels}\leavevmode
+\begin{enumerate}[beginpenalty=10000,label=\textup{(\alph*)}]
+\item For every $V\in(0,\Vo]$ there is an admissible kernel for $V$. More precisely, for each row of Table~\ref{tab:kernels} and every $V$ in the closed range of the row (half-open at $0$ in the last row), the kernel named there is admissible for $V$ and satisfies the bounds printed in the row. The ranges cover $(0,\Vo]$; consecutive ranges share their end point.
+\item For the fixed two-component rows and the uniform family, throughout their respective ranges, each component satisfies
+\begin{equation}\label{eq:kernels-H}
+ \int\abs{M_i}\le1.08,\qquad \int\abs x\,\abs{M_i(x)}\dd x\le7\cdot10^{-4},\qquad\int x^2\abs{M_i(x)}\dd x\le3\cdot10^{-6}.
+\end{equation}
+Moreover $\sum_i\eta_i\bigl(\int\abs{M_i}\bigr)^2\le1.1170$ for fixed mixtures on $[\Vm,\Vs]$,
+and $\le1.1158$ for the uniform family on $(0,V_{\mathrm u}]$. At a common endpoint these bounds refer to the indicated choice of profile.
+\item For $V=0$ take $n=1$ and $M:=\delta_0$. Then $K=\Kl=\delta_0$, $S=0$, \textup{(K1)} holds as an inequality of measures and \textup{(K2)}, \textup{(K3)} hold with $0$ on the left. Condition \textup{(K4)} is not needed: $V=0$ means $\eta=\delta_{y_0}$, so $\widehat k\equiv1$, and nothing is replaced.
+\status{paper + Certificates~\ref{cert:kernels-legendre}--\ref{cert:kernels-uniform-moments}}
+\end{enumerate}
+\end{thm}
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+kernel & range of $V$ & $\Delta$ & $p_2\le$ & $E S^4/V\le$ & $P(\abs S\ge0.0602)\le$ & leakage $\le$\\
+\midrule
+Legendre A & $[1.122\cdot10^{-5},\ \Vo]$ & $13.27$ & $10.092946$ & $6.62\cdot10^{-3}$ & $6.40\cdot10^{-4}$ & $0.0938$\\
+Legendre B & $[6.51\cdot10^{-6},\ 1.122\cdot10^{-5}]$ & $16$ & $10.300594$ & $6.09\cdot10^{-3}$ & $1.36\cdot10^{-4}$ & $0.0718$\\
+Legendre C & $[1.5\cdot10^{-6},\ 6.51\cdot10^{-6}]$ & $21$ & $10.406882$ & $4.67\cdot10^{-3}$ & $6.13\cdot10^{-5}$ & $0.0976$\\
+Legendre G43 & $[4.49\cdot10^{-7},\ 1.5\cdot10^{-6}]$ & $43.5$ & $10.771071$ & $2.57\cdot10^{-3}$ & $1.07\cdot10^{-6}$ & $0.0253$\\
+Legendre G80c & $[\Vs,\ 4.49\cdot10^{-7}]$ & $80$ & $10.436861$ & $9.77\cdot10^{-4}$ & $1.75\cdot10^{-8}$ & $0.0129$\\
+two-component & $[\Vm,\ \Vs]$ & $358,\dots,34168$ & $11.568050$ & $1.20\cdot10^{-4}$ & $1.18\cdot10^{-6}$ & $0.0444$\\
+uniform family & $(0,\ \Vm]$ & $\Delta\ge41002$ & $11.544913$ & $3.79\cdot10^{-5}$ & $5.02\cdot10^{-11}$ & $7.46\cdot10^{-6}$\\
+\bottomrule
+\end{tabular}
+\caption{The kernels. The last column bounds $0.6303\times0.8833\,\Leak/V$. The row ``two-component'' summarizes $26$ profiles, one for each subinterval of Table~\ref{tab:kernels-two}; the largest leakage occurs for $\Delta=358$ and it is below $0.0225$ for all others. The bounds of the last row are proved for all $\Delta\ge20000$, that is, on the larger range $(0,V_{\mathrm u}]$. The column $P(\abs S\ge0.0602)$ is given for information; the proof does not use it.}\label{tab:kernels}
+\end{table}
+
+The upper bounds in the table are rounded outwards. The endpoints of the ranges are exact. For the Legendre kernels $\int\abs M$ is at most $1.023148$, $1.036957$, $1.046140$, $1.054426$, $1.054301$ (A, B, C, G43, G80c). The point $0.0602$ lies near $\bref-2\cutp=0.0601971\ldots$, but slightly above it, so the probabilities in the table need not be bounds for $P(\abs S>\bref-2\cutp)$. What Section~\ref{sec:cluster} needs from the part of $K$ far from the origin are the two functionals \eqref{eq:cluster-tails}. They are bounded in Appendix~\ref{app:cluster-functionals}: for the Legendre kernels directly from the polynomials (Table~\ref{tab:cluster-legendre}), for the other kernels by means of $E S^4$ (formula \eqref{eq:cluster-two}).
+
+\subsection{The three families}\label{sec:kernels-families}
+
+\paragraph{Legendre kernels.} $\uM(x)=\Delta^{-1}\,\mathsf p(x/\Delta)$ on $[-\Delta,\Delta]$, where $\mathsf p(x)=\frac1{2m_0}\sum_{j<N}m_jP_{2j}(x)$, $P_{2j}$ is the Legendre polynomial, and the rational coefficients $m_j$ are listed in Tables~\ref{tab:kernels-coef1} and~\ref{tab:kernels-coef2} of the appendix ($N=15,16,20,34,56$). They were produced by numerical optimization, which plays no role in the proof: only the listed polynomials are verified. Condition (K1) is a statement about polynomials in the lag and is checked in exact rational arithmetic for all lags and all admissible $\lamO$; $p_2$, $C_4$ and the bound for $P(\abs S\ge0.0602)$ are exact rational numbers; (K4) is checked in ball arithmetic.
+
+\paragraph{Two-component kernels.} Let
+\begin{equation}\label{eq:kernels-r}
+\begin{aligned}
+ \prof(s)&:=(1-s)^3\,\mathsf r(s),\\
+ \mathsf r(s)&:=1+3s+3.12s^2+2.44s^3+16.598s^4-31.837s^5+27.276s^6+19.53s^7,
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq:kernels-mj}
+ \mathsf m(x):=\frac1\pi\int_0^1\prof(s)\cos(sx)\dd s,\qquad
+ \mathsf j(x):=\frac1\pi\int_0^1(1-s)\cos(sx)\dd s=\frac{1-\cos x}{\pi x^2}\ \ge0 .
+\end{equation}
+Thus $\widehat{\mathsf m}(\xi)=\prof(\abs\xi)$ and $\widehat{\mathsf j}(\xi)=1-\abs\xi$ for $\abs\xi\le1$, and both transforms vanish for $\abs\xi\ge1$. With $\mathsf w_3(t):=(1-t^2)^3$, $\mathsf w_2(t):=(1-t^2)^2$ for $\abs t\le1$ and $0$ otherwise, put
+\begin{equation}\label{eq:kernels-two}
+\begin{gathered}
+ \uM_1(x):=\frac1{Z_1}\,\mathsf m(x)\,\mathsf w_3\Bigl(\frac{2x}\Delta\Bigr),\qquad
+ \uM_2(x):=\frac1{Z_2}\,\mathsf j(x)\,\mathsf w_2\Bigl(\frac x\Delta\Bigr),\\
+ \uK:=(1-\eta)\,\uM_1\conv\uM_1+\eta\,\uM_2\conv\uM_2,
+\end{gathered}
+\end{equation}
+where $Z_1,Z_2>0$ are the integrals that make $\int\uM_1=\int\uM_2=1$. So $\uM_1$ lives on half of the available interval and $\uM_2\ge0$ on all of it. Here $\eta$ is a number, the weight of the second component, and not the law of the cluster; other letters with two meanings are listed in Table~\ref{tab:correspondence-letters}.
+
+The first component is a truncation of the band-limited function $\mathsf m$, whose transform vanishes to third order at the band edge. Without truncation $\mathsf m\conv\mathsf m$ is positive on the range that matters, behaves like $4.13\,v^{-4}$, has second moment $-2\prof''(0)=11.52$, and has no leakage. The truncation changes $\mathsf m\conv\mathsf m$ by an amount of order $\Delta^{-2}v^{-2}$, which for large $v$ is not smaller than $v^{-4}$. The second component adds to $\uK$ the positive floor $\approx2\eta/(\pi v^2)$, at the price $\eta\,p_{2,2}\approx3.4\,\Delta^{-1/2}$ in the second moment, where $p_{2,2}=\int v^2(\uM_2\conv\uM_2)(v)\dd v$.
+
+For $26$ fixed values $\Delta=358,430,\dots,34168$, with $\eta$ close to $5\Delta^{-3/2}$, Theorem~\ref{thm:kernels-sign} proves (K1) simultaneously for the full range $0\le\lamO\Delta\le0.22$. The profile with parameter $\Delta_i$ serves the closed interval $V_{i+1}\le V\le V_i$, $V_i:=\theta(0.055/\Delta_i)^2$, with $\Delta_{27}:=41002$.
+
+\paragraph{The uniform family.} For smaller $V$ infinitely many profiles are needed. There we take $\delta=0.055$ exactly, so that
+\begin{equation}\label{eq:kernels-uniformpar}
+ \Delta=0.055\,\Omega,\qquad V=\theta\Bigl(\frac{0.055}\Delta\Bigr)^2,\qquad \lamO=\frac{0.22}\Delta,\qquad \eta:=5\,\Delta^{-3/2},
+\end{equation}
+and \eqref{eq:kernels-two}. Theorem~\ref{thm:kernels-uniform} shows that (K1)--(K4) hold for \emph{every real} $\Delta\ge20000$. For (K1) the same argument works for every $\Delta\ge358$.
+In Appendix~\ref{app:kernels} we express the product of the two cutoffs as a
+function of $x(v-x)$. This gives two Fourier correction terms and an
+integrated cubic error controlled by Plancherel. Six polynomial intervals
+suffice for all short lags, and the second component controls the tail.
+
+\subsection{Mixtures}\label{sec:kernels-mixtures}
+
+The identity of Section~\ref{sec:identity} holds for mixtures (Proposition~\ref{prop:identity-mixture}). In short: for fixed $\mu$ the quantity $\Etot$ is an affine function of $y$, and $y=KW-g-g^-$ is linear in the pair $(K,g)$. With $K=\sum_i\eta_iK_i$, $K_i=M_i\conv M_i$, and
+\[
+ f_i:=M_i\conv\Dt,\qquad g:=\sum_i\eta_ig_i,\qquad g_i:=M_i\conv(\Lambda f_i)+\alpha'K_i\conv Y,
+\]
+one gets $\Etot=\sum_i\eta_i\Etot[M_i]$ because $\sum_i\eta_i=1$, and Proposition~\ref{prop:identity} applies to each $M_i$. What this means for the four conditions is the following.
+
+\begin{enumerate}
+\item \emph{Positivity is needed for the total only.} Lemma~\ref{lem:positivity} uses the kernel through $K$ and through the function \eqref{eq:kernels-MLf}, and $\sum_i\eta_iM_i\conv(\Lambda f_i)(t)=\int\Lambda(\frac{t+r}2)\Kl(t-r)\Dt(r)\dd r$ with the total $\Kl$ of \eqref{eq:kernels-K}. No sign is required of the single $M_i\conv M_i$. This is what makes mixtures useful.
+\item \emph{Leakage and coercivity are taken component by component.} The group \grp{Q} becomes $\sum_i\eta_i\,\grp{Q}(f_i)$ and $\bigl(\int\Dt\bigr)^2=\sum_i\eta_i\bigl(\int f_i\bigr)^2$ by \eqref{eq:kernels-norm}. Lemma~\ref{lem:formreduction} is applied to each $f_i$. Hence the leakages add with the weights $\eta_i$, as in \eqref{eq:kernels-leak}, and a component of small weight may leak more. Each linear coupling with $f_i$ is paid from the coercivity of the same component, so that the shares of Table~\ref{tab:allocation} are the same as for a single kernel (Lemma~\ref{lem:coercivity-shares}).
+\item \emph{Moments add.} $K$ is the density of a mixture of the signed densities $M_i\conv M_i$, and $\int u^2K=\sum_i\eta_i\,2\int x^2M_i$.
+\end{enumerate}
+
+\subsection{How finitely many certificates cover all \texorpdfstring{$V$}{V}}\label{sec:kernels-cover}
+
+The parameter $V$ is continuous in three places, and each is treated by an argument, not by sampling.
+
+\begin{enumerate}
+\item \emph{Legendre kernels.} The profile does not depend on $V$. In (K1), $V$ enters only through $\beta:=\lambda\delta=4\Delta\sqrt{V/\theta}$, which runs over a closed interval. The tilted kernel is expanded in powers of $\beta$ and the expansion is written in the Bernstein basis of the interval; positivity of finitely many polynomials in the lag gives (K1) for all $\beta$ in the interval (Lemma~\ref{lem:kernels-bernstein}). In (K4) the rectangle of all $(z,\lamO/2)$ is covered by discs, and $\Leak/V\le\sup\Leak/V_a$ on a subinterval $[V_a,V_b]$.
+\item \emph{Two-component kernels.} On $[V_{i+1},V_i]$ the profile is fixed and $\lamO$ runs over the interval from $0.22/\Delta_{i+1}$ to $0.22/\Delta_i$; the product argument in Theorem~\ref{thm:kernels-sign} covers this interval.
+\item \emph{Uniform family.} The profile itself changes with $V$. Uniform inequalities and decreasing upper bounds cover the whole half line $\Delta\ge20000$ (Theorem~\ref{thm:kernels-uniform}).
+\end{enumerate}
+
+The end points are exact. The certified ranges of the Legendre kernels, listed in Table~\ref{tab:kernels-legendre}, contain the closed ranges of Table~\ref{tab:kernels}: for instance A is certified on $[1.122\cdot10^{-5},\Vo]$ and B on $[6.51\cdot10^{-6},1.1225\cdot10^{-5}]$, so $V=1.122\cdot10^{-5}$ belongs to both. The kernel G80c is certified down to $2.9\cdot10^{-9}<\Vs$, and the first two-component profile has $V_1=\Vs$ by the definition \eqref{eq:kernels-VsVb}. The $26$ intervals $[V_{i+1},V_i]$ have common end points and end at $V_{27}=\Vm$. The uniform family covers $(0,V_{\mathrm u}]\supset(0,\Vm]$. The case $V=0$ is Theorem~\ref{thm:kernels}(c). Hence $[0,\Vo]$ is covered without a gap. The proof of Theorem~\ref{thm:kernels} is completed in Section~\ref{sec:kernels-proof} of the appendix.

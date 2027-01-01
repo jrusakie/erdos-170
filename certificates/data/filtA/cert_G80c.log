@@ -1,0 +1,31 @@
+G80c: data/filtA/design/s80_e4e-5_k5e-5.npy  c=80  N=56  deg M=110  build 0.8s
+  delta(Vhi)=0.054999 <= .055: True
+  K>0 on [0,2): nodes 63
+  beta in [11/625, 297/2500] (0.01760,0.11880): K_beta>0 nodes 854, ratio<kappa nodes 888, eps 2.6e-24
+  beta in [297/2500, 11/50] (0.11880,0.22000): K_beta>0 nodes 854, ratio<kappa nodes 1038, eps 1.4e-20
+  (F1) CERTIFIED  [beta in [0.0176,0.2200]]  13.3s
+  (F2) p2 = 2c^2 int x^2 M = 10.436860 (exact rational)   (F3) E S^4/V^2 = 2174.50 <= 750: False ; P(S>=.0602) <= 8.733e-09, P(S>=.06019) <= 8.764e-09 (<=3e-4: True)
+  (F4) V in [2.9000e-09,3.6108e-09]: beta/2 in [0.00884,0.00986]  certified sup D|M^|^2 <= 5.1878e-10 (numerical 5.0449e-10, 898 cells, ZT 3200)  ->  a1 I2 sup / V <= 0.0996  (<= .1: True)
+  (F4) V in [3.6108e-09,4.4959e-09]: beta/2 in [0.00986,0.01101]  certified sup D|M^|^2 <= 5.1880e-10 (numerical 5.0449e-10, 898 cells, ZT 3200)  ->  a1 I2 sup / V <= 0.0800  (<= .1: True)
+  (F4) V in [4.4959e-09,5.5980e-09]: beta/2 in [0.01101,0.01228]  certified sup D|M^|^2 <= 5.1882e-10 (numerical 5.0450e-10, 898 cells, ZT 3200)  ->  a1 I2 sup / V <= 0.0642  (<= .1: True)
+  (F4) V in [5.5980e-09,6.9701e-09]: beta/2 in [0.01228,0.01370]  certified sup D|M^|^2 <= 5.1885e-10 (numerical 5.0450e-10, 898 cells, ZT 3200)  ->  a1 I2 sup / V <= 0.0516  (<= .1: True)
+  (F4) V in [6.9701e-09,8.6786e-09]: beta/2 in [0.01370,0.01529]  certified sup D|M^|^2 <= 5.1889e-10 (numerical 5.0451e-10, 898 cells, ZT 3200)  ->  a1 I2 sup / V <= 0.0414  (<= .1: True)
+  (F4) V in [8.6786e-09,1.0806e-08]: beta/2 in [0.01529,0.01706]  certified sup D|M^|^2 <= 5.1894e-10 (numerical 5.0454e-10, 898 cells, ZT 3200)  ->  a1 I2 sup / V <= 0.0333  (<= .1: True)
+  (F4) V in [1.0806e-08,1.3455e-08]: beta/2 in [0.01706,0.01904]  certified sup D|M^|^2 <= 5.1899e-10 (numerical 5.0458e-10, 898 cells, ZT 3200)  ->  a1 I2 sup / V <= 0.0267  (<= .1: True)
+  (F4) V in [1.3455e-08,1.6753e-08]: beta/2 in [0.01904,0.02125]  certified sup D|M^|^2 <= 5.1906e-10 (numerical 5.0462e-10, 898 cells, ZT 3200)  ->  a1 I2 sup / V <= 0.0215  (<= .1: True)
+  (F4) V in [1.6753e-08,2.0859e-08]: beta/2 in [0.02125,0.02371]  certified sup D|M^|^2 <= 5.1915e-10 (numerical 5.0467e-10, 898 cells, ZT 3200)  ->  a1 I2 sup / V <= 0.0172  (<= .1: True)
+  (F4) V in [2.0859e-08,2.5972e-08]: beta/2 in [0.02371,0.02646]  certified sup D|M^|^2 <= 5.1925e-10 (numerical 5.0474e-10, 898 cells, ZT 3200)  ->  a1 I2 sup / V <= 0.0139  (<= .1: True)
+  (F4) V in [2.5972e-08,3.2338e-08]: beta/2 in [0.02646,0.02952]  certified sup D|M^|^2 <= 5.1938e-10 (numerical 5.0482e-10, 898 cells, ZT 3200)  ->  a1 I2 sup / V <= 0.0111  (<= .1: True)
+  (F4) V in [3.2338e-08,4.0265e-08]: beta/2 in [0.02952,0.03294]  certified sup D|M^|^2 <= 5.1954e-10 (numerical 5.0492e-10, 898 cells, ZT 3200)  ->  a1 I2 sup / V <= 0.0089  (<= .1: True)
+  (F4) V in [4.0265e-08,5.0135e-08]: beta/2 in [0.03294,0.03676]  certified sup D|M^|^2 <= 5.1973e-10 (numerical 5.0505e-10, 898 cells, ZT 3200)  ->  a1 I2 sup / V <= 0.0072  (<= .1: True)
+  (F4) V in [5.0135e-08,6.2424e-08]: beta/2 in [0.03676,0.04101]  certified sup D|M^|^2 <= 5.1997e-10 (numerical 5.0520e-10, 498 cells, ZT 1600)  ->  a1 I2 sup / V <= 0.0058  (<= .1: True)
+  (F4) V in [6.2424e-08,7.7725e-08]: beta/2 in [0.04101,0.04577]  certified sup D|M^|^2 <= 5.2025e-10 (numerical 5.0540e-10, 498 cells, ZT 1600)  ->  a1 I2 sup / V <= 0.0046  (<= .1: True)
+  (F4) V in [7.7725e-08,9.6777e-08]: beta/2 in [0.04577,0.05107]  certified sup D|M^|^2 <= 5.2059e-10 (numerical 5.0564e-10, 498 cells, ZT 1600)  ->  a1 I2 sup / V <= 0.0037  (<= .1: True)
+  (F4) V in [9.6777e-08,1.2050e-07]: beta/2 in [0.05107,0.05698]  certified sup D|M^|^2 <= 5.2101e-10 (numerical 5.0595e-10, 498 cells, ZT 1600)  ->  a1 I2 sup / V <= 0.0030  (<= .1: True)
+  (F4) V in [1.2050e-07,1.5003e-07]: beta/2 in [0.05698,0.06358]  certified sup D|M^|^2 <= 5.2150e-10 (numerical 5.0633e-10, 494 cells, ZT 1600)  ->  a1 I2 sup / V <= 0.0024  (<= .1: True)
+  (F4) V in [1.5003e-07,1.8681e-07]: beta/2 in [0.06358,0.07095]  certified sup D|M^|^2 <= 5.2193e-10 (numerical 5.0680e-10, 504 cells, ZT 1600)  ->  a1 I2 sup / V <= 0.0019  (<= .1: True)
+  (F4) V in [1.8681e-07,2.3260e-07]: beta/2 in [0.07095,0.07917]  certified sup D|M^|^2 <= 5.2218e-10 (numerical 5.0739e-10, 504 cells, ZT 1600)  ->  a1 I2 sup / V <= 0.0016  (<= .1: True)
+  (F4) V in [2.3260e-07,2.8962e-07]: beta/2 in [0.07917,0.08834]  certified sup D|M^|^2 <= 5.2248e-10 (numerical 5.0812e-10, 504 cells, ZT 1600)  ->  a1 I2 sup / V <= 0.0013  (<= .1: True)
+  (F4) V in [2.8962e-07,3.6061e-07]: beta/2 in [0.08834,0.09858]  certified sup D|M^|^2 <= 5.2291e-10 (numerical 5.0904e-10, 504 cells, ZT 1600)  ->  a1 I2 sup / V <= 0.0010  (<= .1: True)
+  (F4) V in [3.6061e-07,4.4900e-07]: beta/2 in [0.09858,0.11000]  certified sup D|M^|^2 <= 5.2407e-10 (numerical 5.1018e-10, 504 cells, ZT 1600)  ->  a1 I2 sup / V <= 0.0008  (<= .1: True)
+  (F4) CERTIFIED  98.9s

@@ -1,0 +1,3 @@
+a5_0 cut of coordinate 14 part 0 of 2  parent arc sticks out of the edges by 0.0
+a5_0 DEAD margin 0.025831893953165604 {'tight': 0.0, 'union_phase': 0.0, 'union_N': 0.0, 'certs': 117, 'empties': []}
+a5_0 {'mu': (16, 'min slack 3.09e-05', 'below -1e-9: 0'), 'sb': (6, 'min slack 2.4e-06', 'below -1e-9: 0'), 'N': (33, 'min slack 0.00089', 'below -1e-9: 0'), 'tr': (62, 'min slack 0.00101', 'below -1e-9: 0'), 'dead': (1, 'min slack 0.0258', 'below -1e-9: 0')} time 15

@@ -1,0 +1,333 @@
+% Section 3: the reference measure, defined by an integral equation; feasibility; dual function and first-order identities.
+\providecommand{\Win}{\mathcal W}            % the explicit window
+\section{The reference measure}\label{sec:reference}
+
+In this section we define the number $\mref$ and the measure $\muref$, and we prove that $\muref$ is feasible. The definition
+uses two scalars and two functions of one variable. It involves no ruler, limit or minimization.
+An explicit window selects one solution of the system. The proofs that need estimates are in
+Appendix~\ref{app:reference}.
+
+\subsection{Three equations}\label{sec:reference-equations}
+
+Let $a>0$ and $0<s<\tfrac12$, and let $f:[s,1]\to\R$ be continuous. We extend $f$ by $0$ to $\R$ and write
+$(f\ac f)(t)=\int f(x)f(x+t)\dd x$; for $t\ge0$ the integral runs over $s\le x\le1-t$ and is $0$ if $1-t<s$. Consider the conditions
+\begin{align}
+ &a\,f(t)+(f\ac f)(t)=1\quad(s\le t\le1),\qquad f(s)=0,\label{eq:reference-E1}\\
+ &a\,v(x)+\int_s^1v(t)\,\bigl[f(x-t)+f(x+t)\bigr]\dd t=1\quad(s\le x\le1),\label{eq:reference-E2}\\
+ &\int_s^1v(t)f(t)\dd t=1.\label{eq:reference-E3}
+\end{align}
+The unknowns are $a$, $s$, $f$ and a bounded Borel function $v$ on $[s,1]$. For given $(a,s,f)$, \eqref{eq:reference-E2} is a linear equation for $v$.
+
+The equations have a simple meaning. The measure $\mu=a\delta_0+f\dd x$ satisfies
+\begin{equation}\label{eq:reference-muac}
+ \mu\ac\mu=a^2\delta_0+\bigl[a\,f(t)+a\,f(-t)+(f\ac f)(t)\bigr]\dd t .
+\end{equation}
+So \eqref{eq:reference-E1} says that $\mu\ac\mu$ has density exactly $1$ on $s\le\abs t\le1$: there is no waste there. The number $s$ is a free
+boundary, and the solutions of \eqref{eq:reference-E1} form a one-parameter family. The left side of \eqref{eq:reference-E2} is the transpose of
+the linearization of $f\mapsto af+f\ac f$, applied to $v$; thus $v$ is a Lagrange multiplier. Condition \eqref{eq:reference-E3} says
+that the mass $a+\int f$ is stationary along the family (see \eqref{eq:reference-convexity} below).
+
+\subsection{Existence and uniqueness in an explicit window}\label{sec:reference-theorem}
+
+Let $f^0:[0,1]\to\R$ be the comparison function
+\begin{equation}\label{eq:reference-h0}
+\begin{gathered}
+ f^0(t)=0\ \text{ for }0\le t<0.1602,\qquad f^0(t)=1.5959\ \text{ for }0.8398<t\le1,\\
+ f^0(t)=1.11+0.928\,u-0.352\,u^2-0.149\,u^3+0.05\,u^4+0.009\,u^5\ \text{ for }0.1602\le t\le0.8398,
+\end{gathered}
+\end{equation}
+where $u=3t-\frac32$.
+It is a rough approximation of the solution and has no other role. Let $\Win$ be the set of all triples $(a,s,f)$ such that
+\begin{equation}\label{eq:reference-window}
+ \abs{a-0.6266}\le0.017,\qquad 0.160103\le s\le0.160297,\qquad \sup_{0\le t\le1}\abs{f(t)-f^0(t)}\le0.017,
+\end{equation}
+where $f$ is continuous on $[s,1]$ and extended by $0$ to $[0,s)$. This is the window \eqref{eq:intro-window} of Theorem~\ref{thm:main}.
+
+\begin{thm}[The reference solution]\label{thm:reference}\leavevmode
+\begin{enumerate}[beginpenalty=10000,label=\textup{(\roman*)}]
+\item There is exactly one triple $(\aref,\bref,h)\in\Win$ for which \eqref{eq:reference-E1} holds and \eqref{eq:reference-E2} has a
+ bounded Borel solution $v=w$ that satisfies \eqref{eq:reference-E3}. The function $w$ is unique, and it is continuous on $[\bref,1]$.
+\item $h>0$ on $(\bref,1]$, $h=1/\aref$ on $[1-\bref,1]$, and $w>0$ on $[\bref,1]$.
+\item With $\mref:=\aref+\int_{\bref}^1h(x)\dd x$ one has
+\begin{equation}\label{eq:reference-enclosures}
+\begin{aligned}
+ \abs{\aref-0.6266007736100923862551236322077038}&<8.5\cdot10^{-34},\\
+ \abs{\bref-0.160197160517235491630022977709941}&<1.6\cdot10^{-33},\\
+ \abs{\mref-1.5610178211032992034381358678503554035819193}&<3.2\cdot10^{-43},\\
+ \abs{\mref^2-2.43677663780209183593473984689836487345132}&<1.3\cdot10^{-42}.
+\end{aligned}
+\end{equation}
+\item \textup{(Strict minimality.)} For every $s\in[0.160103,0.160297]$ there is exactly one pair $(a_s,f_s)$ with $(a_s,s,f_s)\in\Win$
+ and \eqref{eq:reference-E1}. The function $s\mapsto a_s$ is continuous and strictly decreasing, and
+\begin{equation}\label{eq:reference-convexity}
+ a_s+\int_s^1f_s\ \ge\ \mref+1.179\,(a_s-\aref)^2 .
+\end{equation}
+\end{enumerate}
+\status{paper + Certificates~\ref{cert:reference-residuals}--\ref{cert:reference-window}, Appendix~\ref{app:reference}}
+\end{thm}
+
+\begin{proof}[Idea of the proof]
+An explicit piecewise polynomial approximation of the solution is given as a list of decimal numbers. Its residuals in the three
+equations are computed exactly. The inverse of the linearization $f\mapsto af+S_hf$ and of its transpose are bounded rigorously, uniformly
+for $\abs{s-\bref}\le10^{-4}$. A contraction argument then gives, for each fixed $s$, one solution $(a_s,f_s)$ of
+\eqref{eq:reference-E1}. An exact identity for the difference of the masses of two solutions shows that the mass is a strictly convex function of $a_s$, with
+derivative $1-\int v_sf_s$. This derivative is strictly monotone and changes sign, so \eqref{eq:reference-E3} has exactly one
+solution. The size of the residuals gives \eqref{eq:reference-enclosures}. The complete statement is an a posteriori criterion,
+Theorem~\ref{thm:reference-criterion}; Section~\ref{app:reference-proof} derives Theorem~\ref{thm:reference} from it.
+\end{proof}
+
+\begin{defn}[Reference measure]\label{defn:reference}
+From now on $\aref$, $\bref$, $h$ and $w$ denote the objects of Theorem~\ref{thm:reference}; when it is useful to stress that $h$ is
+the exact solution we write $h_*$. We extend $h$ and $w$ by $0$ outside $[\bref,1]$. The \emph{reference measure} is
+\[
+ \muref:=\aref\,\delta_0+h(x)\dd x .
+\]
+\end{defn}
+
+\begin{defn}[The constant]\label{defn:mstar}
+$\displaystyle \mref:=\mass{\muref}=\aref+\int_{\bref}^1h(x)\dd x .$
+\end{defn}
+
+The definition does not involve any approximation: the decimals in \eqref{eq:reference-h0} and \eqref{eq:reference-window} only say which
+solution is meant, and any smaller window that still contains the solution defines the same number. The number
+$\Mbound:=2.43677664$ will serve as an upper bound for the squared mass of a competitor. By \eqref{eq:reference-enclosures}
+\begin{equation}\label{eq:reference-Theta}
+ \mref^2<\Mbound=2.43677664,\qquad \Mbound-\mref^2>2.19\cdot10^{-9}.
+\end{equation}
+
+\begin{figure}[ht]
+\centering\small
+\begin{tikzpicture}[x=52mm,y=24mm,>=stealth]
+ \draw[ink!35] (0,1) -- (1.02,1);
+ \draw[->] (0,0) -- (1.08,0) node[right]{$t$};
+ \draw[->] (0,0) -- (0,1.78);
+ \foreach \y in {0.5,1,1.5} \draw (0,\y) -- (-0.015,\y) node[left]{$\y$};
+ \draw (0.1602,0) -- (0.1602,-0.03) node[below]{$\bref$};
+ \draw (0.8398,0) -- (0.8398,-0.03) node[below]{$1-\bref$};
+ \draw (1,0) -- (1,-0.03) node[below]{$1$};
+ \draw[ink,very thick] (0,0) -- (0.1602,0);
+ \draw[graphite,very thick,dashed] (0.8398,0) -- (1,0);
+ \draw[ink,very thick] plot[smooth] coordinates {(0.1602,0.0000) (0.187,0.0851) (0.215,0.1735) (0.242,0.2644) (0.269,0.3570) (0.296,0.4506) (0.323,0.5445) (0.350,0.6378) (0.378,0.7299) (0.405,0.8200) (0.432,0.9074) (0.459,0.9915) (0.486,1.0716) (0.514,1.1473) (0.541,1.2181) (0.568,1.2835) (0.595,1.3431) (0.622,1.3967) (0.650,1.4441) (0.677,1.4850) (0.704,1.5194) (0.731,1.5474) (0.758,1.5689) (0.785,1.5841) (0.813,1.5930) (0.840,1.5959)} -- (1,1.5959);
+ \draw[graphite,very thick,dashed] plot[smooth] coordinates {(0.000,1.2583) (0.025,1.2244) (0.051,1.1877) (0.076,1.1482) (0.102,1.1060) (0.127,1.0614) (0.153,1.0143) (0.178,0.9650) (0.204,0.9139) (0.229,0.8611) (0.254,0.8073) (0.280,0.7526) (0.305,0.6976) (0.331,0.6426) (0.356,0.5880) (0.382,0.5341) (0.407,0.4815) (0.433,0.4303) (0.458,0.3809) (0.484,0.3337) (0.509,0.2889) (0.534,0.2468) (0.560,0.2076) (0.585,0.1715) (0.611,0.1386) (0.636,0.1092) (0.662,0.0832) (0.687,0.0607) (0.713,0.0419) (0.738,0.0266) (0.763,0.0148) (0.789,0.0065) (0.814,0.0016) (0.8398,0.0000)};
+ \node[ink] at (0.62,1.55) {$h$};
+ \node[graphite] at (0.48,0.18) {$\phi$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=52mm,y=24mm,>=stealth]
+ \draw[ink!35] (0,1) -- (1.26,1);
+ \draw[->] (0,0) -- (1.32,0) node[right]{$x$};
+ \draw[->] (0,0) -- (0,1.78);
+ \foreach \y in {0.5,1,1.5} \draw (0,\y) -- (-0.015,\y) node[left]{$\y$};
+ \draw (0.1602,0) -- (0.1602,-0.03) node[below]{$\bref$};
+ \draw (1,0) -- (1,-0.03) node[below]{$1$};
+ \draw[ink,very thick] (0,0) -- (0.1602,0);
+ \draw[ink!50,densely dotted] (0.1602,0) -- (0.1602,0.1619);
+ \draw[ink,very thick] plot[smooth] coordinates {(0.1602,0.1619) (0.189,0.2220) (0.218,0.2890) (0.247,0.3619) (0.276,0.4395) (0.305,0.5209) (0.334,0.6047) (0.363,0.6892) (0.392,0.7730) (0.421,0.8545) (0.450,0.9326) (0.479,1.0058) (0.508,1.0730) (0.537,1.1330) (0.566,1.1849) (0.595,1.2278) (0.624,1.2610) (0.652,1.2839) (0.681,1.2961) (0.710,1.2975) (0.739,1.2882) (0.768,1.2682) (0.797,1.2381) (0.826,1.1982) (0.840,1.1759)};
+ \draw[ink,very thick] plot[smooth] coordinates {(0.840,1.1759) (0.855,1.1435) (0.884,1.0783) (0.913,1.0090) (0.942,0.9360) (0.971,0.8596) (1.000,0.7805) (1.031,0.6940) (1.062,0.6057) (1.092,0.5163) (1.123,0.4267) (1.154,0.3374) (1.185,0.2609) (1.215,0.1940) (1.246,0.1355) (1.250,0.1288)};
+ \draw[graphite,very thick,dashed] plot[smooth] coordinates {(0.000,1.0000) (0.015,0.9991) (0.029,0.9965) (0.044,0.9921) (0.058,0.9860) (0.073,0.9783) (0.087,0.9689) (0.102,0.9579) (0.117,0.9453) (0.131,0.9312) (0.146,0.9156) (0.1602,0.8985)};
+ \draw[graphite,very thick,dashed] (0.1602,1) -- (1.25,1);
+ \draw (1.25,0) -- (1.25,-0.03) node[below]{$1.25$};
+ \draw[ink,fill=white,line width=.6pt] (0.1602,0) circle[radius=1.65pt];
+ \fill[ink] (0.1602,0.1619) circle[radius=1.65pt];
+ \draw[graphite,fill=white,line width=.6pt] (0.1602,0.8985) circle[radius=1.65pt];
+ \fill[graphite] (0.1602,1) circle[radius=1.65pt];
+ \node[ink] at (0.38,0.52) {$W$};
+ \node[graphite] at (0.42,1.12) {$\U$};
+\end{tikzpicture}
+\caption{Left: $h$ and $\phi=h\ac h$ on $[0,1]$; on $[\bref,1]$ one has $\aref h+\phi=1$, and $\phi\ge1$ on $[0,\bref]$. Right: the dual function $W$ and
+$\U=W\conv\muref$ on $[0,1.25]$; $\U$ equals $1$ at $0$ and on $[\bref,\infty)$ and jumps by $\aref w(\bref)=0.1014\ldots$ at $\bref$. The graphs
+are illustrations and are not used in any proof.}
+\label{fig:reference}
+\end{figure}
+
+\subsection{Feasibility and the upper bound}\label{sec:reference-feasible}
+
+Put
+\begin{equation}\label{eq:reference-phi}
+ \phi:=h\ac h,\qquad \sigma_a:=(\phi-1)\,\one_{(-\bref,\bref)} .
+\end{equation}
+The function $\phi$ is even and continuous and vanishes for $\abs t\ge1-\bref$. By \eqref{eq:reference-E1} and $h(\bref)=0$ we have
+$\aref h+\phi=1$ on $[\bref,1]$ and $\phi(\bref)=1$.
+
+\begin{lem}[Monotonicity from the first equation]\label{lem:profile}
+Let $a>0$, $0<b<1/2$ and let $f$ be continuous and nonnegative on $[b,1]$,
+zero elsewhere. Suppose $f(b)=0$, $af+f\ac f=1$ on $[b,1]$ and
+$1-2b<2a^2$. Then $f$ is nondecreasing on $(-\infty,1]$ and
+$(f\ac f)(t)\ge1$ for $0\le t\le b$.
+\status{Lean, \id{Ruler170.Profile.monotone} and \id{phi_lower}}
+\end{lem}
+\begin{proof}
+First, $0\le f\le1/a$. Suppose $b\le x<y\le1$ and $f(x)>f(y)$.
+The compact set $\{z\in[b,y]: f(z)\ge f(x)\}$ has a first point $u$ and
+a last point $v$, with $b<u\le v<y$. Write $\epsilon=\min(u-b,y-v)>0$.
+Choose $0<d\le\epsilon$ so that $f(b+d)$ is the maximum of $f$ on
+$[b,b+\epsilon]$. Such a choice is possible even if the maximum is zero,
+in which case take $d=\epsilon$.
+
+On $[b,1-d]$ let $D(p)=f(p+d)-f(p)$. Since $D(u-d)>0$ and $D(v)<0$,
+there are $s,t$ with $D(s)=\max D=M>0$ and $D(t)=\min D=m<0$.
+For $b\le z\le1-b$ we have
+\[
+ m\le H(z):=f(z)-f(z-d)\le M.
+\]
+Indeed, if $z-d\ge b$ this is the bound on $D(z-d)$. Otherwise
+$0\le H(z)=f(z)\le f(b+d)=D(b)$. This is where the choice of step is used.
+
+Subtract the equations at $p$ and $p+d$. Translating the variable in the
+second autocorrelation gives
+\[
+ aD(p)=\int_b^{1-b} H(z)f(z+p)\dd z,\qquad b\le p\le1-d.
+\]
+The lower endpoint works because both terms of $H$ vanish below $b$,
+and the upper one because $p\ge b$. Divide the identities at $s$ and $t$
+by $M$ and $m$ respectively and add them. Pointwise,
+\[
+ \frac{H(z)f(z+s)}{M}+\frac{H(z)f(z+t)}{m}\le\frac1a .
+\]
+For $H(z)\ge0$ the first term is at most $f(z+s)$ and the second is
+nonpositive. For $H(z)\le0$ the roles are reversed. Integration gives
+$2a\le(1-2b)/a$, a contradiction.
+
+Finally, for $0\le t\le b$ we have $f(y-t)\ge f(y-b)$ whenever $y\le1$.
+Multiplication by $f(y)$ and integration give
+$(f\ac f)(t)\ge(f\ac f)(b)=1$.
+\end{proof}
+
+All triples in the window satisfy the width inequality, since
+$1-2(0.160103)<2(0.6096)^2$. Thus feasibility needs no numerical
+derivative estimate once a nonnegative solution of the first equation
+in the window is known. The next proposition also records strict slack
+at short distances, for which we keep an independent derivative bound.
+
+\begin{prop}[The reference measure is feasible]\label{prop:feasible}
+One has $\phi(t)>1$ for $\abs t<\bref$ and, as measures on $\R$,
+\begin{equation}\label{eq:reference-exactwaste}
+ \muref\ac\muref=\aref^2\delta_0+\Leb|_{[-1,1]}+\sigma_a\dd x\ \ge\ \Leb|_{[-1,1]} .
+\end{equation}
+Hence $\muref$ is feasible, and its mass is $\mref$.
+\status{Lean for feasibility given the profile, paper and Certificate~\ref{cert:reference-table} for strict slack}
+\end{prop}
+\begin{proof}
+The measure $\muref$ is finite, positive (Theorem~\ref{thm:reference}(ii)) and vanishes outside $[0,1]$.
+Lemma~\ref{lem:profile} gives $\phi\ge1$ for $\abs t\le\bref$ by symmetry.
+For strict inequality we have more information. On $(0,\bref)$ the function $\phi$ is
+differentiable and $-1.918971\le\phi'\le-1.273468$ (Table~\ref{tab:reference-values}, certified). Since $\phi(\bref)=1$ and $\phi$ is even and continuous,
+$\phi>1$ on $(-\bref,\bref)$. In \eqref{eq:reference-muac} with $(a,f)=(\aref,h)$ the density is
+$\phi(t)$ if $0<\abs t<\bref$, since $h(\pm t)=0$ there; it is $\aref h(\abs t)+\phi(t)=1$ if $\bref\le\abs t\le1$, end points included; and
+it is $0$ if $\abs t>1$. This is the equality in \eqref{eq:reference-exactwaste}. At $t=0$ the left side has in addition the positive atom $\aref^2\delta_0$, while
+Lebesgue measure has no atom. Therefore $(\muref\ac\muref)(E)\ge\Leb(E\cap[-1,1])$ for every Borel set $E$, which is
+Definition~\ref{defn:feasible}.
+\end{proof}
+
+\begin{cor}\label{cor:upper}
+$c=\lim_{N\to\infty}F(N)/\sqrt N\le\mref$. \status{Lean, \id{Erdos170.erdos170.upper_of_profile}, given Theorem~\ref{thm:reference}}
+\end{cor}
+\begin{proof}
+By Proposition~\ref{prop:reduction}, $c$ is the least mass of a feasible measure, and $\muref$ is feasible of mass $\mref$.
+\end{proof}
+
+The rest of the paper proves the opposite inequality: every feasible measure has mass at least $\mref$. The waste of $\muref$ is
+$\aref^2\delta_0+\sigma_a\dd x$. It is concentrated on $(-\bref,\bref)$, and comparing the masses in \eqref{eq:reference-exactwaste} gives
+\begin{equation}\label{eq:reference-mass2}
+ \mref^2=2+\aref^2+2\int_0^{\bref}(\phi(t)-1)\dd t .
+\end{equation}
+
+\subsection{The dual function \texorpdfstring{$W$}{W}, the function \texorpdfstring{$\U$}{U} and the direction \texorpdfstring{$p$}{p}}\label{sec:reference-dual}
+
+The proof of the lower bound uses three more functions that are attached to $\muref$.
+
+\paragraph{The dual function on the whole line.}
+Let $W$ be the even function on $\R$ with $W=0$ on $(-\bref,\bref)$, $W=w$ on $[\bref,1]$, and
+\begin{equation}\label{eq:reference-Wrec}
+ \aref W(x)+\int_{\bref}^1h(y)\,W(x-y)\dd y=1\qquad(x\ge\bref).
+\end{equation}
+For $\bref\le x\le1$, \eqref{eq:reference-Wrec} is \eqref{eq:reference-E2}, because
+$\int h(y)W(x-y)\dd y=\int_{\bref}^1w(t)[h(x-t)+h(x+t)]\dd t$. For $x>1$ it defines $W(x)$: the integral only uses $W$ on $[x-1,x-\bref]$, so $W$ is
+obtained on $(1,1+\bref]$, then on $(1+\bref,1+2\bref]$, and so on, and it is bounded on bounded sets. The
+convolution of $W$ with the bounded function $h$ of compact support is continuous. So $W$ is continuous on
+$[\bref,\infty)$; it jumps from $0$ to $w(\bref)$ at $\bref$. Set
+\begin{equation}\label{eq:reference-U}
+ \U:=W\conv\muref=\aref W+W\conv h .
+\end{equation}
+Then $\U=1$ on $[\bref,\infty)$ by \eqref{eq:reference-Wrec}. For $0\le x<\bref$ one has $W(x)=0$ and hence $\U(x)=\int_{\bref}^{1-x}w(t)h(t+x)\dd t$; so
+\eqref{eq:reference-E3} says that $\U(0)=1$.
+
+\paragraph{The direction $p$.}
+For a bounded Borel function $g$ on $[\bref,1]$, extended by $0$, let $S_hg:=h\ac g+g\ac h$. The linear operator $g\mapsto\aref g+S_hg$ is invertible on the bounded Borel functions
+on $[\bref,1]$ (Lemma~\ref{lem:reference-inverse}). Let $p$ be the solution of
+\begin{equation}\label{eq:reference-p}
+ \aref\,p+S_hp=-h\quad\text{on }[\bref,1],\qquad p:=0\ \text{ outside }[\bref,1].
+\end{equation}
+Differentiation of \eqref{eq:reference-E1} with respect to $a$ shows what $p$ means: it is the derivative of $f_s$ with respect to $a_s$ at the reference, at each
+fixed point of $(\bref,1]$. This is motivation only; the proof uses \eqref{eq:reference-p}.
+
+\begin{lem}[Identities of the reference]\label{lem:reference-identities}\leavevmode
+\begin{enumerate}[beginpenalty=10000,label=\textup{(\roman*)}]
+\item $\U(x)=1$ for all $x\ge\bref$, and $\U(0)=1$.
+\item $\displaystyle\int_{\bref}^1w=w(1)=\tfrac12\mref$.
+\item $\displaystyle\lim_{x\uparrow\bref}\U(x)=1-\aref w(\bref)$.
+\item $\U$ is differentiable at $0$ and $\U'(0)=0$.
+\item $\int p=-1$, and $p=-1/\aref^2$ on $(1-\bref,1]$.
+\end{enumerate}\status{paper}
+\end{lem}
+\begin{proof}
+We write $\ip fg=\int_{\bref}^1fg$, $A g=\aref g+S_hg$ on $[\bref,1]$ and $A^Tv=\aref v+S_h^Tv$, where $S_h^Tv(x)=\int_{\bref}^1v(t)[h(x-t)+h(x+t)]\dd t$. By Fubini,
+$\ip{v}{Ag}=\ip{A^Tv}{g}$. Equation \eqref{eq:reference-E2} says $A^Tw=1$, so
+\begin{equation}\label{eq:reference-pairing}
+ \ip w{Ag}=\int_{\bref}^1g\qquad\text{for all bounded Borel }g\text{ on }[\bref,1].
+\end{equation}
+Also $\ip wh=\U(0)=1$. The function $h$ is $C^1$ on $[\bref,1]$ and $h'(1-\bref)=0$ (Lemma~\ref{lem:reference-breaks}).
+
+(i) was shown above. (iii) $W\conv h$ is continuous, $\U=W\conv h$ to the left of $\bref$ and $\U=\aref W+W\conv h=1$ at $\bref$.
+
+(ii) On $[\bref,1]$, $Ah=\aref h+2\phi=2-\aref h$. With $g=h$ in \eqref{eq:reference-pairing} we get $2\int w-\aref=\int h$, that is, $\int w=\frac12\mref$. For
+the second equality take $g(t)=t\,h'(t)$. Differentiating $\phi(t)=\int_{\bref}^{1-t}h(x)h(x+t)\dd x$ gives, for $\bref\le t\le1$,
+\begin{equation}\label{eq:reference-phiprime}
+ \phi'(t)=\int_{\bref}^{1-t}h(x)h'(x+t)\dd x-\frac{h(1-t)}{\aref}=-\int_{\bref}^{1-t}h'(x)h(x+t)\dd x ,
+\end{equation}
+where the second form comes from an integration by parts. Integrating the derivative of $x\,h(x)h(x+t)$ over $[\bref,1-t]$ we
+find $\int xh'(x)h(x+t)\dd x+\int xh(x)h'(x+t)\dd x=\frac{(1-t)h(1-t)}{\aref}-\phi(t)$. Therefore
+\[
+ S_hg(t)=\frac{(1-t)h(1-t)}{\aref}-\phi(t)+t\Bigl(\phi'(t)+\frac{h(1-t)}{\aref}\Bigr)=\frac{h(1-t)}{\aref}-\phi(t)+t\,\phi'(t).
+\]
+As $\phi=1-\aref h$ and $\phi'=-\aref h'$ on $[\bref,1]$, this gives $Ag(t)=\frac{h(1-t)}{\aref}-1+\aref h(t)$. By
+\eqref{eq:reference-E2} at $x=1$, $\int_{\bref}^1w(t)h(1-t)\dd t=1-\aref w(1)$. So \eqref{eq:reference-pairing} reads
+\[
+ \frac{1-\aref w(1)}{\aref}-\int w+\aref=\int_{\bref}^1t\,h'(t)\dd t=\frac1{\aref}-\int h ,
+\]
+that is, $w(1)+\int w=\aref+\int h=\mref$, and $w(1)=\frac12\mref$.
+
+(iv) Take $g=h'$. By \eqref{eq:reference-phiprime}, $S_hh'(t)=\phi'(t)+\frac{h(1-t)}{\aref}-\phi'(t)=\frac{h(1-t)}{\aref}$, so
+$\ip w{Ah'}=\aref\ip w{h'}+\frac{1-\aref w(1)}{\aref}$. By \eqref{eq:reference-pairing} this equals $\int h'=1/\aref$, hence $\ip w{h'}=w(1)/\aref$. For $0<x<\bref$,
+$\U'(x)=\int_{\bref}^{1-x}w(t)h'(t+x)\dd t-\frac{w(1-x)}{\aref}$, which tends to $\ip w{h'}-w(1)/\aref=0$ as $x\downarrow0$. For $0<y<\bref$ we have
+$\U(-y)=\int_{\bref}^1h(t)W(t+y)\dd t$. The function $W$ is continuous and piecewise $C^1$ on $[\bref,\infty)$, so the derivative with respect to $y$ tends to
+$\int_{\bref}^1hw'=h(1)w(1)-\ip w{h'}=0$ as $y\downarrow0$. Both one-sided derivatives of $\U$ at $0$ exist by the mean value theorem and vanish.
+
+(v) $\int p=\ip w{Ap}=-\ip wh=-1$ by \eqref{eq:reference-pairing}. If $1-\bref<t\le1$, then $S_hp(t)=0$, because $x\ge\bref$ and $x+t\le1$ are incompatible; so
+$\aref p(t)=-h(t)=-1/\aref$.
+\end{proof}
+
+The next inequalities are used for the cluster and for the gap. They are certified in Appendix~\ref{app:reference} (Table~\ref{tab:reference-values}):
+\begin{equation}\label{eq:reference-Uquad}
+\begin{aligned}
+ 3.9537\,x^2&\le1-\U(x)\le4.1796\,x^2 &&(0\le x<\bref),\\
+ 3.8181\,x^2&\le1-\U(x)\le3.9317\,x^2 &&(-\bref<x\le0),\\
+ 1.6123\,(\bref-t)&\le\sigma_a(t)\le1.918971\,(\bref-t) &&(0<t<\bref).
+\end{aligned}
+\end{equation}
+Table~\ref{tab:reference-values} also contains the values of $h,w,W,\phi,\U,p$ and of their one-sided derivatives at the break points that
+later sections quote. The second linear object that depends on the reference, the response function $Y$, is defined in
+Section~\ref{sec:identity} and enclosed in Appendix~\ref{app:auxiliary}.
+
+\begin{rem}[Which facts are used later]\label{rem:reference-used}
+The upper bound $c\le\mref$ uses Theorem~\ref{thm:reference}(i)--(iii) and Proposition~\ref{prop:feasible}. The lower bound uses in addition the functions $W,\U,p$,
+Lemma~\ref{lem:reference-identities} and the certified values. It does \emph{not} use Theorem~\ref{thm:reference}(iv): that $\aref$ minimizes the mass within the
+one-parameter family is a consequence of the main theorem, and we state it only because it explains \eqref{eq:reference-E3} and
+because the same estimate proves uniqueness.
+\end{rem}
+
+\begin{rem}[The family beyond the window]\label{rem:reference-branch}
+The argument of Appendix~\ref{app:reference} can be repeated around other values of $s$. We did so with $537$ overlapping windows
+of half-width $10^{-4}$ that together cover $0.0879\le s\le0.192764$. The numbers $a_s$ with $s$ in this range fill an interval that contains
+$[0.605910,0.661376]$. Neighbouring windows are joined by the uniqueness statement of Lemma~\ref{lem:reference-newton}, and in each window the mass is strictly
+convex as a function of $a_s$. So it is strictly convex on the whole piece, and $\aref$ is its only stationary point there. No proof in this paper uses this computation; the package contains it as a cross-check (group \texttt{reference}).
+\end{rem}

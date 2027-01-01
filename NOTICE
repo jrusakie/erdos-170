@@ -1,0 +1,118 @@
+An exact characterization of the restricted sparse-ruler constant (Erdős problem 170)
+Juan Rusakiewicz Serna, 1 January 2027. Preprint
+See LICENSE and lean/NOTICE.md. This notice also applies to the
+accompanying short note, calculation and reproducibility records.
+
+1. Text and code retained or adapted from others
+
+The Formal Conjectures Authors, copyright 2024–2026, Apache 2.0
+https://github.com/google-deepmind/formal-conjectures/tree/5f2098d5aa4410777edbbc2d49b5b8671eec7835
+FormalConjectures/ErdosProblems/170.lean is supplied unchanged as
+lean/upstream/170.lean.txt. Ruler170/Limit.lean fills the three holes
+and adds proofs and imports. The files under review/drivers/
+compare the definitions and statements. Ruler170/FocusQuestion.lean
+restates the question using the stationary solution. The 300 support
+modules include Regulator by the Tau Ceti contributors, copyright 2026.
+See lean/licenses/FormalConjectures.txt and lean/licenses/TauCeti.txt.
+
+Anonymous author, EPAD submission v2dery
+https://airr.science/papers/ARR-2026-3Y19VD63TP8SHBP5/
+The complete v1 PDF in lean/upstream/ is unaltered. Its SHA-256 is
+82b71d59880a073cdcd89f4086c5a52d6ae80025770662c35b768d9497ea9731.
+The deposit identifies the manuscript and metadata as CC0 1.0.
+No independent code licence was located. The recovery script matches
+all 50 listings and ports 25 locally, preserving hashes of both stages.
+These supply, in particular, the transfer to rulers, all spans, the
+variational formula and the integer grid. The separate Sage calculations
+are not needed. See lean/tools/recover.py and lean/tools/port-fixes.json.
+
+Nicolas Fernando Martini, copyright 2026, Apache 2.0
+https://github.com/rolottr/erdos-170-sparse-rulers/tree/46529002aa9eb167ed71b7ffe0e2e73f70f68da8
+AutocorrRulers/Packed.lean and CertVerify.lean are adapted in
+lean/Ruler170/Packed.lean, Witness.lean and LanesReverse.lean.
+The adaptation changes vectors, sizes, scaling and checks.
+See also LanesDigits.lean, GramCanonical.lean and GramBlock.lean.
+See lean/licenses/Martini-LICENSE and lean/licenses/Martini-NOTICE.
+That notice credits the tower and transfer work of Lluis Eriksson,
+copyright 2026, MIT, preserved in lean/licenses/Martini-LICENSE.Eriksson
+https://github.com/lluiseriksson/erdos-170-autocorrelation/tree/5c0be5b9419ee06ef640023ea6cc2b61d3712e3d
+It also records the distinct Formal Conjectures revision used by Martini.
+
+Lean contributors, Apache 2.0
+https://github.com/leanprover/lean4/tree/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+The audit driver calls Lean.Replay from the Lean 4.36.0 library.
+See lean/licenses/Lean.txt. No toolchain or binary of Lean, Nanoda,
+Mathlib or the Python dependencies is distributed in this source package.
+The manifest and reproducibility guide identify the external dependencies.
+
+2. Project history and contributions
+
+The earlier public record is under https://github.com/jrusakie/erdos-170
+at c15fa7e7dda2da1ad4c680d6236b9d93a62da6ac. Its Short170 project and
+its preserved Ruler170 project are distinct. The new project continues
+the latter line of proof and adds the analytic argument.
+The integer program in Short170/Short170/Algorithm.lean is the same
+from the namespace declaration onwards. The six definitions from
+Short170/Short170/Arithmetic.lean are preserved verbatim in
+lean/Ruler170/Arithmetic.lean with the proof of positivity adapted
+and the import changed. Source SHA-256 values at the revision above
+are, in the same order,
+7f1a2f716b2fe88817f865d779fcf82f8d04182b57de7dcfa65331bb0a7ece5b
+9d2fce29befbe312a856910f27eddad3e1f6b706ef0f35a16b9a69271aef112d.
+
+3. Research direction and use of AI
+
+Juan Rusakiewicz Serna selected the problem and supplied the source
+material. He directed the research, defined the mathematical objectives
+and verification priorities, requested adversarial checks, and decides
+whether to release the results.
+
+The following record supplements Section 12.6. References are to the
+numbering and pages of the full article in this edition.
+
+Anthropic Claude (Opus 5.5 and 5.6)
+
+- Analytic construction, Theorem 3.1 (p. 15), localization,
+  Theorem 4.1 (p. 21), and local comparison, Theorem 5.1 (p. 25).
+- Original certificates, numerical solver and programs, earlier Lean
+  verification workflow, recovery and audit tools, and documentation.
+- Initial manuscript. Further runs examined the draft and led to
+  corrections.
+
+OpenAI Codex (GPT-6)
+
+- Additional Lean proofs in earlier editions, including attainment of
+  the least mass. Further formal proofs and checks in this edition,
+  including the first seven signed coefficients, the residuals,
+  the cover, comparison, equality cases, determination and rational
+  approximation of the limit, and the finite integer criterion.
+- Finite-difference argument in Lemma 3.4 (p. 16), stability in
+  Proposition 10.2 (p. 59) and rigidity in Corollary 10.3 (p. 59).
+- Dual measure comparisons and the algebraic proof in
+  Section D.9 (p. 125).
+- Rational checks of the reference measure and decimal enclosures.
+  Proof from fixed tests and formal approximation theorem in
+  Appendix M (p. 224).
+- Rational evaluation algorithm and signed series in
+  Theorems 11.3 (p. 64) and M.2 (p. 229).
+- Rule of thirds and block identities in Theorem M.3 (p. 230).
+  Cumulative rounding and recovery of individual coefficients in
+  Appendix S (p. 249).
+- Common sign for the two-component kernels in Theorem E.6 (p. 133),
+  and separate moment and leakage calculations.
+- Reduction to 37 endpoint evaluations in Lemma G.18 (p. 178).
+- Coercivity via integer matrix products in Section F.8 (p. 155).
+- Translation argument in Theorem H.16 (p. 197) and its formal
+  integration step.
+- Localization by Bernstein coefficients in Certificate
+  C14 (p. 114). Polynomial and six-mode tests in Appendix K (p. 217).
+- Quantitative estimates and endpoint correction in Appendix L (p. 220),
+  and the direct repair bound in Appendix R (p. 244) using the
+  anonymous transfer construction.
+- Reproducibility checks, manuscript revisions and preparation of the
+  four-page research note.
+
+For the mathematical antecedents and the different conventions on
+normalization and the placement of marks, see Section 1.7 (p. 8)
+and PRIOR-WORK.md. Section 12 distinguishes formal results from inputs
+justified by analysis and computations.
