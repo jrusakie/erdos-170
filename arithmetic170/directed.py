@@ -209,7 +209,7 @@ def evaluate(r,B,alpha,a1):
         e1=r.EW+abs(ap)*B['EYa']
         e2=arb(0)
     # Allow more than 100 times the original correction for the endpoint strips.
-    # This adds uncertainty to the proof, not slack to the requirements.
+    # The padding widens the error intervals. All acceptance thresholds stay fixed.
     pad=arb('1e-23');assert 200*arb('1e-26')<pad
     r1=arb(0,1)*(e1+pad);r2=arb(0,1)*(e2+pad)
     split=sorted({x for p in pp for x in p.P if left<x<right}|{left,right})

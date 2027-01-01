@@ -1081,11 +1081,11 @@ This proves Theorem~\ref{thm:cluster}(b). \qed
 
 \subsection{An exact control of the algebra}\label{app:cluster-lattice}
 
-The regrouping \eqref{eq:cluster-regrouped} and the one-variable formulas are bookkeeping, and bookkeeping errors are the most likely ones in a computation of this kind. They were therefore tested on a discrete analogue in which every identity must hold exactly in rational numbers. This is a control, not a part of the proof.
+The regrouping \eqref{eq:cluster-regrouped} and the one-variable formulas were also tested on a discrete analogue in which every identity must hold exactly in rational numbers. This is a control and is not used in the proof.
 
 \begin{certificate}{cluster}{Lattice control of the regrouping}\label{cert:cluster-lattice}
 \certfield{Statement} On ten grids $\{j/n\}$ with $16\le n\le50$ all functions are replaced by rational vectors and all integrals by finite sums. For $900$ random instances the difference of the two sides of \eqref{eq:cluster-regrouped} is exactly $0$. The same holds row by row for Table~\ref{tab:cluster-regrouping}, and for the exact formulas \eqref{eq:cluster-mainidentity}, \eqref{eq:cluster-A}, \eqref{eq:cluster-B} and Proposition~\ref{prop:cluster-C} on all instances that satisfy their hypotheses.
 \certfield{Arithmetic} Rational numbers only. The instances include single kernels and mixtures, signed and positive kernels, $k=\delta_0$, $M=\delta_0$, and both signs of $\alpha'$.
 \certfield{Success} The residual is $0$ in every instance. In negative controls, violating the equation of $p$, the evenness of $k$ or of $M$, or $\int k=1$, and omitting or doubling any single group or any single term of \eqref{eq:cluster-regrouped}, each produced a nonzero residual.
-\certfield{Used in} Not used in the proof; it confirms the algebra of Proposition~\ref{prop:cluster-regrouping} and Sections~\ref{app:cluster-main} and~\ref{app:cluster-coefficients}.
+\certfield{Used in} Algebra check for Proposition~\ref{prop:cluster-regrouping} and Sections~\ref{app:cluster-main} and~\ref{app:cluster-coefficients}. The proof does not use it.
 \end{certificate}

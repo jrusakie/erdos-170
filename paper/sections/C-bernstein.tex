@@ -4,11 +4,11 @@
 There is an alternative to sampling a mesh of $8000$ cells for every
 dual functional. Use the same input multipliers and prove the two
 residual bounds in Lemma~\ref{lem:loc-dual} on $125$ intervals, cutting
-them further only at break points or where the lower bound is too
-crude. This check starts again at the six trees. It does not read the
+them further only at break points or where the lower bound is not
+sharp enough. This check starts again at the six trees. It does not read the
 stored outcomes of either verifier, including the table of final
 functionals. We describe it separately since it reduces both the time and
-the assumptions needed for a review of this appendix.
+the assumptions needed to verify the localization bounds.
 
 \paragraph{One table for each frequency.}
 Use the Bernstein basis $B_k(u)=\binom{19}{k}u^k(1-u)^{19-k}$ on $[0,1]$.

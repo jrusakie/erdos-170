@@ -7,8 +7,8 @@ import argparse, hashlib, re, sys, zipfile
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import source as s, seven
 from source import ROOT, SUMS, need, canonical, sha
-TITLE='Erdos170-4.0.0'
-DATE=(2027,1,1,0,0,0)
+TITLE='Erdos170-4.1.0'
+DATE=(2027,1,2,0,0,0)
 def reader(files):
     prefixes=('lean/licenses/','lean/upstream/','lean/tools/','lean/checks/','review/spec/','paper/')
     select={k for k in files if k.startswith(prefixes)}

@@ -15,6 +15,7 @@ integer $d$ with $1\le d\le N$ there are $x,y\in A$ with $y-x=d$. The elements o
 least number of marks of a ruler of span $N$.
 \end{defn}
 
+\pagebreak[3]
 The set $\{0,\dots,N\}$ is a ruler, so $F(N)$ is well defined and $F(N)\le N+1$. If $N\ge1$, the distance $N$ can only be
 realized by the marks $0$ and $N$. Hence every ruler of span $N\ge1$ contains both ends.
 
@@ -33,7 +34,7 @@ by its value and to prove the equality.
 
 \begin{lem}\label{lem:reduction-fc}
 The function $F$ of~\cite{fc} is the function $F$ of Definition~\ref{defn:F}, for every $N\ge0$. In particular $F(0)=1$.
-\status{paper; also Lean}
+\status{Lean, \id{Erdos170.membership} and \id{minimum_eq}. Direct proof below}
 \end{lem}
 \begin{proof}
 Let $A\subseteq\{0,\dots,N\}$. For $k\ge1$ the equality $k=a_1\mathbin{\dot-}a_0$ holds if and only if $a_1-a_0=k$ in $\Z$,
@@ -50,7 +51,7 @@ The marks must lie in $\{0,\dots,N\}$. If they may lie anywhere in $\Z$, one obt
 R\'edei and R\'enyi~\cite{redeirenyi}. The least number $D(N)$ of elements of a set $A\subset\Z$ with
 $\{1,\dots,N\}\subseteq A-A$ satisfies $D(N)\le F(N)$, and $D(N)/\sqrt N$ also has a limit. The measures to compare with are then those
 on the whole line whose autocorrelation dominates $\Leb|_{[-1,1]}$, without any condition on the support. This is a different
-extremal problem. Nothing in this paper determines its value; Theorem~\ref{thm:main} only gives $\lim D(N)/\sqrt N\le\mref$.
+extremal problem, and its value is not determined here. Theorem~\ref{thm:main} gives $\lim D(N)/\sqrt N\le\mref$.
 \end{rem}
 
 \subsection{Feasible measures}\label{sec:reduction-feasible}
@@ -154,14 +155,16 @@ We compare the listing with the text line by line.
  \id{erdos170.answer}, and no feasible measure has smaller mass.
 \end{description}
 
-In the Lean source, \id{erdos170.answer} is defined by an explicit series with terms computed from integers, which comes from an
-earlier edition of this work. The evaluation below uses the minimum. Line~6 and the uniqueness of limits identify the number as $c$, and
-line~7 is then~\eqref{eq:reduction-min}. The value of $c$ will be obtained from~\eqref{eq:reduction-min} alone.
+In this listing \id{erdos170.answer} is an explicit series with terms computed from integers, which comes from an
+earlier edition of this work. Line~6 and the uniqueness of limits identify the number as $c$, and
+line~7 is then~\eqref{eq:reduction-min}. The analytic proof obtains the value of $c$ from~\eqref{eq:reduction-min} alone.
+In the formal proof, \id{erdos170.integral_limit} identifies the same limit by the unique solution of the three integral equations
+(Section~\ref{sec:verification-lean}).
 
 The kernel of Lean~4.36.0~\cite{lean} accepts both theorems, with Mathlib~\cite{mathlib} at a fixed revision. They depend on the three
 standard axioms \id{propext}, \id{Classical.choice} and \id{Quot.sound}, and on no others. The compiled declarations have also been
 replayed through the kernel and checked by the independent program Nanoda~\cite{nanoda}. Section~\ref{sec:verification-lean} describes these
-checks and what has to be trusted, Section~\ref{sec:verification-commands} gives the command that repeats them, and Section~\ref{sec:verification-runs} records the runs.
+checks and their assumptions, Section~\ref{sec:verification-commands} gives the command that repeats them, and Section~\ref{sec:verification-runs} records the runs.
 
 \subsection{A check on the earlier signed series}\label{sec:prefix}
 

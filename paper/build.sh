@@ -2,7 +2,7 @@
 # Build the long paper and the four-page note in a new directory.
 # bash paper/build.sh [--offline] OUTPUT   (Tectonic 0.17.0, Python 3)
 set -euo pipefail
-export SOURCE_DATE_EPOCH=1798761600 TZ=UTC LC_ALL=C
+export SOURCE_DATE_EPOCH=1798848000 TZ=UTC LC_ALL=C
 source_dir=$(cd "$(dirname "$0")" && pwd)
 if [[ $# -lt 1 ]]; then echo "give a new output directory" >&2; exit 2; fi
 mode=online

@@ -15,7 +15,7 @@ def expected():
             'PDF OK brief.pdf 4 pages 0 internal links 0 bookmarks 6 external links '
             +sha('paper/brief.pdf')+'\n'
             'ANCHORS OK 839 labels on their stated pages\n'
-            'PDF OK constant.pdf 253 pages 2506 internal links 224 bookmarks 49 external links '
+            'PDF OK constant.pdf 254 pages 2552 internal links 224 bookmarks 49 external links '
             +sha('paper/constant.pdf')+'\n')
 def check(raw):
     if raw!=expected():

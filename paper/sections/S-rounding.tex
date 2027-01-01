@@ -141,7 +141,7 @@ suffices to report $u_n$ or an omission. At most one of any four
 consecutive numerators is omitted. At most two of any four consecutive
 signed digits are omitted when we report $d_n$ whenever both of its
 numerators are known.
-\status{Lean, \id{Ruler170.Balanced.unbounded} and \id{Erdos170.erdos170.frequent}}
+\status{Lean, \id{Erdos170.Article.spacing}}
 \end{thm}
 \begin{proof}
 Put $x=2^n A(n+12)$, $k=\lfloor x\rfloor$. Report $k$ when
@@ -164,16 +164,18 @@ most one omission.
 At any precision the rational comparisons \id{inspect} and
 \id{readAt} in \file{Thirds.lean} implement this rule.
 The results about the finite grid and the seven signs require no
-table or analytic test. The application of the reading rule at
-arbitrary precision with the specific evaluator $A_H$ uses the
-same hypotheses as Theorem~\ref{thm:regroup}.
-The two fixed rational trials of that theorem allow a direct
+table or analytic test. The rational function
+\id{Ruler170.Rapid.Construct.calculate} supplies inputs of arbitrary precision
+(\id{Erdos170.Article.calculate}), so the rule can be applied at every index
+without external hypotheses.
+Two fixed rational trials of Theorem~\ref{thm:regroup} allow a direct
 shorter calculation. With the middle trial to index $129$ we obtain
-$120$ of $130$ numerators and $109$ of $129$ signs. With the fine
+$120$ of $130$ numerators and $109$ of $129$ signs, and
+\id{Erdos170.Article.readings} proves them correct. With the fine
 trial to index $321$ we obtain $299$ of $322$ numerators and
 $275$ of $321$ signs. This calculation uses the identification
 in Theorem~\ref{thm:main} through the two enclosures for $c$.
-The formal implication is \id{Erdos170.erdos170.individuals}.
+The formal implication for the fine trial is \id{Erdos170.erdos170.individuals}.
 The two programs at the end of Appendix~\ref{app:evaluation}
 produce identical outputs for the $452$ individual readings.
 A question mark denotes an omission, and a dot means the next

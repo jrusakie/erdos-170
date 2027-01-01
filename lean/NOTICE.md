@@ -9,4 +9,11 @@ The [source snapshot](https://github.com/jrusakie/erdos-170/tree/cb5380f5fffb9a8
 
 * **The Lean contributors.** [FocusAudit.lean](../review/drivers/checks/lean/FocusAudit.lean) uses `Lean.Replay` from Lean 4.36.0. See the [Lean licence](licenses/Lean.txt).
 
+## Notes on inherited labels and comments
+
+* `Limit` and `FocusQuestion` keep the catalogue attribute `research open` from the archived question. It records the classification in the source. Both files contain the proof of the lemma that carries it.
+* Some comments are in Spanish or cite internal report numbers such as 3-2-6. The scripts named in comments proposed data, such as polynomial coefficients and covers, which Lean then checks. The proofs do not depend on those scripts.
+* The comments on remaining steps in `TinyResult`, `JetResult`, `EncloseOpen` and `TreeTurnResult` describe the development before the last modules. `FocusMinimum` contains the unconditional global bound, with the cover proved in `FocusCanopy`.
+* In the comments of `TreeLinear` and `TreeAbsorb`, *admitted* rows are the admissible rows of a scalar test.
+
 The [project notice](../NOTICE) records the contributions to the mathematics and verification. The local copies of [Formal Conjectures](licenses/FormalConjectures.txt), [Tau Ceti](licenses/TauCeti.txt), [Martini](licenses/Martini-LICENSE) and [Eriksson](licenses/Martini-LICENSE.Eriksson) licence texts accompany the [Martini notice](licenses/Martini-NOTICE). The [statement supplied upstream](upstream/170.lean.txt) is unmodified. The [recovery program](tools/recover.py) compares the ported files directly with the included modules in this directory.

@@ -10,9 +10,9 @@
 \section{Computing the constant}\label{sec:digits}
 
 The number $\mref$ is defined by three equations and a window (Section~\ref{sec:reference}). This section describes the program
-\file{constant.py}. It constructs an approximation from the equations and then proves an enclosure of $\mref$
-in ball arithmetic. It reads no input table and enumerates no rulers. The enclosure concerns $\mref$. That $\mref$ is the
-constant $c$ of the problem is Theorem~\ref{thm:main}; the program does not prove it.
+\file{constant.py}. It constructs an approximation from the equations and then proves enclosures of $\mref$
+and $\mref^2$ in ball arithmetic (Theorem~\ref{thm:digits}). It reads no input table and enumerates no rulers.
+Theorem~\ref{thm:main} identifies $\mref$ with the constant $c$ of the problem.
 
 \subsection{The certified values}\label{sec:digits-values}
 
@@ -40,6 +40,9 @@ Moreover
 \status{Certificate~\ref{cert:digits} and independent check in Appendix~\ref{app:fixed-hundred}}
 \end{thm}
 
+Lean proves the first $73$ decimal places of $c$ and of $c^2$ without external numerical hypotheses
+(\id{Erdos170.Article.decimals}).
+
 \paragraph{The constant and its square.}
 The literature gives bounds sometimes for $c=\lim F(N)/\sqrt N$ and sometimes for $c^2=\lim F(N)^2/N$. In this paper $c=\mref=1.5610\ldots$ and
 $c^2=\mref^2=2.4367\ldots$. Two short forms, each with its own error, are
@@ -60,7 +63,7 @@ interval for $\mref$ of length at most $10^{-D}$. The file needs Python (tested 
 \item \emph{Calculus.} Piecewise polynomials with rational break points and ball coefficients. Correlations and integrals are
  computed by \eqref{eq:reference-parts}, without quadrature; sup norms are bounded by sums of Chebyshev coefficients.
 \item \emph{Solver.} Newton iteration starts with $a=0.63$ and $h(t)=\min(1.6,\max(0,2.5(t-b)))$.
- The initial trial values of $b$ are $0.16$ and $0.1604$. Refinement uses the midpoints of residuals computed in ball arithmetic. This part uses floating point and proves nothing. It outputs a \emph{candidate} consisting of exact numbers $\ta,\tb$ and
+ The initial trial values of $b$ are $0.16$ and $0.1604$. Refinement uses the midpoints of residuals computed in ball arithmetic. This part uses floating point and only proposes an approximation, which part~3 accepts or refuses. It outputs a \emph{candidate} consisting of exact numbers $\ta,\tb$ and
  piecewise polynomials $\tih,\tw,\tp$ with exact coefficients.
 \item \emph{Proof.} The function \texttt{certify} receives only the candidate. It verifies the hypotheses of
  Theorem~\ref{thm:reference-criterion} and of Lemma~\ref{lem:digits-mass} below, and that the solution lies in the window \eqref{eq:reference-window}. If one
@@ -212,7 +215,7 @@ fails for some $D$, the program refuses; it does not print an unproved digit.
 \begin{thm}[Bit complexity]\label{thm:digits-computable}
 Given $n\ge1$, one can compute a rational within $2^{-n}$ of $\mref$ in a number
 of bit operations polynomial in $n$. The same holds for $\aref$ and $\bref$.
-\status{paper}
+\status{paper; Lean for the error bound of $\mref$}
 \end{thm}
 The following algorithm uses only the fixed rational data of Appendix~\ref{app:reference}.
 The error bound holds for every $n$. The timings above concern the faster implementation
@@ -356,7 +359,8 @@ The scalar estimates are checked in \id{Ruler170.Rate.constants} and
 trisection steps including ties, given the mass separation and evaluation error.
 Appendix~\ref{app:fixed-series} derives the required estimates in Lean from fixed
 trial tests, using eight extra orders and scaling the comparison by ten.
-Its \id{Series.Narrow.accuracy} includes the construction of the evaluator.
+Its \id{Series.Narrow.accuracy} includes the construction of the evaluator, and \id{Erdos170.Article.evaluation} states the
+resulting bound $2^{-n}$ for the fixed trial, without external hypotheses.
 Section~\ref{app:signed} converts these evaluations into signed binary
 digits with an explicit tail bound and checks the first $331$ of them.
 The argument on rational coefficients and the bit-cost proof above are on paper.
@@ -373,15 +377,16 @@ The argument on rational coefficients and the bit-cost proof above are on paper.
 A single control, for example \verb|--control kernel|, ends with exit code~$1$.
 For a request of just $20$ decimals the first perturbation need not invalidate the enclosure. The suite then fails if the modified candidate still meets that request.
 
-We also computed $\mref$ by a second method that shares no code with \file{constant.py} and is \emph{not} rigorous: ordinary multiple-precision floating point with
+\paragraph{A diagnostic calculation.}
+We also computed $\mref$ by a second method that shares no code with \file{constant.py}: ordinary multiple-precision floating point with
 the Python library \texttt{mpmath}, collocation at Chebyshev instead of Gauss points, Gauss quadrature for the correlation integral, and, instead of \eqref{eq:reference-E2} and \eqref{eq:reference-E3}, direct minimization of $m(s)$ over $s$.
 It gives
 \[
  1.56101\,78211\,03299\,20343\,81358\,67850\,35540\,35819\,19311\,6616
 \]
-which agrees with $M_{100}$ in all $49$ printed decimals. This agreement is evidence against programming errors. It is not part of the proof, and the script of this check is not part of the package.
+which agrees with $M_{100}$ in all $49$ printed decimals. This run has no certified error bound and has no role in the proof. Its script is not included in the package.
 
-\subsection{What is not claimed}\label{sec:digits-not}
+\subsection{The form of the characterization}\label{sec:digits-not}
 
-We do not know an expression of $\mref$ in terms of elementary functions, classical constants, or solutions of a differential equation, and we claim none.
-The constant is given by the three equations of Section~\ref{sec:reference}, in the way in which other constants are given as the root of an equation, and the program computes it from them.
+The three equations of Section~\ref{sec:reference} and the window determine $\mref$ uniquely, in the way in which other constants are given as the root of an equation, and the program computes it from them.
+We know no expression of $\mref$ in terms of elementary functions, classical constants, or solutions of a differential equation.

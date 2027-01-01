@@ -9,6 +9,7 @@ Problem~170 asks for its value.
 
 \medskip
 \noindent{\bfseries Result.}\enspace
+This paper solves the problem. Three integral equations determine $c$ exactly.
 For $a>0$, $0<b<\tfrac12$ and a continuous $h\ge0$ on $[b,1]$, zero off $[b,1]$, consider
 \[
  a\,h(t)+\int_b^{1-t}h(x)\,h(x+t)\dd x=1\quad(b\le t\le1),\qquad h(b)=0,\qquad \int_b^1 w\,h=1,
@@ -37,8 +38,9 @@ $[-1,1]$. Section~\ref{sec:reduction} uses the anonymous transfer of~\cite{anon}
 (ii)~The measure $\muref=\aref\delta_0+h_*\dd x$ is feasible and has mass $\mref$, so $c\le\mref$
 (Section~\ref{sec:reference}).
 (iii)~Every feasible measure of nearly minimal mass lies near $\muref$ or its reflection
-(Theorem~\ref{thm:localization}). An exact identity and a coercivity inequality then exclude any smaller mass
-(Theorem~\ref{thm:local}).
+(Theorem~\ref{thm:localization}). An exact identity and a coercivity inequality show that its mass is at least $\mref$
+(Theorem~\ref{thm:local}). So no feasible measure has smaller mass, and only $\muref$ and its reflection attain it
+(Corollary~\ref{cor:rigidity}).
 
 \medskip
 \noindent{\bfseries Comparison.}\enspace
@@ -49,16 +51,16 @@ Liao~\cite{yl} on unrestricted bases and gives a separate finite test.
 
 \medskip
 \noindent{\bfseries Formal proof.}\enspace
-Lean proves the limit formula, uniqueness in the window and the classification of all minimizing
-measures. It also gives a rational approximation with a proved error bound at each precision.
-The formal proof requires no external numerical hypotheses.
-The analytic argument and the $100$-place enclosures use separate certificates
+Lean~4 proves the limit formula for the full sequence, uniqueness in the window and the classification of all minimizing
+measures. The formal proof requires no external numerical hypotheses. It also gives the enclosures of Theorem~\ref{thm:reference},
+$73$ decimal places of $c$ and $c^2$, and a rational approximation with a proved error bound at each precision.
+The analytic proof in Sections~\ref{sec:reference}--\ref{sec:assembly} and the $100$-place enclosures use separate certificates
 (Section~\ref{sec:verification}).
 
 \medskip
-\noindent{\bfseries For the referee.}\enspace
+\noindent{\bfseries Guide to the proof.}\enspace
 Section~\ref{sec:changed} compares the new method with the earlier signed series,
-Section~\ref{sec:map} maps the proof and Section~\ref{sec:route} gives a short route through its most delicate steps.
+Section~\ref{sec:map} maps the analytic proof and Section~\ref{sec:route} lists its main steps.
 \par\endgroup
 \clearpage
 {\setcounter{tocdepth}{1}\setlength{\parskip}{0pt}%

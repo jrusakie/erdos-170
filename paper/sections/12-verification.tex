@@ -1,18 +1,18 @@
 \section{Verification}\label{sec:verification}
 
-\subsection{Three kinds of evidence}\label{sec:verification-kinds}
+\subsection{Formal proof, analytic proof and decimal bounds}\label{sec:verification-kinds}
 
-The formal proof and the analytic argument of this paper give the same
-characterization of the limit. They use different proofs of the lower
+Theorem~\ref{thm:main} has a formal proof in Lean and an analytic proof in this paper.
+They share the reduction to measures in Proposition~\ref{prop:reduction} and use different proofs of the lower
 bound. The decimal calculations answer a further question about the
 location of the resulting real number.
 
 \begin{center}\small
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{32mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{42mm}@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{27mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{46mm}@{}}
 \toprule
 Argument & Conclusion & Where to look\\
 \midrule
-Formal proof & The unique solution in the window, the limit, all minimizing measures and an evaluator with a proved error bound
+Formal proof & The unique solution in the window, the limit, all minimizers, $73$ decimal places and an evaluator with a proved error bound
  & Section~\ref{sec:verification-lean} and \file{CLAIMS.md}\\
 Analytic proof & Feasibility, localization and the comparison with every finite feasible measure
  & Sections~\ref{sec:reference}--\ref{sec:assembly} and the appendices\\
@@ -74,34 +74,66 @@ a separate bit complexity analysis of the algorithm described there.
 Let $A$ denote the real value of \id{Ruler170.Rapid.amount}.
 The formal bound $\abs{c-A}\le4.14\cdot10^{-75}$
 implies \eqref{eq:intro-digits} by rational comparison.
-Both endpoints of this interval are positive.
-Truncating the endpoints, and then their squares, gives the same
-first $73$ decimal places within each pair. The two truncations
-differ at place $74$ in both cases.
+It also gives the first $73$ decimal places of $c$ and of $c^2$
+(\id{Erdos170.Article.decimals}).
 The $100$-place enclosures in Theorem~\ref{thm:digits} use the finer
 calculations reported there and in Appendix~\ref{app:evaluation}.
 
+\paragraph{The results of the article.}
+The file \file{review/Article.lean} states the results in the following
+table with the hypotheses printed in this paper, and derives them from
+the library. No table of values, residual estimate, covering or numerical interval
+is assumed. Functions are extended by zero off $[b,1]$, and $c$ denotes
+any real number to which $F(N)/\sqrt N$ tends.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{45mm}@{}}
+\toprule
+Result & Theorem in \id{Erdos170.Article}\\
+\midrule
+Theorem~\ref{thm:main}, with the window \eqref{eq:reference-window} and the system \eqref{eq:reference-E1}--\eqref{eq:reference-E3} written out
+ & \id{main}, \id{candidate}, \id{system}\\
+Theorem~\ref{thm:reference}(i)--(iii) with the four enclosures, and (iv) with the constant $0.45$
+ & \id{reference}, \id{branch}\\
+Proposition~\ref{prop:feasible}, with strict slack and the exact autocorrelation \eqref{eq:reference-exactwaste}
+ & \id{feasible}\\
+Corollaries~\ref{cor:upper} and~\ref{cor:rigidity}. The bound of Theorem~\ref{thm:local} for every feasible measure
+ & \id{minimum}\\
+Theorem~\ref{thm:digits}, the first $73$ decimal places of $c$ and $c^2$
+ & \id{decimals}\\
+Theorem~\ref{thm:fixed-evaluation}(ii), and a rational within $2^{-n}$ of $c$ for every $n$
+ & \id{evaluation}, \id{calculate}\\
+Theorems~\ref{thm:equation-series} and~\ref{thm:regroup}, except the bit cost
+ & \id{equation_series}, \id{regroup}\\
+Theorem~\ref{thm:spacing}, and the readings of the earlier series up to $u_{241}$
+ & \id{spacing}, \id{readings}\\
+Proposition~\ref{prop:circle-quintic}, and the inequality of Proposition~\ref{prop:rulers-correction}
+ & \id{quintic}, \id{finite_rulers}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
 \paragraph{Checking the proofs.}
-The project uses Lean~4.36.0 and fixed dependencies. The review builds
+The project uses Lean~4.36.0 and fixed dependencies. The verification workflow builds
 the project modules from source, replays each module against its imports,
 and invokes {\footnotesize\texttt{\detokenize{leanchecker }-{}-\detokenize{fresh}}}
 on \id{Ruler170.WeightLimit} to replay the imported development in a fresh
-environment. The review also exports two sets of declarations with
+environment. It also exports two sets of declarations with
 their dependencies for Nanoda~\cite{nanoda}, a separate implementation
 of the kernel. A structural comparison relates the declarations in
 each export to those in the Lean environment.
-Both dependency closures are restricted to the axioms \id{propext},
+The theorems of \file{review/Article.lean} are also compiled and replayed,
+and exported to Nanoda with their dependencies.
+All dependency closures are restricted to the axioms \id{propext},
 \id{Classical.choice} and \id{Quot.sound}.
 The checks include altered statements and proofs.
 The inventories are described in Section~\ref{sec:verification-runs}.
 
-The reader should check the interpretation of the definitions, in
-particular the finite minimum, the class of measures and the solution
-window. The mechanical checks depend on the indicated axioms, the
+Sections~\ref{sec:reduction} and~\ref{sec:reference} specify the finite
+minimum, the admissible measures and the solution window, and
+Section~\ref{sec:reduction-lean} compares the definitions with the
+formal text. The mechanical checks depend on the stated axioms, the
 kernel implementations and the integrity of the tools and data.
 The archived build uses precompiled library dependencies.
-The record of a computation establishes which checks were performed.
-Mathematical assessment of the formulation is a separate matter.
 
 \subsection{The certificates}\label{sec:verification-certificates}
 
@@ -124,7 +156,7 @@ Table~\ref{tab:verification-groups} says which of the first three kinds each gro
 
 \begin{table}[ht]
 \centering\footnotesize
-\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{47mm}>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{52mm}>{\raggedright\arraybackslash}X@{}}
 \toprule
 group & arithmetic & what a second program in the package repeats\\
 \midrule
@@ -141,7 +173,7 @@ group & arithmetic & what a second program in the package repeats\\
 \id{gap-excess-large} & (b), coverage of the parameters (a) & integrated bounds by translation\\
 \id{gap-excess-small} & (b), coverage of the parameters (a) & integrated bounds by translation\\
 \id{assembly} & (a), integrals of the kernels (b) & the subtractions, once from the computed outputs and once from the rounded constants of the theorems\\
-\id{transfer} & (b) & nothing\\
+\id{transfer} & (b) & the errors of $p''$ and $Y''$, also inside the strips, by rational comparisons\\
 \bottomrule
 \end{tabularx}
 \caption{The fourteen groups. (a), (b), (c) refer to the list above.}
@@ -152,15 +184,18 @@ group & arithmetic & what a second program in the package repeats\\
 The reference, auxiliary, coercivity, cluster, gap, excess and transfer
 calculations in the full archive share a library for piecewise polynomials
 in ball arithmetic. They use the regenerated reference data.
-A defect in the shared library could affect several calculations.
+Since a defect in the shared library could affect several of them, the
+package also contains calculations that do not use it.
 The rational reference calculation in \file{checks/reference.py}
-uses its own fixed input. Both data sets have the same rational
+has its own fixed input. Both data sets have the same rational
 parameters and partition. Each has its own residual and inverse bounds.
 Uniqueness in the common window identifies the two exact solutions
 (Appendix~\ref{app:reference}). The calculations do not interchange
 the two slope polynomials.
-The program \file{constant.py} constructs its own approximation and
-checks the decimal enclosures independently of the files in the archive.
+The program \file{constant.py} has its own code for piecewise
+polynomials. It constructs its own approximation and checks the decimal
+enclosures independently of the files in the archive. All these
+calculations use \id{python-flint}.
 
 The additional programs in \file{checks/} provide a second calculation
 for many inequalities. In particular \file{checks/cluster_inputs.py}
@@ -170,20 +205,41 @@ uses those operations and the same fixed data. The $24$ direct products
 in its control mode test the transformed formulas at selected shifts.
 The estimates for all shifts follow from polynomial enclosures.
 
-The numerical evidence relies on Python, the pinned libraries
+The numerical checks rely on Python, the pinned libraries
 (including \id{python-flint}, NumPy, SciPy and Numba), the C compiler
 and integer operations, the assumptions in (c) where used, and the
 programs themselves. We recompute the hashes of altered candidates and require each
 mathematical check to reject them for the expected reason.
-
-The proof does not rely on the numerical searches for counterexamples to
-Theorem~\ref{thm:local} among measures near $\muref$.
+The proof of Theorem~\ref{thm:local} does not rely on numerical searches for
+counterexamples among measures near $\muref$.
 
 \subsection{How to repeat the checks}\label{sec:verification-commands}
-Download the full archive from \href{https://github.com/jrusakie/erdos-170/releases/tag/certificate-v4.0.0}{\file{github.com/jrusakie/erdos-170}}.
+Download the full archive from \href{https://github.com/jrusakie/erdos-170/releases/tag/certificate-v4.1.0}{\file{github.com/jrusakie/erdos-170}}.
 In a clean copy, set up the environments in \file{REPRODUCIBILITY.md}. A zero exit
-code records success for the stated check. In particular, a successful
-calculation on one profile does not compare that profile with all measures.
+code records success for the stated check. The comparison with all feasible
+measures is proved in Section~\ref{sec:assembly} and in Lean.
+
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{71mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+command in the full archive & what success means\\
+\midrule
+\id{python3 -IB checks/fast.py} & the shorter numerical route and the integer localization proof succeed without stored results\\
+\id{python3 verify.py integrity} & the archived files match their inventory\\
+{\footnotesize\texttt{\detokenize{python3 verify.py validate }-{}-\detokenize{full }-{}-\detokenize{clean}}} & all validation steps rerun in a new directory, with exact rational comparisons with the indexed thresholds\\
+{\footnotesize\texttt{\detokenize{python3 verify.py validate }-{}-\detokenize{only GROUP}}} & the selected group (Table~\ref{tab:correspondence}) passes. Long steps flag reuse of stored results in the default mode\\
+\id{python3 verify.py controls} & each altered input fails the intended check\\
+{\footnotesize\texttt{\detokenize{python3 -IB checks/reference.py }-{}-\detokenize{controls}}} & the reference data, both windows and the inverse estimates pass a second check in rational arithmetic\\
+{\footnotesize\texttt{\detokenize{python3 -IB checks/precision.py }-{}-\detokenize{controls}}} & the rational checks give the bounds of Section~\ref{app:fixed-hundred} and verify the signed digits in Section~\ref{app:signed}\\
+{\footnotesize\texttt{\detokenize{python3 -IB checks/translate.py }-{}-\detokenize{controls}}} & the translated potentials, quadratic costs, filter estimates and all five interval comparisons pass\\
+{\footnotesize\texttt{\detokenize{python3 constant.py }-{}-\detokenize{digits 40}}} & an interval of length at most $10^{-40}$ for $\mref$ has been proved\\
+{\footnotesize\texttt{python3 -IB review/supplement/decimals.py
+-{}-project lean -{}-sections paper/sections}} &
+the formal error bound gives $73$ decimal places of $\mref$ and
+$\mref^2$. The $100$-place literals agree with Section~\ref{sec:digits}\\
+\bottomrule
+\end{tabularx}
+\end{center}
 
 \paragraph{A first test.}
 Two short scripts need only the Python standard library.
@@ -205,48 +261,22 @@ data and multipliers. The program \file{verify.py} checks the full
 archive. Start each calculation in a new work directory.
 For the formal proof, follow the versioned instructions in
 \file{REPRODUCIBILITY.md}. They specify the source build, the kernel
-replays, comparison with the archived question, and the two exports
-with their inventories and adversarial tests.
-The commands and the distinction between the local files and the
-compact report for the second export are given in
-\file{review/supplement/README.md}.
+replays, comparison with the archived question, the two exports
+with their inventories and adversarial tests, and the check of
+\file{review/Article.lean}.
+The second export is documented in \file{review/supplement/README.md}.
 
-\begin{center}\small
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{72mm}>{\raggedright\arraybackslash}X@{}}
-\toprule
-command in the full archive & what success means\\
-\midrule
-\id{python3 -IB checks/fast.py} & the shorter numerical route, including the integer localization proof, succeeds without the stored results of the archived calculations\\
-\id{python3 verify.py integrity} & the archived files match their inventory\\
-{\footnotesize\texttt{\detokenize{python3 verify.py validate }-{}-\detokenize{full }-{}-\detokenize{clean}}} & all validation steps rerun in a new directory. The checks include exact rational comparisons with the thresholds listed in the certificate index\\
-{\footnotesize\texttt{\detokenize{python3 verify.py validate }-{}-\detokenize{only GROUP}}} & the selected group (Table~\ref{tab:correspondence}) passes. Long steps flag reuse of stored results in the default mode\\
-\id{python3 verify.py controls} & each altered input fails the intended check\\
-{\footnotesize\texttt{\detokenize{python3 -IB checks/reference.py }-{}-\detokenize{controls}}} & the reference data, both windows and the inverse estimates pass a second check in rational arithmetic\\
-{\footnotesize\texttt{\detokenize{python3 -IB checks/precision.py }-{}-\detokenize{controls}}} & the rational checks give the bounds of Section~\ref{app:fixed-hundred} and verify the signed digits in Section~\ref{app:signed}\\
-{\footnotesize\texttt{\detokenize{python3 -IB checks/translate.py }-{}-\detokenize{controls}}} & the translated potentials, quadratic costs, filter estimates and all five interval comparisons pass\\
-{\footnotesize\texttt{\detokenize{python3 constant.py }-{}-\detokenize{digits 40}}} & an interval of length at most $10^{-40}$ for $\mref$ has been proved (Section~\ref{sec:digits})\\
-{\footnotesize\texttt{python3 -IB review/supplement/decimals.py
--{}-project lean -{}-sections paper/sections}} &
-the formal error bound gives the stated short intervals and $73$ decimal
-places of $\mref$ and $\mref^2$. The $100$-place literals agree with
-the transcription in Section~\ref{sec:digits}\\
-\bottomrule
-\end{tabularx}
-\end{center}
 
 \subsection{Verification records}\label{sec:verification-runs}
 \input{sections/12-runs}
 
 \subsection{Author contributions and use of AI}\label{sec:verification-credit}
-Juan Rusakiewicz Serna directed the research, selected the problem and sources,
-and set the mathematical objectives. He submitted both earlier versions for
-assessment and examined the resulting report (Section~\ref{sec:changed}).
-He requested separate computational checks and tests with deliberately altered inputs.
-He retains responsibility for publication.
+Juan Rusakiewicz Serna directed the research, set its objectives and verification
+priorities, and takes responsibility for its publication.
 
 Anthropic Claude developed the analytic construction, localization argument and
 local comparison, produced the original certificates and numerical programs,
 and drafted the manuscript. OpenAI Codex contributed further proofs, Lean
 formalizations, numerical checks and revisions to the text. The accompanying
-\href{https://github.com/jrusakie/erdos-170/blob/certificate-v4.0.0/NOTICE}{\file{NOTICE}} identifies the contributions to individual results.
+\href{https://github.com/jrusakie/erdos-170/blob/certificate-v4.1.0/NOTICE}{\file{NOTICE}} identifies the contributions to individual results.
 Section~\ref{sec:intro-prior} credits prior work.

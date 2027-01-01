@@ -2,7 +2,7 @@
 
 This directory contains the programs and data behind the numerical statements of the paper, and `../verify.py` runs and checks them. Every certificate box of the paper has an entry in `CERTIFICATES.md`; `INDEX.md` translates directory names to sections of the paper.
 
-The complete numerical run checks finite inequalities in the analytic argument. Its interpretation depends on the reductions in the paper. The formal theorem, the separate short calculations and the higher-precision enclosures have their own checks. Start with the [reproduction guide](../REPRODUCIBILITY.md).
+The complete numerical run checks the finite inequalities of the analytic proof. Sections 3 to 10 of the paper show how they imply the lower bound. The formal proof in Lean, the separate short calculations and the higher-precision enclosures have their own checks. Start with the [reproduction guide](../REPRODUCIBILITY.md).
 
 ## Requirements and installation
 

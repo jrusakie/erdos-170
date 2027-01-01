@@ -412,7 +412,7 @@ measure comparison \eqref{eq:identity-bothsides}.
 
 \subsection{An exact control of the transcription}\label{app:identity-lattice}
 
-The proof above is complete and does not depend on a computation. A table with 17 entries can still contain a misprint. Therefore the formulas were also evaluated by programs, in exact rational arithmetic, on a discrete model.
+The proof above is complete and does not depend on a computation. The formulas were also evaluated by programs, in exact rational arithmetic, on a discrete model.
 
 The rules (R1)--(R5) hold on the lattice $n^{-1}\Z$ if measures are finite families of point masses, functions are arbitrary functions on the lattice, and a function $\xi$ is identified with the measure of masses $\xi(x)/n$. So the whole proof of Sections~\ref{app:identity-steps}--\ref{app:identity-collect} applies word for word, provided that (I0)--(I8) hold on the lattice. This can be arranged with random data. One chooses $\aref$, $h$, $p$, $W$, $\Lambda$, $\mu$, the kernels, $\beta_0$ and the split $u,e$ at random; one replaces Lebesgue measure on $[-1,1]$ by the even measure with masses $1/n$ at $\abs t<\bref$ and $\frac1n(\aref h+\phi)(\abs t)$ at $\bref\le\abs t\le1$, so that (I1) is true by construction; and one solves (I5) exactly for $Y$.
 
@@ -420,7 +420,7 @@ The rules (R1)--(R5) hold on the lattice $n^{-1}\Z$ if measures are finite famil
 \certfield{Statement} For each instance of a finite list of random lattice data that satisfy (I0)--(I8), the number $\Etot$, computed from $\mu$ by its definition \eqref{eq:identity-Etot}, minus the sum of the 17 expressions of Table~\ref{tab:identity} is the rational number $0$. The list contains instances with $n=25$ and $n=50$, with $\cutp+2\delta=\bref$ exactly, and an instance with a mixture of three kernels. In the instances with one kernel the facts of Table~\ref{tab:identity-unused} that concern $\U$ and the equation of $p$ are false; the output shows by how much.
 \certfield{Arithmetic} Rational numbers with exact numerators and denominators (the denominator of $\Etot$ has up to 157 digits). There is no rounding.
 \certfield{Success} Every residual is printed as $0$. In the negative controls one used fact is made false and the residual must be different from $0$: changing $Y$ by $1/1000$ at the point $x=1$ gives $-6.340\cdot10^{-6}$ for $n=25$ and $-2.538\cdot10^{-5}$ for $n=50$.
-\certfield{Used in} No proof. The certificate controls the transcription of the formulas. It is evidence for finitely many instances of an algebraic identity and does not replace the proof given above.
+\certfield{Used in} Transcription check for Proposition~\ref{prop:identity}. The finite instances test the formulas. Sections~\ref{app:identity-rules}--\ref{app:identity-collect} give the algebraic proof, and Section~\ref{app:identity-lean} describes its formalization in Lean.
 \end{certificate}
 
 Two further programs, written independently, evaluate on such instances the splitting \eqref{eq:identity-assembly} and Lemma~\ref{lem:identity-forms}, with residual $0$ (here $\int p=-1$ is imposed on the lattice as well). Another program evaluates the table in double precision for discretizations of the actual reference data with $n=200$ and $n=400$, also for mixtures of three kernels. In this floating-point check the largest absolute residuals

@@ -59,6 +59,7 @@ feasible. In particular
  \left(\frac{243921007760329788419}{156250000000000000000}\right)^2
  <2.4373.
 \]
+\status{Lean, \id{Erdos170.Article.quintic}. Direct proof below}
 \end{prop}
 \begin{proof}
 Let $p$ be the polynomial in $t$ in \eqref{eq:reference-h0}. In
@@ -105,7 +106,8 @@ therefore exact. Taking interior points keeps the one-sided limits
 at the jumps separate. The independent proof in Lean uses primitives
 and polynomial identities in $t-u$ and $v-t$. It treats every
 positive lag, including the breakpoints, in \id{Ruler170.Quintic.coverage}.
-The final estimate is \id{Erdos170.erdos170.quintic}.
+The final estimate is \id{Erdos170.erdos170.quintic}, and
+\id{Erdos170.Article.quintic} adds the feasibility of the divided measure.
 
 \subsection{What follows from the difference condition}\label{app:circle-data}
 

@@ -90,6 +90,8 @@ def verify(a,stage):
                '--work',w/'interpreter','--toolchain',settings['toolchain'])
         invoke('declarations',HERE/'declarations.py','--project',B/'project','--vendor',B/'vendor',
                '--work',w/'claims','--toolchain',settings['toolchain'])
+        invoke('article',HERE/'article.py','--project',B/'project','--vendor',B/'vendor',
+               '--work',w/'article','--toolchain',settings['toolchain'],'--nanoda',nano,'--jobs',a.jobs)
         invoke('supplement',HERE/'supplement/check.py','--project',B/'project','--vendor',B/'vendor',
                '--work',w/'supplement','--toolchain',settings['toolchain'],'--nanoda',nano)
         invoke('supplement-audit',HERE/'supplement/receipt.py','--work',w/'supplement')

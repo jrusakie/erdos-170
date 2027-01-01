@@ -1,6 +1,6 @@
 # Reproducing the restricted sparse-ruler result
 
-An examination of the statement can start with the [question](lean/upstream/170.lean.txt), the [formal answer](lean/Ruler170/FocusQuestion.lean#L70) and [the theorem giving the integral](lean/Ruler170/FocusDetermination.lean#L42). The [referee's guide](REFEREE.md) and [claim matrix](CLAIMS.md) identify the evidence for individual assertions.
+Theorem 1.1 solves Erdős problem 170 and has a complete proof in Lean 4. Start with the [question](lean/upstream/170.lean.txt), the [formal answer](lean/Ruler170/FocusQuestion.lean#L70) and [the theorem giving the integral](lean/Ruler170/FocusDetermination.lean#L42). The [guide to the proof](REFEREE.md) and the [table of results and evidence](CLAIMS.md) locate each argument.
 
 ## Starting point
 
@@ -15,7 +15,7 @@ python3.12 -IB checks/regroup.py --check checks/candidates/ReadPairs.expected
 
 The first command recomputes [the inventory](SHA256SUMS), checks its membership in both directions and checks the module graph and the pinned question. From a Git clone, `python3.12 -IB review/source.py "$(git rev-parse HEAD)"` also compares each file with its Git blob. For the identity of a particular release, use an independently obtained commit hash or source digest. The elementary calculation proves an upper bound. The block calculation uses the intervals stated in its output.
 
-A successful source check prints `LEAN SOURCES OK 2783 af9cf9f99c46a2cd7c32387883080a5d8d7a00863774a14f4a0413ddb231a5e5`. This hashes the lines of `SHA256SUMS` for every `.lean` file, with paths in lexical order and a final line feed. Among these files, 2,744 form the mathematical project and 39 are review inputs, including deliberate negative tests. The project alone is identified by the separate `sources` field, which uses paths relative to `lean/` in module-name order. To compute the first digest independently after checking the whole inventory:
+A successful source check prints `LEAN SOURCES OK 2784 f5c457bf21c3bdf74f47d23bf61f2db8f08607bba53e8a10e19b554522d17fe4`. This hashes the lines of `SHA256SUMS` for every `.lean` file, with paths in lexical order and a final line feed. Among these files, 2,744 form the mathematical project and 40 are review inputs, including deliberate negative tests. The project alone is identified by the separate `sources` field, which uses paths relative to `lean/` in module-name order. To compute the first digest independently after checking the whole inventory:
 
 ```sh
 LC_ALL=C grep '\.lean$' SHA256SUMS | shasum -a 256
@@ -72,6 +72,14 @@ test ! -e "$work"
 
 The last command checks the five local records. The same calculation can be done **in stages** by replacing `all` with `lean`, `independent`, `arithmetic`, `fresh` and `close`, in that order, using the same options and directory. The `arithmetic` stage has no dependency on `lean`. Every stage requires unused output paths and validates the previous records it consumes. With a Git checkout, supplying `--commit "$(git rev-parse HEAD)"` consistently to both programs also binds every record to the source commit. The workflow adds its run identifier. Do not mix records across builds.
 
+The `independent` stage includes the check of [review/Article.lean](review/Article.lean). To repeat it alone on the project compiled in that run, choose a new directory:
+
+```sh
+"$num" -IBu review/article.py --work ../article-170 --toolchain "$T" --jobs "$jobs" \
+    --project "$work/proof/project" --vendor "$work/proof/vendor" \
+    --nanoda "$work/kernel/target/release/nanoda_bin"
+```
+
 ### Source of the dependencies
 
 * [The build plan](review/spec/plan.json) lists the project sources and their order. The root is `Ruler170.WeightLimit`. The fixed build constructs the import environment itself. The Lake manifest has no remote package declarations. A bare `lake build` does not prepare that environment.
@@ -83,7 +91,7 @@ See [the provenance of the Lean sources](lean/NOTICE.md) for the printed listing
 
 ## Numerical checks
 
-For an isolated test run [constant.py](constant.py) with just NumPy and python-flint. It finds and bounds the stationary solution. Its identification with the limit uses the global comparison. The following commands include checks of the individual decimal enclosures, changes to inputs and claims, the earlier bounds and the short independent numerical route.
+For an isolated test run [constant.py](constant.py) with just NumPy and python-flint. It finds and bounds the stationary solution. Theorem 1.1 identifies it with the limit. The following commands include checks of the individual decimal enclosures, changes to inputs and claims, the earlier bounds and the short independent numerical route.
 
 ```sh
 "$num" -IB constant.py --digits 40
@@ -123,7 +131,7 @@ Inside the full calculation the following operations have distinct purposes. See
 1. `verify.py validate --full --clean` executes 163 steps and tests 527 comparisons in 14 groups. No validation step is restored. The two input files of the long calculation are fixed here.
 2. `verify.py regenerate --resume` reuses **only the new validation just computed** and runs the two generators. Both generated inputs must match byte for byte. Every other one of the 367 outputs must match, allowing changes exclusively in [specified timing fields](certificates/driver/timing.py). A numerical difference, however small, fails this test.
 3. `verify.py controls` requires the positive baseline and 17 rejections for their intended reasons. [The archive reader](checks/audit_certificates.py) checks the operands, dependencies, declared checks and nine corruptions of the reports. The separate [arithmetical checks](arithmetic170/) include integer and interval matrix estimates, piecewise profiles, the joints between pieces, extrema, directed bounds and the transcription of the two polynomial witnesses.
-4. The record carries the changed timing-bearing files, detailed arithmetic traces, independent results and short-route transcripts. The reader reconstructs the evidence against the complete source tree. It repeats the checks in [`recheck`](review/arithmetic.py) and identifies the computations that produced the supplied records. It cannot infer an independent calculation from the presence of a hash.
+4. The record carries the changed timing-bearing files, detailed arithmetic traces, independent results and short-route transcripts. The reader reconstructs the evidence against the complete source tree. It repeats the checks in [`recheck`](review/arithmetic.py) and identifies the computations that produced the supplied records. A hash identifies a record. Running the commands repeats the calculation.
 
 In particular, distinguish [the fixed input](checks/candidates/fixed/refaudit/approx.json) used in the shorter checks and the Lean transcription from [the generated input](certificates/data/refaudit/approx.json) of the longer calculation. Each is tested with its own polynomial estimates. The uniqueness argument concerns the exact solution in the common window. The relation between the two data sets is described in Appendix A. A failure to reproduce a file or a bound calls for inspection of that calculation before its result is used.
 
@@ -143,7 +151,7 @@ The checks include the page of each [label](paper/anchors.tsv), links, bookmarks
 
 ## Published records
 
-For commands to authenticate and read the five records from the same GitHub run, see [review/README.md](review/README.md). Their scope differs from a local build and from a mathematical review of the definitions and proof.
+For commands to authenticate and read the five records from the same GitHub run, see [review/README.md](review/README.md). The instructions above repeat the computations from source.
 
 ## Source archives
 

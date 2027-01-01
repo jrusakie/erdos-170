@@ -1,4 +1,4 @@
-% Section 1: problem, result, what changed, map of the proof, short route for the referee, prior work.
+% Section 1: problem, result, what changed, map of the proof, guide to the main steps, prior work.
 \section{Introduction}\label{sec:intro}
 
 \subsection{The problem}\label{sec:intro-problem}
@@ -91,6 +91,10 @@ accepted the series identity and its truncation bound. Its objection concerned e
 \begin{quote}\itshape
 But the digits are defined by a finite search that cannot be run, so in our view this does not determine the constant.
 \end{quote}
+Theorem~\ref{thm:main} answers this objection. Three integral equations with one solution in an explicit window
+determine $c$. No search enters the definition, and Section~\ref{sec:digits} gives $100$ decimal places.
+
+The terms of the earlier series can now be read as well.
 Direct evaluation starts with a maximum over the ordered sums of
 $48^4$ into $48^3$ nonnegative integers. Section~\ref{sec:prefix} gives an elementary start.
 Appendix~\ref{app:rounding} proves the first seven signs in Lean without external certificates.
@@ -98,19 +102,6 @@ Using the integral equations, Theorem~\ref{thm:regroup} computes exact sums of o
 terms in order at polynomial bit cost. We check the first $327$ terms in $220$ blocks and
 determine $275$ of the first $321$ signs individually. A block sum need not determine both signs.
 The $331$ signed digits below belong to a different expansion.
-\begin{center}\small
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{41mm}X>{\raggedright\arraybackslash}p{38mm}@{}}
-\toprule
-& What is new & Where\\\midrule
-The constant is the mass of one explicit measure & $c=\mref$, where $\mref$ is defined by the two integral equations and a scalar condition
- with exactly one solution in an explicit window. No ruler, limit, optimization or search enters the definition.
- & Theorem~\ref{thm:main}, p.~\pageref{thm:main}; Theorem~\ref{thm:reference}, p.~\pageref{thm:reference}\\
-That measure is optimal & Every feasible measure has mass at least $\mref$. This is the main new theorem and the bulk of the paper.
- & Theorem~\ref{thm:localization}, p.~\pageref{thm:localization}; Theorem~\ref{thm:local}, p.~\pageref{thm:local}\\
-The digits can be computed & One Python file proves \eqref{eq:intro-digits} in seconds. A new signed expansion has polynomial bit cost per term, and we check its first $331$ digits. & Section~\ref{sec:digits}, p.~\pageref{sec:digits} and Theorem~\ref{thm:equation-series}, p.~\pageref{thm:equation-series}\\
-\bottomrule
-\end{tabularx}
-\end{center}
 
 The passage from rulers to measures in Proposition~\ref{prop:reduction}
 is common to both proofs. Its use of all spans is important.
@@ -120,6 +111,21 @@ the least feasible mass, but its terms are unnecessary for either
 the construction of the stationary profile or the proof of optimality.
 The theorem \id{Erdos170.erdos170.restricted_value} identifies that
 earlier answer with the new one by uniqueness of the limit.
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{41mm}X>{\raggedright\arraybackslash}p{38mm}@{}}
+\toprule
+& What is new & Where\\\midrule
+The constant is the mass of one explicit measure & $c=\mref$, where $\mref$ is defined by three integral equations
+ with exactly one solution in an explicit window. No ruler, limit, optimization or search enters the definition.
+ & Theorem~\ref{thm:main}, p.~\pageref{thm:main}; Theorem~\ref{thm:reference}, p.~\pageref{thm:reference}\\
+That measure is optimal & Every feasible measure has mass at least $\mref$. This is the main new theorem and the bulk of the paper.
+ & Theorem~\ref{thm:localization}, p.~\pageref{thm:localization}; Theorem~\ref{thm:local}, p.~\pageref{thm:local}\\
+The determination is also proved in Lean & The limit, uniqueness in the window and the list of all minimizers, without external numerical hypotheses.
+ & Section~\ref{sec:verification-lean}, p.~\pageref{sec:verification-lean}\\
+The digits can be computed & One Python file proves \eqref{eq:intro-digits} in seconds. A new signed expansion has polynomial bit cost per term, and we check its first $331$ digits. & Section~\ref{sec:digits}, p.~\pageref{sec:digits} and Theorem~\ref{thm:equation-series}, p.~\pageref{thm:equation-series}\\
+\bottomrule
+\end{tabularx}
+\end{center}
 
 \medskip\noindent\textbf{Scope of the result.}
 \begin{itemize}[beginpenalty=10000]
@@ -169,12 +175,12 @@ quadratic form (Theorems \ref{thm:cluster}, \ref{thm:gap} and~\ref{thm:excess}).
 
 \subsection{Map of the proof}\label{sec:map}
 
-The table follows the analytic proof. A conditional entry specifies
-the contribution of Lean to this particular argument. The separate
-proof of the main theorem in Lean is described in
-Section~\ref{sec:verification-lean}.
-Table~\ref{tab:intro-map} lists the implications in logical order. ``Certificate'' means a numerical inequality verified by a program in
-exact, ball or explicitly bounded floating-point arithmetic; each one is stated in full where it is used. In short,
+Table~\ref{tab:intro-map} lists the implications of the analytic proof in logical order. Its third column uses the same words as
+the labels at the right margin of the statements below. ``Lean'' means that the formal development proves the statement, and
+``paper'' that the proof is given here. ``Certificate'' means a numerical inequality verified by a program in
+exact, ball or explicitly bounded floating-point arithmetic; each one is stated in full where it is used.
+A conditional entry names the inputs from which Lean proves that step of the analytic argument. The separate
+proof of the main theorem in Lean needs none of them (Section~\ref{sec:verification-lean}). In short,
 \[
  \underbrace{\ c=\min\{\mass\mu:\mu\text{ feasible}\}\ }_{\text{step 1, Lean}}\quad
  \underbrace{\ \muref\text{ feasible, so }c\le\mref\ }_{\text{steps 2, 3}}\quad
@@ -194,13 +200,13 @@ The numbers $\varrho_0,\varrho_1,\varrho_2$ are those of Theorem~\ref{thm:coerci
 1 & $c$ exists and is the least mass of a feasible measure. & Lean & Prop.~\ref{prop:reduction}\\
 \midrule
 2 & The equations select a unique solution in the window and give enclosures of $\aref$, $b$, $\mref$. &
- Lean given fixed tests & Thm.~\ref{thm:reference}, App.~\ref{app:reference} and~\ref{app:evaluation}\\
+ Lean; paper + certificate & Thm.~\ref{thm:reference}, App.~\ref{app:reference} and~\ref{app:evaluation}\\
 3 & Given step 2, $\muref$ is feasible, hence $c\le\mref$. & Lean & Prop.~\ref{prop:feasible}, Cor.~\ref{cor:upper}\\
 \midrule
 4 & If $\mass\mu^2>\Mbound$, then $\mass\mu>\mref$, because $\Mbound>\mref^2$. Otherwise $\mu$ or its mirror image lies in one of 12 boxes. &
  paper + certificate & Thm.~\ref{thm:localization}, App.~\ref{app:localization}\\
 5 & In each box the data (D1)--(D10) hold. They bound the position and the variance $V$ of the cluster, the gap mass and the excess mass. &
- Lean from rows & Prop.~\ref{prop:data}\\
+ Lean given the 12 boxes & Prop.~\ref{prop:data}\\
 6 & Decomposition of $\mu$ and exact identity for $J+J^2/(2\mref)$ with 17 groups of terms. & Lean and paper & Lem.~\ref{lem:split},
  Prop.~\ref{prop:identity}, App.~\ref{app:identity}\\
 7 & The multiplier is nonnegative, so the slack pays for the excess term. & Lean given (P1), (K1) &
@@ -215,10 +221,11 @@ The numbers $\varrho_0,\varrho_1,\varrho_2$ are those of Theorem~\ref{thm:coerci
 11 & The shares add up, $\bcl>5.70\,C_0$ for all $V\in(0,\Vo]$, and  $V=0$ is treated apart. So $J\ge0$. & Lean given the estimates &
  Thm.~\ref{thm:local}, Sec.~\ref{sec:assembly}\\
 \midrule
-12 & Steps 1--5 and 11 give $c=\mref$ and determine all minimizers. & Lean given the inputs & Sec.~\ref{sec:assembly}\\
+12 & Steps 1--5 and 11 give $c=\mref$ and determine all minimizers. & Lean given the estimates & Sec.~\ref{sec:assembly}\\
 \bottomrule
 \end{tabularx}
-\caption{The implications of the proof, with the layer that carries each of them.}\label{tab:intro-map}
+\caption{The implications of the analytic proof, with the layer that carries each of them. Lean also proves Theorem~\ref{thm:main}
+and the classification of the minimizers separately, without external numerical hypotheses (Section~\ref{sec:verification-lean}).}\label{tab:intro-map}
 \end{table}
 
 In \verb|python3 verify.py validate --only GROUP|, replace \id{GROUP} by a name from
@@ -226,43 +233,43 @@ Table~\ref{tab:correspondence}. Its fourteen groups cover 35 certificates.
 Appendix~\ref{app:correspondence} gives separate commands for C2, C14, C25, C37 and C40.
 Section~\ref{sec:verification} describes the arithmetic and assumptions.
 
-\subsection{A short route for the referee}\label{sec:route}
+\subsection{A guide to the main steps}\label{sec:route}
 
-A complete reading follows Table~\ref{tab:intro-map}. The following list identifies steps where an error would be
-particularly consequential, in the order in which we suggest checking them. Names in brackets refer to groups
-of archived calculations.
+A complete reading follows Table~\ref{tab:intro-map}. The following list gives the point on which each main step turns and
+the calculations that support it. Names in brackets refer to groups of archived calculations.
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.1em]
-\item \emph{Do the statements match?} Compare Definition~\ref{defn:feasible} with the Lean listing in Section~\ref{sec:reduction-lean}, and the
- definition of $F$ with~\cite{fc}. Domination is required on all Borel sets, atoms are allowed, and the same class is used in every
- later section. If the class were smaller in the later sections, the lower bound would be incomplete.
-\item \emph{Is $\mref$ well defined?} Theorem~\ref{thm:reference} claims existence and uniqueness in a window that does not depend on the
- result of the computation. The approximate solution found by the program carries no authority; only the residual bounds do. [\texttt{reference}]
-\item \emph{Is the localization complete?} The 12 boxes must cover every feasible measure with $\mass\mu^2\le\Mbound$, up to the
- reflection $x\mapsto1-x$, and the pruning tests must be valid for measures with atoms. Theorem~\ref{thm:localization} and
- Appendix~\ref{app:localization} describe the cover. [\texttt{localization}]
+\item \emph{The class of measures.} Definition~\ref{defn:feasible} requires domination on all Borel sets and allows atoms.
+ Section~\ref{sec:reduction-lean} compares it with the Lean listing line by line, and Lemma~\ref{lem:reduction-fc} identifies $F$ with the
+ function of~\cite{fc}. Every later section uses this same class, so the lower bound holds against every competitor.
+\item \emph{The definition of $\mref$.} Theorem~\ref{thm:reference} proves existence and uniqueness in a window that is fixed in advance.
+ The proof uses certified bounds for the residuals of an approximate solution. It does not depend on how this approximation was found. [\texttt{reference}]
+\item \emph{The localization.} By Theorem~\ref{thm:localization} and Appendix~\ref{app:localization}, 12 boxes cover every feasible measure with
+ $\mass\mu^2\le\Mbound$, up to the reflection $x\mapsto1-x$. The pruning tests are valid for measures with atoms. [\texttt{localization}]
 \item \emph{The exact identity.} Proposition~\ref{prop:identity} is algebra with 17 groups (Table~\ref{tab:identity}), long but elementary.
- It has an exact analogue on finite lattices, where both sides are rational numbers. The program compares them, with residual $0$. The lattice check can catch transcription errors. Lemma~\ref{lem:split} and the measure identity still require proof. [\texttt{identity}]
+ Section~\ref{sec:identity} proves Lemma~\ref{lem:split}, and Sections~\ref{app:identity-rules}--\ref{app:identity-collect} prove the identity for measures.
+ It has an exact analogue on finite lattices, where both sides are rational numbers. The program compares them, with residual $0$, as a guard
+ against transcription errors. [\texttt{identity}]
 \item \emph{The two signs.} The split of $\mu$ is chosen so that $a_1e\le\sigma$ on $(0,1]$ for the excess measure $e$ (Lemma~\ref{lem:split}), and the multiplier
- satisfies $k\conv y\ge0$ on $[-1,1]$ (Lemma~\ref{lem:positivity}). Lemma~\ref{lem:consequence} combines the two. They are used with every feasible $\mu$, including those with a singular part.
+ satisfies $k\conv y\ge0$ on $[-1,1]$ (Lemma~\ref{lem:positivity}). Lemma~\ref{lem:consequence} combines the two. They hold for every feasible $\mu$ with the data (D1)--(D10), including those with a singular part.
  [\texttt{auxiliary}]
-\item \emph{The kernels.} Pointwise positivity is needed for $K$ and for its weighted version (condition (K1) in Section~\ref{sec:kernels}), and the normalization $\int M_i=1$ for every component of a
- mixture. For small $V$ a whole family of kernels is certified at once (Theorem~\ref{thm:kernels}). [\texttt{kernels-legendre},
- \texttt{kernels-mixture}, \texttt{kernels-uniform}]
+\item \emph{The kernels.} Theorem~\ref{thm:kernels} gives an admissible kernel for every $V\in(0,\Vo]$. Pointwise positivity is certified for $K$ and for its
+ weighted version (condition (K1) in Section~\ref{sec:kernels}), and every component of a mixture has $\int M_i=1$.
+ For small $V$ a whole family of kernels is certified at once. [\texttt{kernels-legendre}, \texttt{kernels-mixture}, \texttt{kernels-uniform}]
 \item \emph{Coercivity.} After the shares in Theorem~\ref{thm:coercivity} are subtracted, the certified smallest eigenvalue is at least
- $0.00593$ by one verifier and at least $0.00626$ by a second one that uses another discretization. The margin is small, so the treatment
- of the complement of the finite-dimensional space deserves attention. [\texttt{coercivity}]
+ $0.00593$ by one verifier and at least $0.00626$ by a second one that uses another discretization. Appendix~\ref{app:coercivity} bounds the complement
+ of the finite-dimensional space. This surplus is not used in the rest of the proof. [\texttt{coercivity}]
 \item \emph{The gap near $x=0.02$.} The certified bound for the ratio of a cost to the term that pays for it is largest, $0.58779$, for gap mass near
- $x=0.02$ and the largest variances (Theorem~\ref{thm:gap}). Below $x=0.02$ the gap term is not shown to be positive. There the mass is at most $5.70\,V$, and the
- cluster term $V\bcl$ pays for it (Theorem~\ref{thm:cluster}). [\texttt{gap-excess-large}, \texttt{gap-excess-small}, \texttt{cluster}]
-\item \emph{The sum of the shares.} Table~\ref{tab:allocation} must use no more than $\varrho_0=0.041$ in total. The sum is
+ $x=0.02$ and the largest variances (Theorem~\ref{thm:gap}). For $x<0.02$ the proof uses the mass bound $5.70\,V$ and the
+ cluster term $V\bcl$ (Theorem~\ref{thm:cluster}). The gap term need not be positive there. [\texttt{gap-excess-large}, \texttt{gap-excess-small}, \texttt{cluster}]
+\item \emph{The sum of the shares.} Table~\ref{tab:allocation} uses no more than $\varrho_0=0.041$ in total. The sum is
  \begin{equation}\label{eq:intro-shares}
   0.0158+0.010+0.004416+0.00894+0.00107=0.040226,
  \end{equation}
- which leaves $0.000774$. For $\varrho_1$ and $\varrho_2$ the shares add up to $0.8\le1$ and to exactly $0.25$, so nothing is left of $\varrho_2$.
+ which leaves $0.000774$. For $\varrho_1$ and $\varrho_2$ the shares add up to $0.8\le1$ and to exactly $0.25$, the whole of $\varrho_2$.
  [\texttt{assembly}]
 \item \emph{The boundaries between regimes.} The variance runs through $[\Vs,\Vo]$, $[\Vm,\Vs]$ and $(0,\Vm]$, and $V=0$ is treated
- separately (the numbers are given before Table~\ref{tab:intro-map}, the definitions in Section~\ref{sec:kernels-theorem}). The ranges must overlap or share their end points, and all pieces must use the same constraints on the pair
+ separately (the numbers are given before Table~\ref{tab:intro-map}, the definitions in Section~\ref{sec:kernels-theorem}). The ranges share their end points, and all pieces use the same constraints on the pair
  $(a_1,\gamma)$ of cluster mass and gap mass, in particular $a_1+\gamma\le81/128$ (Section~\ref{sec:assembly}). [\texttt{assembly}]
 \item \emph{Exact functions and stored approximations.} The programs work with polynomial approximations of $h_*$, $w$ and related functions.
  Appendix~\ref{app:transfer} bounds the effect on every inequality. [\texttt{transfer}]
@@ -270,9 +277,10 @@ of archived calculations.
 
 \subsection{Prior work and credits}\label{sec:intro-prior}
 
-We compare statements in the same normalization. The accompanying
+This section compares the results in a common normalization and identifies
+the contribution of Theorem~\ref{thm:main}. The accompanying
 \file{PRIOR-WORK.md} gives versions, pages, exact fractions and the checks
-made here. The comparison makes no claim to priority.
+made here.
 
 \medskip\noindent\textbf{The reduction to measures.} Chen and
 Gu~\cite[(5.4) and Prop.~5.2]{chengu} stated the continuous problem and
@@ -343,9 +351,9 @@ pointed out in~\cite[Section~7.5]{anon}. Appendix~\ref{app:circle} gives a short
 and tests the inference from (4.3) to (4.4) on p.~1243 of~\cite{yl}. Under the interpretation by principal scalar roots, the first six Fourier modes alone imply a contradiction throughout the proposed range.
 
 \medskip\noindent\textbf{What is new here.} The new results are the lower bound $\mass\mu\ge\mref$ for all feasible measures, that is, the optimality of
-$\muref$ in the restricted problem; the proof that $(\aref,b,h_*)$ exists and is the only solution in a window fixed in advance, and the resulting determination of $c$. Proposition~\ref{prop:stability} gives a quantitative bound for the initial variance and, when it vanishes, for discrepancies on the terminal interval. Corollary~\ref{cor:rigidity} identifies all minimizers up to reflection.
+$\muref$ in the restricted problem; the proof that $(\aref,b,h_*)$ exists and is the only solution in a window fixed in advance, and the resulting determination of $c$.
+Lean proves these three results without external numerical hypotheses (Section~\ref{sec:verification-lean}). Proposition~\ref{prop:stability} gives a quantitative bound for the initial variance and, when it vanishes, for discrepancies on the terminal interval. Corollary~\ref{cor:rigidity} identifies all minimizers up to reflection.
 Appendix~\ref{app:rulers} gives a finite estimate for near-minimal rulers.
 In particular, for a sequence with $\abs{A_N}/\sqrt N\to c$ all but $o(N)$
 of the integers in $[\bref N,N]$ are realized by just one pair.
-In the unrestricted problem the optimality of any such measure remains open as far as we know, and nothing here
-decides it.
+The unrestricted problem is a different question. There the optimality of any such measure remains open as far as we know.

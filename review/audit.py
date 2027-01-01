@@ -323,7 +323,7 @@ def audit_trace(report,observations):
     fields=report['detail']
     order={
         'lean':['kernel','setup','build','gates','seeds','ordinary','inventory'],
-        'independent':['precheck','documents','numerals','seven','evaluator','declarations','supplement','supplement-audit','independent','inventory'],
+        'independent':['precheck','documents','numerals','seven','evaluator','declarations','article','supplement','supplement-audit','independent','inventory'],
         'arithmetic':['arithmetic'],
         'fresh':['precheck','fresh','inventory'],
         'close':['reread','close','supplement-audit','arithmetic-audit','inventory']
@@ -380,7 +380,7 @@ def verify_one(folder,stage,base,parents):
     else:
         ps=processes_read(folder/'processes.jsonl')
         if stage=='independent':
-            import documents, declarations, numerals, digit_check, evaluator
+            import article, documents, declarations, numerals, digit_check, evaluator
             log=o['trace/documents.log']
             need(log['raw']==log['portable'],'altered document transcript')
             documents.check(log['text'])
@@ -396,6 +396,9 @@ def verify_one(folder,stage,base,parents):
             log=o['trace/declarations.log']
             need(log['raw']==log['portable'],'altered axiom transcript')
             declarations.check(log['text'])
+            log=o['trace/article.log']
+            need(log['raw']==log['portable'],'altered article transcript')
+            article.check(log['text'],cfg['nanoda_sha256'])
             independent(o,ps,folder,cfg)
             return
         plan,_,_=ed.spec()

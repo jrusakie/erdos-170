@@ -1,10 +1,9 @@
 \noindent\textbf{Project.}
 The import graph of \id{Ruler170.WeightLimit} contains $2\,744$ project
-modules. For each of them the build records five products. The comparison
-therefore covers $13\,720$ files. The ordinary replay checks each module
+modules. The build records five products for each of them, so the comparison
+covers $13\,720$ files. The ordinary replay checks each module
 in its import environment. The fresh replay starts with an empty
 environment and includes the dependencies of the root.
-The source build and the kernel replays are separate checks.
 
 \medskip\noindent\textbf{Statements and proofs.}
 The primary export has $170$ roots. A supplementary export has $195$,
@@ -12,12 +11,11 @@ of which $137$ are theorems and $58$ are definitions. The closures
 contain $117\,738$ and $67\,271$ declarations, including their imported
 dependencies. Their intersection has $65\,380$, so the two checks
 together cover $119\,629$ distinct declarations.
-The inventory in \file{review/supplement/targets.tsv} identifies
-$911$ selected declarations, including all $682$ names from the
-earlier inventory, with the kind and defining module of each.
-The independent kernel checks concern the selected closures.
-Compilation and replay also cover modules from which no declaration
-is required by the selected roots.
+The inventory in \file{review/supplement/targets.tsv} gives the kind and
+defining module of $911$ selected declarations.
+A third export has the $16$ theorems of \file{review/Article.lean} as roots and
+contains $115\,343$ declarations. The independent kernel checks concern these closures. Compilation and replay
+cover every module.
 
 \medskip\noindent\textbf{Controls.}
 The statement comparison tests the effect of enlarging the domain of
@@ -26,10 +24,11 @@ spans or adding a false hypothesis. The supplementary checks include
 $137$ accepted copies of theorems and $274$ rejected changes to their
 types or proofs. A separate export test changes the type and the proof
 of a project theorem in two copies of an accepted prefix.
-The review requires the expected reason for each rejection.
+In \file{review/Article.lean} each of the $16$ statements is altered in
+turn, and Lean rejects only that theorem.
+Every rejection must occur for the expected reason.
 
 \medskip\noindent\textbf{Records.}
-The accompanying records give the sources, versions, command results,
-resource use and file digests. The instructions in
-\file{REPRODUCIBILITY.md} distinguish a new calculation from a check
-of a previously produced record.
+The records give the sources, versions, command results, resource use and
+file digests. \file{REPRODUCIBILITY.md} distinguishes a new calculation from a
+check of an earlier record.

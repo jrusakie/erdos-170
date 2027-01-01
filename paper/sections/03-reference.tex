@@ -63,7 +63,7 @@ where $f$ is continuous on $[s,1]$ and extended by $0$ to $[0,s)$. This is the w
  a_s+\int_s^1f_s\ \ge\ \mref+1.179\,(a_s-\aref)^2 .
 \end{equation}
 \end{enumerate}
-\status{paper + Certificates~\ref{cert:reference-residuals}--\ref{cert:reference-window}, Appendix~\ref{app:reference}}
+\status{Lean for (i)--(iii); paper + Certificates~\ref{cert:reference-residuals}--\ref{cert:reference-window}, Appendix~\ref{app:reference}}
 \end{thm}
 
 \begin{proof}[Idea of the proof]
@@ -75,6 +75,10 @@ derivative $1-\int v_sf_s$. This derivative is strictly monotone and changes sig
 solution. The size of the residuals gives \eqref{eq:reference-enclosures}. The complete statement is an a posteriori criterion,
 Theorem~\ref{thm:reference-criterion}; Section~\ref{app:reference-proof} derives Theorem~\ref{thm:reference} from it.
 \end{proof}
+
+There are two proofs. Lean proves (i)--(iii) as printed, with the four enclosures and without external numerical hypotheses
+(\id{Erdos170.Article.reference}). It also proves (iv), with the constant $0.45$ in \eqref{eq:reference-convexity}
+(\id{Erdos170.Article.branch}). The analytic proof in Appendix~\ref{app:reference} gives all four parts, with the constant $1.179$.
 
 \begin{defn}[Reference measure]\label{defn:reference}
 From now on $\aref$, $\bref$, $h$ and $w$ denote the objects of Theorem~\ref{thm:reference}; when it is useful to stress that $h$ is
@@ -196,7 +200,8 @@ All triples in the window satisfy the width inequality, since
 $1-2(0.160103)<2(0.6096)^2$. Thus feasibility needs no numerical
 derivative estimate once a nonnegative solution of the first equation
 in the window is known. The next proposition also records strict slack
-at short distances, for which we keep an independent derivative bound.
+at short distances. It follows from the equation alone, and a certified
+derivative bound gives its size.
 
 \begin{prop}[The reference measure is feasible]\label{prop:feasible}
 One has $\phi(t)>1$ for $\abs t<\bref$ and, as measures on $\R$,
@@ -204,14 +209,29 @@ One has $\phi(t)>1$ for $\abs t<\bref$ and, as measures on $\R$,
  \muref\ac\muref=\aref^2\delta_0+\Leb|_{[-1,1]}+\sigma_a\dd x\ \ge\ \Leb|_{[-1,1]} .
 \end{equation}
 Hence $\muref$ is feasible, and its mass is $\mref$.
-\status{Lean for feasibility given the profile, paper and Certificate~\ref{cert:reference-table} for strict slack}
+\status{Lean, \id{Erdos170.Article.feasible}. Direct proof below}
 \end{prop}
 \begin{proof}
 The measure $\muref$ is finite, positive (Theorem~\ref{thm:reference}(ii)) and vanishes outside $[0,1]$.
 Lemma~\ref{lem:profile} gives $\phi\ge1$ for $\abs t\le\bref$ by symmetry.
-For strict inequality we have more information. On $(0,\bref)$ the function $\phi$ is
+
+\emph{Strict slack from the equation alone.} Write $\phi(t)=\int h(z-t)h(z)\dd z$, and recall that $h$ is nondecreasing on
+$(-\infty,1]$. First, $h>0$ on $(\bref,1]$. Otherwise let $r>\bref$ be the last zero of $h$ in $[\bref,1]$. Then $h=0$ on $(-\infty,r]$, and
+$r<1-\bref$ because $h=1/\aref$ on $[1-\bref,1]$. The first equation at $\bref$ and at $r$ gives $\phi(\bref)=\phi(r)=1$. But
+\[
+ \phi(\bref)-\phi(r)=\int\bigl[h(z-\bref)-h(z-r)\bigr]h(z)\dd z>0,
+\]
+since the integrand is nonnegative, and positive for $r+\bref<z<\min(2r,1)$. This is a contradiction. Now let $0\le t<\bref$. Then
+\[
+ \phi(t)-\phi(\bref)=\int\bigl[h(z-t)-h(z-\bref)\bigr]h(z)\dd z>0,
+\]
+since the integrand is nonnegative, and positive for $\bref+t<z<2\bref$. As $\phi(\bref)=1$ and $\phi$ is even, $\phi>1$ on $(-\bref,\bref)$.
+
+\emph{Its size.} On $(0,\bref)$ the function $\phi$ is
 differentiable and $-1.918971\le\phi'\le-1.273468$ (Table~\ref{tab:reference-values}, certified). Since $\phi(\bref)=1$ and $\phi$ is even and continuous,
-$\phi>1$ on $(-\bref,\bref)$. In \eqref{eq:reference-muac} with $(a,f)=(\aref,h)$ the density is
+this proves $\phi>1$ on $(-\bref,\bref)$ a second time, with explicit linear bounds.
+
+\emph{The autocorrelation.} In \eqref{eq:reference-muac} with $(a,f)=(\aref,h)$ the density is
 $\phi(t)$ if $0<\abs t<\bref$, since $h(\pm t)=0$ there; it is $\aref h(\abs t)+\phi(t)=1$ if $\bref\le\abs t\le1$, end points included; and
 it is $0$ if $\abs t>1$. This is the equality in \eqref{eq:reference-exactwaste}. At $t=0$ the left side has in addition the positive atom $\aref^2\delta_0$, while
 Lebesgue measure has no atom. Therefore $(\muref\ac\muref)(E)\ge\Leb(E\cap[-1,1])$ for every Borel set $E$, which is
@@ -219,7 +239,7 @@ Definition~\ref{defn:feasible}.
 \end{proof}
 
 \begin{cor}\label{cor:upper}
-$c=\lim_{N\to\infty}F(N)/\sqrt N\le\mref$. \status{Lean, \id{Erdos170.erdos170.upper_of_profile}, given Theorem~\ref{thm:reference}}
+$c=\lim_{N\to\infty}F(N)/\sqrt N\le\mref$. \status{Lean, \id{Erdos170.Article.minimum}}
 \end{cor}
 \begin{proof}
 By Proposition~\ref{prop:reduction}, $c$ is the least mass of a feasible measure, and $\muref$ is feasible of mass $\mref$.
@@ -329,5 +349,5 @@ because the same estimate proves uniqueness.
 The argument of Appendix~\ref{app:reference} can be repeated around other values of $s$. We did so with $537$ overlapping windows
 of half-width $10^{-4}$ that together cover $0.0879\le s\le0.192764$. The numbers $a_s$ with $s$ in this range fill an interval that contains
 $[0.605910,0.661376]$. Neighbouring windows are joined by the uniqueness statement of Lemma~\ref{lem:reference-newton}, and in each window the mass is strictly
-convex as a function of $a_s$. So it is strictly convex on the whole piece, and $\aref$ is its only stationary point there. No proof in this paper uses this computation; the package contains it as a cross-check (group \texttt{reference}).
+convex as a function of $a_s$. So it is strictly convex on the whole piece, and $\aref$ is its only stationary point there. The package contains this computation as a cross-check (group \texttt{reference}). The proofs do not use it.
 \end{rem}

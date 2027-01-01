@@ -2,7 +2,7 @@
 # Tags in square brackets such as [core-01] are explained in certificates/INDEX.md; run from the work directory made by verify.py.
 """xfer4/check_ident.py -- point checks of the differentiated identities of [xfer4-01] (sections 2 and 3).
 The approximants satisfy every identity up to the derivatives of their residuals (<= 1.9e-35 for p, <= 1.7e-23 for Y) and seam terms, so evaluating both
-sides on the approximants at arbitrary points tests each FORMULA (signs, atoms, break terms).  This is a CHECK at finitely many points, not a proof step.
+sides on the approximants at arbitrary points tests each FORMULA (signs, atoms, break terms).  This is a transcription CHECK at finitely many points.
 Negative controls: the same comparison with one atom term removed or with a wrong sign must fail visibly.  Writes only data/xfer4/check_ident.json."""
 import sys, json
 sys.path.insert(0, 'code/xfer4')

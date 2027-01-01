@@ -28,10 +28,10 @@ mass m_* and is feasible: its correlation with itself is >= Lebesgue measure on 
 lie in the printed intervals.  The window is the one of the paper and does not depend on --digits, so all runs enclose
 the same numbers.
 
-That m_* is the MINIMAL mass of a feasible measure, i.e. c = m_*, is the main theorem of the paper; it is not proved here.
+Theorem 1.1 of the paper proves that m_* is the MINIMAL mass of a feasible measure, so c = m_*. This program computes m_*.
 
 STRUCTURE.  Part 1: calculus of piecewise polynomials with ball coefficients.  Part 2: a solver.  It uses floating point
-and proves nothing; its output is a candidate.  Part 3: `certify`, the proof.  It uses only the candidate and Part 1.
+and its output is only a candidate.  Part 3: `certify`, the proof.  It uses only the candidate and Part 1.
 """
 import argparse
 import bisect
@@ -789,7 +789,7 @@ def attempt(control, args, solved, log):
     """solve (once), falsify if asked, certify, and check the promised width and the claims |m_* - M| <= R"""
     start, wrong = time.time(), control == 'kernel'
     if wrong not in solved:
-        log(' solver (floating point, proves nothing):')
+        log(' candidate (floating point, certified in the next step):')
         solved[wrong] = solve(args.digits, args.degree, args.order, wrong, log)
         log('    candidate on %d pieces after %.1f s' % (len(solved[wrong][2].f), time.time() - start))
     R = certify(*falsify(control, *solved[wrong]), log=log)

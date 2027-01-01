@@ -26,27 +26,34 @@ values at $1$ are taken from the left. Thus each is a bounded Borel function.
 The matrix and strip tests will only involve these fixed trial functions.
 In the source they are arguments called \id{h}, \id{v} and \id{p}.
 
-\begin{thm}[Implications of the fixed tests]\label{thm:fixed-evaluation}
-Suppose the tests \id{Tables} of Sections~\ref{app:fixed-rows}
-and~\ref{app:fixed-strip} hold.
+\begin{thm}[Evaluation on the fixed trial]\label{thm:fixed-evaluation}
+The fixed trial $(H,V,P)$ passes the tests \id{Tables} of Sections~\ref{app:fixed-rows}
+and~\ref{app:fixed-strip}, the two one-variable tests of
+Section~\ref{app:fixed-series} and the test \id{Hundred} of
+Section~\ref{app:fixed-hundred}. Consequently:
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item The equations select a unique mass in the window. It satisfies
 the two central error estimates of Theorem~\ref{thm:reference} for
 $\mref$ and $\mref^2$.
-\item With the two additional one-variable tests in
-Section~\ref{app:fixed-series}, the finite formula there has error
+\item The finite formula of Section~\ref{app:fixed-series} has error
 less than $2^{-n}$ in $\mref$ for every $n\ge0$.
-\item With the separate test \id{Hundred} of
-Section~\ref{app:fixed-hundred}, the four decimal intervals of
-Theorem~\ref{thm:digits} hold.
+\item The four decimal intervals of Theorem~\ref{thm:digits} hold.
 \end{enumerate}
-\status{Lean implications + rational input checks}
+\status{Lean for (i) and (ii); Lean implication + rational check for (iii)}
 \end{thm}
 
-The Lean endpoints are \id{Tables.select}, \id{Arc.enclosure} after
+Part (i) uses \id{Tables}, part (ii) also the two one-variable tests, and part
+(iii) also \id{Hundred}. Lean proves the tests for (i) and (ii) on
+the same coefficient lists (\id{Ruler170.Enclose.verified_residuals} and
+\id{Ruler170.Enclose.Residuals.narrow}). Both parts therefore hold without
+external hypotheses. They are contained in \id{Erdos170.Article.reference} and
+\id{Erdos170.Article.evaluation}. For (iii), \file{checks/precision.py} verifies
+\id{Hundred} in rational arithmetic.
+
+The implications are also stated separately, as \id{Tables.select}, \id{Arc.enclosure} after
 \id{Tables.arc}, \id{Series.Narrow.accuracy} and
-\id{Hundred.enclosure}. The finite input checks are in
-\file{checks/reference.py} and \file{checks/precision.py}. They use
+\id{Hundred.enclosure}. The finite input checks in
+\file{checks/reference.py} and \file{checks/precision.py} use
 the coefficient lists and the rational operations of
 Section~\ref{app:reference-exact}. The kernel does not execute these
 programs. A proof of the implications follows, with details of the
@@ -421,14 +428,15 @@ Section~\ref{app:fixed-series}. Put
  v_n=\left\lfloor 2^n A_H(n+32)+\frac12\right\rfloor,\qquad
  e_n=v_{n+1}-2v_n,\qquad \rho=\frac12+2^{-32}.
 \]
-\begin{thm}\label{thm:equation-series}
-For the fixed rational trial of Appendix~\ref{app:reference},
+\begin{thm}
+For the fixed rational trial of Appendix~\ref{app:reference},\label{thm:equation-series}
 $e_n\in\{-1,0,1\}$, and
 \[
  c=2+\sum_{j=0}^\infty \frac{e_j}{2^{j+1}},\qquad
  \left|2+\sum_{j=0}^{n-1}\frac{e_j}{2^{j+1}}-c\right|<\rho\,2^{-n}.
 \]
 Computing $e_n$ takes a number of bit operations polynomial in $n$.
+\status{Lean, \id{Erdos170.Article.equation_series}; paper for the bit cost}
 \end{thm}
 
 \begin{proof}
@@ -464,17 +472,19 @@ prints both words and checks their overlap by integer and rational
 arithmetic. The two enclosures serve only to verify these finite
 prefixes. The digit rule does not read them.
 
+In Lean the integers $v_n$ and $e_n$ are \id{Series.code} and
+\id{Series.bit}. The formal theorem has no external hypotheses.
+The bit bound, as before, is on paper.
 The generic cell test and the sum are \id{Series.Narrow.cell} and
 \id{Series.Narrow.series}. The theorem
 \id{Erdos170.erdos170.series_by_equations} identifies the sum with the
-answer given the fixed and global tests. It uses no fine table. The
-bit bound, as before, is on paper. This series and the earlier integer
+answer given the fixed and global tests. This series and the earlier integer
 series need not have the same digits, since signed expansions are not unique.
 
 
 \subsection{Computing the earlier series in blocks of one or two terms}\label{app:regroup}
 
-We can evaluate the series in the review of
+We can evaluate the series of submission
 \hyperref[sec:changed]{frwc5c} itself.
 Keep $u_n,d_n$ for the integers of Proposition~\ref{prop:prefix}, and
 $v_n,e_n$ for Theorem~\ref{thm:equation-series}.
@@ -482,8 +492,8 @@ We know that $u_0=v_0=2$ and
 \[
  |u_n-2^nc|\le5/8,\qquad |v_n-2^nc|<1/2+2^{-32}.
 \]
-The two digit rules need not agree term by term. The next argument
-requires no information about how the $u_n$ were computed.
+The two digit rules need not agree. The next argument does not use how
+the $u_n$ were computed.
 
 \begin{thm}\label{thm:regroup}
 Let $A(k)$ be any rational approximation with
@@ -499,8 +509,9 @@ For $D_i=k_{i+1}2^{-j_{i+1}}-k_i2^{-j_i}$ one has
     =\sum_{j=j_i}^{j_{i+1}-1}e_j\,2^{-j-1},\qquad
  \left|2+\sum_{s=0}^{i-1}D_s-c\right|\le (5/8)2^{-i}.
 \]
-In particular $c=2+\sum_{i\ge0}D_i$ absolutely. For $A=A_H$,
+Hence $c=2+\sum_{i\ge0}D_i$ absolutely. For $A=A_H$,
 the bit cost through block $i$ is polynomial in $i$.
+\status{Lean, \id{Erdos170.Article.regroup}; paper for the bit cost}
 \end{thm}
 \begin{proof}
 At step $i$ let $n=j_i+1$, $x=2^n A(n+6)$, $m=\lfloor x\rfloor$
@@ -513,9 +524,8 @@ and $z=x-m$. Choose
  (n+1,2m+1) & 1<3z<2.
  \end{cases}
 \]
-In the first two cases $x$ is within $1/3$ of the indicated
-integer. In the third case $2x$ is within $1/3$ of $2m+1$.
-For $(j,k)$ equal to the returned pair,
+In the first two cases $x$ is within $1/3$ of the chosen integer, in
+the third $2x$ is. So the returned pair $(j,k)$ satisfies
 \[
  |k-2^jc|<1/3+1/32=35/96<3/8.
 \]
@@ -525,7 +535,7 @@ For absolute convergence group the absolute values of the earlier
 series. Since $i\le j_i\le 2i$, the largest requested precision
 through step $i$ is at most $2i+7$. Theorem~\ref{thm:digits-computable}
 gives the bit bound. No composition of $t^4$ into $t^3$ parts is
-enumerated at any step.
+enumerated.
 \end{proof}
 
 \paragraph{Finite inputs.}
@@ -550,6 +560,9 @@ The pairs are $(0,2),(1,3),(2,6),(4,25),(5,50)$. In particular
 $2d_2+d_3=1$. The last two lines use Theorem~\ref{thm:main}.
 The precision claims follow from
 $3.2\cdot10^{-43}<2^{-141}$ and $5\cdot10^{-101}<2^{-333}$.
+Lean proves without external hypotheses that the readings in the second line
+are correct, and likewise the readings up to index $241$ from the rational
+\id{Ruler170.Rapid.amount} (\id{Erdos170.Article.readings}).
 For an independent check of one large numerator, the proposed value
 \[
  u_{135}=67991915388261982330580679735393136622117
@@ -560,19 +573,22 @@ printed in \file{checks/candidates/ReadPairs.expected}.
 
 \paragraph{Exact scope.}
 The definitions of $u$ and $\delta$ in \file{Arithmetic.lean} are
-those of the reviewed edition. Theorems \id{u_eq} and \id{delta_eq}
+those of submission \hyperref[sec:changed]{frwc5c}. Theorems \id{u_eq} and \id{delta_eq}
 identify them with \id{numerator} and \id{digit}. In the namespace
 \id{Ruler170.Regroup}, \id{old} proves the assertion for the earlier
 series given any approximations of the stated quality. The selection
 rule \id{state} can be run on rationals, and \id{state_cast} proves
 agreement with the formulation over the reals.
+The theorem \id{Erdos170.Article.regroup} gives the statement above for
+every input $A$, and \id{Erdos170.Article.calculate} shows that the rational function
+\id{Ruler170.Rapid.Construct.calculate} is one such input.
+Neither has external hypotheses.
 The theorem \id{Erdos170.erdos170.regroup} applies the algorithm
-$A_H$ under exactly the hypotheses of the new series.
-Theorems \id{read135} and \id{read327} in the same namespace as
-\id{regroup} give the finite assertions, including the two terminal
-integers verified directly. The first uses the fixed trial tests
-and global estimates, the second also the finer trial.
-Neither needs the two additional tests for arbitrary precision.
+$A_H$ under exactly the hypotheses of \id{series_by_equations}.
+Theorems \id{read135} and \id{read327} in the same namespace
+give the finite assertions of the last two lines of the table as implications,
+including the two terminal integers verified directly.
+The reading up to $u_{327}$ uses the test \id{Hundred}.
 The numerical outputs of \file{checks/regroup.py} and the Lean runner
 \file{lean/checks/ReadPairs.lean} agree at all $318$ states including
 the three starting pairs. These output checks are separate from

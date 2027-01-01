@@ -1,7 +1,7 @@
 """matA/mA_Y.py -- the response function Y of main-05 7.1:   a0 Y + S_h^T Y = W + W*p  on [b,1]   (S_h^T Y(x)=int Y(t)[h(x-t)+h(x+t)]dt).
 (For x in [b,1] only Y on [b,1-b] enters S_h^T Y, so the equation on [b,1] is closed; the kernel of inequality (C) needs Y on [b,0.95] only.)
 
-Step 1 (no proof): collocation in double precision (facts.py) with piecewise Chebyshev interpolation on the 13 pieces of refaudit's partition.
+Step 1 (candidate): collocation in double precision (facts.py) with piecewise Chebyshev interpolation on the 13 pieces of refaudit's partition.
 Step 2 (COMPUTER-CHECKED, arb): Y~ := the piecewise polynomials (exact rationals), residual r = a~Y~ + S_{h~}^T Y~ - W~ - W~*p~ computed EXACTLY as a
 piecewise polynomial with refaudit's corr (correlations of piecewise polynomials), sup|r| by the l1 norm of Chebyshev coefficients.
 Then |Y - Y~| <= K'(|r| + |A^T-A~^T||Y~| + |rhs-rhs~|) with K' = |(A^T)^{-1}| <= 4.4493 (refaudit certify.log, window 1e-6, contains b*).

@@ -50,7 +50,7 @@ Negative control: `data/refaudit/approx.json`, one coefficient of the approximan
 * **Inequality.** sup over [0, 1] of |f^0 - h~| <= 4.4e-4 for the comparison function f^0 of the theorem, and 4 R (1 - b + d)(1 + P/p_0) 0.018 <= 0.9405 for d = 1e-4.
 * **Inputs.** `data/refaudit/approx.json` (exact decimals of the approximate reference).
 * **Rounding.** Ball arithmetic (Arb through python-flint), 500 bits, on 960 cells (value at the centre plus half-width times a bound of the derivative).
-* **Success.** `window.log`: 4.39971e-4; `criterion.json`: 0.940443. Additional control, not used in the paper: `cover.py` follows the solution on 537 overlapping windows with b in [0.0880, 0.1925] and finds no other solution.
+* **Success.** `window.log`: 4.39971e-4; `criterion.json`: 0.940443. Cross-check, separate from the proof: `cover.py` follows the solution on 537 overlapping windows with b in [0.0880, 0.1925] and finds no other solution.
 * **Used in.** thm:reference (i), (iv).
 * **Steps.** `ref.window`, `ref.criterion`, `ref.cover0`, `ref.cover1`; 910 s, peak 513 MB.
 
@@ -165,7 +165,7 @@ Negative control: `code/ident/disc.py`, group KK: coefficient -1/2 replaced by -
 * **Inputs.** None (random rational data with fixed seeds).
 * **Rounding.** Exact rational arithmetic. `run_ident.py` is an additional control in floating point (residual <= 1e-14).
 * **Success.** `ALL EXACTLY ZERO: True`, `FAILURES: 0`; the instances with one violated hypothesis have a nonzero residual (-6.340e-6 and -2.538e-5 for the change of Y(1) by 1/1000). `table17.py` was transcribed separately from the printed table; `python3 certificates/code/ident/table17.py paper/sections/05-identity.tex` also checks that its 17 expressions occur verbatim in the text.
-* **Used in.** No proof: it controls the transcription of the formulas. The identity is proved in the paper.
+* **Used in.** Transcription check for Proposition `prop:identity`. Sections D.1 to D.5 give the algebraic proof, and Section D.9 describes its formalization in Lean.
 * **Steps.** `ident.exact25`, `ident.exact50`, `ident.table17`, `ident.run`, `expchk.part1`, `expchk.part2`; 40 s, peak 57 MB.
 
 ## Group `coercivity`
@@ -339,7 +339,7 @@ Negative control: `data/filtB/leak_budget.json`, leakage of the kernel with para
 * **Inputs.** None (fixed seeds).
 * **Rounding.** Exact rational arithmetic.
 * **Success.** `lattice.txt`: `UNEXPECTED RESULTS: 0`; controls with a violated hypothesis or an omitted term are detected.
-* **Used in.** No proof: control of the algebra of prop:cluster-regrouping.
+* **Used in.** Finite algebra check for the regrouping in prop:cluster-regrouping. Section G.2 proves the identity.
 * **Steps.** `lat5.lattice`; 118 s, peak 74 MB.
 
 ## Group `gap-excess-large`

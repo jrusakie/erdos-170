@@ -1,6 +1,6 @@
 # Erdos Problem 170, certificate package.  Piece ref2: Appendix B; verify.py group(s): auxiliary.
 # Tags in square brackets such as [core-01] are explained in certificates/INDEX.md; run from the work directory made by verify.py.
-"""ref2/ysolve.py -- builds the approximant Y~ of the response function of main-05 7.1 (this step proves nothing; ycert.py certifies).
+"""ref2/ysolve.py -- builds the approximant Y~ of the response function of main-05 7.1 (a candidate; ycert.py certifies it).
    a Y + S_h^T Y = W + W*p  on [b,1]   (S_h^T Y(x) = int Y(t)[h(x-t)+h(x+t)]dt),   then the explicit continuation to [1,1.2] (ycert.py).
 Method: Chebyshev collocation (degree n-1 on each of the 13 pieces of refaudit's partition), matrix in double precision with EXACT Gauss rules
 (the integrands are polynomials after splitting at the break points of h~), right-hand side and residual in arb (exact piecewise polynomials),

@@ -163,8 +163,9 @@ def generate(work,stage,base,starts,inputs,extra):
     lines=['# Erdős 170', '', '## '+stage.capitalize(),'', 'The recorded checks at this stage passed.',
            '', 'Source manifest SHA-256 ' + base['source']['manifest'], '',
            'Times in UTC. CPU and elapsed seconds are separate in the process records.',
-           'A full verification requires all five stages. The hosting service records provenance.',
-           'Mathematical assessment of the statement and interpretation is separate.','',
+           'A full verification requires all five stages.',
+           'This report records the checks performed on the identified source revision.',
+           'Section 12 of the article and CLAIMS.md describe the theorem statements and their scope.','',
            'See review/README.md for scope, absolute path markers and reproduction.','']
     new(dest/'REPORT.md','\n'.join(lines).encode())
     for name in index(dest):clean_bytes((dest/name).read_bytes())

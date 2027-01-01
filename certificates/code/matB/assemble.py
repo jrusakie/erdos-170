@@ -5,7 +5,7 @@
   * positive semidefiniteness by an own unblocked Cholesky (numba, no fastmath) with Demmel's backward error bound:
     if fl-Cholesky of H runs to completion then  lambda_min(H) >= -gamma_{n+1}/(1-gamma_{n+1}) tr(H);
   * matrix products (K1^T K1) by an own triple loop (error <= gamma_n |K1|^T |K1|).
-numpy.linalg.eigvalsh is used ONLY to choose the parameters (m, s1, s2, s3); it is not part of the proof."""
+numpy.linalg.eigvalsh is used ONLY to choose the parameters (m, s1, s2, s3). The checks above certify the result."""
 import sys
 sys.path.insert(0, 'code/refaudit')
 import matrix_binary as mb

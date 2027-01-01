@@ -29,6 +29,7 @@ Let $f,g$ be bounded Borel functions with support in $[0,1]$.
 \item $f\ac g$ is Lipschitz on $\R$ with constant $\min(\norm f\TV(g),\TV(f)\norm g)$, whenever this is finite.
 \item $\int_0^\infty(\abs{f\ac g}+\abs{g\ac f})\le\norm f_1\norm g_1$ and $\int_0^\infty\abs{f\ac f}\le\frac12\norm f_1^2$.
 \end{enumerate}
+\status{paper}
 \end{lem}
 \begin{proof}
 (a) The integrand vanishes unless $s\le x\le1-t\le1-s$. (b) $\int\abs{g(x+t)-g(x+t')}\dd x\le\TV(g)\abs{t-t'}$, and
@@ -119,6 +120,7 @@ Suppose that $\ta+M$ is invertible, put $q:=\bigl(1+\norm{M(\ta+M)^{-1}}_\infty\
  \abs{s-\tb}\le d,\qquad\abs{a-\ta}\le\rho,\qquad g\in B[s,1],\ \norm{g-\tih}\le\rho,
 \end{equation}
 the operator $f\mapsto af+S_gf$ on $B[s,1]$ has a bounded inverse of norm at most $\Rn:=q/(1-q(\chi+\rho))$. The same holds for $f\mapsto af+S_g^Tf$, with $M'$ in place of $M$ and a bound $\Rt$.
+\status{paper}
 \end{lem}
 \begin{proof}
 We treat the first operator; the second one has the kernel $g(t-y)+g(t+y)$ instead of $g(y-t)+g(y+t)$, and the proof is the same. Divide $[s,1]$ into $n$ equal cells $I_1,\dots,I_n$ of
@@ -187,6 +189,7 @@ There is at most one solution $(a,f)$ of \eqref{eq:reference-E1} with this $s$, 
  4\,\Rn\,(1-\tb+d)\,\varrho\,\Bigl(1+\frac{\widehat P}{p_0}\Bigr)<1 .
 \end{equation}
 For $s=\tb$ the bounds hold with $(r_a,R_h)$ replaced by any positive pair $(r_a^0,r_h^0)\le(r_a,r_h)$ (componentwise) that satisfies \eqref{eq:reference-newtoncond} with $\varrho_{\rm res},\varrho_{\rm bd},P_e,d$ replaced by $\varepsilon_1,\varepsilon_2,\Rn\varepsilon_4,0$.
+\status{paper}
 \end{lem}
 \begin{proof}
 Fix $s$ and let $g:=\tih\one_{[s,1]}$, $r:=\ta g+g\ac g-1$ on $[s,1]$, $A:=\ta+S_g$ on $B[s,1]$ and $\widehat p:=-A^{-1}g$. By \eqref{eq:reference-slopes}, $\norm{g-\tih}\le\varrho_{\rm bd}$, so $\norm{A^{-1}}\le\Rn$. Since $q\ge1/\ta$ and $q(\chi+\rho)<1$, we also have $\ta-\rho>0$.
@@ -221,6 +224,7 @@ In the situation of Lemma~\ref{lem:reference-newton} let $a_-:=\ta-r_a$ and supp
 \end{gathered}
 \end{equation}
 Then $\TV(h_s-\tih)\le E_T$. If $c_1>0$, then $c_1\le h_s'\le c_2$ almost everywhere on $[s,\tb+2d]$, and $h_s\ac h_s>1$ on $[\tb-d,s)$.
+\status{paper}
 \end{lem}
 \begin{proof}
 \emph{$h_s$ is Lipschitz on $[s,1]$.} The function $h_s\ac h_s$ vanishes on $[1-s,1]$, so $h_s$ is constant there. Suppose that $h_s$ is Lipschitz on $[t_0+s,1]$ with constant $L_0$, for some $t_0\ge s$. Let $t_0\le t<t'\le1$ and consider
@@ -255,6 +259,7 @@ Let
 \end{equation}
 Then $\abs{w_s-\tw}\le r_w$ on $[s,1]\cap[\tb,1]$, $\abs{w_s}\le W_\infty+r_w$, and $\abs{U_s(x)-\widetilde U(x)}\le r_U$ for $x\ge0$. If $r_w<\inf_{[\tb,1]}\tw$ and $r_U<1-\max_{[\tb-d,\tb+d]}\widetilde U$, then $w_s>0$ on $[s,1]$ and $U_s<1$ on $[\tb-d,\tb+d]$. For $s=\tb$ one may take
 $r_w^0:=\Rt(\varepsilon_3+r_a^0W_\infty+2r_h^0W_1)$ instead of $r_w$.
+\status{paper}
 \end{lem}
 \begin{proof}
 Let $\tw_s$ be $\tw$ on $[s,1]\cap[\tb,1]$ and the constant $\tw(\tb)$ on $[s,\tb)$. Then $\int\tw_s\le W_1+dW_\infty$, and
@@ -277,6 +282,7 @@ Let $\abs{s_i-\tb}\le d$, write $a_i,h_i,w_i,U_i$ for the objects with $s=s_i$, 
  &{}-\xi\int_{s_1}^1w_1\Delta-\int_{s_1}^1w_1\,(\Delta\ac\Delta).\label{eq:reference-massidentity}
 \end{align}
 If $c_1>0$, $r_w<\inf_{[\tb,1]}\tw$ and $r_U<1-\max_{[\tb-d,\tb+d]}\widetilde U$, the second and third terms are nonnegative.
+\status{paper}
 \end{lem}
 \begin{proof}
 On $[s_1,1]$ we have $a_1h_1+h_1\ac h_1=1$, hence $a_2h_2+h_2\ac h_2-1=a_1\Delta+S_{h_1}\Delta+\xi h_1+\xi\Delta+\Delta\ac\Delta$. Multiply by $w_1$ and integrate over $[s_1,1]$. By Fubini,
@@ -305,6 +311,7 @@ and suppose $c_1>2\Rn C_gd$ and $\tp(\tb)-dL_p-P_c>0$. Then for all $s_1,s_2\in[
 \item $\bigl(\defect(s_2)-\defect(s_1)\bigr)\xi\ge2\cvx\,\xi^2$;
 \item $s\mapsto a_s$ and $s\mapsto\defect(s)$ are continuous.
 \end{enumerate}
+\status{paper}
 \end{lem}
 \begin{proof}
 Let $\beta=\max(s_1,s_2)$, $s_-=\min(s_1,s_2)$, $\omega=\beta-s_-$, $\bar a=\frac12(a_1+a_2)$, $\bar h=\frac12(h_1+h_2)$. The quadratic equation is exactly linear in the means:
@@ -366,6 +373,7 @@ For each $s\in[\tb-d,\tb+d]$ take the fixed point $(a_s,h_s)$ of Lemma~\ref{lem:
 \end{aligned}
 \end{equation}
 (the third line on $[s_*,1]\cap[\tb,1]$), and $m(s)\ge m_*+\cvx(a_s-a_*)^2$ for all $s\in[\tb-d,\tb+d]$.
+\status{paper}
 \end{thm}
 \begin{proof}
 The conditions are the hypotheses of the lemmas above. By Lemma~\ref{lem:reference-convex}(i),(iv) the map $s\mapsto a_s$ is continuous and strictly decreasing, and $\abs{a_{\tb\pm d}-a_{\tb}}\ge d/\Gamma$. Since $U_{\tb}(0)=\int w_{\tb}h_{\tb}$,
@@ -594,8 +602,10 @@ uses only the fixed polynomial.
 The program \file{review/supplement/witness.py} identifies the panels
 and checks both moments. The file \file{checks/reference.py} supplies
 an independent test of the fixed moment.
-The tests on the linear operator, the trial data and $\norm v$ are
-hypotheses of the corresponding Lean implications.
+Lean proves the tests on the linear operator, the trial data and $\norm v$
+for these three lists (\id{Enclose.verified_residuals} and
+\id{Enclose.Residuals.narrow}). The corresponding implications are also
+stated with the tests as hypotheses.
 
 \paragraph{Identification of the two enclosures.}
 Write $i=1$ for the fixed data used in the rational calculation and $i=2$
@@ -650,6 +660,7 @@ $\aref h+\phi=1$, $\aref W+W\conv h=1$, $\aref p+S_hp=-h$, $\U=W\conv h$ on the 
 \begin{lem}[Break points]\label{lem:reference-breaks}
 $h$ is $C^1$ on $[\bref,1]$ and $C^3$ on $(\bref,1-\bref)$, and $h'(1-\bref)=0$. $W$ is continuous on $[\bref,\infty)$. The jumps (right limit minus left limit) of $h,\phi,W,\U,p$ and of their first two derivatives on $(0,3)$, and of $\phi'''$ at $\bref$, are those of Table~\ref{tab:reference-breaks}. Moreover $\phi'(0+)=-1/(2\aref^2)$,
 $\phi''(0+)=-\int h'^2$, $\phi''(\bref)=-\aref h''(\bref)$ and $\U'(\bref-)=-\aref w'(\bref)$.
+\status{paper}
 \end{lem}
 
 \begin{table}[ht]

@@ -29,7 +29,7 @@ def need(valid, message):
 source = Path(__file__).resolve().parent
 RUNNING = 'J. Rusakiewicz Serna The restricted sparse-ruler constant'
 OPENING = 'Preprint'
-MANUSCRIPT_DATE = '1 January 2027'
+MANUSCRIPT_DATE = '2 January 2027'
 REVIEW = 'https://erdosproblemaday.com/submission/frwc5c'
 
 
@@ -57,12 +57,13 @@ def check_commands(text, short):
     # TeX ligatures can silently turn two ASCII hyphens into a single dash.
     # Check extracted text, including inline options and the command table.
     expected = {4: 'digits controls'} if short else {
-        6: 'only', 61: 'digits digits', 63: 'claim', 66: 'controls control',
-        68: 'fresh',
-        70: 'check full clean only controls controls controls digits project sections',
-        82: 'controls', 111: 'controls', 114: 'controls first', 138: 'paper',
-        164: 'scalars', 215: 'digits controls controls controls controls',
-        236: 'schedule', 240: 'controls',
+        6: 'only', 62: 'digits digits', 64: 'claim', 67: 'controls control',
+        69: 'fresh',
+        71: 'full clean only controls controls controls digits project sections',
+        72: 'check', 83: 'controls', 112: 'controls', 115: 'controls first',
+        139: 'paper', 165: 'scalars',
+        216: 'digits controls controls controls controls',
+        237: 'schedule', 241: 'controls',
     }
     for page, content in enumerate(text, 1):
         wanted = ['--'+x for x in expected.get(page, '').split()]
@@ -71,9 +72,9 @@ def check_commands(text, short):
     commands = {4: ['python3 -IB constant.py --digits 100',
                     'python3 -IB checks/precision.py --controls']} if short else {
         6: ['python3 verify.py validate --only GROUP'],
-        70: ['python3 verify.py validate --full --clean',
+        71: ['python3 verify.py validate --full --clean',
              'python3 verify.py validate --only GROUP'],
-        215: ['python3 -IB constant.py --digits 100',
+        216: ['python3 -IB constant.py --digits 100',
               'python3 -IB checks/bernstein.py --controls',
               'python3 -IB checks/coercivity.py',
               'python3 -IB checks/gap_inputs.py --controls',
@@ -90,7 +91,7 @@ def pages_of(path,count):
     try:
         need(len(d)==count,'page count disagreement')
         short = path.name == 'brief.pdf'
-        credit_page = 4 if short else 71
+        credit_page = 4 if short else 72
         heading = 'Provenance.' if short else 'Author contributions and use of AI'
         need(count >= credit_page, 'missing contributions page')
         text = []
@@ -121,10 +122,9 @@ def pages_of(path,count):
                 # Check the statement readers see, independently of the file metadata.
                 _, label, credit = ' '.join(content.split()).partition(heading)
                 need(label, 'missing contributions heading')
-                if not short:
-                    statement = ('He submitted both earlier versions for assessment and examined '
-                                 'the resulting report (Section 1.3).')
-                    need(credit.count(statement)==1, 'author statement on earlier submissions')
+                statement = (AUTHOR+' directed the research, set its objectives and verification '
+                             'priorities, and takes responsibility for its publication.')
+                need(credit.count(statement)==1, 'author statement')
                 for term in (AUTHOR, 'Anthropic Claude', 'OpenAI Codex', 'NOTICE',
                              'directed the research', 'proofs'):
                     need(term in credit, 'missing attribution '+term)
@@ -161,10 +161,10 @@ def verify(path):
         for s in ('sparse rulers', 'difference bases', 'autocorrelation',
                   'Erdos problem 170', 'computer-assisted proof', 'Lean 4'):
             need(s in meta['Keywords'], 'keyword missing '+s)
-        need(meta['CreationDate'].startswith('D:20270101000000'), 'date')
+        need(meta['CreationDate'].startswith('D:20270102000000'), 'date')
         pages = list(PDFPage.create_pages(doc))
         numbers = {p.pageid:i+1 for i,p in enumerate(pages)}
-        need(len(numbers)==len(pages) and len(pages)==(4 if short else 253),'page count')
+        need(len(numbers)==len(pages) and len(pages)==(4 if short else 254),'page count')
         seen = {}
         def target(name,where):
             if name in seen:
@@ -180,8 +180,8 @@ def verify(path):
             seen[name]=dest
         first = set()
         review_pages = []
-        archive_url = 'https://github.com/jrusakie/erdos-170/releases/tag/certificate-v4.0.0'
-        notice_url = 'https://github.com/jrusakie/erdos-170/blob/certificate-v4.0.0/NOTICE'
+        archive_url = 'https://github.com/jrusakie/erdos-170/releases/tag/certificate-v4.1.0'
+        notice_url = 'https://github.com/jrusakie/erdos-170/blob/certificate-v4.1.0/NOTICE'
         edition_links = {archive_url: [], notice_url: []}
         internal = external = bookmarks = 0
         for n,page in enumerate(pages,1):
@@ -207,8 +207,8 @@ def verify(path):
                     external+=1
         need(review_pages == ([1] if short else [4]), 'review link placement')
         need({ORCID,'mailto:'+MAIL} <= first, 'author links')
-        need(edition_links[archive_url] == ([4] if short else [70]), 'versioned archive link')
-        need(edition_links[notice_url] == ([4] if short else [71]), 'contribution record link')
+        need(edition_links[archive_url] == ([4] if short else [71]), 'versioned archive link')
+        need(edition_links[notice_url] == ([4] if short else [72]), 'contribution record link')
         try:
             for _,title,_,action,_ in doc.get_outlines():
                 a=resolve1(action)

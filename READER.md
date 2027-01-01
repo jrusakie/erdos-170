@@ -1,12 +1,16 @@
 # The first seven digits and the numerical value
 
+Juan Rusakiewicz Serna · Preprint of 2 January 2027 · [Citation](CITATION.cff) · [Contributions and rights](NOTICE)
+
+The article solves Erdős problem 170. Three integral equations determine the limit exactly, and the [complete project](https://github.com/jrusakie/erdos-170) contains its proof in Lean 4. This guide covers two short companion checks, the first seven digits of the earlier series and the numerical value.
+
 The [four-page note](paper/brief.pdf) starts with the equations. The [article](paper/constant.pdf) gives the analytic proof. Appendix S explains how one can determine individual signs and blocks in the **earlier** series. This is separate from the new series used for efficient evaluation.
 
 The reader archive includes the article, its sources, the short numerical checks below, and 394 Lean modules sufficient for the indicated finite results. A separate Lean inspection utility is included for attribution. The [complete project](https://github.com/jrusakie/erdos-170) is needed to reconstruct the formal proof for all spans, run the 18-stage calculation or regenerate the longer certificates. Use the full archive from the same release. The [notices](NOTICE) and [licences](LICENSE) apply to the materials present in each archive.
 
 ## Start with the earlier question
 
-The [review of the earlier series](https://erdosproblemaday.com/submission/frwc5c) singled out the cost of calculating even the first coefficient by enumeration. The new [seven-digit theorem](lean/Ruler170/FastSigns.lean#L124) proves the following values for those same integers without evaluating the large finite searches. The proof uses the one-sided estimate for the third numerator, together with the elementary bounds. It is independent of the high-precision decimal calculation.
+The automated review of the [earlier series](https://erdosproblemaday.com/submission/frwc5c), dated 25 December 2026, singled out the cost of computing even the first coefficient by enumeration. The [seven-digit theorem](lean/Ruler170/FastSigns.lean#L124) proves the following values for those same integers without the large finite searches. The proof uses the one-sided estimate for the third numerator, together with the elementary bounds. It is independent of the high-precision decimal calculation.
 
 | Index | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -33,7 +37,7 @@ py=../numeric-env/bin/python
 "$py" -IB review/numerals.py > ../numeric-readings.json
 ```
 
-`--inputs` checks the selected sources without compiling. The two elementary calculations finish with `QUINTIC PASS` and `REGROUP PASS`. The standalone solver prints `PROVED:` followed by interval endpoints. The rational check uses different input data and prints `PRECISION OK controls=5`. The final command compares actual enclosures with the printed claims, runs rejection tests and writes a JSON record. The implications for the restricted ruler problem use the mathematical arguments in the paper.
+`--inputs` checks the selected sources without compiling. The two elementary calculations finish with `QUINTIC PASS` and `REGROUP PASS`. The standalone solver prints `PROVED:` followed by interval endpoints. The rational check uses different input data and prints `PRECISION OK controls=5`. The final command compares actual enclosures with the printed claims, runs rejection tests and writes a JSON record. The article proves that the number computed here is the limit in the problem.
 
 ## Comparing two numerical searches
 
@@ -57,4 +61,4 @@ T=$(cd lean && lean --print-prefix)
 python3.12 -IB review/seven.py --work ../seven-work --toolchain "$T" --jobs 4
 ```
 
-To work offline, supply `--cache /path/to/archives` with the 9,117 pinned external dependency archives. The program builds the selected 394 project modules from source, checks 1,970 binary outputs and runs ordinary LeanChecker on `Ruler170.FastSigns`. It asks Lean to check the displayed integers and the entire word against the theorem, then requires a type mismatch for a changed first sign. Expect `FIRST SEVEN PASS`. This check is confined to the indicated results. The full fresh replay at `Ruler170.WeightLimit` requires the complete edition.
+To work offline, supply `--cache /path/to/archives` with the 9,117 pinned external dependency archives. The program builds the selected 394 project modules from source, checks 1,970 binary outputs and runs ordinary LeanChecker on `Ruler170.FastSigns`. It asks Lean to check the displayed integers and the entire word against the theorem, then requires a type mismatch for a changed first sign. Expect `FIRST SEVEN PASS`. This check covers the seven digits. The complete edition contains the full proof and its fresh replay at `Ruler170.WeightLimit`.

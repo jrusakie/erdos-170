@@ -5,7 +5,7 @@ usage: python3 review/seeds/witness.py
 
 The vector gives the numerical upper bound behind `Erdos170.erdos170.existing_bounds`,
 the third declaration of the pinned Formal Conjectures file. The two main theorems do
-not use it. Lean checks the vector itself, so this program is not part of the proof.
+not use it. Lean checks the vector itself. This program repeats the search and the check.
 """
 from fractions import Fraction
 from pathlib import Path

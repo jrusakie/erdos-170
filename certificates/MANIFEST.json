@@ -2,8 +2,8 @@
  "README": "SHA-256 of every file of the certificate package; paths are relative to the root of the repository. Checked by: python3 verify.py integrity",
  "files": {
   "certificates/CERTIFICATES.md": {
-   "sha256": "96cd239ed7022b411b9e779693a8bed56e78742859f718161304b01995d428b8",
-   "bytes": 37191,
+   "sha256": "aa9ce7bd6ed3f0d8e0aa21fb29093a1f0a22ae636fb0662b83af911cdb2881a5",
+   "bytes": 37284,
    "role": "document"
   },
   "certificates/INDEX.md": {
@@ -17,8 +17,8 @@
    "role": "document"
   },
   "certificates/PROCEDURE.md": {
-   "sha256": "90d5b6cd3834a7bdb63d60e083d4e0457f969787bc18ecec2dfc0058112ea545",
-   "bytes": 7888,
+   "sha256": "ea6fef76f206b5f73509455ad8ee67cb9903f8cb827561cf347237bd29fb88dc",
+   "bytes": 7903,
    "role": "document"
   },
   "certificates/claims.json": {
@@ -377,8 +377,8 @@
    "role": "code"
   },
   "certificates/code/matA/mA_Y.py": {
-   "sha256": "01c097186ccf675aca0ce28e8f906e1bb55d4e98328f94405e0d1307bdb0978b",
-   "bytes": 5279,
+   "sha256": "e3de496757e538b57bbcc9d81c889d16ee80ef930e8cb5df30a4595667a664bd",
+   "bytes": 5280,
    "role": "code"
   },
   "certificates/code/matA/mA_arb.py": {
@@ -417,8 +417,8 @@
    "role": "code"
   },
   "certificates/code/matB/assemble.py": {
-   "sha256": "b949206633a415d9fbc2868fa9616e3037080e5f5ad5fd3c0b30a843689cf41b",
-   "bytes": 12456,
+   "sha256": "4736e4ff190ed3c948e47a124ccd961e5dffe00e71e39f9f280407f22c041bc2",
+   "bytes": 12464,
    "role": "code"
   },
   "certificates/code/matB/crude.py": {
@@ -482,8 +482,8 @@
    "role": "code"
   },
   "certificates/code/ref2/ysolve.py": {
-   "sha256": "baebaf11d45049e86669ff42ad5d99a89f1725cc93689fdca3f3e255908708de",
-   "bytes": 6152,
+   "sha256": "5d157fbd6244583d1a6c370efa2d5ce3d2e35c09055a28aa0920769386f0d29a",
+   "bytes": 6142,
    "role": "code"
   },
   "certificates/code/refaudit/binary64.py": {
@@ -662,8 +662,8 @@
    "role": "code"
   },
   "certificates/code/xfer4/check_ident.py": {
-   "sha256": "1880db56499af89997731b72eeb597ded7926b71874ddf7f76292d6a4ada5dd5",
-   "bytes": 4365,
+   "sha256": "bfffa74b430473232e77293cb775cc52b155c44fea4dd91cd4d78b6943352833",
+   "bytes": 4361,
    "role": "code"
   },
   "certificates/code/xfer4/extra.py": {
