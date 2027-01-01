@@ -1,6 +1,6 @@
 # A guide to the proof
 
-Theorem 1.1 solves Erdős problem 170. The first three pages of the [short note](paper/brief.pdf) give the main argument of the analytic proof. The five steps below follow those pages and lead to the full proofs in the article. The [last section](#the-formal-proof) is a guide to the proof in Lean.
+Theorem 1.1 determines the limit in Erdős problem 170 exactly. The first three pages of the [short note](paper/brief.pdf) give the main argument of the analytic proof. The five steps below follow those pages and lead to the full proofs in the article. The [last section](#the-formal-proof) is a guide to the proof in Lean.
 
 ### 1. The number
 

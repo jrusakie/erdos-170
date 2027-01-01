@@ -1,6 +1,6 @@
 # Results and evidence
 
-Theorem 1.1 solves Erdős problem 170. Three integral equations and an explicit window determine the limit of $F(N)/\sqrt N$, and Lean 4 proves the complete statement without external numerical hypotheses. The first table below gives this formal proof. The later rows cover the results of [the article](paper/constant.pdf), with the Lean theorem or analytic proof of each and the calculations it uses. The [four-page note](paper/brief.pdf) gives the main argument.
+Theorem 1.1 determines the limit of $F(N)/\sqrt N$ in Erdős problem 170 exactly, through three integral equations and an explicit window. Lean 4 proves the complete statement without external numerical hypotheses. The first table below gives this formal proof. The later rows cover the results of [the article](paper/constant.pdf), with the Lean theorem or analytic proof of each and the calculations it uses. The [four-page note](paper/brief.pdf) gives the main argument.
 
 * [review/Article.lean](review/Article.lean) proves 16 results of the article in its own numbering and notation. Their hypotheses are those printed there. The verification compiles the file, reads its axioms, rejects an altered version of each statement and checks the theorems with Nanoda.
 * **Lean** means that the linked declaration proves the result. **Implication** means that the linked declaration takes a further input, supplied by the calculation in the same row. **Paper** means a proof in the article. **Calculation** means a test of specific data. **Observation** describes a recorded run.

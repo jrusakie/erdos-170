@@ -2,7 +2,7 @@
 
 Juan Rusakiewicz Serna · Preprint of 2 January 2027 · [Citation](CITATION.cff) · [Contributions and rights](NOTICE)
 
-The article solves Erdős problem 170. Three integral equations determine the limit exactly, and the [complete project](https://github.com/jrusakie/erdos-170) contains its proof in Lean 4. This guide covers two short companion checks, the first seven digits of the earlier series and the numerical value.
+The article determines the limit in Erdős problem 170 exactly, through three integral equations. The [complete project](https://github.com/jrusakie/erdos-170) contains its proof in Lean 4. This guide covers two short companion checks, the first seven digits of the earlier series and the numerical value.
 
 The [four-page note](paper/brief.pdf) starts with the equations. The [article](paper/constant.pdf) gives the analytic proof. Appendix S explains how one can determine individual signs and blocks in the **earlier** series. This is separate from the new series used for efficient evaluation.
 

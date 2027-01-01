@@ -4,14 +4,15 @@ type: software
 title: "An exact characterization of the restricted sparse-ruler constant (Erdős problem 170)"
 version: "4.1.0"
 abstract: >-
-  This paper solves Erdős problem 170 for marks in {0,...,N}. Three
-  integral equations and a uniqueness window determine the limit of
-  F(N)/sqrt(N) exactly. A proof in Lean 4, without external numerical
-  hypotheses, identifies the limit of the full sequence with the mass
-  of the unique solution, classifies the two minimizing measures and
-  provides rational approximations with explicit error bounds. The
-  paper also gives a signed series with a polynomial bit bound and
-  certified enclosures to 100 decimal places.
+  For each N, let F(N) be the least number of marks in {0,...,N} whose
+  differences include 1,...,N. Erdős problem 170 asks for the limit of
+  F(N)/sqrt(N). We determine this limit exactly, through three integral
+  equations and a uniqueness window. A proof in Lean 4, without
+  external numerical hypotheses, identifies the limit of the full
+  sequence with the mass of the unique solution, classifies the two
+  minimizing measures and provides rational approximations with
+  explicit error bounds. The paper also gives a signed series with a
+  polynomial bit bound and certified enclosures to 100 decimal places.
 repository-code: "https://github.com/jrusakie/erdos-170"
 authors:
   - family-names: "Rusakiewicz Serna"

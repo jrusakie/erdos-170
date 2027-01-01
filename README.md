@@ -1,6 +1,6 @@
 # An exact characterization of the restricted sparse-ruler constant (Erdős problem 170)
 
-**This paper solves Erdős problem 170. Three integral equations determine the limit exactly, with a complete proof in Lean 4.**
+**We determine the limit in Erdős problem 170 exactly, through three integral equations. The proof is complete in Lean 4.**
 
 Juan Rusakiewicz Serna · Independent Researcher, Spain · [ORCID](https://orcid.org/0009-0005-3830-8689) · [Contact](mailto:juan@rusakiewicz.com) · Preprint of 2 January 2027
 

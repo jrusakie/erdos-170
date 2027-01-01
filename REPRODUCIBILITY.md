@@ -1,6 +1,6 @@
 # Reproducing the restricted sparse-ruler result
 
-Theorem 1.1 solves Erdős problem 170 and has a complete proof in Lean 4. Start with the [question](lean/upstream/170.lean.txt), the [formal answer](lean/Ruler170/FocusQuestion.lean#L70) and [the theorem giving the integral](lean/Ruler170/FocusDetermination.lean#L42). The [guide to the proof](REFEREE.md) and the [table of results and evidence](CLAIMS.md) locate each argument.
+Theorem 1.1 determines the limit in Erdős problem 170 exactly and has a complete proof in Lean 4. Start with the [question](lean/upstream/170.lean.txt), the [formal answer](lean/Ruler170/FocusQuestion.lean#L70) and [the theorem giving the integral](lean/Ruler170/FocusDetermination.lean#L42). The [guide to the proof](REFEREE.md) and the [table of results and evidence](CLAIMS.md) locate each argument.
 
 ## Starting point
 
