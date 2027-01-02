@@ -1,0 +1,42 @@
+name = "ruler170"
+defaultTargets = ["Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Ruler170"
+globs = ["Ruler170.+"]
+# Elaborate each file in one thread. On Linux, glibc retains the memory freed by
+# every thread, and the files with the longest numerals would need more than 10 GB.
+[lean_lib.leanOptions]
+Elab.async = false
+
+[[lean_lib]]
+name = "FormalConjecturesUtil"
+globs = ["FormalConjecturesUtil.*"]
+
+[[lean_lib]]
+name = "Recovered"
+roots = ["AllSpans", "Bridge", "DensePeriods", "FromMatchings", "Histogram", "IntegerSeries", "MatchingSample", "MeasureGrid", "ProjectedCylinder", "Projection", "ProjectionCount", "RulerMinimum", "SparseRulers", "Transfer", "Variational", "VertexSpaces"]
+globs = ["AllSpans", "Bridge", "DensePeriods", "FromMatchings", "Histogram", "IntegerSeries", "MatchingSample", "MeasureGrid", "ProjectedCylinder", "Projection", "ProjectionCount", "RulerMinimum", "SparseRulers.+", "Transfer", "Variational", "VertexSpaces"]
+
+[[lean_lib]]
+name = "FormalConjecturesForMathlib"
+globs = ["FormalConjecturesForMathlib.*"]
+# The display option of the original project, on which one of its tests depends.
+[lean_lib.leanOptions]
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

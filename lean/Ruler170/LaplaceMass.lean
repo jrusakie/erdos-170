@@ -1,0 +1,61 @@
+module
+
+public import Ruler170.LaplaceTickets
+
+/-! Pruebas de masa con restricciones angulares simultáneas. -/
+
+@[expose] public section
+open Real MeasureTheory Set
+namespace Ruler170.Harmonic.Laplace
+open Ruler170.Borel Ruler170.Branches Ruler170.Branches.Trees Ruler170.Branches.Trees.Turn
+open Ruler170.Branches.Trees.Even Ruler170.Branches.Trees.CosInt SparseRulers
+
+namespace Extra
+
+def pilot : Ticket :=
+  ⟨⟨135200000000,
+    [⟨⟨3,0,0⟩,0,-615528951062,154087603505,578100000000,634522560001,0,615528951062,154087603505,-77701543761,-96411446704⟩,
+     ⟨⟨4,0,0⟩,0,-19107072831,-2371651642,6417900000000,19253700000,0,19107072831,2371651642,-2788367399277,2788352959002⟩,
+     ⟨⟨7,0,0⟩,0,100686731197,-96312980973,84200000000,139334160001,0,100686731197,96312980973,21414528104,-79057070097⟩,
+     ⟨⟨18,2600,2700⟩,468200000000,-412756784110,221004699434,-327368694377,468200000001,327369694377,469,937,-31734624108,198631845348⟩,
+     ⟨⟨25,0,0⟩,0,-7318947125,11573269777,11300000000,13693340000,0,7318947125,11573269777,152395883,-4300793236⟩,
+     ⟨⟨32,0,0⟩,0,-3283613050,-6098689247,6800000000,6926480001,0,3283613050,6098689247,-372148789,-1391679344⟩,
+     ⟨⟨33,0,0⟩,0,-18441905700,-11132296623,20500000000,21541400000,0,18441905700,11132296623,-650236552,-5008689228⟩,
+     ⟨⟨37,0,0⟩,0,-406613722,19448949985,19500000000,19453200000,0,406613722,19448949985,-621055732,-4230572348⟩,
+     ⟨⟨40,0,0⟩,0,4008740309,-2221318702,4200000000,4583040000,0,4008740309,2221318702,152255471,-1402508783⟩],
+    [⟨2,2900000000,17900000000,3222111109⟩,
+     ⟨3,1300000000,5600000000,1477836256⟩,
+     ⟨8,100000000,200000000,126491106⟩,
+     ⟨11,1300000000,1900000000,1648332490⟩,
+     ⟨12,1200000000,1500000000,1469693845⟩],
+    -5642080732,-6550778054137⟩,
+   ⟨⟨0,-583891169258⟩,⟨960331001873,-241790164430⟩,⟨0,-207152989783⟩,⟨-94725963731,0⟩,1000000000000⟩,
+   [(g24,⟨⟨24,5277,5877⟩,186700000000,142049369015,-121156373182,-130628355744,186700000001,130629355744,187,374,-9372303685,70134423104⟩)],532788343380⟩
+
+theorem pilot_ok : pilot.accept [⟨18,2600,2700⟩] 455 5613 = true := by decide +kernel
+
+noncomputable section
+variable {μ : Measure ℝ} [IsFiniteMeasure μ] (hf : Feasible μ)
+    (hc : (μ.real (Icc 0 1))^2 ≤ 2.43677664) (hL : LeftMass μ)
+include hf hc hL
+
+theorem pilot_bound (l0 : Land μ ⟨18,2600,2700⟩)
+    (a0 : InArc μ ⟨24,5277,5877⟩) : Above μ 5613 :=
+  Ticket.above hf hc hL (w := pilot) (P := [⟨18,2600,2700⟩]) (west hf hc hL l0 (by decide))
+    l0.only ⟨a0,band24.holds hf hc,trivial⟩ pilot_ok
+
+theorem pilot_mass (a : InArc μ ⟨18,2600,2700⟩) (b : InArc μ ⟨24,5277,5877⟩) :
+    0.5613 < μ.real (Ico 0 0.1) := by
+  have l : Land μ ⟨18,2600,2700⟩ := ⟨a,(Slice.initial supplied (by decide) []).sound
+    (frame _ hf hc) (nil _ _) (mem_ae_iff.mpr hf.1) (supported hf)⟩
+  have h := pilot_bound hf hc hL l b
+  norm_num [Above] at h
+  linarith only [h]
+
+end
+end Extra
+end Ruler170.Harmonic.Laplace
+open Ruler170.Harmonic.Laplace.Extra
+#check @pilot_mass
+#print axioms pilot_ok
+#print axioms pilot_mass

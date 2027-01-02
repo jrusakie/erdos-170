@@ -1,0 +1,120 @@
+module
+
+public import Ruler170.TapFive
+
+/-! Antidiagonales del vértice inferior desde 0. -/
+
+@[expose] public section
+open Real MeasureTheory Set Filter
+open scoped Interval Topology
+
+namespace Ruler170.Wirtinger.Trace.Panels
+open Ruler170.Forms Ruler170.Borel Ruler170.Spectral Ruler170.Stationary
+open Ruler170.Enclose Ruler170.Exact.Short
+noncomputable section
+
+
+namespace Cubic
+
+def loRise0 : ℕ := 0x802ee131005cc1d200b7840c016b0be802ce2570058c72200af94ac015b392802ae97f0054d87200a7bd4c014b9668028f6a70050f5c2009ffde4013c238802709c9004d1efe0098565c012ce05802522e1004954260090c69c011dccc802341e90045952e00894e94010ee88802166dd0041e20a0081ee340100339801f91b7003e3ab2007aa56400f1adb801dc273003a9f1a0073741400e356c801bf90b00370f36006c5a2400d52e9801a357b00338b020065578c00c7350
+def loFall0 : ℕ := 0x80a54d470147f2de028a932c050a7ae809ff921013d44360275292c04df8d7809a984901327c32025f8c7404b43ac80952ac901279ae20249bd440488833808fb0b3011ca0720233bbd4045c674808a2a1501118cf2021d885c042fe76808496fd0106608e020723240403043807ef77d00fb1b5e01f08c6c03d5be180794ba500efbd8601d9c47c03a815a8073938700e4472e01c2cb8c037a0b6806dcf3500d8b87601aba1fc034ba008067fec300cd11860194480c031cd40
+
+theorem loRise0_pair :
+    Chunk (2^30) (minusEntry (-48)) 0 48 loRise0 ∧
+    Chunk (2^30) (plusEntry (-48)) 0 48 loFall0 := by
+  have P : check (2^30) (minusEntry (-48)) 0 48 loRise0 = true ∧
+      check (2^30) (plusEntry (-48)) 0 48 loFall0 = true := by decide +kernel
+  exact ⟨checked P.1,checked P.2⟩
+
+def loRise48 : ℕ := 0x8048ae5d00903772011e25dc0237bcc8046661d008baa0e0115114402259ff804424110087290a010c156c0213b4a8041e8310082b4620103324c0201fab803fb27d007e4c0e00fa67cc01f0720803d82f10079f00600f1b5e401df1a7803b59890075a04600e91c8401cdf3f8039364100715cc600e09b9c01bcfe680371915006d257a00d8331c01ac399803502010068fa5e00cfe2fc019ba578032f1010064db6a00c7ab24018b41e8030e6130060c89200bf8b84017b0ec
+def loFall48 : ℕ := 0x80e14fb701c045be037bd4cc06ee35980dc976101b6ce7a0368d91406c823d80d7d1df01ad3ce20355a8bc06a1a8e80d2ff3701a39102034243dc067ac4e80ce1f710199caea032eaa94065378380c93295018feaaa031add04062bc2f80c438ad0185f0520306db540603a5880bf31bf017bdbf602f2a5a405db20380ba1dd70171adae02de3c2405b233580b4fcff0167658a02c99ef40588df280afcf41015d03a202b4ce44055f24280aa94ab0152880a029fca440535029
+
+theorem loRise48_pair :
+    Chunk (2^30) (minusEntry (-48)) 48 48 loRise48 ∧
+    Chunk (2^30) (plusEntry (-48)) 48 48 loFall48 := by
+  have P : check (2^30) (minusEntry (-48)) 48 48 loRise48 = true ∧
+      check (2^30) (plusEntry (-48)) 48 48 loFall48 = true := by decide +kernel
+  exact ⟨checked P.1,checked P.2⟩
+
+def loRise96 : ℕ := 0x8065f86900caa5f20192b7b403204a38063650500c5824e018876c4030bd4e8060d7ef00c06b4e017e4f0c02f7921805e512900bb60e60174408402e381a805bd0ad00b66312016a4b2402cfa378059567900b171d201606eec02bbf798056e28f00ac8d1e0156abcc02a87dd805474e900a7b4f2014d01bc029536380520d8500a2e94e014370ac028220a804fac61009e2a260139f89c026f3cf804d517b009977760130997c025c8b2804afcd10094d13e0127533c024a0b2
+def loFall96 : ℕ := 0x8115e8e50229c7e2044f789c0896bc38111d01102218f8a043efa8c0875a56810da9e102193c82042e4724085423e8109765b0210cec6041d5e5c083237a8105357d02084662040c403c080fe0b8100e74b01ffa35603faeccc07ed1f480fc8bc701f6e5a603e9641c07c9f3480f822f501ee0d5603d7a63407a65cd80f3acd501e51a7203c5b32c07825c380ef296d01dc0d0203b38b04075df1580ea98c301d2e50e03a12ddc07391c880e5fad901c9a29e038e9bbc0713dde
+
+theorem loRise96_pair :
+    Chunk (2^30) (minusEntry (-48)) 96 48 loRise96 ∧
+    Chunk (2^30) (plusEntry (-48)) 96 48 loFall96 := by
+  have P : check (2^30) (minusEntry (-48)) 96 48 loRise96 = true ∧
+      check (2^30) (plusEntry (-48)) 96 48 loFall96 = true := by decide +kernel
+  exact ⟨checked P.1,checked P.2⟩
+
+def loRise144 : ℕ := 0x8086cf21010c2d5602157a6c04253778083efa901067192020a093c040e61d8081168b0100c28601feb17c03f7bf0807e43c700fb202a01f3731c03e14f0807b775f00f58a8601e84e2c03cb11d8078b14f00f0019201dd42a403b50768075f19700ea855201d25074039f2fc8073383900e515be01c777ac03898ad8070853300dfb2da01bcb83c037418a806dd88100da5ca601b21224035ed92806b322500d5131601a7855c0349cc48068921f00cfd632019d11e40334f1f
+def loFall144 : ℕ := 0x814302d502844ba205051fec0a034a8813f89d3027d52fe04f7216409e732f813c038f02763fd604e8edcc09cab1381387005026f121e04da851409adc528134cf310267c9d204cbe72c09906eb81312111026066e604bd14040972add812d659f0258e95a04ae0b9c095482581299cd902515126049ecddc0935ec28125c6bf02499e46048f5ac40916eb58121e34f0241d0ba047fb25408f77fb811df2850239e87a046fd47c08d7a958119f4630231e586045fc13c08b7682
+
+theorem loRise144_pair :
+    Chunk (2^30) (minusEntry (-48)) 144 48 loRise144 ∧
+    Chunk (2^30) (plusEntry (-48)) 144 48 loFall144 := by
+  have P : check (2^30) (minusEntry (-48)) 144 48 loRise144 = true ∧
+      check (2^30) (plusEntry (-48)) 144 48 loFall144 = true := by decide +kernel
+  exact ⟨checked P.1,checked P.2⟩
+
+def loRise192 : ℕ := 0x80ab37ed0154d8e202a685640546b5380a80c59014e84e20299e3b4052d7e780a4e71701483d86028d5b5405147a680a1c829014202d20280ec4404fba8e809eaf8f013bd4ca0274968404e30a1809b9d4b0135b36e02685a2404ca9e08098915d012f9ec2025c372404b264b80958bc9012996c602502d84049a5e280928c8d01239b7a02443d4404828a5808f93ab011dace20238666c046ae96808ca1230117cafe022ca90404537b48089b4f50111f5ce02210504043c3ff
+def loFall192 : ℕ := 0x8168acff02cfee86059d02e40b344b08165d13902ca3086059179f40b1d1f38162e88302c4589e0585bd2c0b058bb815ff2d302be66be0579cc6c0aed903815cf02102b85ad6056da7940ad52c68159e06502b234d605614e840abc6028156c39902abf4b20554c1240aa32b3815399b102a59a560547ff4c0a898d4815062ab029f25ba053b08ec0a6f862814d1e7f029896ca052ddddc0a5515c8149cd250291ed7e05207e140a3a3bc81466e99028b29ca0512e9740a1ef81
+
+theorem loRise192_pair :
+    Chunk (2^30) (minusEntry (-48)) 192 48 loRise192 ∧
+    Chunk (2^30) (plusEntry (-48)) 192 48 loFall192 := by
+  have P : check (2^30) (minusEntry (-48)) 192 48 loRise192 = true ∧
+      check (2^30) (plusEntry (-48)) 192 48 loFall192 = true := by decide +kernel
+  exact ⟨checked P.1,checked P.2⟩
+
+def loRise240 : ℕ := 0x80d32cdb01a49d2e0345c2dc068499c80cfb61f019db2ce0337f44c066909080cc45950196d4d6032a3e8c064daa080c8db410190034e031ca1bc06327cd80c5772901893e3a030f1dd4061781780c2194f018285a60301b2e405fcb8280bec1b5017bd99202f4610405e220e80bb705d01753a0602e7283405c7bbd80b8254d016ea70602da087c05ad88f80b4e0830168209a02cd01ec059388680b1a2030161a6c202c014840579ba380ae69d1015b398202b3405405601e7
+def loFall240 : ℕ := 0x8187173d030d0efe0617dbe40c2b2d68184d3990308817e060eb47c0c18c5b818283870303db1e06055b440c05fa4818026fb02ff1bc605fbd00c0bf2cac817dbde702fa435605f2129c0bdf36c817b484102f551be05e822cc0bcb3de8178c5fd02f046e205de006c0bb6dfd8176370f02eb22ae05d3ab540ba21c381739b6d02e5e50e05c9234c0b8cf2a8170f30b02e08de605be683c0b7762e816e3ddd02db1d2605b379e40b616c9816b7bdd02d592b605a8582c0b4b0f6
+
+theorem loRise240_pair :
+    Chunk (2^30) (minusEntry (-48)) 240 48 loRise240 ∧
+    Chunk (2^30) (plusEntry (-48)) 240 48 loFall240 := by
+  have P : check (2^30) (minusEntry (-48)) 240 48 loRise240 = true ∧
+      check (2^30) (plusEntry (-48)) 240 48 loFall240 = true := by decide +kernel
+  exact ⟨checked P.1,checked P.2⟩
+
+def loRise288 : ℕ := 0x80fe9c0901fb56fa03f2ed3c07de5c180fadc1701f3da1603e3f97407c080880f7222501ec693203d51db407a2d5180f36e3901e5045e03c65a14078559e80efc05701ddab9e03b7aeac07680f380ec188301d65f0203a91b84074af5080e876c301cf1e8e039aa0b4072e0b980e4db1d01c7ea4e038c3e4c071153180e1459301c0c24a037df46406f4cb880ddb62901b9a68a036fc30c06d875180da2ce501b297160361aa4c06bc4fe80d6a9cb01ab93f60353aa3406a05c1
+def loFall288 : ℕ := 0x819e8cef033c42b20676d4240cea3fe819cda330338d75e066ff1bc0cdc638819b1bb7033554820668e0340cce28c8199516b0331b9fa06619f440cbf8f281977b3b032e07a6065a2eac0cb09628195991d032a3d6e06528e3c0ca13d48193ab0103265b2e064abdb40c918418191b0d5032260ce0642bcdc0c816a1818faa8f031e4e2e063a8b6c0c70eee818d981d031a232e0632293c0c60121818b79730315dfba0629960c0c4ed3281894e81031183b20620d1ac0c3d31b
+
+theorem loRise288_pair :
+    Chunk (2^30) (minusEntry (-48)) 288 48 loRise288 ∧
+    Chunk (2^30) (plusEntry (-48)) 288 48 loFall288 := by
+  have P : check (2^30) (minusEntry (-48)) 288 48 loRise288 = true ∧
+      check (2^30) (plusEntry (-48)) 288 48 loFall288 = true := by decide +kernel
+  exact ⟨checked P.1,checked P.2⟩
+
+def loRise336 : ℕ := 0x812d672f0258ca3a04ad8d9c0953105812961090250c0ca049d806c0933016812560990248c2c6048d8a240913204812165e70240d042047daadc08f36d4811d70f70238e946046de2ac08d3e88811981d302310de2045e31b408b49238115987f02293e26044e981408956aa8111b50102217a1a043f15dc087671e810dd7630219c1ce042fab240857a848109ffa70212154a0420580408390de81062dd7020a749e04111c9c081aa2f810261f50202dfd60401f8fc07fc67a
+def loFall336 : ℕ := 0x81af7039035e4d1e06bb70d40d7489781ae4579035bf22606b6aff40d6af1c81ad0fc30359813a06b1c31c0d6102081abcf070356fa3a06acaa0c0d56b9a81aa833303545d0206a7646c0d4c18081a92c350351a96a06a1f2040d411cc81a7c9fb034edf52069c52840d35c7281a65c73034bfe96069685b40d2a16b81a4e38d0349071206908b440d1e0af81a35f370345f8aa068a62ec0d11a3581a1cf5f0342d33606840c7c0d04df481a033f7033f969a067d87a40cf7be4
+
+theorem loRise336_pair :
+    Chunk (2^30) (minusEntry (-48)) 336 48 loRise336 ∧
+    Chunk (2^30) (plusEntry (-48)) 336 48 loFall336 := by
+  have P : check (2^30) (minusEntry (-48)) 336 48 loRise336 = true ∧
+      check (2^30) (plusEntry (-48)) 336 48 loFall336 = true := by decide +kernel
+  exact ⟨checked P.1,checked P.2⟩
+
+def loMinus1 : ℕ :=
+  (splice (2*2^30) 192 (splice (2*2^30) 96 (splice (2*2^30) 48 loRise0 loRise48) (splice (2*2^30) 48 loRise96 loRise144)) (splice (2*2^30) 96 (splice (2*2^30) 48 loRise192 loRise240) (splice (2*2^30) 48 loRise288 loRise336)))
+
+theorem loMinus1_ok : Chunk (2^30) (minusEntry (-48)) 0 384 loMinus1 :=
+  (Chunk.join (n := 192) (m := 192) (s := 0) (by decide) (Chunk.join (n := 96) (m := 96) (s := 0) (by decide) (Chunk.join (n := 48) (m := 48) (s := 0) (by decide) loRise0_pair.1 loRise48_pair.1) (Chunk.join (n := 48) (m := 48) (s := 96) (by decide) loRise96_pair.1 loRise144_pair.1)) (Chunk.join (n := 96) (m := 96) (s := 192) (by decide) (Chunk.join (n := 48) (m := 48) (s := 192) (by decide) loRise192_pair.1 loRise240_pair.1) (Chunk.join (n := 48) (m := 48) (s := 288) (by decide) loRise288_pair.1 loRise336_pair.1)))
+
+def loPlus1 : ℕ :=
+  (splice (2*2^30) 192 (splice (2*2^30) 96 (splice (2*2^30) 48 loFall0 loFall48) (splice (2*2^30) 48 loFall96 loFall144)) (splice (2*2^30) 96 (splice (2*2^30) 48 loFall192 loFall240) (splice (2*2^30) 48 loFall288 loFall336)))
+
+theorem loPlus1_ok : Chunk (2^30) (plusEntry (-48)) 0 384 loPlus1 :=
+  (Chunk.join (n := 192) (m := 192) (s := 0) (by decide) (Chunk.join (n := 96) (m := 96) (s := 0) (by decide) (Chunk.join (n := 48) (m := 48) (s := 0) (by decide) loRise0_pair.2 loRise48_pair.2) (Chunk.join (n := 48) (m := 48) (s := 96) (by decide) loRise96_pair.2 loRise144_pair.2)) (Chunk.join (n := 96) (m := 96) (s := 192) (by decide) (Chunk.join (n := 48) (m := 48) (s := 192) (by decide) loRise192_pair.2 loRise240_pair.2) (Chunk.join (n := 48) (m := 48) (s := 288) (by decide) loRise288_pair.2 loRise336_pair.2)))
+
+end Cubic
+
+end
+
+end Ruler170.Wirtinger.Trace.Panels
+open Ruler170.Wirtinger.Trace.Panels
+#check @Cubic.loMinus1_ok
+#check @Cubic.loPlus1_ok
+#print axioms Cubic.loMinus1_ok
+#print axioms Cubic.loPlus1_ok

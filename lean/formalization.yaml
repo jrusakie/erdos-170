@@ -1,0 +1,175 @@
+version: "v0.4"
+project:
+  name: "An exact characterization of the restricted sparse-ruler constant (Erdős problem 170)"
+  description: >-
+    Let F(N) be the minimum number of integer marks in [0,N] required to
+    realise every distance from 0 to N. The limit of F(N)/sqrt(N) is
+    a + the integral of h on [b,1], where a system of integral equations
+    has a unique solution (a,b,h,w) in an explicit neighbourhood. The same
+    value is the minimum mass of a finite positive Borel measure supported
+    on [0,1] whose autocorrelation dominates Lebesgue measure on [-1,1].
+    There are exactly two minimisers. One consists of an atom of mass a at
+    zero and the density h. The other is its reflection about 1/2.
+  authors: ["Juan Rusakiewicz Serna"]
+  responsible_maintainers: ["Juan Rusakiewicz Serna"]
+  license: Apache-2.0
+sources:
+  - title: "An exact characterization of the restricted sparse-ruler constant (Erdős problem 170)"
+    authors: ["Juan Rusakiewicz Serna"]
+    type: paper
+    id: "https://github.com/jrusakie/erdos-170/blob/ae918fd8d76eb8d2d259cc7ae877a1bd965d7af1/paper/constant.pdf"
+    relationship: formalizes
+    location: "Preprint dated 2 January 2027, Theorem 1.1 and Corollary 10.3"
+    note: >-
+      The formal development supplies its own proofs and finite certificates.
+      Only the two statements selected in comparator.json are claimed here.
+  - title: "Erdős Problem 170"
+    authors: ["The Formal Conjectures Authors"]
+    type: other
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/5f2098d5aa4410777edbbc2d49b5b8671eec7835/FormalConjectures/ErdosProblems/170.lean"
+    relationship: adapts
+    note: >-
+      We retain the restricted minimum, including the distance zero, and
+      specify the value of the limit by equations in place of the open answer slot.
+  - title: "A transfer theorem and an effective series for the restricted sparse-ruler constant"
+    authors: ["Anonymous"]
+    type: paper
+    id: "https://airr.science/papers/ARR-2026-3Y19VD63TP8SHBP5/versions/v1/"
+    location: "Version 1, Theorems 1.1, 5.1 and 6.1 and the printed Lean listings"
+    relationship: adapts
+    note: >-
+      We use the transfer, all-span convergence, variational characterization
+      and integer grid. The ported listings, the changes and the exact scope
+      of the manuscript's CC0 dedication are recorded in NOTICE.md.
+  - title: "On the representation of 1, 2, ..., N by differences"
+    authors: ["Paul Erdős", "I. S. Gál"]
+    type: paper
+    id: "https://users.renyi.hu/~p_erdos/1948-09.pdf"
+    location: "Proceedings, 1948, pp. 1155–1158"
+    relationship: background
+    note: "The historical convergence question is distinct from identifying the limit."
+  - title: "An improved lower bound for the minimum-autocorrelation constant"
+    authors: ["Shenai Chen", "EnHao Gu"]
+    type: paper
+    id: "https://arxiv.org/abs/2610.18888v1"
+    location: "Equations (5.4)–(5.6) and Proposition 5.2"
+    relationship: background
+    note: "Continuous comparison and the atom and gap in a trial profile."
+  - title: "Lower bound C_1c ≥ 0.410378195"
+    authors: ["SeanSagait"]
+    type: other
+    id: "https://github.com/SeanSagait/c1c-autocorrelation-certificate/tree/308005a40a6df640b4f2124ef7d812522b792f42"
+    relationship: background
+    note: "Earlier integral equation, up to normalization, and numerical work on the profile."
+  - title: "Continuous Autocorrelation Reduction for Erdős Problem #170: Formally Verified Sparse Rulers with 16|A|² ≤ 39N"
+    authors: ["Lluis Eriksson"]
+    type: paper
+    id: "https://doi.org/10.5281/zenodo.24731489"
+    relationship: background
+    note: "A related transfer and comparison with finite profiles."
+  - title: "Fourier zeros and the restricted sparse ruler constant"
+    authors: ["A. Castro Puertas"]
+    type: paper
+    id: "https://hexagonmath.org/2612.03517v2"
+    relationship: background
+    note: "Prior two-sided bounds for the squared limit."
+  - title: "Erdős Problem #170: End-to-End Lean 4 Kernel-Verified Upper Bounds for Restricted Sparse Rulers"
+    authors: ["Nicolas Fernando Martini"]
+    type: other
+    id: "https://github.com/rolottr/erdos-170-sparse-rulers/tree/46529002aa9eb167ed71b7ffe0e2e73f70f68da8"
+    relationship: adapts
+    note: "Packed arithmetic and witness checks with different parameters. The original notice credits Lluis Eriksson."
+related_formalizations:
+  - id: "https://github.com/jrusakie/erdos-170/tree/c15fa7e7dda2da1ad4c680d6236b9d93a62da6ac"
+    relationship: builds-on
+    note: "Earlier integer constructions and signed expansion by finite search."
+  - id: "https://github.com/jrusakie/erdos-170/tree/b2b41f2e5a9de7dc0a283f394e9df7194c43fa28/lean"
+    relationship: builds-on
+    note: >-
+      The December preprint's Lean package derives its analytic conclusions conditionally.
+      This interface uses the subsequent proof of the identification and equality cases.
+  - id: "https://github.com/jrusakie/erdos-170/tree/cb5380f5fffb9a82ebd4c1f68c9656136ef9ea35/verification/project"
+    relationship: builds-on
+    note: >-
+      This snapshot keeps 2725 of its 2744 Lean source files byte for byte,
+      changes nineteen and adds five. They evaluate two finite
+      certificates directly on natural numbers, with proofs that whatever is
+      accepted in this way is accepted by the original checks, and in eight
+      modules prove a step in a form that does not unfold the certified data.
+      It also adds the standalone statement and proof interface, a Lake
+      dependency lock and the comparison configuration.
+  - id: "https://airr.science/papers/ARR-2026-3Y19VD63TP8SHBP5/versions/v1/"
+    relationship: adapts
+    note: "25 Lean files ported from the printed listings and further adaptations as detailed in NOTICE.md."
+  - id: "https://github.com/google-deepmind/formal-conjectures/tree/5f2098d5aa4410777edbbc2d49b5b8671eec7835"
+    relationship: adapts
+    note: "Unmodified utility modules and library support, plus adaptations of the statement of Problem 170."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"
+    relationship: other
+    note: "Skyler Niedzielski proved existence between classical bounds. The identified value and equality case are separate claims."
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/b53502fada92950b4d4c569b907864366d2627b4/proofs/Erdos170.erdos170.lean"
+    relationship: other
+    note: "The finite-array series of jgabel27 and Codex identifies the limit by a different formula."
+  - id: "https://github.com/rolottr/erdos-170-sparse-rulers/tree/46529002aa9eb167ed71b7ffe0e2e73f70f68da8"
+    relationship: adapts
+    note: "Packed, Witness and LanesReverse adapt parts of the arithmetic checks."
+  - id: "https://github.com/lluiseriksson/erdos-170-autocorrelation/tree/5c0be5b9419ee06ef640023ea6cc2b61d3712e3d"
+    relationship: other
+    note: "Acknowledged in Martini's notice. The corresponding MIT licence is retained."
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: ["11B13", "05B10"]
+status:
+  scope: >-
+    The two compared declarations concern the exact restricted limit and the
+    minimising measures. They do not address unrestricted difference bases,
+    finite-ruler uniqueness, numerical precision or computational complexity.
+    The two intentional holes in Challenge are the statements for Comparator.
+  main_results:
+    - declaration: RestrictedRuler170.integralLimit
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: RestrictedRuler170.minimumAndEquality
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude Opus 5.5", "Anthropic Claude Opus 5.6"]
+      tool_setup: >-
+        Analytic construction, numerical checks, initial manuscript, earlier
+        Lean workflow, recovery of the printed listings, critical examination,
+        and the direct evaluation of the finite certificates with its proofs.
+    - method: agent
+      models: ["OpenAI Codex (GPT-6 family)"]
+      tool_setup: >-
+        Further mathematical arguments, Lean proofs, certificate checks,
+        formulation and testing of the comparison interface and documentation.
+  notes: >-
+    Juan Rusakiewicz Serna directed the research, set its objectives and
+    verification priorities, and takes responsibility for its publication.
+fidelity:
+  divergences: >-
+    The notation includes zero among the required distances, exactly as in
+    Formal Conjectures. This makes F(0) = 1. Both accounts specify a unique
+    triple (a,b,h) and a unique bounded Borel adjoint in the given window.
+    Here the zero extensions of h and w are explicit in the statement. The sign of h and
+    integrability are proved. The explicit neighbourhood restricts the
+    equations, not the competing measures. Some proofs and certificates differ
+    from the paper. Neither the paper's programs nor its tables are compared.
+review:
+  status: agent-reviewed
+  reviewers: ["Anthropic Claude Opus 5.6"]
+  notes: >-
+    Claude Opus 5.6, which contributed to the article and to the evaluation of
+    the certificates and did not write these statements, compared both
+    statements and every definition in them with Theorem 1.1 and
+    Corollary 10.3. Both Solution declarations were elaborated
+    locally and their axiom dependencies inspected. No determination of
+    novelty is claimed.

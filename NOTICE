@@ -1,0 +1,26 @@
+The restricted sparse-ruler constant (Erdős problem 170)
+Formalization maintained by Juan Rusakiewicz Serna
+
+Apache License, Version 2.0 applies to the author's contribution to this
+Lean project. See LICENSE. The article and the separate numerical package
+are outside this snapshot. Third-party material retains its own terms.
+
+The Formal Conjectures Authors, copyright 2024–2026. Apache 2.0.
+The support modules are unchanged. The ruler statement has been adapted.
+A support module retains credit to the Tau Ceti contributors, copyright
+2026, for adapted definitions under Apache 2.0.
+
+Anonymous, A transfer theorem and an effective series for the restricted
+sparse-ruler constant, ARR-2026-3Y19VD63TP8SHBP5, v1, 3 December 2026.
+The deposit dedicates the manuscript and metadata under CC0 1.0.
+The port uses listings printed in that manuscript. No separate software
+or data licence is asserted. See lean/PORTS.tsv.
+
+Nicolas Fernando Martini, copyright 2026. Apache 2.0.
+Proofs of packed arithmetic and certificate checks have been adapted.
+See lean/licenses/Martini-LICENSE and lean/licenses/Martini-NOTICE.
+That notice credits Lluis Eriksson, copyright 2026, under the MIT licence
+preserved in lean/licenses/Martini-LICENSE.Eriksson.
+
+See lean/NOTICE.md for revisions, changes and licence texts, and
+lean/formalization.yaml for mathematical provenance and contributions.

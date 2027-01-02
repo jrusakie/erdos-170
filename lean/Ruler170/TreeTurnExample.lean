@@ -1,0 +1,58 @@
+module
+
+public import Ruler170.TreeTurnCheck
+public import Ruler170.TreeTurnTonePilot
+public import Ruler170.TreeTurnToneExample
+
+/-!
+# The printed leaf of the round 3 report by Opus 3-2
+
+The polar input in turn_witness.py is replaced by the corresponding
+Cartesian bids. The complete comparison is decided in the kernel.
+-/
+
+@[expose] public section
+namespace Ruler170.Branches.Trees.Turn
+
+structure Registry where
+  read : ℕ → Column
+  valid : ready read
+
+def emptyTable : Registry := ⟨column,fun _ ↦ rfl⟩
+
+def Registry.put (R : Registry) {k : ℕ} {v : Column} (h : v = column k) : Registry :=
+  ⟨fun j ↦ if j = k then v else R.read j,by
+    intro j
+    by_cases c : j = k
+    · subst j
+      exact (ite_eq_left rfl).trans h
+    exact (ite_eq_right c).trans (R.valid j)⟩
+
+def firstTable : Registry :=
+  (((((((emptyTable.put ok3).put ok4).put ok8).put ok9).put ok15).put ok21).put ok34)
+
+def exampleLeaf : Leaf :=
+  ⟨4248500000000,
+    [⟨⟨3,0,0⟩,0,-80902249193216,2289550252747,73550200000000,80934640080012,0,80902249193216,2289550252747,-9885770773150,-12379348712865⟩,
+     ⟨⟨4,0,0⟩,0,-1993254926686,12022166572003,252827500000000,12186285500010,0,1993254926686,12022166572003,-109845270047955,109698425307679⟩,
+     ⟨⟨8,0,0⟩,0,43040876973453,-9169338201486,30641100000000,44006747820047,0,43040876973453,9169338201486,2891934561216,-18692557366021⟩,
+     ⟨⟨9,2550,2820⟩,77413300000000,-69483079845145,34130933654786,-69369633604380,77413300000157,69369634604380,77414,154827,8686187426395,12518050973916⟩,
+     ⟨⟨15,1695,2179⟩,22586700000000,-8087696810886,21089053491964,-19617585067913,22586700000039,19617586067913,22587,45174,2117966584097,4005781592759⟩,
+     ⟨⟨21,0,0⟩,0,-1071804282048,8262183639384,7195900000000,8331413020006,0,1071804282048,8262183639384,-609823243775,-1801704254868⟩,
+     ⟨⟨34,0,0⟩,0,-1537559858390,-591578903912,1207800000000,1647439199997,0,1537559858390,591578903912,30036330886,-591813098084⟩],
+    [⟨2,1496600000000,870000000000,510302263369⟩,
+     ⟨3,1584200000000,1231900000000,765161939722⟩,
+     ⟨4,438700000000,255900000000,211908782262⟩,
+     ⟨6,39600000000,33600000000,28254840293⟩,
+     ⟨7,565500000000,561800000000,471580883836⟩,
+     ⟨25,3601100000000,3209600000000,5375428020167⟩,
+     ⟨26,426900000000,395500000000,662556616448⟩],
+    -83421231120,-272270734643790⟩
+
+theorem printed : Proved [⟨15,1695,2179⟩,⟨9,2550,2820⟩] :=
+  Leaf.proved (L := exampleLeaf) firstTable.valid (by decide +kernel)
+
+end Ruler170.Branches.Trees.Turn
+open Ruler170.Branches.Trees.Turn
+#check printed
+#print axioms printed

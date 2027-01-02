@@ -1,0 +1,89 @@
+module
+
+public import Ruler170.GapPrimitive
+
+/-! Error de la prolongación después de multiplicar por el valor terminal de la densidad. -/
+
+@[expose] public section
+open Real MeasureTheory Set Filter
+open scoped Topology
+noncomputable section
+
+namespace Ruler170.Affine
+open Ruler170.Borel Ruler170.Spectral Ruler170.Shares Ruler170.Wirtinger.Trace
+
+open Ruler170.Localization.Drift
+namespace Spill
+
+open IntegerAxes
+namespace Gap
+
+open Stationary Stationary.Solution Enclose
+
+variable {a b : ℝ} {h w g : ℝ → ℝ} (S : Solution a b h w) (P : Variation a b h g)
+
+def chargeTail (β x : ℝ) :=
+  tip β * (tip β * (1-approx false forward dual x) +
+    β*inverse * (approx false forward yData x - approx false slope dual x))
+
+theorem error_joint {z z' v v' f f' g g' : ℝ} (a : |z| ≤ 2) (c : |v| ≤ 2)
+    (w : |z'-z| ≤ 6e-12) (l : |v'-v| ≤ 1e-12) (p : |f| ≤ 50) (q : |g| ≤ 98)
+    (i : |f'-f| ≤ 2e-12) (j : |g'-g| ≤ 4e-12) :
+    |z*(z*f+v*g)-z'*(z'*f'+v'*g')| ≤ 3e-9 := by
+  have E : |z*f+v*g| ≤ 296 := by
+    refine (abs_add_le ..).trans ?_
+    rw [abs_mul,abs_mul]
+    exact (add_le_add (mul_le_mul a p (abs_nonneg _) (by norm_num))
+      (mul_le_mul c q (abs_nonneg _) (by norm_num))).trans (by norm_num)
+  have D : |z'*f'+v'*g'-(z*f+v*g)| ≤ 4.2e-10 := by
+    rw [abs_le]
+    constructor <;> linarith only [abs_le.mp (Jets.simple a p w i),abs_le.mp (Jets.simple c q l j)]
+  rw [abs_sub_comm]
+  exact (Jets.simple a E w D).trans (by norm_num)
+
+theorem tail_error {β x : ℝ} (hβ : |β| ≤ 0.01) (hx : x ∈ Icc (1:ℝ) 1.16) :
+    |(1/a-β/a^2)*(basisOf S P β).adjusted.val x - chargeTail β x| ≤ 3e-9 := by
+  have b1 := hβ.trans (by norm_num : (0.01:ℝ) ≤ 1)
+  have u := tip_error S b1
+  have k := inverse_error S
+  have r : |1/a-β/a^2| ≤ 2 := by
+    rw [abs_le]
+    unfold tip inverse inverseSq at u
+    constructor <;> linarith only [abs_le.mp u,abs_le.mp hβ]
+  have s : |β/a| ≤ 2 := by
+    rw [← mul_one_div,abs_mul]
+    have w : |1/a| ≤ 2 := by
+      unfold inverse at k
+      rw [abs_le]
+      constructor <;> linarith only [abs_le.mp k]
+    exact (mul_le_mul b1 w (abs_nonneg _) zero_le_one).trans (by norm_num)
+  have j : |β*inverse-β/a| ≤ 1e-12 := by
+    rw [abs_sub_comm,← mul_one_div,← mul_sub,abs_mul]
+    simpa using mul_le_mul b1 k (abs_nonneg _) zero_le_one
+  have l := primal_entry S
+  have w := dual_entry S
+  have t := response_entry S P
+  have p := slope_entry S P
+  have H := hx.2.trans (by norm_num : (1.16:ℝ) ≤ 2)
+  rw [beyond_eq S P β hx,beyond,extendCalc,chargeTail,
+    show (a-β)/a^2 = 1/a-β/a^2 by have e := S.1.atom_pos; field_simp]
+  refine error_joint r s (by rwa [abs_sub_comm]) j ?_ ?_ ?_ ?_
+  · rw [abs_le]
+    constructor <;> linarith only [abs_le.mp (l.conv_bound w S.1.start x)]
+  · rw [abs_le]
+    constructor <;> linarith only [abs_le.mp (l.conv_bound t S.1.start x),
+      abs_le.mp (p.conv_bound w S.1.start x)]
+  · rw [sub_sub_sub_cancel_left]
+    exact l.conv w H
+  rw [abs_le]
+  constructor <;> linarith only [abs_le.mp (l.conv t H),abs_le.mp (p.conv w H)]
+
+end Gap
+
+end Spill
+end Ruler170.Affine
+open Ruler170.Affine.Spill
+#check @Gap.error_joint
+#check @Gap.tail_error
+#print axioms Gap.error_joint
+#print axioms Gap.tail_error

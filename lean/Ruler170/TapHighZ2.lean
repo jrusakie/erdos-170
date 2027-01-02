@@ -1,0 +1,150 @@
+module
+
+public import Ruler170.TapFive
+
+/-! Antidiagonales del vértice superior desde 512. -/
+
+@[expose] public section
+open Real MeasureTheory Set Filter
+open scoped Interval Topology
+
+namespace Ruler170.Wirtinger.Trace.Panels
+open Ruler170.Forms Ruler170.Borel Ruler170.Spectral Ruler170.Stationary
+open Ruler170.Enclose Ruler170.Exact.Short
+noncomputable section
+
+
+namespace Cubic
+
+def hiRise512 : ℕ := 0x81e4300303c607be07875ffc0f0563281df810d03bcabf20774acac0ee005181dad65d03b358be07620a940ebac9781d6300103aa0e2e074f79d40e95b0b81d18dff03a0cc5e073cfa940e70bb081ccf0650397935e072a8d040e4be8d81c8573b038e63460718314c0e273a581c3c28b03853c2a0705e7940e02aff81bf3261037c1e1606f3affc0dde49e81baa6c30373092606e18ab40dba08781b61fbd0369fd6606cf77d40d95ec081b19d570360faf206bd77940d71f4d
+def hiFall512 : ℕ := 0x81b0377b0360a83a06c1c1540d8461381b0a78f0361851e06c374940d87ba881b11113036254d606c50d640d8adee81b173f50363174206c68b8c0d8dcdc81b1d0210363cc3a06c7eeb40d9086781b225830364739606c9368c0d9308781b2740903650d2e06ca62d40d9553181b2bba1036598de06cb732c0d9765c81b2fc350366167e06cc675c0d993fe81b335b3036685e606cd3f0c0d9ae0f81b368070366e6f606cdf9ec0d9c48381b3931f0367398206ce97bc0d9d753
+
+theorem hiRise512_pair :
+    Chunk (2^30) (minusEntry 71) 512 48 hiRise512 ∧
+    Chunk (2^30) (plusEntry 71) 512 48 hiFall512 := by
+  have P : check (2^30) (minusEntry 71) 512 48 hiRise512 = true ∧
+      check (2^30) (plusEntry 71) 512 48 hiFall512 = true := by decide +kernel
+  exact ⟨checked P.1,checked P.2⟩
+
+def hiRise560 : ℕ := 0x821da2210438d40e086cc89c10cfd418218c31d042f17e20859540410a8f278213e7db042563420845ee9c10822f3820f1067041bb64a0832987c105b8ab820a3ccf0412110a081f51e4103505582056d1d0408739a080c1af4100e9f68200a15b03fede1207f8f3e40fe859381fbd99503f5508a07e5dcd40fc233281f715d703ebcb1607d2d5fc0f9c2da81f2562d03e24dca07bfdf840f7648f81ed9a9d03d8d8c207acf9940f5085681e8e33703cf6c0a079a245c0f2ae35
+def hiFall560 : ℕ := 0x81a91231035281ea06a5bd7c0d4ceb781a9cb230353f0fe06a895f40d5291181aa7e6b035554b206ab57ac0d5808f81ab2bf90356ace606ae024c0d5d52981abd3b50357f97606b095840d626d381ac759103593a3206b3110c0d6758681ad1175035a6efa06b574940d6c13681ada751035b97aa06b7bfdc0d709da81ae3711035cb41606b9f2840d74f6a81aec0a3035dc41a06bc0c4c0d791da81af43f1035ec79206be0cec0d7d12281afc0eb035fbe5206bff4040d80d38
+
+theorem hiRise560_pair :
+    Chunk (2^30) (minusEntry 71) 560 48 hiRise560 ∧
+    Chunk (2^30) (plusEntry 71) 560 48 hiFall560 := by
+  have P : check (2^30) (minusEntry 71) 560 48 hiRise560 = true ∧
+      check (2^30) (plusEntry 71) 560 48 hiFall560 = true := by decide +kernel
+  exact ⟨checked P.1,checked P.2⟩
+
+def hiRise608 : ℕ := 0x82592b1d04afd15a095a99bc12ab2328254228f04a5c1d609467de41282f1e824f1d33049bb8ba09326ef4125ada7824a1b170491b626091e6d141232dd582451c470487ba32090a787c120afae824020cf047dc4f208f6915c11e3337823b28bb0473d67e08e2b7ec11bb876823634170469eef208ceec4c1193f73823142f104600e6608bb2ebc116c832822c5553045634f208a77f6411452ba82276b49044c62ae0893de7c111df10822284df044297ae08804c2410f6d3b
+def hiFall608 : ℕ := 0x819ec859033e0d22067d11f40cfc10f819fbf73033ff8f60680e4d40d03ad181a0b1c50341db2e0684a4740d0b22981a19f3d0343b3ae068850840d1270e81a287c90345824a068be8c40d1997681a36b57034746e2068f6ce40d2095781a449d50349014e0692dc9c0d276a981a5232d034ab166069637940d2e16181a5f74d034c570606997d940d3497781a6c625034df20a069cae3c0d3aee181a78f9f034f824a069fc9540d4119581a853ab035107a206a2ce7c0d4718a
+
+theorem hiRise608_pair :
+    Chunk (2^30) (minusEntry 71) 608 48 hiRise608 ∧
+    Chunk (2^30) (plusEntry 71) 608 48 hiFall608 := by
+  have P : check (2^30) (minusEntry 71) 608 48 hiRise608 = true ∧
+      check (2^30) (plusEntry 71) 608 48 hiFall608 = true := by decide +kernel
+  exact ⟨checked P.1,checked P.2⟩
+
+def hiRise656 : ℕ := 0x82967925052a5c4a0a4f8d341494c4f82914e190520077a0a3ae634146b7c2828c25a70515b7e60a2649ac14424868286ffd9050b6da20a11b7d414192a18281dcbf050128ca09fd30e413f021b827cbc6304f6e97a09e8b50c13c72fa82779ed504ecafc609d4447c139e5448272842104e27bce09bfdf741375900826d6c5304d84daa09ab861c134ce338268577904ce2572099738ac13244e58263459d04c403420982f75412fbd1c825e36d104b9e732096ec24c12d36df
+def hiFall656 : ℕ := 0x8191d8e3032447ea0649bb1c0c95cad819303b303269b92064e5e8c0c9f09e81942a950328e75e0652f2240ca829181954d7b032b2b26065775ac0cb127f81966c53032d66c6065be8cc0cba05f81978707032f9a1a06604b440cc2c2781989d890331c4fe06649cc40ccb5ce8199afc50333e74e0668dd0c0cd3d4c819abda9033600e2066d0bd40cdc297819bc7230338119e067128c40ce45a6819ccc1f033a1952067533a40cec670819dcc8d033c17e206792c240cf44eb
+
+theorem hiRise656_pair :
+    Chunk (2^30) (minusEntry 71) 656 48 hiRise656 ∧
+    Chunk (2^30) (plusEntry 71) 656 48 hiFall656 := by
+  have P : check (2^30) (minusEntry 71) 656 48 hiRise656 = true ∧
+      check (2^30) (plusEntry 71) 656 48 hiFall656 = true := by decide +kernel
+  exact ⟨checked P.1,checked P.2⟩
+
+def hiRise704 : ℕ := 0x82d535c305a7c80a0b4a499c168a07382cfef87059d3c8e0b35349c165fe1282caab450592b50e0b20279c1635cb482c5690d058831a20b0b22e4160bc6082c028eb057db26e0af6269415e1d1b82baeaeb057337860ae132f415b7eed82b5af1d0568c1060acc482c158e1dc82b0758d055e4f060ab7667c15645f082ab3e470553e1a60aa28e14153ab2d82a60959054978fa0a8dbf1c151119c82a0d6d1053f15220a78f9dc14e7942829ba6bb0534b6320a643e7c14be226
+def hiFall704 : ℕ := 0x8182beb50306283a060da54c0c1df2c8184132b0308cf9a0612f0f40c2883e81856487030b70c20618301c0c32fbc8186b2b9030e0b8a061d62740c3d5a08187fdaf03109fd2062287bc0c479de8189455903132d7a06279fac0c51c71818a89a30315b45a062caa040c5bd4e818bca7f031834560631a67c0c65c6c818d07db031aad4a063694cc0c6f9c4818e41a5031d1f0e063b74b40c7954c818f77cb031f8982064045ec0c82efc8190aa3b0321ec82064508240c8c6ca
+
+theorem hiRise704_pair :
+    Chunk (2^30) (minusEntry 71) 704 48 hiRise704 ∧
+    Chunk (2^30) (plusEntry 71) 704 48 hiFall704 := by
+  have P : check (2^30) (minusEntry 71) 704 48 hiRise704 = true ∧
+      check (2^30) (plusEntry 71) 704 48 hiFall704 = true := by decide +kernel
+  exact ⟨checked P.1,checked P.2⟩
+
+def hiRise752 : ℕ := 0x83150793062762020c496a0c188820c830fadc5061caf0e0c340574185d5a4830a554b0611fec60c1ea64c18329eb8304fe350607514e0c094cc41807ee982ffa88d05fca6be0bf3f92417dd4a582fa546505f1ff320bdeab9417b2b2582f501cb05e75aca0bc9645c178827182efb0cb05dcb99a0bb423a4175da9082ea617305d21bc60b9ee9ac173338882e513d305c781620b89b6ac1708d6182dfc7f705bcea920b748adc16de82182da7ded05b2576a0b5f666c16b43d0
+def hiFall752 : ℕ := 0x8171eeb302e4982e05caa55c0b983388173636502e7806a05d0737c0ba3cb08174d5bf02ea63ea05d638140baf4f7817645b102ed429605dbf2f40bbac048177b32b02f01c4a05e1a3d40bc61cf81791e1d02f2f0e605e74a7c0bd1650817a867902f5c04e05ece6a40bdc980817bec2d02f88a5e05f278140be7b56817d4f2b02fb4ef605f7fe840bf2bcb817eaf6102fe0dfa05fd79b40bfdad681800cc10300c74a0602e9640c088708181673703037abe06084d5c0c1348f
+
+theorem hiRise752_pair :
+    Chunk (2^30) (minusEntry 71) 752 48 hiRise752 ∧
+    Chunk (2^30) (plusEntry 71) 752 48 hiFall752 := by
+  have P : check (2^30) (minusEntry 71) 752 48 hiRise752 = true ∧
+      check (2^30) (plusEntry 71) 752 48 hiFall752 = true := by decide +kernel
+  exact ⟨checked P.1,checked P.2⟩
+
+def hiRise800 : ℕ := 0x835590b106a86e920d4b77a41a8c24983502b49069da4120d35e34c1a60fd4834ac6890692daea0d2051b41a35db88345627f068813360d0ac3141a0abfc833fff3b067d4d160cf537a419dfaa9833a9ccb067288a20cdfaf9c19b49c583353b3d0667c5fa0cca2b3c1989957832fda9f065d053a0cb4aab4195e966832a7aff065246820c9f2e4c19339fb83251c6d064789e60c89b6341908b1c831fbef5063ccf8a0c7442a418ddccf831a62a90632178a0c5ed3dc18b2f1d
+def hiFall800 : ℕ := 0x815fd4b902c06fe605826c540b07f0d8161610702c387b205889a440b144968162ebad02c69c26058ec1740b209458164749d02c9ad260594e1ac0b2cd148165fbc702ccba92059afabc0b38ffb8167811f02cfc45605a10c640b451f38169049702d2ca4e05a716640b512f5816a861f02d5cc6205ad188c0b5d2fa816c05a702d8ca6e05b3129c0b691fb816d832302dbc45e05b9045c0b74fef816efe8302deba0a05beed940b80ccf817077b902e1ab5a05c4cdfc0b8c895
+
+theorem hiRise800_pair :
+    Chunk (2^30) (minusEntry 71) 800 48 hiRise800 ∧
+    Chunk (2^30) (plusEntry 71) 800 48 hiFall800 := by
+  have P : check (2^30) (minusEntry 71) 800 48 hiRise800 = true ∧
+      check (2^30) (plusEntry 71) 800 48 hiFall800 = true := by decide +kernel
+  exact ⟨checked P.1,checked P.2⟩
+
+def hiRise848 : ℕ := 0x83967025072a2bde0e4eeee41c930c083910749071f5a1e0e394b5c1c67c4f838b9e650714885a0e23a7dc1c3c7df8386358b0709b6ae0e0e04941c1137a8380ccc706fee5360df861cc1be5f26837b642906f414120de2bfb41bbaae98375fbbf06e9435a0dcd1e841b8f6cc8370939706de73320db77e841b642d6836b2bc106d3a3b20da1dfdc1b38f0e8365c44906c8d4f60d8c42d41b0db7b83605d3f06be071e0d76a7a41ae2824835af6b306b33a4a0d610e7c1ab7511
+def hiFall848 : ℕ := 0x814cd31b029a74720536851c0a70421814e6f31029dac1a053cf3640a7d1ca81500a3f02a0e1ae05435d740a89ee98151a43502a4150e0549c3140a96b7881533d0b02a746220550240c0aa37718154d4af02aa74d2055680340ab02ce81566b1902ada102055cd74c0abcd888158003902b0ca96056329240ac97988159940302b3f17a0569758c0ad60f8815b266702b7158e056fbc440ae29a0815cb75b02ba36ba0575fd1c0aef18c815e46d102bd54e2057c37dc0afb8b2
+
+theorem hiRise848_pair :
+    Chunk (2^30) (minusEntry 71) 848 48 hiRise848 ∧
+    Chunk (2^30) (plusEntry 71) 848 48 hiFall848 := by
+  have P : check (2^30) (minusEntry 71) 848 48 hiRise848 = true ∧
+      check (2^30) (plusEntry 71) 848 48 hiFall848 = true := by decide +kernel
+  exact ⟨checked P.1,checked P.2⟩
+
+def hiRise896 : ℕ := 0x83d712e107ab82fa0f51c22c1e9900783d1d00307a100b60f3cb4e41e6ea3883cc7b27079643a20f2721cc1e4378583c71599078b783e0f118a6c1e1848783c1af790780abb60efbf0d41ded14383bc48d10775de260ee6553c1dc1dc183b6e1b1076b0fae0ed0b7dc1d96a0883b17a25076040660ebb18f41d6b61f83ac123d0755706e0ea578b41d4020e83a6aa09074a9fe20e8fd7541d14ddb83a14195073fcede0e7a351c1ce998d839bd8ef0734fd7e0e6492341cbe52d
+def hiFall896 : ℕ := 0x813932dd02733cfe04e8291c09d3b19813ae24502769cea04eee61c09e1160813c8bcb0279e99a04f5771c09ee35b813e2fa1027d30fe04fc055409fb510813fd2e50280773a0502912c0a086788141758b0283bc3605091a840a1578d814317890286ffda050fa11c0a228498144b8d5028a4212051624cc0a2f8a78146595f028d82c6051ca5640a3c8a08147f91d0290c1da052322b40a49830814998050293ff3605299c8c0a5674e814b360702973ac6053012c40a635f6
+
+theorem hiRise896_pair :
+    Chunk (2^30) (minusEntry 71) 896 48 hiRise896 ∧
+    Chunk (2^30) (plusEntry 71) 896 48 hiFall896 := by
+  have P : check (2^30) (minusEntry 71) 896 48 hiRise896 = true ∧
+      check (2^30) (plusEntry 71) 896 48 hiFall896 = true := by decide +kernel
+  exact ⟨checked P.1,checked P.2⟩
+
+def hiRise944 : ℕ := 0x841875d5082e1bfe10569a9420a1fe38412d9630822e6f21040382c207548c840d449f0817c1421029f4742048d098407b783080caad61013cf3c201c955840231ff0801a39e0ffdc8541ff096a83fcb40d07f6ab7e0fe7df9c1fc4d4483f73da307ebc2660fd214ec1f994dd83f1ceb307e0e8420fbc68141f6e03083ec673507d61cfa0fa6d8f41f42f3983e7071d07cb607e0f91675c1f181f183e1ae6507c0b2b60f7c131c1eed85483dc5cff07b613920f66dc1c1ec325d
+def hiFall944 : ℕ := 0x8125aa8f024c1ef60499d2240936cdd81273f0f024f490e04a0288409437ef8128d5bf0252778204a6879c0950418812a6e9d0255aa5604acef7c095d15a812c09ad0258e19604b3602c0969fb7812da6f5025c1d4204b9d9bc0976f30812f4677025f5d6204c05c340983fc78130e8350262a1fa04c6e7ac099117d81328c310265eb1604cd7c1c099e45481343271026938b604d419a409ab84e8135daf5026c8ae204dac04c09b8d6c813785c3026fe1a204e1701409c63af
+
+theorem hiRise944_pair :
+    Chunk (2^30) (minusEntry 71) 944 48 hiRise944 ∧
+    Chunk (2^30) (plusEntry 71) 944 48 hiFall944 := by
+  have P : check (2^30) (minusEntry 71) 944 48 hiRise944 = true ∧
+      check (2^30) (plusEntry 71) 944 48 hiFall944 = true := by decide +kernel
+  exact ⟨checked P.1,checked P.2⟩
+
+def hiRise992 : ℕ := 0x844673310889f722110e11d422106eb844097bb087e443e10f6b40c21e1c34843ac44d0872a16210df765421b357b8434f8d908670e7610c8586c21852bc842f3557085b8b6210b15a2c21573f1842979b908501816109a7b7421299158423c5f50844b47e1083bc0c20fc222841e1a030839607a106d1bd420cef13
+def hiFall992 : ℕ := 0x8119537f0233685a046853f408d3af6811ad70102367066046e662408dfd7f811c5c9702397ca2047480b408ec114811de447023c8d0e047aa3a408f85b6811f6e13023fa1b60480cf140904b678120f9fd0242ba9a048702fc0911229812288090245d7c2048d3f6c091d9fc812418390248f9360493847c092a2e2
+
+theorem hiRise992_pair :
+    Chunk (2^30) (minusEntry 71) 992 32 hiRise992 ∧
+    Chunk (2^30) (plusEntry 71) 992 32 hiFall992 := by
+  have P : check (2^30) (minusEntry 71) 992 32 hiRise992 = true ∧
+      check (2^30) (plusEntry 71) 992 32 hiFall992 = true := by decide +kernel
+  exact ⟨checked P.1,checked P.2⟩
+
+def hiMinus2 : ℕ :=
+  (splice (2*2^30) 240 (splice (2*2^30) 96 (splice (2*2^30) 48 hiRise512 hiRise560) (splice (2*2^30) 48 hiRise608 (splice (2*2^30) 48 hiRise656 hiRise704))) (splice (2*2^30) 144 (splice (2*2^30) 48 hiRise752 (splice (2*2^30) 48 hiRise800 hiRise848)) (splice (2*2^30) 48 hiRise896 (splice (2*2^30) 48 hiRise944 hiRise992))))
+
+theorem hiMinus2_ok : Chunk (2^30) (minusEntry 71) 512 512 hiMinus2 :=
+  (Chunk.join (n := 240) (m := 272) (s := 512) (by decide) (Chunk.join (n := 96) (m := 144) (s := 512) (by decide) (Chunk.join (n := 48) (m := 48) (s := 512) (by decide) hiRise512_pair.1 hiRise560_pair.1) (Chunk.join (n := 48) (m := 96) (s := 608) (by decide) hiRise608_pair.1 (Chunk.join (n := 48) (m := 48) (s := 656) (by decide) hiRise656_pair.1 hiRise704_pair.1))) (Chunk.join (n := 144) (m := 128) (s := 752) (by decide) (Chunk.join (n := 48) (m := 96) (s := 752) (by decide) hiRise752_pair.1 (Chunk.join (n := 48) (m := 48) (s := 800) (by decide) hiRise800_pair.1 hiRise848_pair.1)) (Chunk.join (n := 48) (m := 80) (s := 896) (by decide) hiRise896_pair.1 (Chunk.join (n := 48) (m := 32) (s := 944) (by decide) hiRise944_pair.1 hiRise992_pair.1))))
+
+def hiPlus2 : ℕ :=
+  (splice (2*2^30) 240 (splice (2*2^30) 96 (splice (2*2^30) 48 hiFall512 hiFall560) (splice (2*2^30) 48 hiFall608 (splice (2*2^30) 48 hiFall656 hiFall704))) (splice (2*2^30) 144 (splice (2*2^30) 48 hiFall752 (splice (2*2^30) 48 hiFall800 hiFall848)) (splice (2*2^30) 48 hiFall896 (splice (2*2^30) 48 hiFall944 hiFall992))))
+
+theorem hiPlus2_ok : Chunk (2^30) (plusEntry 71) 512 512 hiPlus2 :=
+  (Chunk.join (n := 240) (m := 272) (s := 512) (by decide) (Chunk.join (n := 96) (m := 144) (s := 512) (by decide) (Chunk.join (n := 48) (m := 48) (s := 512) (by decide) hiRise512_pair.2 hiRise560_pair.2) (Chunk.join (n := 48) (m := 96) (s := 608) (by decide) hiRise608_pair.2 (Chunk.join (n := 48) (m := 48) (s := 656) (by decide) hiRise656_pair.2 hiRise704_pair.2))) (Chunk.join (n := 144) (m := 128) (s := 752) (by decide) (Chunk.join (n := 48) (m := 96) (s := 752) (by decide) hiRise752_pair.2 (Chunk.join (n := 48) (m := 48) (s := 800) (by decide) hiRise800_pair.2 hiRise848_pair.2)) (Chunk.join (n := 48) (m := 80) (s := 896) (by decide) hiRise896_pair.2 (Chunk.join (n := 48) (m := 32) (s := 944) (by decide) hiRise944_pair.2 hiRise992_pair.2))))
+
+end Cubic
+
+end
+
+end Ruler170.Wirtinger.Trace.Panels
+open Ruler170.Wirtinger.Trace.Panels
+#check @Cubic.hiMinus2_ok
+#check @Cubic.hiPlus2_ok
+#print axioms Cubic.hiMinus2_ok
+#print axioms Cubic.hiPlus2_ok
