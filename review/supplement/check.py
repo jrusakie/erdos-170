@@ -68,7 +68,7 @@ def run(project,vendor,work,toolchain,nanoda):
     need(len(receipt.controls(report))==16,'report controls')
     receipt.raw(work,report)
     write_json(work/'report.json',report)
-    print('SUPPLEMENT PASS 911 170 195 119629',sha(work/'report.json'),flush=True)
+    print('SUPPLEMENT PASS 911 170 195 120180',sha(work/'report.json'),flush=True)
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

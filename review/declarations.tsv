@@ -71,11 +71,11 @@ Ruler170.Stationary.defect	Ruler170.Window	45	def	primary	legacy	CQP
 Ruler170.Stationary.Solution	Ruler170.Window	49	def	primary	legacy	CQP
 Ruler170.Stationary.Value	Ruler170.Window	53	def	primary	legacy	CQP
 Ruler170.Stationary.mass	Ruler170.Window	47	def	primary	legacy	CQP
-Ruler170.Exact.Short.answer	Ruler170.ExactOutput	29	def	primary	current	CQP
+Ruler170.Exact.Short.answer	Ruler170.ExactOutput	40	def	primary	current	CQP
 Ruler170.Exact.Short.seed	Ruler170.ExactInitial	16	def	primary	current	CQP
 Ruler170.Exact.Short.input	Ruler170.ExactInput	15	def	primary	current	0
-Ruler170.Exact.Short.term	Ruler170.ExactOutput	27	def	primary	current	CQP
-Ruler170.Exact.Short.bit	Ruler170.ExactOutput	25	def	primary	current	CQP
+Ruler170.Exact.Short.term	Ruler170.ExactOutput	38	def	primary	current	CQP
+Ruler170.Exact.Short.bit	Ruler170.ExactOutput	36	def	primary	current	CQP
 Ruler170.Exact.Short.entry	Ruler170.ExactOutput	20	def	primary	current	CQP
 Ruler170.Exact.Short.value	Ruler170.ExactOutput	18	def	primary	current	CQP
 Ruler170.Exact.Short.withFallback	Ruler170.FocusDetermination	21	def	primary	current	CQP
@@ -162,7 +162,7 @@ SparseRulers.feasible_to_rulers	Transfer	28	thm	primary	legacy	CQP
 SparseRulers.Reference.eventually_product	AllSpans	94	thm	primary	legacy	CQP
 SparseRulers.Reference.rulerConstant_le_mass	AllSpans	194	thm	primary	legacy	CQP
 SparseRulers.Reference.measure_of_ruler	Variational	29	thm	primary	legacy	CQP
-Ruler170.Focus.Lite.to_five	Ruler170.FocusCover	75	thm	primary	current	CQP
+Ruler170.Focus.Lite.to_five	Ruler170.FocusCover	76	thm	primary	current	CQP
 Erdos170.erdos170.marked_lower	Ruler170.TinyResult	25	thm	primary	current	CQP
 Ruler170.Stationary.Solution.h_top	Ruler170.TraceAdjointBounds	80	thm	primary	current	CQP
 Ruler170.value_eq	Ruler170.Digits	77	thm	primary	legacy	CQP

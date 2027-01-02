@@ -20,9 +20,13 @@ def budget (t : ℝ) :=
   ((1+t)*1.596 + (1+2*t)*4*H + 400*(loss H t + 0.000002)) +
   ((1+t)*(1.596-0.5344) + 400*(loss H t + 0.000002) + 3.192)
 
-theorem table (k : Side) {d t L : ℝ} (s : 0 ≤ t) (u : t ≤ 0.096)
-    (e : H+2*d ≤ (1+t)*H) (c : budget t ≤ L) :
-    Oscillation k seed.val d L := by
+/-- The table for any function with the two local bounds. -/
+theorem table_of {f : ℝ → ℝ} (k : Side) {d t L : ℝ} (s : 0 ≤ t) (u : t ≤ 0.096)
+    (e : H+2*d ≤ (1+t)*H) (c : budget t ≤ L)
+    (near : ∀ x y, |y-x| ≤ (1+t)*H → x ≤ 1 → y ≤ 1 → |f y - f x| ≤ cost H t x)
+    (far : ∀ (i j : Idx) (y : ℝ), |y-(node i+node j)| ≤ (1+t)*H →
+      |f y - f (node i+node j)| ≤ cost H t (node i+node j) + both i j) :
+    Oscillation k f d L := by
   refine ⟨fun i j ↦ cost H t (Mesh.diff k (node i) (node j)) +
       (cost H t (node i + node j) + both i j),?_,?_⟩
   · intro i
@@ -38,12 +42,18 @@ theorem table (k : Side) {d t L : ℝ} (s : 0 ≤ t) (u : t ≤ 0.096)
   have F : |x+y-(node i+node j)| ≤ (1+t)*H := by
     exact abs_le.mpr ⟨by linarith only [m,l,e],by linarith only [n,r,e]⟩
   have C := difference k i j
-  have D := smooth H_pos s (u.trans (by norm_num : (0.096:ℝ) ≤ 1)) _ _ E
+  have D := near _ _ E
     (C.trans (by norm_num)) (by linarith only [C,(abs_le.mp (E.trans (radius u))).2])
-  have A := sum_charge s u i j (x+y) F
+  have A := far i j (x+y) F
   unfold Mesh.sample Mesh.kernel
   rw [add_sub_add_comm]
   exact (abs_add_le _ _).trans (add_le_add D A)
+
+theorem table (k : Side) {d t L : ℝ} (s : 0 ≤ t) (u : t ≤ 0.096)
+    (e : H+2*d ≤ (1+t)*H) (c : budget t ≤ L) :
+    Oscillation k seed.val d L :=
+  table_of k s u e c (smooth H_pos s (u.trans (by norm_num : (0.096:ℝ) ≤ 1)))
+    (fun i j y ↦ sum_charge s u i j y)
 
 theorem fixed (k : Side) : Oscillation k seed.val 0 5.86 :=
   table (t:=0) k le_rfl (by norm_num) (by norm_num) (by norm_num [budget,loss,H,dx,b₀])

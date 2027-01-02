@@ -2,6 +2,7 @@ module
 
 public import Ruler170.FocusBegin
 public import Ruler170.FocusInvoice
+public import Ruler170.FocusQuick
 
 /-! Sustitución de una cara angular por el rayo común de dos hijos.
 El signo del determinante decide en qué dirección se continúa. -/
@@ -23,7 +24,7 @@ def Desk.bad (w : Win) (s : Desk) : Bool :=
 /-- Una trayectoria finita. Los objetos que certifican los enlaces pueden
 quedar ocultos dentro de los teoremas de cada paquete. -/
 inductive Journey : Page → Page → Prop
-  | block {a b : Page} {l : List Move} (ok : Move.link a b l = true) : Journey a b
+  | block {a b : Page} {l : List Move} (ok : Quick.link a b l = true) : Journey a b
   | trans {a b c : Page} (x : Journey a b) (y : Journey b c) : Journey a c
 
 inductive Closed : Page → Prop

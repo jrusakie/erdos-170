@@ -1,6 +1,6 @@
 # Verification of the restricted sparse-ruler result
 
-The [definitions](../lean/Ruler170/FocusQuestion.lean), the [window](../lean/Ruler170/Window.lean) and the [main theorem](../lean/Ruler170/FocusDetermination.lean) specify the answer to problem 170. The [table of results](../CLAIMS.md) links each statement to its evidence. Each record below concerns the exact source inventory and the computations listed for its stage. A reader can [repeat them locally](../REPRODUCIBILITY.md) without a GitHub account or an author-operated runner.
+The [definitions](../lean/Ruler170/FocusQuestion.lean), the [window](../lean/Ruler170/Window.lean) and the [main theorem](../lean/Ruler170/FocusDetermination.lean) specify the answer to problem 170. The [table of results](../CLAIMS.md) links each statement to its evidence. Each record below concerns the exact source inventory and the computations listed for its stage. A reader can [repeat them locally](../REPRODUCIBILITY.md) without a GitHub account.
 
 The source check also constructs the six negative tests of the finite weight criterion from [the positive specification](drivers/checks/lean/WeightSpec.lean). It compares the [altered file](drivers/checks/lean/WeightAltered.lean) byte for byte and checks the six expected error locations. The Lean stage then requires rejection at those locations.
 
@@ -8,7 +8,7 @@ The source check also constructs the six negative tests of the finite weight cri
 
 | Stage | What is required | Earlier records |
 |---|---|---|
-| `lean` | A new Nanoda build, checked dependency archives, 2,744 new project compilations, 13,720 file comparisons, statement and input checks, rejection tests and 2,744 ordinary kernel replays | None |
+| `lean` | A new Nanoda build, checked dependency archives, 2,749 new project compilations, 13,745 file comparisons, statement and input checks, rejection tests and 2,749 ordinary kernel replays | None |
 | `independent` | Source recovery, document checks and direct reading of the seven signs, an interpreted evaluation, standalone decimal calculations, declaration and axiom checks, the 16 theorems of [Article.lean](Article.lean), three exports, structural comparisons, rejection tests and Nanoda | `lean` |
 | `arithmetic` | 163 validation steps, 527 comparisons, 2 generators, comparison of 367 further files, deliberate corruptions, a separate 18-stage calculation, and checks of directed bounds, matrices and polynomial data | None |
 | `fresh` | A single `leanchecker -v --fresh Ruler170.WeightLimit` replay starting in a fresh environment, with input and file checks before and after | All three above |
@@ -24,7 +24,7 @@ The [finite reading](digit_check.py) checks all eight numerators and the seven c
 
 The [interpreter check](evaluator.py) runs [`calculate`](../lean/Ruler170/RapidEmit.lean#L87) on each precision from 0 through 247 bits. For this range the definition returns the same [rational number](../lean/Ruler170/RapidAmount.lean#L13). The reader checks the numerator and denominator at both ends, compares all 248 outputs with the rational and tests a perturbation of one unit in its last decimal place. These are execution tests of the first branch. The kernel proof of the error bound covers both branches. The calculation of 100 decimal places uses the separate interval program.
 
-The [declaration list](declarations.tsv) includes the module, line number, kind, role, coverage and transitive axiom set for 911 selected names. The letters `C`, `Q` and `P` denote `Classical.choice`, `Quot.sound` and `propext`. A `0` indicates no axioms. The main and supplementary exports have 170 and 195 roots. They cover 117,738 and 67,271 declarations respectively, including 65,380 common declarations. Their union has 119,629 distinct declarations. See [the supplementary inventory](supplement/README.md) for the selection rule and the difference between checking the raw logs and checking the compact report.
+The [declaration list](declarations.tsv) includes the module, line number, kind, role, coverage and transitive axiom set for 911 selected names. The letters `C`, `Q` and `P` denote `Classical.choice`, `Quot.sound` and `propext`. A `0` indicates no axioms. The main and supplementary exports have 170 and 195 roots. They cover 118,289 and 67,271 declarations respectively, including 65,380 common declarations. Their union has 120,180 distinct declarations. See [the supplementary inventory](supplement/README.md) for the selection rule and the difference between checking the raw logs and checking the compact report.
 
 The [article check](article.py) concerns [Article.lean](Article.lean), which proves 16 results of the article from the project, in the notation of the article and with the hypotheses printed there. Lean compiles the file, and the axioms of its theorems are compared with the three permitted ones. LeanChecker replays the compiled module. One statement is then altered at a time, and Lean must reject each of the 16 copies inside the altered theorem and accept the other 15 theorems. The theorems are exported with all their dependencies and read by Nanoda, which also prints their statements. A prefix of that export with a changed type or a changed proof must be rejected.
 
@@ -40,11 +40,11 @@ In `arithmetic.json`, `identical` and `timing_only` count the 367 derived files.
 
 ## Reading an authenticated run
 
-The [workflow](../.github/workflows/verify.yml) binds the source inventory to the Git commit. The computations run on an isolated machine operated by the author. For each stage a single-job runner sends a request restricted to the expected source, run, attempt and stage through [the relay](relay.sh). A local supervisor runs [the same driver](run.py) available to the reader. Each observation window follows the same process. Splitting the observation into windows does not split the proof.
+The [workflow](../.github/workflows/verify.yml) binds the source inventory to the Git commit. Every job runs on a standard GitHub-hosted runner with Ubuntu 24.04. For each stage [one script](hosted.sh) installs the pinned Lean release and Python packages and runs [the same driver](run.py) available to the reader. The working directory passes from one job to the next as an artifact of the run. Its SHA-256 digest is an output of the job that wrote it, and the next job compares that digest before unpacking.
 
-After a computation, a separate GitHub-hosted job checks the returned pack against the source commit, the run identifier and its prerequisite packs. It then issues an artifact attestation for the pack it read, which records the repository, workflow, source revision and file digest of that audit. [REPRODUCIBILITY.md](../REPRODUCIBILITY.md) gives the commands to run the computations themselves on another machine.
+After a computation, a separate job checks the pack against the source commit, the run identifier and its prerequisite packs. It then issues an artifact attestation for the pack it read, which records the repository, workflow, source revision and file digest of that audit. [REPRODUCIBILITY.md](../REPRODUCIBILITY.md) gives the commands to run the computations themselves on another machine.
 
-Use the [Actions list](https://github.com/jrusakie/erdos-170/actions/workflows/verify.yml?query=branch%3Averification%2Fedition-4) and select the successful run for the **exact** commit being examined. Start from a clean clone of the release tag, `git clone --branch certificate-v4.1.0 https://github.com/jrusakie/erdos-170.git`, because `main` may include later corrections to the documents. With authenticated GitHub CLI access, set `RUN` to the numeric run identifier. With a matching set of five published packs, the download step can be omitted. Repository artifacts on Actions have a limited lifetime.
+Use the [Actions list](https://github.com/jrusakie/erdos-170/actions/workflows/verify.yml?query=branch%3Averification%2Fedition-4.2) and select the successful run for the **exact** commit being examined. Start from a clean clone of the release tag, `git clone --branch certificate-v4.2.0 https://github.com/jrusakie/erdos-170.git`, because `main` may include later corrections to the documents. With authenticated GitHub CLI access, set `RUN` to the numeric run identifier. With a matching set of five published packs, the download step can be omitted. Repository artifacts on Actions have a limited lifetime.
 
 ```sh
 set -eu
@@ -60,13 +60,13 @@ do
   gh attestation verify "../records-170/erdos170-$stage.tar.gz" \
     --repo "$repo" --deny-self-hosted-runners \
     --signer-workflow "$repo/.github/workflows/verify.yml" \
-    --source-ref refs/heads/verification/edition-4 --source-digest "$commit"
+    --source-ref refs/heads/verification/edition-4.2 --source-digest "$commit"
 done
 python3.12 -IB review/audit.py --folder ../records-170 --stage close \
   --commit "$commit" --run "$RUN"
 ```
 
-The flag `--deny-self-hosted-runners` concerns the **signing job**. Check the attestation's invocation identifier as well as the commit and the digest when tracing a particular run. [The archive reader](audit.py) extracts only ordinary files in a new temporary directory. It uses verification programs from the chosen source tree, never programs from the downloaded records.
+The flag `--deny-self-hosted-runners` concerns the **signing job**. The workflow requests a GitHub-hosted runner for every other job as well. Check the attestation's invocation identifier as well as the commit and the digest when tracing a particular run. [The archive reader](audit.py) extracts only ordinary files in a new temporary directory. It uses verification programs from the chosen source tree, never programs from the downloaded records.
 
 ## Data retained
 

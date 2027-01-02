@@ -93,9 +93,23 @@ def books : List Fact → Ledger
   | [] => fun _ ↦ -2*R
   | a::t => fun w ↦ if w = a.w then a.value else books t w
 
+namespace Packet
+
+def point (x i : Nat) := ((x >>> (48*i)) % 2^48 : Nat)
+
+def zone (u : Nat) : Zone :=
+  ⟨point u 0,point u 1,⟨(point u 2 : Int)-R,(point u 3 : Int)-R⟩,
+    ⟨(point u 4 : Int)-R,(point u 5 : Int)-R⟩⟩
+
+end Packet
+
+/-- Las 80 zonas van en un solo entero, con 288 bits cada una. -/
 structure Page where
-  entries : Nat → Zone
+  code : Nat
   notes : List Fact
+
+def Page.entries (p : Page) (i : Nat) : Zone :=
+  if i = 0 then freeZone else Packet.zone (p.code >>> (288*(i-1)))
 
 def Page.desk (p : Page) : Desk :=
   ⟨fun i ↦ if i < 81 then p.entries i else freeZone, books p.notes⟩
@@ -106,26 +120,6 @@ def Page.matches (p : Page) (s : Desk) :=
   (List.range 81).all (fun i ↦ same (s.A i) (p.entries i)) &&
     p.notes.all (fun a ↦ decide (a.value ≤ s.l a.w))
 
-structure Move where
-  act : News
-  row : Row
-
-namespace Move
-
-def ok (m : Move) (s : Desk) :=
-  m.act.accept s.A (m.row.bid s.A s.l) && m.row.test s.A s.l m.act.target
-
-def apply (m : Move) (s : Desk) : Desk := ⟨m.act.zones s.A,m.act.books s.l⟩
-
-def replay (endTest : Desk → Bool) : List Move → Desk → Bool
-  | [],s => endTest s
-  | m::t,s => m.ok s && replay endTest t (m.apply s)
-
-def link (a b : Page) (l : List Move) := replay b.matches l a.desk
-
-def voidAt (k : Nat) (s : Desk) := decide ((s.A k).h < (s.A k).l)
-
-end Move
 namespace Packet
 
 def field (u i : Nat) : Nat := (u >>> (64*i)) % (2^64)
@@ -154,17 +148,42 @@ def items : Nat → Nat → List Item
         (field u 6) (field u 7) :: items n (u >>> 512)
     else .use (win (k-8192)) (field u 1) :: items n (u >>> 128)
 
-def row (x y : Nat) (l r : Int) (a b : Nat) : Row :=
-  ⟨modes (field x 0) (x >>> 64),items (field y 0) (y >>> 64),l,r,a,b⟩
+/-- Una fila empaquetada: los modos en `x` y los sumandos en `y`. -/
+structure Sheet where
+  x : Nat
+  y : Nat
+  l : Int
+  r : Int
+  a : Nat
+  b : Nat
 
-def point (x i : Nat) := ((x >>> (48*i)) % 2^48 : Nat)
+def Sheet.unpack (s : Sheet) : Row :=
+  ⟨modes (field s.x 0) (s.x >>> 64),items (field s.y 0) (s.y >>> 64),s.l,s.r,s.a,s.b⟩
 
-def zone (u : Nat) : Zone :=
-  ⟨point u 0,point u 1,⟨(point u 2 : Int)-R,(point u 3 : Int)-R⟩,
-    ⟨(point u 4 : Int)-R,(point u 5 : Int)-R⟩⟩
-
-def page (u : Nat) (L : List Fact) : Page :=
-  ⟨fun i ↦ if i = 0 then freeZone else zone (u >>> (288*(i-1))), L⟩
+def row (x y : Nat) (l r : Int) (a b : Nat) : Sheet := ⟨x,y,l,r,a,b⟩
+def page (u : Nat) (L : List Fact) : Page := ⟨u,L⟩
 
 end Packet
+
+structure Move where
+  act : News
+  row : Packet.Sheet
+
+namespace Move
+
+def ok (m : Move) (s : Desk) :=
+  m.act.accept s.A (m.row.unpack.bid s.A s.l) && m.row.unpack.test s.A s.l m.act.target
+
+def apply (m : Move) (s : Desk) : Desk := ⟨m.act.zones s.A,m.act.books s.l⟩
+
+def replay (endTest : Desk → Bool) : List Move → Desk → Bool
+  | [],s => endTest s
+  | m::t,s => m.ok s && replay endTest t (m.apply s)
+
+def link (a b : Page) (l : List Move) := replay b.matches l a.desk
+
+def voidAt (k : Nat) (s : Desk) := decide ((s.A k).h < (s.A k).l)
+
+end Move
+
 end Ruler170.Focus.Lite

@@ -22,8 +22,8 @@ from execute import need,sha
 MODES=('intact','type','value','full')
 CHILDREN=['capture','export','cross']+['nanoda-'+name for name in MODES]
 BLOCKS=('names','levels','expressions','extra','strings','decls','mutated')
-TOTALS=dict(catalogue=911,previous=682,primary_roots=170,supplementary_roots=195,primary_closure=117738,
-            supplementary_closure=67271,shared=65380,union=119629,kernel_acceptances=137,kernel_rejections=274)
+TOTALS=dict(catalogue=911,previous=682,primary_roots=170,supplementary_roots=195,primary_closure=118289,
+            supplementary_closure=67271,shared=65380,union=120180,kernel_acceptances=137,kernel_rejections=274)
 EMPTY=hashlib.sha256(b'').hexdigest()
 
 def checksum(value):
@@ -122,8 +122,8 @@ def controls(record):
         ('inputs.vendor_sha256',EMPTY,'input manifest'),
         ('inputs.leanexport_sha256',EMPTY,'tool identity'),
         ('inventory.catalogue',910,'inventory totals'),
-        ('inventory.primary_closure',117737,'inventory totals'),
-        ('inventory.union',119628,'inventory totals'),
+        ('inventory.primary_closure',118288,'inventory totals'),
+        ('inventory.union',120179,'inventory totals'),
         ('inventory.axioms',['propext','Quot.sound','Classical.choice','sorryAx'],'core axioms'),
         ('inventory.checked_signatures_sha256',EMPTY,'declaration tables'),
         ('packet.packet_sha256',EMPTY,'export'),

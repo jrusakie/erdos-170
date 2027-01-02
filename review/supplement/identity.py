@@ -15,7 +15,7 @@ TOOLS={
         'db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00',
         '8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5')
 }
-OBJECTS='ec5bf0c21a522518a787f91686bbb9837784e87df4d3b875143b857896ac3aaa'
+OBJECTS='2b212905324e1112504d8fdbdb99314bd982545d664c0722be0e6fea14e36791'
 VENDOR='21cebb6d6c8384b6a37ca5ca501ffa330ceb51d757ccec0a8ed4ae7cccfdcf20'
 ORIGIN='https://github.com/ammkrn/nanoda_lib.git'
 REVISION='7aa17cf6d5aca6a298db935f5a317076db2d1e25'
@@ -56,7 +56,7 @@ def objects(project):
                                                 'FormalConjecturesUtil','SparseRulers')]:
         for f in (base.glob('*.lean') if base==project else base.rglob('*.lean')):
             products.extend(f.relative_to(project).with_suffix(ext) for ext in EXT)
-    need(lib.resolve()==lib and len(products)==len(set(products))==13720
+    need(lib.resolve()==lib and len(products)==len(set(products))==13745
          and set(products)==set(tree(lib)),'project product inventory')
     data=manifest(lib,sorted(products))
     need(hashlib.sha256(data).hexdigest()==OBJECTS,'project product commitments')

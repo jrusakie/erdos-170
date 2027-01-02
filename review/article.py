@@ -21,8 +21,8 @@ NAMES = ('candidate', 'system', 'main', 'reference', 'branch', 'feasible', 'mini
          'finite_rulers')
 ROOTS = [SPACE+name for name in NAMES]
 AXIOMS = ['Classical.choice', 'Quot.sound', 'propext']
-# The longest single proof in the library. It is supplied early to balance the workers.
-LONGEST = 'Ruler170.Focus.Lite.Path.Section13.paidS13'
+# Named early on the command line. The order of the names fixes the order of the stream.
+EARLY = 'Ruler170.Focus.Lite.Path.Section13.paidS13'
 # One change in the statement of each theorem. Apart from the first two, which
 # test the printed equations, the altered statements are false.
 ALTERED = {
@@ -44,8 +44,8 @@ ALTERED = {
     'finite_rulers': ('c * √((N:ℝ)+1) - 2/π < F N', 'c * √((N:ℝ)+1) < F N'),
 }
 # The stream depends only on the verified project, Article.lean and the release exporter.
-EXPORT = dict(sha256='d77db894171658558ddf91c50357993c5f5eda99ae0eafb8dab4df73b619485f',
-              bytes=1377597565, declarations=115343)
+EXPORT = dict(sha256='a94b5ee30b78355994eb587fff5e7f13c33c4c620635ee327e9ebab92ec5f150',
+              bytes=1377133268, declarations=115894)
 KERNEL = dict(use_stdin=True, stack_size_bytes=536870912, permitted_axioms=AXIOMS,
               unpermitted_axiom_hard_error=True, nat_extension=True, string_extension=True,
               print_success_message=True)
@@ -264,7 +264,7 @@ def separate(tool, project, vendor, search, w, nanoda, jobs):
         r = Runner(project, vendor, tool, w, limit_mib=14336)
         r.env['LEAN_PATH'] = search
         wait()
-        stream, err = r.run('export', [tool/'bin/leanexport', 'Article', '--', ROOTS[0], LONGEST, *ROOTS[1:]])
+        stream, err = r.run('export', [tool/'bin/leanexport', 'Article', '--', ROOTS[0], EARLY, *ROOTS[1:]])
         need(not err.stat().st_size, 'unexpected export diagnostics')
         export, probe = scan(stream)
         seen = kernel(r, nanoda, stream, probe, jobs)

@@ -22,8 +22,29 @@ def vLevel : ℤ :=
 def pLevel : ℤ :=
   5282904404161606364416454679361967637335568605278651756800000000000000000000000000000000000
 
-theorem vLevel_eq : zeroValue dual = (vLevel:ℚ)/S := by decide +kernel
-theorem pLevel_eq : zeroValue slope = (pLevel:ℚ)/S := by decide +kernel
+/-- The numerator of the value at the first knot. -/
+def firstValue (f : Data) : ℤ :=
+  match f.rows with
+  | [] => 0
+  | u::_ => atLeft (scaled u.z)
+
+/-- Two fractions are compared through their integer products. -/
+theorem zeroValue_eq {f : Data} {k s : ℤ} (e : firstValue f*s = k*f.denom)
+    (p : f.denom ≠ 0) (q : s ≠ 0) : zeroValue f = (k:ℚ)/s := by
+  have a : (f.denom:ℚ) ≠ 0 := Int.cast_ne_zero.mpr p
+  have b : (s:ℚ) ≠ 0 := Int.cast_ne_zero.mpr q
+  have E : zeroValue f = (firstValue f:ℚ)/f.denom := by
+    unfold zeroValue firstValue
+    cases f.rows with
+    | nil => rw [Int.cast_zero,zero_div]
+    | cons u l => rfl
+  rw [E,div_eq_div_iff a b]
+  exact_mod_cast e
+
+theorem vLevel_eq : zeroValue dual = (vLevel:ℚ)/S :=
+  zeroValue_eq (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem pLevel_eq : zeroValue slope = (pLevel:ℚ)/S :=
+  zeroValue_eq (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 theorem level_value {f : Data} {k : ℤ} (v : f.valid = true)
     (e : zeroValue f = (k:ℚ)/S) : f.val b₀ = (k:ℝ)/S := by

@@ -73,7 +73,7 @@ def verify(commit=None):
     # This digest includes the separate review fixtures, even the intentionally
     # invalid test inputs. The mathematical module closure has its own digest.
     lean_inventory={k:v for k,v in data.items() if k.endswith('.lean')}
-    need(len(lean_inventory)==2784,'all Lean files, including review inputs')
+    need(len(lean_inventory)==2789,'all Lean files, including review inputs')
     need(all(k.startswith(('lean/','review/')) for k in lean_inventory),'Lean file outside audited folders')
     combined=hashlib.sha256(canonical(lean_inventory)).hexdigest()
     return dict(checkout=commit,manifest=sha(SUMS),files=len(data),sources=ed.SOURCES,objects=ed.OBJECTS,

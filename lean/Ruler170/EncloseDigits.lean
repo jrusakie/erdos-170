@@ -23,9 +23,8 @@ theorem accuracy (n : ℕ) : |(Short.value n:ℝ) - number| < (1/2:ℝ)^n := by
   rw [Short.value,shortcut z]
   exact precise z.narrow n
 
-theorem entry_eq (n : ℕ) : entry n = Series.code seed.val n := by
-  rw [entry,shortcut z]
-  exact readCell_eq z.narrow n
+theorem entry_eq (n : ℕ) : entry n = Series.code seed.val n :=
+  entry_code z.narrow (shortcut z) n
 
 theorem bit_eq (n : ℕ) : bit n = Series.bit seed.val n := by
   rw [bit,entry_eq z,entry_eq z,Series.bit]

@@ -37,7 +37,7 @@ def Item.raise : Item → Focus.Item
   | cone b k i j x y s B => .cone b k i j x y s B
 
 theorem refund_eq (t : Col) (c : ℤ) : refund t c = t.refund c := by
-  simp only [refund,Col.refund,Int.natCast_natAbs]
+  simp only [refund,rim_eq,Col.refund,Int.natCast_natAbs]
 
 theorem Mode.ok_eq (A : Atlas) (m : Mode) : m.ok A = m.raise.ok (upA A) := by
   obtain ⟨k,v,c,_|w⟩ := m <;> rfl

@@ -15,8 +15,11 @@ SRC = PLAN['sources']
 REF = get(E/'objects.json')
 NOTATION = 'FormalConjecturesForMathlib.Computability.TuringMachine.Notation'
 WEIGHTS = get(B/'scheduling.json')
-PLAN_COUNT = 2744
+PLAN_COUNT = 2749
 BUILD_ARGS = ['-DautoImplicit=false','-DrelaxedAutoImplicit=false']
+# glibc keeps the memory freed by each thread apart, and Lean starts a thread for
+# every theorem. With one heap a compilation on Linux needs as much as on macOS.
+HEAP = {'MALLOC_ARENA_MAX':'1'} if sys.platform=='linux' else {}
 def manifest():
     need(len(ORDER)==len(set(ORDER))==PLAN_COUNT and set(ORDER)==SRC.keys()==REF.keys(),'source inventory')
     need(set(ROOTS_WITH_CHILDREN).issubset(ORDER),'parent modules')
@@ -42,7 +45,7 @@ def inspect(n,stage):
     same(sha(B/'guard.py'),rr['supervisor'],'monitor')
     same(rr['argv'][5:],list(map(str,cmd_for(n,stage))),tag+' command')
     same(rr['cwd'],str(P),tag+' cwd')
-    same(rr['environment'],env(view(n) if stage=='ordinary' else PATHS),tag+' environment')
+    same(rr['environment'],env(view(n) if stage=='ordinary' else PATHS)|HEAP,tag+' environment')
     same(sha(P/rel(n).with_suffix('.lean')),SRC[n]['source'],tag+' source')
     same(parts(n),REF[n],tag+' objects')
     s=readlog(tag)
@@ -72,7 +75,7 @@ def execute(n,stage):
     if building:(OUT/rel(n)).parent.mkdir(parents=True,exist_ok=True)
     same(SRC[n]['source'],sha(P/rel(n).with_suffix('.lean')),tag+' source')
     run(tag,cmd_for(n,stage),view(n) if stage=='ordinary' else PATHS,
-        seconds=86400 if fresh else 1800,rss=23*G if fresh else 16*G,period=4 if fresh else 1.7)
+        seconds=86400 if fresh else 1800,rss=23*G if fresh else 16*G,period=4 if fresh else 1.7,custom=HEAP)
     return inspect(n,stage)
 def memory_cost(n,stage):
     return WEIGHTS[n][0 if stage=='build' else 1]*2**20

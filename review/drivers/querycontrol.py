@@ -1,4 +1,4 @@
-"""checks on the two implications in Note 432, outside the 2744-module proof."""
+"""checks on the two implications in Note 432, outside the 2749-module proof."""
 from control import *
 if __name__=='__main__':
     token,source=sys.argv[1:]

@@ -15,8 +15,8 @@ sys.path.insert(0,str(REVIEW))
 import nanoda as kernel
 SPEC = REVIEW/'spec'
 LEAN_COMMIT = '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9'
-SOURCES = '362d5db431b3dc9e0f202223112b1cc00e2e54e0892db50ce22734680f46411b'
-OBJECTS = 'ec5bf0c21a522518a787f91686bbb9837784e87df4d3b875143b857896ac3aaa'
+SOURCES = '129ca2b3c6c78528ed410e9c980d614e2d7554e01b402b7165d5906644c834b4'
+OBJECTS = '2b212905324e1112504d8fdbdb99314bd982545d664c0722be0e6fea14e36791'
 EXT = ('.olean', '.olean.private', '.olean.server', '.ir', '.ir.sig')
 BASE = 'https://cache.mathlib.org/mathlib4-master/f/'
 def require(ok, label):
@@ -53,7 +53,7 @@ def verify_tree(directory, expected):
 def spec():
     plan=read(SPEC/'plan.json')
     order=plan['order']
-    require(plan['roots']==['Ruler170.WeightLimit'] and len(order)==len(set(order))==2744 and
+    require(plan['roots']==['Ruler170.WeightLimit'] and len(order)==len(set(order))==2749 and
             set(order)==plan['sources'].keys(),'module set')
     seen=set()
     for name in order:
@@ -75,7 +75,7 @@ def spec():
         name=Path(n.replace('.','/'))
         require(set(outputs)=={name.name+ext for ext in EXT},('baseline output set',n))
         objects.update({str(name.parent/key):value for key,value in outputs.items()})
-    require(len(objects)==13720 and digest((str(k),objects[str(k)]) for k in sorted(map(Path,objects)))==OBJECTS,
+    require(len(objects)==13745 and digest((str(k),objects[str(k)]) for k in sorted(map(Path,objects)))==OBJECTS,
             'historical inventory')
     return plan,source,objects
 def vendor_data():

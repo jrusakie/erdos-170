@@ -2,7 +2,7 @@ cff-version: "1.2.0"
 message: "Please cite the manuscript and give the version of the accompanying proofs and checks."
 type: software
 title: "An exact characterization of the restricted sparse-ruler constant (Erdős problem 170)"
-version: "4.1.0"
+version: "4.2.0"
 abstract: >-
   For each N, let F(N) be the least number of marks in {0,...,N} whose
   differences include 1,...,N. Erdős problem 170 asks for the limit of

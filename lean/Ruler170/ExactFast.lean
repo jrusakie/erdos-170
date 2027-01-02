@@ -49,6 +49,21 @@ def readCell (h : Curve) (n : ℕ) : ℤ :=
   | some k => k
   | none => numberAt h n
 
+/-- The definition as an equality of functions. Applying it to a symbolic argument
+does not ask the kernel to evaluate the comparisons inside `guardCell`. -/
+theorem readCell_def : readCell = fun (h : Curve) (n : ℕ) ↦
+    match guardCell (quick h) shortError n with
+    | some k => k
+    | none => numberAt h n := rfl
+
+theorem guard_cases {o : Option ℤ} {z c : ℤ} (A : ∀ k, o = some k → k = c) (B : z = c) :
+    (match (generalizing := false) o with
+      | some k => k
+      | none => z) = c := by
+  cases o with
+  | some k => exact A k rfl
+  | none => exact B
+
 def readBit (h : Curve) (n : ℕ) : ℤ := readCell h (n+1) - 2*readCell h n
 
 variable {h : Curve} {v p : ℝ → ℝ} (T : Series.Narrow h.val v p)
@@ -95,11 +110,9 @@ theorem guard_eq {q err : ℚ} (E : |(q:ℝ) - number| < (err:ℝ)) {n : ℕ} {k
         Rat.cast_intCast,Rat.cast_ofNat,Rat.cast_one] using (Rat.cast_le (K := ℝ)).mpr K.2
   · contradiction
 
-theorem readCell_eq (n : ℕ) : readCell h n = Series.code h.val n := by
-  unfold readCell
-  split
-  · next k E => exact (guard_eq T (short_bound T) E).symm
-  · exact numberAt_eq T n
+theorem readCell_eq (n : ℕ) : readCell h n = Series.code h.val n :=
+  (congrFun (congrFun readCell_def h) n).trans <|
+    guard_cases (fun _ E ↦ (guard_eq T (short_bound T) E).symm) (numberAt_eq T n)
 
 theorem readBit_eq (n : ℕ) : readBit h n = Series.bit h.val n := by
   rw [readBit,readCell_eq T,readCell_eq T,Series.bit]

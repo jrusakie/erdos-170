@@ -10,11 +10,11 @@ HERE=Path(__file__).resolve().parent
 TARGETS='0b682c245cda7c6d0b5f3f5289bbebf6cf5aa5cee5e1d918a25549407d11762d'
 PRIMARY='8dd95e523c3d1c49b025bc4332cfea6b15e268113937cce5e777743288250899'
 PREVIOUS='ee19d91f4b18a7b77683df9c12ae3ca0ce269330766a5a10da8bb7e6f8de836c'
-CORE='fd3df25476247c7bdfef9c0a53c7ad83344311f2f2eeee538336c7a00c115696'
+CORE='c882a9ef174bf60769950e67ba223b515f2108ee7bb54df9a4b257681ba4cde0'
 EXTRA='158b8cf3cf38da31fb17d99a064cd48299e998d7f95d8e470e71ae32c8af4d35'
 SIGNATURES='ffd6807b4bedb3f6b45a4460148931b5f5027658a80fc9946e0c3234a47e696e'
 AXIOMS={'propext','Quot.sound','Classical.choice'}
-SOURCE='362d5db431b3dc9e0f202223112b1cc00e2e54e0892db50ce22734680f46411b'
+SOURCE='129ca2b3c6c78528ed410e9c980d614e2d7554e01b402b7165d5906644c834b4'
 QUESTION='Ruler170.Question.erdos170'
 MINIMUM='Erdos170.erdos170.minimum'
 READ='Erdos170.erdos170.read327'
@@ -56,7 +56,7 @@ def sources(project,targets):
             need(not f.is_symlink() and f.resolve()==f,'symbolic link in source path')
             files[f.relative_to(project).as_posix()]=sha(f)
     h=hashlib.sha256(''.join(f'{v}  {k}\n' for k,v in sorted(files.items())).encode()).hexdigest()
-    need(h==SOURCE and len(files)==2744,'mathematical source manifest')
+    need(h==SOURCE and len(files)==2749,'mathematical source manifest')
     return h
 
 def digest(record):
@@ -156,7 +156,7 @@ def verify_capture(work,spec):
     second=keyed(paths(work/'extra.tsv'))
     union=verify_membership(spec,first,second)
     need(sha(work/'core.tsv')==CORE and sha(work/'extra.tsv')==EXTRA,'closure fingerprints')
-    need(len(first)==117738 and len(second)==67271 and len(union)==119629,'closure census')
+    need(len(first)==118289 and len(second)==67271 and len(union)==120180,'closure census')
     expected=keyed(paths(HERE/'signatures.tsv'))
     need(sha(HERE/'signatures.tsv')==SIGNATURES,'reviewed signatures')
     current=fingerprints(work)
@@ -170,7 +170,7 @@ def verify_capture(work,spec):
     (work/'checked-signatures.tsv').write_text(lines(current),encoding='utf-8')
     probes=[n for n,(k,m,r,h) in spec.items() if k=='thm' and r=='additional']
     rows=(work/'capture.txt').read_text(encoding='utf-8').splitlines()
-    need(rows[:3]==['STATEMENTS 911 32292','GRAPH 170 117738 4496785','GRAPH 195 67271 2586693'],
+    need(rows[:3]==['STATEMENTS 911 32292','GRAPH 170 118289 4539501','GRAPH 195 67271 2586693'],
          'graph transcript')
     membership=[f'MEMBER {n} {str(n in first).lower()} {str(n in second).lower()}' for n in spec]
     suffixes=['exact copy accepted','altered type rejected declTypeMismatch','altered proof rejected declTypeMismatch']

@@ -28,8 +28,8 @@ def tip (β : ℝ) : ℝ := inverse - β*inverseSq
 def beginX (β : ℝ) : ℝ := 0.161928485356 + β*5.895824831444
 
 theorem yLevel : yData.val b₀ = -5.89582483144428002 := by
-  have E : zeroValue yData = ((-589582483144428002:ℤ)*10^73:ℤ)/ (Jets.S : ℚ) := by
-    decide +kernel
+  have E : zeroValue yData = ((-589582483144428002:ℤ)*10^73:ℤ)/ (Jets.S : ℚ) :=
+    Jets.zeroValue_eq (by decide +kernel) (by decide +kernel) (by decide +kernel)
   rw [Jets.level_value y_ok E]
   norm_num [Jets.S]
 

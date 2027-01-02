@@ -45,7 +45,7 @@ def confirm_inputs():
     same(PLAN['statement'],sha(C/'work/sharp/route/statement/FormalConjectures/ErdosProblems/170.lean'),'official file')
     same(sha(E/'settings.json'),c['settings'],'configuration')
     same(sha(E/'headers.json'),c['headers'],'headers')
-    same(PLAN['sha256'],'362d5db431b3dc9e0f202223112b1cc00e2e54e0892db50ce22734680f46411b','project digest')
+    same(PLAN['sha256'],'129ca2b3c6c78528ed410e9c980d614e2d7554e01b402b7165d5906644c834b4','project digest')
     need(not any(a.is_symlink() for a in P.rglob('*')),'symbolic link in project')
 def prerequisite():
     t=get(E/'built.json')

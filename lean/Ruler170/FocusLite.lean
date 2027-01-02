@@ -52,11 +52,19 @@ structure Zone where
   h : Int
   p : Vec
   q : Vec
+  deriving DecidableEq
 
 abbrev Atlas := Nat → Zone
 
+/-- El seno del nodo 1001, leído con un desplazamiento en vez de una división. -/
+def rim (t : Col) : Int := ((t.y >>> 160160 % radix : Nat):Int)-S
+
+theorem rim_eq (t : Col) : rim t = t.sine 1001 := by
+  have e : radix^1001 = 2^160160 := (Nat.pow_mul 2 160 1001).symm
+  rw [rim,Col.sine,atNode,Nat.shiftRight_eq_div_pow,e]
+
 def refund (t : Col) (c : Int) : Int :=
-  ((-2*c*t.sine 1001 - 48000*(c.natAbs:Int))*(D:Int))/((t.p:Int)*S)
+  ((-2*c*rim t - 48000*(c.natAbs:Int))*(D:Int))/((t.p:Int)*S)
 
 structure Mode where
   k : Nat

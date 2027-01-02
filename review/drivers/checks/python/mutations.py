@@ -39,13 +39,16 @@ def page_error(part):
     before,end=[int(''.join(reversed(re.findall('.{12}',x))),16) for x in pages[1:]]
     need(before % 2**48==end % 2**48==106214689759796 and
          (end >> 1440) % 2**96==1,'zonas de S13')
+    # gramDigits% escribe la página como suma de trozos desplazados de 8192 bits. El bit 0 está en el primero.
+    first,previous=[x % 2**8192 for x in (end,before)]
+    need(end.bit_length()>12288 and first!=previous,'trozos de S13')
     # Decimal convierte exactamente al escribir el natural. No se convierte a float.
-    literal=b'"natVal":"'+str(Decimal(end)).encode()+b'"'
+    literal=b'"natVal":"'+str(Decimal(first)).encode()+b'"'
     need(part.count(literal)==1,'literal de página ausente o repetido')
     pos=part.index(literal)+len(literal)-2
     result=part[:pos]+bytes([part[pos]^1])+part[pos+1:]
-    alt=b'"natVal":"'+str(Decimal(end ^ 1)).encode()+b'"'
-    need(result.count(alt)==1 and (end ^ 1)==end+1,'alteración aritmética')
+    alt=b'"natVal":"'+str(Decimal(first ^ 1)).encode()+b'"'
+    need(result.count(alt)==1 and (end ^ 1)==end+1 and (first ^ 1)==first+1,'alteración aritmética')
     return result
 
 def controls(packet):

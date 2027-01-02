@@ -104,7 +104,7 @@ def audit_independent():
     data=cross_checks(sha(E/'built.json'),sha(E/'gates/current-axioms.roots.json'),'body')
     data['static']=timing('external/static-check')
     need('STATIC CONTROLS PASS 170 ' in readlog('external/static-check'),'static result')
-    same(data['declarations'],117738,'primary dependencies')
+    same(data['declarations'],118289,'primary dependencies')
     same(get(ext.BASE/'inventory-primary.json')['controls'],226,'kernel type and value probes')
     return data
 def main(mode,jobs='1'):

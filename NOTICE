@@ -80,12 +80,17 @@ Anthropic Claude (Opus 5.5 and 5.6)
   corrections.
 - The 16 theorems of review/Article.lean, which state results of the
   article without external hypotheses, their checks, and the revision
-  of the text in this edition.
+  of the text in edition 4.1.0.
+- In edition 4.2.0, direct evaluation of two finite certificates on
+  natural numbers, with proofs that whatever it accepts is accepted by
+  the original checks, and proofs of further steps in a form that does
+  not unfold the certified data. These are the five modules FocusQuick*
+  and changes in 19 modules of lean/Ruler170.
 
 OpenAI Codex (GPT-6)
 
 - Additional Lean proofs in earlier editions, including attainment of
-  the least mass. Further formal proofs and checks in this edition,
+  the least mass. Further formal proofs and checks in edition 4.0.0,
   including the first seven signed coefficients, the residuals,
   the cover, comparison, equality cases, determination and rational
   approximation of the limit, and the finite integer criterion.

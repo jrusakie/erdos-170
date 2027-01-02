@@ -6,7 +6,7 @@ Juan Rusakiewicz Serna · Independent Researcher, Spain · [ORCID](https://orcid
 
 [Article](paper/constant.pdf) · [Main theorem](paper/constant.pdf#page=3) · [Four-page note](paper/brief.pdf) · [Guide to the proof](REFEREE.md) · [Results and evidence](CLAIMS.md) · [Reproduction](REPRODUCIBILITY.md) · [Verification records](review/README.md)
 
-[![Verify Erdős 170](https://github.com/jrusakie/erdos-170/actions/workflows/verify.yml/badge.svg?branch=verification%2Fedition-4&event=push)](https://github.com/jrusakie/erdos-170/actions/workflows/verify.yml?query=branch%3Averification%2Fedition-4)
+[![Verify Erdős 170](https://github.com/jrusakie/erdos-170/actions/workflows/verify.yml/badge.svg?branch=verification%2Fedition-4.2&event=push)](https://github.com/jrusakie/erdos-170/actions/workflows/verify.yml?query=branch%3Averification%2Fedition-4.2)
 
 Let $F(N)$ be the minimum number of marks in a nonempty subset of $\lbrace 0,\ldots,N\rbrace$ whose differences include every integer from $1$ to $N$. For example, $\lbrace 0,1,4,6\rbrace$ has the differences $1,4,6,3,5,2$ and three marks give only three pairs, so $F(6)=4$. [Erdős problem 170](lean/upstream/170.lean.txt) asks for the limit of $F(N)/\sqrt N$. The answer is
 
@@ -19,7 +19,7 @@ $$
 
 ## What is proved
 
-A finite positive measure on $[0,1]$ is *feasible* if its difference distribution dominates length on $[-1,1]$. Proposition 2.6 shows that the limit is the least mass of a feasible measure. The equations determine that minimum and every measure that attains it.
+A finite positive measure on $[0,1]$ is *feasible* if its difference distribution dominates length on $[\text{−1},1]$. Proposition 2.6 shows that the limit is the least mass of a feasible measure. The equations determine that minimum and every measure that attains it.
 
 | Result | Theorem in Lean |
 |---|---|
@@ -29,7 +29,7 @@ A finite positive measure on $[0,1]$ is *feasible* if its difference distributio
 | For every $n$ an explicit rational number lies within $2^{-n}$ of $c$. | [`Erdos170.erdos170.effective_limit`](lean/Ruler170/FocusDetermination.lean#L58) |
 | The first 73 decimal places of $c$ and of $c^2$. | [`Erdos170.Article.decimals`](review/Article.lean#L454) |
 
-The formal proof requires no external numerical hypotheses and uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. Lean's kernel replays all 2,744 project modules. The independent kernel Nanoda checks the exported theorems with their dependencies. [Sixteen theorems](review/Article.lean) state the main numbered results of the article in its own notation. The article also gives an analytic proof with separate certificates, and enclosures of $c$ and $c^2$ to 100 decimal places.
+The formal proof requires no external numerical hypotheses and uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. Lean's kernel replays all 2,749 project modules. The independent kernel Nanoda checks the exported theorems with their dependencies. [Sixteen theorems](review/Article.lean) state the main numbered results of the article in its own notation. The article also gives an analytic proof with separate certificates, and enclosures of $c$ and $c^2$ to 100 decimal places.
 
 ## From the signed series to three integral equations
 
@@ -71,7 +71,9 @@ The standalone calculation of the mass needs only [constant.py](constant.py), Nu
 
 Start with the three formulations [by equations](lean/Ruler170/FocusQuestion.lean#L74), [by rational approximation](lean/Ruler170/FocusQuestion.lean#L79) and [by finite integer tests](lean/Ruler170/WeightLimit.lean#L30). The [matrix of results](CLAIMS.md) gives the hypotheses of each result, its Lean theorem or analytic proof, and the calculations it uses.
 
-The [verification procedure](review/README.md) checks the source build, kernel replay, three exports to Nanoda and the numerical calculations. The badge reports the workflow status on the verification branch. Each attestation identifies the source revision, workflow and report.
+The [verification procedure](review/README.md) checks the source build, kernel replay, three exports to Nanoda and the numerical calculations. Every stage runs on a standard GitHub-hosted runner, and [a fork can repeat the whole verification](REPRODUCIBILITY.md#on-github). The badge reports the workflow status on the verification branch. Each attestation identifies the source revision, workflow and report.
+
+Edition 4.2.0 proves the same theorems as [edition 4.1.0](https://github.com/jrusakie/erdos-170/releases/tag/certificate-v4.1.0). Its proofs in 24 Lean modules take the kernel less time and memory. The mathematics of the article and the numerical certificates are the same.
 
 ## Earlier work and scope
 

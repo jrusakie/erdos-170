@@ -118,22 +118,14 @@ def pair(packet,folder,axfile):
         same(set(printed[n]),t.axioms&nodes,('transitive printed axioms',n))
         table[n]=dict(owner=mods[n],kind=KIND[n],count=len(nodes),axioms=sorted(t.axioms&nodes))
     put(folder/'coverage.json',table)
-    # A historical digest is a comparison only. No historical object or stream is loaded.
-    first=hashlib.sha256();left=1376601314
-    with packet.open('rb') as f:
-        while left:
-            buf=f.read(min(2**20,left))
-            need(buf,'short stream')
-            first.update(buf);left-=len(buf)
-    prev=first.hexdigest()=='f1180cd0ff2466539be7a9ad6b07e983dd479409c534d360bbcb4b781d899efa'
     data=dict(declarations=len(lean),expressions=len(t.offset),references=refs,terms=pairs,prefix=[offset,count,literals],
               scope=sha(E/'plan.json'),ledger=sha(E/'compiled.ndjson'),hash=t.sha256,packet=packet.name,
               graph=str(folder),tables={k:sha(folder/k) for k in ('edges.tsv','local.txt','terms.ndjson','roots.ndjson','nodes.tsv','coverage.json')},
-              roots=ROOTS,root_hash=sha(C/'roots.tsv'),aggregate=w,main_prefix_matches=prev,main_prefix_digest=first.hexdigest(),
+              roots=ROOTS,root_hash=sha(C/'roots.tsv'),aggregate=w,
               code={f.name:sha(f) for f in [Path(__file__),*(C/'python').glob('*.py')]})
     put(packet.with_suffix('.checked.json'),data)
     mu.controls(packet)
-    print('PAIR PASS',len(lean),len(t.offset),refs,pairs,'main',w['main'],'generic',w['generic'],'seven',w['seven'],'old prefix',prev)
+    print('PAIR PASS',len(lean),len(t.offset),refs,pairs,'main',w['main'],'generic',w['generic'],'seven',w['seven'])
 if __name__=='__main__':
     mode,*args=sys.argv[1:]
     if mode=='controls':basic_controls()

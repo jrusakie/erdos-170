@@ -137,7 +137,7 @@ def ledger(folder,kind,obs,ps,plan,outputs):
                maximum_rss=max(v['rss'] for v in rows),reviewed_warnings=len(warnings)))
     if kind=='build':
         need(Counter(warnings)==Counter((k,l,d.strip()) for k,l,d in val(HERE/'spec/warnings.json')),'reviewed diagnostics')
-        require_count(summary,dict(compiled=2744,outputs=13720,project_cache_restores=0,sources=ed.SOURCES,objects=ed.OBJECTS))
+        require_count(summary,dict(compiled=2749,outputs=13745,project_cache_restores=0,sources=ed.SOURCES,objects=ed.OBJECTS))
     else:
         require_count(summary,dict(build=raw(obs,'built.json'),resolution=raw(obs,'resolution-pass.json')))
     return set(kind+'/'+n for n in names)
@@ -173,8 +173,8 @@ def check_quality(o,ps,plan):
             definitions='d9732088bdc35b198ed92e8bb3714c197f6dda3853f937333591318ea2929f64',
             question='lemma erdos170 : Filter.Tendsto (fun N => F N / √N) Filter.atTop (𝓝 erdos170.answer)'))
     cl=value(o,Q+'headers.span.json')['closures']
-    need({k:len(v) for k,v in cl.items()}=={ROOT_MODULE:2744,'Ruler170.FocusDetermination':2727,
-         'Ruler170.FocusQuestion':2731,'Ruler170.WeightRule':17,'Ruler170.FastSigns':372} and
+    need({k:len(v) for k,v in cl.items()}=={ROOT_MODULE:2749,'Ruler170.FocusDetermination':2732,
+         'Ruler170.FocusQuestion':2736,'Ruler170.WeightRule':17,'Ruler170.FastSigns':372} and
          set(cl[ROOT_MODULE])==set(plan['order']),'header closures')
     res=value(o,'resolution-pass.json')
     need(set(res['trials'])==set(PARENTS+QUOTED),'special names')
@@ -183,8 +183,8 @@ def check_quality(o,ps,plan):
         build=raw(o,'built.json')))
     for name,t in res['trials'].items():
         a,out,err,h=ps[t['tag']]
-        need(a['exit']==0 and t['count']==14452 and t['selection']==[name] and h==t['sha'] and
-             out.replace('«2d»','2d').replace('«3d»','3d').splitlines()[-3:]==['RESOLVED\t14452','SELECT\t'+name,'SINGLE\t'+name],
+        need(a['exit']==0 and t['count']==14457 and t['selection']==[name] and h==t['sha'] and
+             out.replace('«2d»','2d').replace('«3d»','3d').splitlines()[-3:]==['RESOLVED\t14457','SELECT\t'+name,'SINGLE\t'+name],
              ('selected name',name))
     return set(wanted)|set(t['tag'] for t in res['trials'].values())
 
@@ -233,8 +233,8 @@ def sampled(note,seen,tag,command,platform):
 def independent(o,ps,folder,cfg):
     info=value(o,'independent.json')['audit']
     inventory=val(folder/'stream-inventory.json')
-    stream='e8683d64e8744b967c374909ca77682b719a26e5a993d44bbbbb647be763bfe1'
-    require_count(info,dict(work=raw(o,'built.json'),stream=stream,declarations=117738,expressions=19337390))
+    stream='37e21ec932e77679c66b1f38c5e3d04ed6be3eebf0710ed332aac7c8e2075ba2'
+    require_count(info,dict(work=raw(o,'built.json'),stream=stream,declarations=118289,expressions=19773237))
     timings=info['runs']
     need(set(timings)==set('graph missing substitution export pair index alter cross merged'.split()),'independent steps')
     def ran(r,code):
@@ -259,27 +259,27 @@ def independent(o,ps,folder,cfg):
     need([list(t) for t in re.findall(r'^ROOT (\w+) (.+)$',graph,re.M)]==klass,'classified roots')
     for suffix in ('exact copy accepted','altered type rejected declTypeMismatch','altered proof rejected declTypeMismatch'):
         need([l.split()[1] for l in graph.splitlines() if l.startswith('CONTROL ') and l.endswith(suffix)]==proofs,'theorem mutations')
-    need(graph.strip().endswith('GRAPH PASS 170 113 117738'),'graph size')
+    need(graph.strip().endswith('GRAPH PASS 170 113 118289'),'graph size')
     for label,target in [('missing','Ruler170.Question.erdos170'),('substitution','Ruler170.Balanced.seven')]:
         _,out,err,_=ps[timings[label]['tag']]
         need('falta conclusión obligatoria '+target in out+err,'wrong graph control')
     packet=ps[timings['export']['tag']][0]
     need(packet['stdout_sha']==stream and packet['argv'][5:]==[TOOL+'leanexport',ROOT_MODULE,'--',
            'Ruler170.Focus.Lite.Path.Section13.paidS13',*targets],'primary packet selection')
-    need(inventory['external/export-proof.log']==dict(bytes=1399876918,sha256=stream),'export size')
+    need(inventory['external/export-proof.log']==dict(bytes=1399225514,sha256=stream),'export size')
     x=value(o,'external/export-proof.checked.json')
     link=value(o,'external/aligned-proof.json')
-    need(x['hash']==stream and x['declarations']==117738 and x['expressions']==19337390 and
+    need(x['hash']==stream and x['declarations']==118289 and x['expressions']==19773237 and
          x['aggregate']==info['partition'] and x['tables']['nodes.tsv']==inventory['external/graph-primary/nodes.tsv']['sha256']
          and link['results']==raw(o,'external/export-proof.checked.json') and
          link['axioms']==value(o,'quality.json')['axioms'],'graph and packet')
     cross=ps[timings['cross']['tag']][1].strip().splitlines()[-1]
-    need(info['term_pairs']==45115612 and cross==f"CROSS PASS 117738 19337390 {info['term_pairs']}",'interpreted terms')
+    need(info['term_pairs']==45777113 and cross==f"CROSS PASS 118289 19773237 {info['term_pairs']}",'interpreted terms')
     need('natural differs ' in ''.join(ps[timings['alter']['tag']][1:3]),'literal control')
     m=value(o,'external/merged-summary-duplicate.json')
     require_count(m,dict(different_used=[],duplicate_roots=[],own_axiom_modules=[],nodes=x['tables']['nodes.tsv'],
                          build=raw(o,'built.json'),scopes=info['merged_scopes']))
-    need(m['scopes'][ROOT_MODULE]['own']==2744 and info['merged_audit']==raw(o,'external/merged-summary-duplicate.json'),'merged environment')
+    need(m['scopes'][ROOT_MODULE]['own']==2749 and info['merged_audit']==raw(o,'external/merged-summary-duplicate.json'),'merged environment')
     b=value(o,'external/body-paths-body.json')
     require_count(b,dict(stream=stream,body_only=True,issues=[],packets=594,proof=raw(o,'built.json'),
                        graph=raw(o,'external/aligned-proof.json'),program=sha(D/'witness.py')))
@@ -301,12 +301,12 @@ def independent(o,ps,folder,cfg):
         need(proc['argv'][5:]==['@NANODA',nn+'.config.json'] and proc['cwd']==PROJECT,'second kernel invocation')
         inp='@WORK/proof/evidence/external/export-proof.'+('log' if mode=='full' else mode+'.ndjson')
         require_count(note,dict(receipt=ps[k][3],build=raw(o,'built.json'),evidence=raw(o,'external/aligned-proof.json'),
-                                packet=inp,expected=117738 if mode=='full' else 1006))
+                                packet=inp,expected=118289 if mode=='full' else 1099))
         require_count(options,dict(nat_extension=True,string_extension=True,print_success_message=True,print_axioms=mode=='full'))
         if bad:
             need('assertion failed: self.def_eq(u, v)' in err and 'no errors' not in out,'wrong rejection')
         else:
-            c=117738 if mode=='full' else 1006
+            c=118289 if mode=='full' else 1099
             need(out.strip()==f'Checked {c} declarations with no errors','kernel check')
         if mode=='full':
             need(note['roots']==targets==options['pp_declars'] and note['observation']==raw(o,k+'.observed.json'),'declaration set')
@@ -370,7 +370,7 @@ def verify_one(folder,stage,base,parents):
         return
     cfg=config(o)
     b=value(o,'built.json')
-    require_count(b,dict(checked=2744,compiled=2744,outputs=13720,mode='clean',project_cache_restores=0,
+    require_count(b,dict(checked=2749,compiled=2749,outputs=13745,mode='clean',project_cache_restores=0,
                  sources=ed.SOURCES,objects=ed.OBJECTS,settings=raw(o,'settings.json')))
     if stage=='close':
         supplement(folder,cfg)
@@ -409,7 +409,7 @@ def verify_one(folder,stage,base,parents):
             tags=ledger(folder,'build',o,ps,plan,outputs)
             tags|=ledger(folder,'ordinary',o,ps,plan,outputs)
             tags|=check_quality(o,ps,plan)
-            need(set(ps)==tags and len(ps)==5525,'process coverage')
+            need(set(ps)==tags and len(ps)==5535,'process coverage')
             seed(folder)
         elif stage=='fresh':
             need(ledger(folder,'fresh',o,ps,plan,outputs)==set(ps),'full replay')

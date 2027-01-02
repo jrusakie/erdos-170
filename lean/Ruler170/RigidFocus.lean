@@ -82,6 +82,7 @@ theorem placed_origin (h : Placed μ) : initPage.desk.TrueFor μ := by
   change (if k < 81 then initPage.entries k else freeZone).raise.Inside _
   split
   next b =>
+    rw [init_entries k b]
     refine ⟨?_,init_bound u k b,?_⟩
     · change ((0:ℤ):ℝ) ≤ _
       rw [Int.cast_zero]

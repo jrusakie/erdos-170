@@ -45,7 +45,7 @@ def headers(tag):
         else:need(f in (V/r,T/'lib/lean'/r),('lib',n,path))
     need(set(deps)=={k for children in edges.values() for k in children},'incomplete resolved set')
     span={n:sorted(reach([n],active)) for n in (ROOT,QUESTION,'Ruler170.WeightRule','Ruler170.FastSigns','Ruler170.FocusDetermination')}
-    need(set(span[ROOT])==set(mapping) and len(span[QUESTION])==2731,'incomplete coverage')
+    need(set(span[ROOT])==set(mapping) and len(span[QUESTION])==2736,'incomplete coverage')
     need(set(span[ROOT])-set(span[QUESTION])=={n for n,d in PLAN['sources'].items() if d['kind']=='arithmetic'},'arithmetic imports')
     put(log(tag+'.span','json'),dict(edges=active,closures=span,resolved=deps,search=paths))
     print('HEADER CLOSURES',{k:len(v) for k,v in span.items()},'resolved imports',len(deps),flush=True)

@@ -1,6 +1,7 @@
 module
 
 public import Ruler170.FocusBranch
+public import Ruler170.FocusQuickSound
 public import Ruler170.FocusOrigin
 public import Ruler170.FocusInvoiceFive
 
@@ -59,7 +60,7 @@ theorem no_bad {t : Desk} (u : t.TrueFor μ) {w : Win} (e : t.bad w = true) : Fa
 theorem Journey.trueFor (h : Sized μ) (e : Journey a b) (u : a.desk.TrueFor μ) :
     b.desk.TrueFor μ := by
   induction e with
-  | block ok => exact Move.passage h u ok
+  | block ok => exact Move.passage h u (Quick.link_spec ok)
   | trans _ _ f g => exact g (f u)
 
 theorem Closed.five (h : Marked Short.answer μ) (e : Closed s) (u : s.desk.TrueFor μ) :

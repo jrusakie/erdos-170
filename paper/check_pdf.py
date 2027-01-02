@@ -180,8 +180,8 @@ def verify(path):
             seen[name]=dest
         first = set()
         review_pages = []
-        archive_url = 'https://github.com/jrusakie/erdos-170/releases/tag/certificate-v4.1.0'
-        notice_url = 'https://github.com/jrusakie/erdos-170/blob/certificate-v4.1.0/NOTICE'
+        archive_url = 'https://github.com/jrusakie/erdos-170/releases/tag/certificate-v4.2.0'
+        notice_url = 'https://github.com/jrusakie/erdos-170/blob/certificate-v4.2.0/NOTICE'
         edition_links = {archive_url: [], notice_url: []}
         internal = external = bookmarks = 0
         for n,page in enumerate(pages,1):

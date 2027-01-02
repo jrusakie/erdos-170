@@ -56,13 +56,16 @@ theorem errminus (i j : Idx) :
     rw [h_piece.off _ (fun hx ↦ p.not_ge hx.1)]
     norm_num
 
+omit a in
+theorem primal_apply (h : ℝ → ℝ) (i j : Idx) :
+    mat .primal h i j = H*(h (node j-node i)+h (node i+node j)) := rfl
+
 theorem approx_error (i j : Idx) :
     |(S:ℝ)*exactMat i j - approx d i j| ≤ 64 := by
   have A := errplus a i j
   have B := errminus a i j
-  change |(S:ℝ)*(H*(seed.val (node j-node i)+seed.val (node i+node j))) -
-    (d.digitM i.val j.val:ℝ)| ≤ 64
-  rw [Data.digitM,Nat.cast_add,add_comm (digit d.p _ : ℝ),mul_add,mul_add,add_sub_add_comm]
+  rw [exactMat,primal_apply,approx,Matrix.of_apply,Data.digitM,Nat.cast_add,
+    add_comm (digit d.p _ : ℝ),mul_add,mul_add,add_sub_add_comm]
   exact (abs_add_le _ _).trans ((add_le_add B A).trans (by norm_num))
 
 end

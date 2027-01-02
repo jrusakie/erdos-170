@@ -3,8 +3,9 @@ module
 public meta import Lean
 
 /-!
-Numerales de datos para las bandas y las tablas. La sintaxis sólo produce
-un literal natural en el término elaborado. Las pruebas sobre ese literal
+Numerales de datos para las bandas y las tablas. La sintaxis produce un
+literal natural en el término elaborado o, si el dato pasa de 12 288 bits,
+la suma binaria de sus trozos de 8 192 bits. Las pruebas sobre ese valor
 se reducen en el núcleo de manera independiente.
 -/
 
@@ -41,10 +42,19 @@ private def expandHex (digits width pad : Nat) (s : String) : Option Nat := Id.r
   if count != 0 then return none
   return some (acc + (chunk <<< offset))
 
+/-- El mismo valor como suma de trozos desplazados, para no escribir ni leer
+numerales decimales de cientos de miles de cifras. -/
+private partial def halves (x bits : Nat) : Expr :=
+  if bits ≤ 12288 then mkRawNatLit x
+  else
+    let k := 8192*((bits+8191)/8192/2)
+    mkApp2 (mkConst ``Nat.add) (halves (x % 2^k) k)
+      (mkApp2 (mkConst ``Nat.shiftLeft) (halves (x >>> k) (bits-k)) (mkRawNatLit k))
+
 elab "gramDigits% " n:num w:num p:num s:str : term => do
   let some x := expandHex n.getNat w.getNat p.getNat s.getString
     | throwErrorAt s "Datos hexadecimales o anchura de cifra incompatibles"
-  return mkRawNatLit x
+  return halves x (Nat.log2 x+1)
 
 end
 end Ruler170.Gram.Digits.Octets

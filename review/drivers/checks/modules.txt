@@ -390,6 +390,7 @@ Ruler170.FocusLite
 Ruler170.FocusFlow
 Ruler170.FocusBegin
 Ruler170.FocusInvoice
+Ruler170.FocusQuick
 Ruler170.FocusBranch
 Ruler170.FocusRunMain0
 Ruler170.FocusRunMain1
@@ -1947,6 +1948,10 @@ Ruler170.FocusOrigin
 Ruler170.FocusReceipts
 Ruler170.FocusFinish
 Ruler170.FocusInvoiceFive
+Ruler170.FocusQuickModes
+Ruler170.FocusQuickItems
+Ruler170.FocusQuickSide
+Ruler170.FocusQuickSound
 Ruler170.FocusCover
 Ruler170.FocusSelection
 Ruler170.FilterWord
