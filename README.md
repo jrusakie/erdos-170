@@ -8,14 +8,14 @@ Juan Rusakiewicz Serna · Independent Researcher, Spain · [ORCID](https://orcid
 
 [![Verify Erdős 170](https://github.com/jrusakie/erdos-170/actions/workflows/verify.yml/badge.svg?branch=verification%2Fedition-4&event=push)](https://github.com/jrusakie/erdos-170/actions/workflows/verify.yml?query=branch%3Averification%2Fedition-4)
 
-Let $F(N)$ be the minimum number of marks in a nonempty subset of $\{0,\ldots,N\}$ whose differences include every integer from $1$ to $N$. For example, $\{0,1,4,6\}$ has the differences $1,4,6,3,5,2$ and three marks give only three pairs, so $F(6)=4$. [Erdős problem 170](lean/upstream/170.lean.txt) asks for the limit of $F(N)/\sqrt N$. The answer is
+Let $F(N)$ be the minimum number of marks in a nonempty subset of $\lbrace 0,\ldots,N\rbrace$ whose differences include every integer from $1$ to $N$. For example, $\lbrace 0,1,4,6\rbrace$ has the differences $1,4,6,3,5,2$ and three marks give only three pairs, so $F(6)=4$. [Erdős problem 170](lean/upstream/170.lean.txt) asks for the limit of $F(N)/\sqrt N$. The answer is
 
 $$
-c=\lim_{N\to\infty}\frac{F(N)}{\sqrt N}=a+\int_b^1 h(t)\,dt
+c=\lim_{N\to\infty}\frac{F(N)}{\sqrt N}=a+\int_b^1 h(t)\thinspace dt
 =1.5610178211032992034381358678503554035819193\ldots
 $$
 
-[Page 1 of the note](paper/brief.pdf#page=1) gives the three equations and the polynomial window that determine $a,b,h$ and an auxiliary function $w$. They involve neither rulers nor a minimization over measures. The **squared** ratio tends to $2.43677663780209183593\ldots$. As in the original question, all marks lie in $\{0,\ldots,N\}$.
+[Page 1 of the note](paper/brief.pdf#page=1) gives the three equations and the polynomial window that determine $a,b,h$ and an auxiliary function $w$. They involve neither rulers nor a minimization over measures. The **squared** ratio tends to $2.43677663780209183593\ldots$. As in the original question, all marks lie in $\lbrace 0,\ldots,N\rbrace$.
 
 ## What is proved
 
@@ -44,8 +44,8 @@ The [reader guide](READER.md) gives a shorter Lean check. It compares the earlie
 ## The main argument in three pages
 
 1. **Page 1 of the note.** Read the definition. Run `python3 -IB checks/quintic.py` using only the Python standard library. The polynomial and plateau printed there, combined with an atom at zero and rescaled, give $c^2<2.4373$. See Appendix K and the [Lean proof](lean/Ruler170/QuinticBound.lean). This elementary bound is independent of the optimality argument.
-2. **Page 2.** Proposition 2.6 turns the limit into a minimum over feasible measures. The measure $a\delta_0+h(t)\,dt$ in Theorem 1.1 is feasible, giving $c\le m_*$. Section 10 proves $c\ge m_*$ by comparison with every feasible measure.
-3. **Page 3.** Sum the three rows for any competitor of mass $M$ with $M^2\le2.43677664$. Larger masses already exceed $m_*$. The remaining coefficient of $q$ is at least $0.0252-0.010-0.004416-0.01001=0.000774$. The same projections occur in all three rows, and one of them cancels exactly. This yields $M^2\ge m_*^2$. The [guide to the proof](REFEREE.md) gives the source of each row.
+2. **Page 2.** Proposition 2.6 turns the limit into a minimum over feasible measures. The measure $a\delta_0+h(t)\thinspace dt$ in Theorem 1.1 is feasible, giving $c\le m_\ast$. Section 10 proves $c\ge m_\ast$ by comparison with every feasible measure.
+3. **Page 3.** Sum the three rows for any competitor of mass $M$ with $M^2\le2.43677664$. Larger masses already exceed $m_\ast$. The remaining coefficient of $q$ is at least $0.0252-0.010-0.004416-0.01001=0.000774$. The same projections occur in all three rows, and one of them cancels exactly. This yields $M^2\ge m_\ast^2$. The [guide to the proof](REFEREE.md) gives the source of each row.
 
 ## Reproduce the calculation
 

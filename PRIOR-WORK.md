@@ -68,10 +68,10 @@ For measures supported on the unit interval, this paper proves the **global** lo
 
 There are three different series in this comparison. Normalizing them before comparing their algorithms matters.
 
-**1. The anonymous polynomial.** In [the printed listing, p. 144, lines 125–157](lean/upstream/ARR-2026-3Y19VD63TP8SHBP5-v1.pdf#page=144), read `SparseRulers.PolynomialFormula.ruler_minimum_exact` backwards to `exact_series`, `truncation` and `coefficient_eq`. Write $S_t$ for `coefficient t`. The parameters are $m=2t^3$, $k=m-2t+1$ and $L=(mt)^2$. One forms the polynomial of `PolynomialFormula.polynomial` by extracting the coefficient of order $L$ in a finite product of truncated exponential polynomials. Take its $L$th power, weight each monomial coefficient by the product of the factorials of its exponents, and sum over degree $2L^2$. If this sum is $A$, then
+**1. The anonymous polynomial.** In [the printed listing, p. 144, lines 125–157](lean/upstream/ARR-2026-3Y19VD63TP8SHBP5-v1.pdf#page=144), read `SparseRulers.PolynomialFormula.ruler_minimum_exact` backwards to `exact_series`, `truncation` and `coefficient_eq`. Write $S_t$ for `coefficient t`. The parameters are $m=2t^3$, $k=m-2t+1$ and $L=(mt)^2$. One forms the polynomial of `PolynomialFormula.polynomial` by extracting the coefficient of order $L$ in a finite product of truncated exponential polynomials. Take its $L$-th power, weight each monomial coefficient by the product of the factorials of its exponents, and sum over degree $2L^2$. If this sum is $A$, then
 
 $$
-S_t=\frac{m}{L}\left(\frac{(m-1)!\,A}{(2L^2+m-1)!}\right)^{1/L}.
+S_t=\frac{m}{L}\left(\frac{(m-1)!\thinspace A}{(2L^2+m-1)!}\right)^{1/L}.
 $$
 
 The inputs are integers and rational polynomial operations, followed by a positive algebraic root. The root can be enclosed by rational bisection. No minimizer, ruler data, uncomputed limit or numerical guess occurs in the coefficient. For $t\ge2$ the error certificate is

@@ -44,7 +44,7 @@ The [workflow](../.github/workflows/verify.yml) binds the source inventory to th
 
 After a computation, a separate GitHub-hosted job checks the returned pack against the source commit, the run identifier and its prerequisite packs. It then issues an artifact attestation for the pack it read, which records the repository, workflow, source revision and file digest of that audit. [REPRODUCIBILITY.md](../REPRODUCIBILITY.md) gives the commands to run the computations themselves on another machine.
 
-Use the [Actions list](https://github.com/jrusakie/erdos-170/actions/workflows/verify.yml?query=branch%3Averification%2Fedition-4) and select the successful run for the **exact** commit being examined. In a clean Git clone with authenticated GitHub CLI access, set `RUN` to its numeric run identifier. With a matching set of five published packs, the download step can be omitted. Repository artifacts on Actions have a limited lifetime.
+Use the [Actions list](https://github.com/jrusakie/erdos-170/actions/workflows/verify.yml?query=branch%3Averification%2Fedition-4) and select the successful run for the **exact** commit being examined. Start from a clean clone of the release tag, `git clone --branch certificate-v4.1.0 https://github.com/jrusakie/erdos-170.git`, because `main` may include later corrections to the documents. With authenticated GitHub CLI access, set `RUN` to the numeric run identifier. With a matching set of five published packs, the download step can be omitted. Repository artifacts on Actions have a limited lifetime.
 
 ```sh
 set -eu

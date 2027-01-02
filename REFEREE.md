@@ -40,7 +40,7 @@ $$
 0.2086-5.70(0.00021847)=0.207354721>0.20735 .
 $$
 
-At zero variance the unsmoothed estimate $1.906\alpha^2$ applies. The left side of the final comparison equals $(M^2-m_*^2)/(2m_*)$. With the three rows this proves $M\ge m_*$. See [Section 10, p. 55](paper/constant.pdf#page=55) and [Proposition 10.2, p. 60](paper/constant.pdf#page=60). The elementary summation uses no decimals of the answer.
+At zero variance the unsmoothed estimate $1.906\alpha^2$ applies. The left side of the final comparison equals $(M^2-m_\ast^2)/(2m_\ast)$. With the three rows this proves $M\ge m_*$. See [Section 10, p. 55](paper/constant.pdf#page=55) and [Proposition 10.2, p. 60](paper/constant.pdf#page=60). The elementary summation uses no decimals of the answer.
 
 ## The analytic estimates in detail
 
